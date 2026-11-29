@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://7527iptal.org/gorsel/halk-iradesi.png?v=2">
 <!-- Tailwind: hazır CSS dosyası -->
 <link rel="stylesheet" href="/kaynak/tailwind.css?v=1">
-<script src="/kaynak/og.js?v=24" defer></script>
+<script src="/kaynak/og.js?v=25" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=2" defer></script>
 <script src="/kaynak/tarayici.js?v=2" defer></script>
@@ -7734,6 +7734,8 @@ function rkEtiketler() {
 var _rkRenderAsil = rkRender;
 rkRender = function () {
   _rkRenderAsil();
+  // Paylaş'a basınca beklememek için: yazı tipleri ve veri dosyaları önceden yüklenir (bir kez)
+  if (!window.__rkOnYuk) { window.__rkOnYuk = 1; try { rkCan(); rkEtiketler(); document.fonts.load('700 80px Oswald'); document.fonts.load('600 30px Inter'); document.fonts.load('700 30px Inter'); } catch (e) {} }
   var hb = document.getElementById('rk-honor'); if (!hb) return;
   var honor = _rkRows.filter(function (r) { return Number(r.toplam) >= RK_TOPLAM; });
   Array.prototype.slice.call(hb.children).forEach(function (chip, i) {

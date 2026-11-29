@@ -38,7 +38,7 @@
         var x = c.getContext('2d'); x.fillStyle = '#0b0f0d'; x.fillRect(0, 0, c.width, c.height);
         x.drawImage(im, 0, 0, c.width, c.height);
         var q = [0.86, 0.78, 0.68, 0.58, 0.48], s = '';
-        for (var i = 0; i < q.length; i++) { s = c.toDataURL('image/jpeg', q[i]); if (s.length <= 300000) break; }
+        for (var i = 0; i < q.length; i++) { s = c.toDataURL('image/jpeg', q[i]); if (s.length <= 160000) break; }
         ok(s);
       }
       if (kaynak && kaynak.getContext) return ciz(kaynak, kaynak.width, kaynak.height);
@@ -298,8 +298,8 @@
       b.style.cssText = 'padding:11px 8px;border-radius:12px;border:1px solid #3f3f46;background:' + (ana ? '#dc2626' : '#27272a') + ';color:#fff;font:700 13px Inter,system-ui,sans-serif;cursor:pointer' + (ana ? ';grid-column:1/-1' : '');
       b.onclick = f; g.appendChild(b); return b; }
     // Facebook metni almaz: metin önce panoya kopyalanır, gönderiye yapıştırılır
-    var dgl = hedef.map(function (h) { return dg(h[0], function () { if (h[2]) kopya(igHash(t) + '\n\n' + url); window.open(h[1], '_blank', 'noopener'); m.remove(); }); });
-    if (MOBIL && navigator.share) dgl.push(dg('📱 Telefonun paylaş menüsü', function () { var tam = t + '\n\n' + url; kopya(tam); navigator.share({ title: baslik || '7527 İPTAL', text: tam }).catch(function () {}); m.remove(); }, true));
+    var dgl = hedef.map(function (h) { return dg(h[0], function () { if (h[2]) kopya(igHash(t) + '\n\n' + url); window.open(h[1], '_blank', 'noopener'); }); });
+    if (MOBIL && navigator.share) dgl.push(dg('📱 Telefonun paylaş menüsü', function () { var tam = t + '\n\n' + url; kopya(tam); navigator.share({ title: baslik || '7527 İPTAL', text: tam }).catch(function () {}); }, true));
     var kb = dg('📋 Metni ve linki kopyala', function () { kopya(t + '\n\n' + kU(url)); kb.textContent = '✓ Kopyalandı, istediğin yere yapıştır'; }, true);
     dgl.push(kb);
     // Görselli paylaşım (Instagram gönderi/hikâye): görsel + metin tek pencerede, ayrıca yalnız görsel
