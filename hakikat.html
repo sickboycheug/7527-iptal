@@ -109,6 +109,7 @@ footer .sig{font-family:'Oswald',sans-serif;letter-spacing:.18em;text-transform:
 footer a.mail{font-size:clamp(20px,3.4vw,28px);font-weight:700;text-decoration:none}
 @media(prefers-reduced-motion:no-preference){.hero h1,.hero .lead{animation:rise .7s ease-out both}.hero .lead{animation-delay:.12s}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
 .utan{transform-box:fill-box;transform-origin:center;animation:utan 1.6s ease-out infinite}@keyframes utan{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.4);opacity:0}}@media(prefers-reduced-motion:reduce){.utan{animation:none;opacity:.35}}</style>
+<script>/* Tekil sekme adlarının çevirisi (dil/*.json'a eklenene kadar) */(function(){var EK={de:{"🗺️ Harita":"🗺️ Karte","🐾 Vaka":"🐾 Fall","✍️ İmza":"✍️ Petition","📢 Eylem":"📢 Aktion","⚖️ Dava":"⚖️ Prozess","🏚️ Barınak":"🏚️ Tierheim"},en:{"🗺️ Harita":"🗺️ Map","🐾 Vaka":"🐾 Case","✍️ İmza":"✍️ Petition","📢 Eylem":"📢 Action","⚖️ Dava":"⚖️ Lawsuit","🏚️ Barınak":"🏚️ Shelter"}};var f=window.fetch;window.fetch=function(u){var m=typeof u==='string'&&u.match(/^\/dil\/(\w+)\.json/);if(!m||!EK[m[1]])return f.apply(this,arguments);return f.apply(this,arguments).then(function(r){return r.json().then(function(j){var e=EK[m[1]];for(var k in e)if(!(k in j))j[k]=e[k];return new Response(JSON.stringify(j),{headers:{'Content-Type':'application/json'}})})})}})();</script>
 <script src="/kaynak/dil.js?v=4" defer></script>
 <script src="/kaynak/canlar.js?v=3" defer></script>
 </head>
@@ -214,12 +215,12 @@ footer a.mail{font-size:clamp(20px,3.4vw,28px);font-weight:700;text-decoration:n
 <a class="tab" href="#bulten" data-go="bulten">📰 7527iptal Bülten</a>
 </div><div class="tabs-in">
 <a class="tab" href="#hedef" data-go="hedef">🎯 Hedef</a>
-<a class="tab" href="#harita" data-go="harita">🗺️ Haritalar</a>
-<a class="tab" href="/barinak.html">🏚️ Barınaklar</a>
-<a class="tab" href="#vakalar" data-go="vakalar">🐾 Vakalar</a>
-<a class="tab" href="#imzalar" data-go="imzalar">✍️ İmzalar</a>
-<a class="tab" href="#eylemler" data-go="eylemler">📢 Eylemler</a>
-<a class="tab" href="#davalar" data-go="davalar">⚖️ Davalar</a>
+<a class="tab" href="#harita" data-go="harita">🗺️ Harita</a>
+<a class="tab" href="/barinak.html">🏚️ Barınak</a>
+<a class="tab" href="#vakalar" data-go="vakalar">🐾 Vaka</a>
+<a class="tab" href="#imzalar" data-go="imzalar">✍️ İmza</a>
+<a class="tab" href="#eylemler" data-go="eylemler">📢 Eylem</a>
+<a class="tab" href="#davalar" data-go="davalar">⚖️ Dava</a>
 <a class="tab" href="#canli" data-go="canli">🔴 Canlı</a>
 <a class="tab tab-dl" href="/">✉️ Dilekçe gönder</a>
 </div></nav>
@@ -515,6 +516,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <button type="button" class="hm-b" id="hm-l-pet">Dilekçeler</button>
 <button type="button" class="hm-b" id="hm-l-case">Vakalar</button>
 <button type="button" class="hm-b" id="hm-l-vol">Gönüllüler</button>
+
 </div>
 <div class="hm-sum" id="hm-sum"></div>
 <div style="position:relative"><div class="hm-vw"><button type="button" class="hm-b on" id="hm-t-tr">Türkiye</button><button type="button" class="hm-b" id="hm-t-world">Dünya</button></div><div class="hm-map" id="hm-map">Harita yükleniyor...</div></div>
