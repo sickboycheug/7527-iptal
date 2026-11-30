@@ -21,6 +21,7 @@ main{display:grid;gap:12px;padding-top:12px;padding-bottom:12px}
 .grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:900px){.grid,.grid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px){#dos{contain:size;overflow-y:auto}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .ttl{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 h2{font-size:20px}h3{font-size:15px;color:var(--mut);margin:14px 0 6px;font-weight:500;letter-spacing:.02em}
@@ -295,6 +296,7 @@ function akisKur(){
  let A1;
  if(FP){const fe=FP.filter(r=>(r.kind==='eylem'||r.kind==='dava')&&r.event_at).map(r=>{const d=String(r.event_at),g=gun(d);return{tur:/duruşma/i.test(r.title+' '+(r.place||''))||r.kind==='dava'?'durusma':'eylem',tag:(r.kind==='dava'||/duruşma/i.test(r.title+' '+(r.place||''))?'Duruşma':'Eylem')+' · '+trD(d.slice(0,10)),t:r.title.replace(/^Duruşma takibi:\s*/i,''),yer:[r.district,r.city].filter(Boolean).join(' / '),kap:r.kind==='dava'||/duruşma/i.test(r.title+' '+(r.place||''))?'Duruşma':'Eylem',d:r.place||'',link:r.link||SITE+'/hakikat.html#eylemler',gel:g>=0?(g===0?'bugün':g+' gün kaldı'):'',s:d,img:r.has_image?'':kapakU(r.link),fp:r.has_image?r.id:0}});const seen=new Set();A1=ev.concat(fe).filter(o=>{const k=o.s.slice(0,10)+(o.yer||'').split(' / ').pop();if(seen.has(k))return false;seen.add(k);return true})}
  else A1=ev.concat(du);A1.sort((a,b)=>(b.gel?1:0)-(a.gel?1:0)||(a.gel&&b.gel?String(a.s).localeCompare(String(b.s)):String(b.s).localeCompare(String(a.s))));
+ A1.forEach(o=>{if(/cabbar/i.test(o.t+' '+(o.d||''))){o.img=SITE+'/gorsel/cabbar-dava.jpg';o.fp=0}});
  akis('ak1',A1);
  akis('ak2',KIY.slice().sort((a,b)=>b[1].localeCompare(a[1])).map(([id,d,il,yer,t])=>({tur:'katliam',tag:'Katliam',t,yer:yer+' · '+il,kap:'Katliam',d:il+' · '+trD(d),link:vlink(id),img:kapakU(SRCU[id])})));
 }
