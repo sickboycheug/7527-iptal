@@ -43,7 +43,7 @@ html.sohbet-modu #sohbet-liste{flex:1 1 auto;min-height:0;overflow-y:auto;oversc
 .sm-flash{outline:2px solid #10b981;outline-offset:2px}
 /* Sayfanın kendisinde sohbet yok (sağ alttaki pencerede); burada yalnız giriş/hesap ve çevrimiçi listesi kalır */
 html:not(.sohbet-modu) #sohbet-kart .sohbet-ust,html:not(.sohbet-modu) #sohbet-kart .sohbet-not,html:not(.sohbet-modu) #chat-pins,html:not(.sohbet-modu) #chat-list,html:not(.sohbet-modu) #chat-compose,html:not(.sohbet-modu) #chat-msg,html.sohbet-modu .sohbet-yonlendir{display:none!important}
-</style>
+.utan{transform-box:fill-box;transform-origin:center;animation:utan 1.6s ease-out infinite}@keyframes utan{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.4);opacity:0}}@media(prefers-reduced-motion:reduce){.utan{animation:none;opacity:.35}}</style>
 <script src="/kaynak/og.js?v=25" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=2" defer></script>
@@ -625,7 +625,7 @@ function siraBoya(pre, cok) {
         <button type="button" id="map-l-case" onclick="mapLayer('case')" class="btn px-2 text-xs bg-zinc-800 text-zinc-300">🐾 Vakalar</button>
       </div>
       <p id="map-summary" class="text-[11px] text-emerald-400 font-semibold"></p>
-      <p id="map-sub" class="text-[11px] text-zinc-500 leading-relaxed">Yeşil daireler: gönüllümüz olan iller. Gri noktalar: henüz gönüllümüz olmayan iller.</p>
+      <p id="map-sub" class="text-[11px] text-zinc-500 leading-relaxed">Yeşil daireler: gönüllümüz olan iller. Kırmızı yanıp sönen noktalar: henüz gönüllümüz olmayan iller.</p>
       <div class="relative">
         <div class="absolute bottom-2 right-2 z-10 flex gap-1 bg-zinc-900/90 border border-zinc-700 rounded-lg p-1">
           <button type="button" id="map-tab-tr" onclick="mapTab('tr')" class="px-3 py-1 rounded-md text-[11px] font-bold bg-emerald-600 text-white">Türkiye</button>
@@ -3207,10 +3207,10 @@ function renderMap() {
   // Her katmanda yalnızca kendi çağrısı: vaka → Vakayı bildir, dilekçe/vekil → Dilekçeni gönder, gönüllü → davet paylaşımı
   [['map-cta-case', CASE], ['map-cta-pet', !VOL && !CASE], ['map-davet', VOL]].forEach(function (x) { var e = $(x[0]); if (e) e.style.display = x[1] ? '' : 'none'; });
   var ms = $('map-sub');
-  if (ms) ms.textContent = VOL ? 'Yeşil daireler: gönüllümüz olan iller. Gri noktalar: henüz gönüllümüz olmayan iller.'
+  if (ms) ms.textContent = VOL ? 'Yeşil daireler: gönüllümüz olan iller. Kırmızı yanıp sönen noktalar: henüz gönüllümüz olmayan iller.'
     : CASE ? 'Kırmızı daireler: belgelenmiş vaka olan iller. Gri noktalar: vakası henüz kayda geçmemiş iller.'
-    : MPL ? 'Yeşil daireler: o ilin vekillerine giden dilekçe sayısı. Gri noktalar: vekillerine henüz dilekçe gitmeyen iller.'
-    : 'Yeşil daireler: dilekçe gelen iller. Gri noktalar: henüz dilekçe gelmeyen iller.';
+    : MPL ? 'Yeşil daireler: o ilin vekillerine giden dilekçe sayısı. Kırmızı yanıp sönen noktalar: vekillerine henüz dilekçe gitmeyen iller.'
+    : 'Yeşil daireler: dilekçe gelen iller. Kırmızı yanıp sönen noktalar: henüz dilekçe gelmeyen iller.';
   info.textContent = ''; list.textContent = '';
   var rows = VOL ? _mapRows : ((_mapPub && _mapPub[_mapLayer]) || []);
   var trRows = [], abroad = {};
@@ -3286,7 +3286,7 @@ function renderMap() {
         c.addEventListener('click', function () { if (CASE) { vakaGoster(city, n); return; } show(city, n, r.nicks || [], ''); });
         svg.appendChild(c); svg.appendChild(label(cx, cy, String(n), 9));
       } else {
-        var d = circle(cx, cy, 3.2, '#52525b'); d.setAttribute('stroke', '#a1a1aa'); d.setAttribute('stroke-width', '0.6');
+        if (!CASE) { var pz = circle(cx, cy, 4.2, '#ef4444'); pz.setAttribute('class', 'utan'); pz.setAttribute('pointer-events', 'none'); svg.appendChild(pz); } var d = circle(cx, cy, CASE ? 3.2 : 4.2, CASE ? '#52525b' : '#ef4444'); d.setAttribute('stroke', CASE ? '#a1a1aa' : '#fff'); d.setAttribute('stroke-width', CASE ? '0.6' : '0.9');
         d.style.cursor = 'pointer';
         d.addEventListener('click', function () { info.textContent = ''; info.appendChild(h('div', 'font-bold text-amber-300', city + (VOL ? ': henüz gönüllümüz yok. Bu ilden gönüllü arıyoruz.' : CASE ? ': henüz kayıtlı vaka yok.' : MPL ? ': vekillerine henüz dilekçe gitmedi.' : ': henüz dilekçe gelmedi.'))); });
         svg.appendChild(d);

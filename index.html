@@ -121,7 +121,7 @@
   body.launch-pending > footer {
     display: none !important;
   }
-</style>
+.utan{transform-box:fill-box;transform-origin:center;animation:utan 1.6s ease-out infinite}@keyframes utan{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.4);opacity:0}}@media(prefers-reduced-motion:reduce){.utan{animation:none;opacity:.35}}</style>
 <style>#panel-vekil #hm-alt{display:none !important}</style>
 <script src="/kaynak/dil.js?v=4" defer></script>
 <script src="/kaynak/canlar.js?v=3" defer></script>
@@ -4708,7 +4708,7 @@ function hmRender() {
     b.classList.toggle('bg-zinc-800', !on); b.classList.toggle('text-zinc-300', !on);
   });
   var subEl = document.getElementById('hm-sub');
-  if (subEl) subEl.innerHTML = CASE ? 'Kırmızı daireler: belgelenmiş vaka olan iller. <strong class="text-amber-300">İle dokun;</strong> vakaları, dilekçe ve gönüllü sayısını gör.' : MPL ? 'Yeşil daireler: o ilin vekillerine giden dilekçe sayısı. Gri noktalar: <strong class="text-amber-300">vekillerine henüz dilekçe gitmeyen iller.</strong>' : PET ? 'Yeşil daireler: dilekçe gelen iller. Gri noktalar: <strong class="text-amber-300">henüz dilekçe gelmeyen iller.</strong>' : 'Yeşil daireler: gönüllümüz olan iller. Gri noktalar: <strong class="text-amber-300">il gönüllüsü arıyoruz.</strong>';
+  if (subEl) subEl.innerHTML = CASE ? 'Kırmızı daireler: belgelenmiş vaka olan iller. <strong class="text-amber-300">İle dokun;</strong> vakaları, dilekçe ve gönüllü sayısını gör.' : MPL ? 'Yeşil daireler: o ilin vekillerine giden dilekçe sayısı. Kırmızı yanıp sönen noktalar: <strong class="text-amber-300">vekillerine henüz dilekçe gitmeyen iller.</strong>' : PET ? 'Yeşil daireler: dilekçe gelen iller. Kırmızı yanıp sönen noktalar: <strong class="text-amber-300">henüz dilekçe gelmeyen iller.</strong>' : 'Yeşil daireler: gönüllümüz olan iller. Kırmızı yanıp sönen noktalar: <strong class="text-amber-300">gönüllüsü olmayan iller.</strong>';
   var NS = 'http://www.w3.org/2000/svg';
   ['tr', 'world'].forEach(function (v) {
     var b = document.getElementById('hm-tab-' + v); if (!b) return;
@@ -4773,7 +4773,7 @@ function hmRender() {
         c.addEventListener('click', function () { if (CASE) { hmCaseInfo(city, info); return; } var s2 = MPST && MPST[city]; say(city, n, s2 ? (s2.vekil + ' vekilden ' + s2.alan + ' tanesine dilekçe gitti, ' + (s2.vekil - s2.alan) + ' vekile henüz gitmedi') : ''); });
         svg.appendChild(c); svg.appendChild(label(cx, cy, String(n), 9));
       } else {
-        var d = circle(cx, cy, 3.6, '#52525b'); d.setAttribute('stroke', '#a1a1aa'); d.setAttribute('stroke-width', '0.6');
+        if (!CASE) { var pz = circle(cx, cy, 4.4, '#ef4444'); pz.setAttribute('class', 'utan'); pz.setAttribute('pointer-events', 'none'); svg.appendChild(pz); } var d = circle(cx, cy, CASE ? 3.6 : 4.4, CASE ? '#52525b' : '#ef4444'); d.setAttribute('stroke', CASE ? '#a1a1aa' : '#fff'); d.setAttribute('stroke-width', CASE ? '0.6' : '0.9');
         d.style.cursor = 'pointer';
         d.addEventListener('click', function () {
           info.textContent = '';

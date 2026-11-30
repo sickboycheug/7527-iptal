@@ -108,7 +108,7 @@ footer{border-top:1px solid var(--line);padding-block:40px 56px;text-align:cente
 footer .sig{font-family:'Oswald',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-size:14px;margin-bottom:10px}
 footer a.mail{font-size:clamp(20px,3.4vw,28px);font-weight:700;text-decoration:none}
 @media(prefers-reduced-motion:no-preference){.hero h1,.hero .lead{animation:rise .7s ease-out both}.hero .lead{animation-delay:.12s}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
-</style>
+.utan{transform-box:fill-box;transform-origin:center;animation:utan 1.6s ease-out infinite}@keyframes utan{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.4);opacity:0}}@media(prefers-reduced-motion:reduce){.utan{animation:none;opacity:.35}}</style>
 <script src="/kaynak/dil.js?v=4" defer></script>
 <script src="/kaynak/canlar.js?v=3" defer></script>
 </head>
@@ -215,6 +215,7 @@ footer a.mail{font-size:clamp(20px,3.4vw,28px);font-weight:700;text-decoration:n
 </div><div class="tabs-in">
 <a class="tab" href="#hedef" data-go="hedef">🎯 Hedef</a>
 <a class="tab" href="#harita" data-go="harita">🗺️ Haritalar</a>
+<a class="tab" href="/barinak.html">🏚️ Barınaklar</a>
 <a class="tab" href="#vakalar" data-go="vakalar">🐾 Vakalar</a>
 <a class="tab" href="#imzalar" data-go="imzalar">✍️ İmzalar</a>
 <a class="tab" href="#eylemler" data-go="eylemler">📢 Eylemler</a>
@@ -653,7 +654,7 @@ async function ilSinirlari(svg, sonra) {
     ['vol','pet','mp','case'].forEach(function(v){$('hm-l-'+v).classList.toggle('on',v===layer)});
     var ctaA=CASE?'case':(layer==='vol'?'vol':'pet');['case','vol','pet'].forEach(function(k){var c=$('hm-cta-'+k);if(c)c.style.display=k===ctaA?'':'none'});
     ['tr','world'].forEach(function(v){$('hm-t-'+v).classList.toggle('on',v===view)});
-    $('hm-sub').innerHTML=CASE?'Kırmızı daireler: haberlere ve resmi kayıtlara yansıyan vakaların yaşandığı iller. Bir daireye dokun, vakaları gör. Gri noktalar: <b>vakası henüz kayda geçmemiş iller.</b>':MPL?'Yeşil daireler: o ilin vekillerine giden dilekçe sayısı. Gri noktalar: <b>vekillerine henüz dilekçe gitmeyen iller.</b>':PET?'Yeşil daireler: dilekçe gelen iller. Gri noktalar: <b>henüz dilekçe gelmeyen iller.</b>':'Yeşil daireler: gönüllümüz olan iller. Gri noktalar: <b>il gönüllüsü arıyoruz.</b>';
+    $('hm-sub').innerHTML=CASE?'Kırmızı daireler: haberlere ve resmi kayıtlara yansıyan vakaların yaşandığı iller. Bir daireye dokun, vakaları gör. Gri noktalar: <b>vakası henüz kayda geçmemiş iller.</b>':MPL?'Yeşil daireler: o ilin vekillerine giden dilekçe sayısı. Kırmızı yanıp sönen noktalar: <b>vekillerine henüz dilekçe gitmeyen iller.</b>':PET?'Yeşil daireler: dilekçe gelen iller. Kırmızı yanıp sönen noktalar: <b>henüz dilekçe gelmeyen iller.</b>':'Yeşil daireler: gönüllümüz olan iller. Kırmızı yanıp sönen noktalar: <b>gönüllüsü olmayan iller.</b>';
     info.textContent='';list.textContent='';
     var trRows=[],ab={};
     SRC.forEach(function(r){if(r.country&&r.country!=='Türkiye'){var a=ab[r.country]||(ab[r.country]={country:r.country,n:0,cities:[]});a.n+=Number(r.n);a.cities.push(r.city)}else trRows.push(r)});
@@ -684,7 +685,7 @@ async function ilSinirlari(svg, sonra) {
         if(r&&Number(r.n)>0){var n=Number(r.n),c=circle(cx,cy,YER[city].r,CASE?'#ef4444':'#10b981');c.setAttribute('fill-opacity','0.85');c.setAttribute('stroke','#ecfdf5');c.setAttribute('stroke-width','1');c.style.cursor='pointer';
           c.addEventListener('click',function(){if(CASE){caseSay(city,n);return}var s2=MPST&&MPST[city];say(city,n,s2?(s2.vekil+' vekilden '+s2.alan+' tanesine dilekçe gitti, '+(s2.vekil-s2.alan)+' vekile henüz gitmedi'):'')});
           svg.appendChild(c);svg.appendChild(label(cx,cy,String(n),9))}
-        else{var d=circle(cx,cy,3.6,'#52525b');d.setAttribute('stroke','#a1a1aa');d.setAttribute('stroke-width','0.6');d.style.cursor='pointer';
+        else{if(!CASE){var pz=circle(cx,cy,4.4,'#ef4444');pz.setAttribute('class','utan');pz.setAttribute('pointer-events','none');svg.appendChild(pz)}var d=circle(cx,cy,CASE?3.6:4.4,CASE?'#52525b':'#ef4444');d.setAttribute('stroke',CASE?'#a1a1aa':'#fff');d.setAttribute('stroke-width',CASE?'0.6':'0.9');d.style.cursor='pointer';
           d.addEventListener('click',function(){info.textContent='';info.appendChild(el('b',null,city+(CASE?': bu ilde kayıtlı vaka henüz yok.':MPL?': bu ilin vekillerine henüz dilekçe gitmedi.':PET?': henüz dilekçe gelmedi.':': henüz gönüllümüz yok. İl gönüllüsü arıyoruz.')))});svg.appendChild(d)}
       });
       if(without.length){var det=el('details');det.appendChild(el('summary',null,(CASE?'Kayıtlı vakası olmayan iller (':MPL?'Vekillerine dilekçe gitmeyen iller (':PET?'Dilekçe gelmeyen iller (':'İl gönüllüsü aranan iller (')+without.length+')'));var w=el('div','hm-chips');without.forEach(function(c){w.appendChild(el('span',null,c))});det.appendChild(w);list.appendChild(det)}
