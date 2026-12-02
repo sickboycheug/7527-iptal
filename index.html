@@ -1363,6 +1363,7 @@ window.addEventListener('load', function () {
     </div>
 
     <div id="admin-controls-view" class="hidden space-y-4">
+      <button type="button" onclick="adminCikis()" class="w-full py-1.5 bg-zinc-800 hover:bg-red-800 text-white rounded font-bold text-xs">Yönetici çıkışı (tüm sayfalarda)</button>
       <div class="space-y-2">
         <label class="block font-bold text-emerald-400">SAYAÇLARI MANUEL DÜZENLE</label>
         <div class="grid grid-cols-2 gap-2">
@@ -5963,16 +5964,38 @@ function closeThanksModal() {
   document.getElementById('thanks-modal').style.display = 'none';
 }
 
-function openAdminModal() {
+// Yonetici oturumu: gorev.html ile ayni kayit (gv_admin_pin); "Cikis"a basilana kadar tum sayfalarda acik kalir.
+function adminOturumKaydet(pin) { try { localStorage.setItem('gv_admin_pin', JSON.stringify({ p: pin, t: Date.now() })); } catch (e) {} }
+function adminOturumOku() { try { var r = JSON.parse(localStorage.getItem('gv_admin_pin') || 'null'); return r && r.p ? String(r.p) : null; } catch (e) { return null; } }
+window.addEventListener('storage', function (e) {
+  if (e.key !== 'gv_admin_pin' || e.newValue) return;
+  adminPinCache = null;
+  var m = document.getElementById('admin-modal');
+  if (m && m.style.display !== 'none') closeAdminModal();
+});
+function adminCikis() {
+  try { localStorage.removeItem('gv_admin_pin'); } catch (e) {}
+  adminPinCache = null;
+  closeAdminModal();
+}
+async function openAdminModal() {
   document.getElementById('admin-modal').style.display = 'flex';
   document.getElementById('admin-auth-view').classList.remove('hidden');
   document.getElementById('admin-controls-view').classList.add('hidden');
   document.getElementById('admin-pin-input').value = '';
+  var kayitli = adminPinCache || adminOturumOku();
+  if (kayitli) {
+    try {
+      if (await verifyAccessPin('admin', kayitli)) { adminGirisAc(kayitli); return; }
+    } catch (e) { return; }
+    try { localStorage.removeItem('gv_admin_pin'); } catch (e) {}
+    adminPinCache = null;
+  }
 }
 
 function closeAdminModal() {
   document.getElementById('admin-modal').style.display = 'none';
-  adminPinCache = null;
+  // PIN oturumu "Cikis"a kadar acik kalir (adminCikis)
   var pass = document.getElementById('admin-key-pass');
   if (pass) pass.value = '';
   var status = document.getElementById('admin-key-status');
@@ -6001,16 +6024,7 @@ async function checkAdminPin() {
   try {
     var ok = await verifyAccessPin('admin', pin);
     if (ok) {
-      adminPinCache = pin;   // yalnizca bellekte; sayfa kapaninca gider
-      selectTemplateTab('cb');
-      initAlmanacAdminFields();
-      clearAlmanacForm();
-      loadAlmanacAdmin();
-      refreshDeleteCounts();
-      document.getElementById('admin-auth-view').classList.add('hidden');
-      document.getElementById('admin-controls-view').classList.remove('hidden');
-      document.getElementById('admin-count-cit').value = counters.citizen;
-      document.getElementById('admin-count-mp').value = counters.mpSigned;
+      adminGirisAc(pin);
     } else {
       alert('Hatalı PIN!');
       if (field) { field.value = ''; field.focus(); }
@@ -6020,6 +6034,21 @@ async function checkAdminPin() {
   } finally {
     adminPinBusy = false;
   }
+}
+
+function adminGirisAc(pin) {
+      adminPinCache = pin;
+      adminOturumKaydet(pin);
+      selectTemplateTab('cb');
+      initAlmanacAdminFields();
+      clearAlmanacForm();
+      loadAlmanacAdmin();
+      refreshDeleteCounts();
+      document.getElementById('admin-auth-view').classList.add('hidden');
+      document.getElementById('admin-controls-view').classList.remove('hidden');
+      document.getElementById('admin-count-cit').value = counters.citizen;
+      document.getElementById('admin-count-mp').value = counters.mpSigned;
+      ktHaftalikIndir();
 }
 
 // --- MATBU METİN DÜZENLEYİCİ -----------------------------------------
@@ -7907,6 +7936,34 @@ function admKutuKapat(boxId) {
   return false;
 }
 // ---- Paylaşım takibi raporu (kaynak/kt.js + kt_rapor) ----
+// Excel indirme + haftalik otomatik indirme (yonetici girisinde, son indirmeden 7 gun gectiyse)
+async function ktIndir(rows, gun) {
+  var d = new Date(), tarih = d.toISOString().slice(0, 10);
+  var bas = ['Platform', 'Sayfa', 'Ziyaret', 'Dilekçe', 'İller'];
+  var veri = (rows || []).slice().sort(function (a, b) { return (Number(b.dilekce) - Number(a.dilekce)) || (Number(b.ziyaret) - Number(a.ziyaret)); })
+    .map(function (r) { return [ktAd(r.k), r.kaynak || '', Number(r.ziyaret) || 0, Number(r.dilekce) || 0, r.iller || '']; });
+  var ad = '7527-paylasim-takibi-' + (gun === 7 ? '7gun-' : gun === 1 ? 'bugun-' : 'tumu-') + tarih;
+  try {
+    await loadSheetJs();
+    var ws = XLSX.utils.aoa_to_sheet([bas].concat(veri));
+    ws['!cols'] = [{ wch: 34 }, { wch: 40 }, { wch: 10 }, { wch: 10 }, { wch: 40 }];
+    var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Paylaşım takibi');
+    XLSX.writeFile(wb, ad + '.xlsx');
+  } catch (e) {
+    var csv = [bas].concat(veri).map(function (x) { return x.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'); }).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = ad + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  }
+}
+async function ktHaftalikIndir() {
+  try {
+    var son = Number(localStorage.getItem('kt_son_indirme') || 0);
+    if (Date.now() - son < 7 * 864e5 || !adminPinCache) return;
+    var rows = await callRpc('kt_rapor', { p_pin: adminPinCache, p_gun: 7 }) || [];
+    await ktIndir(rows, 7);
+    localStorage.setItem('kt_son_indirme', String(Date.now()));
+  } catch (e) {}
+}
 var KT_ADM = { rows: [], gun: 0, azdan: false, n: 10 };
 var KT_AD = { wa: 'Paylaşım · WhatsApp', tg: 'Paylaşım · Telegram', x: 'Paylaşım · X', fb: 'Paylaşım · Facebook', tel: 'Paylaşım · Telefon menüsü', kop: 'Paylaşım · Kopyalanan link',
   'g-ig': 'Gelen · Instagram', 'g-fb': 'Gelen · Facebook', 'g-tt': 'Gelen · TikTok', 'g-x': 'Gelen · X', 'g-tg': 'Gelen · Telegram', 'g-wa': 'Gelen · WhatsApp Web',
@@ -7933,6 +7990,8 @@ function ktAdminCiz() {
   });
   var sir = rkEl('button', 'px-2 py-1 rounded bg-zinc-700 text-zinc-100 text-[11px] font-bold', KT_ADM.azdan ? '↑ Azdan çoğa' : '↓ Çoktan aza');
   sir.type = 'button'; sir.onclick = function () { KT_ADM.azdan = !KT_ADM.azdan; KT_ADM.n = 10; ktAdminCiz(); }; ust.appendChild(sir);
+  var ind = rkEl('button', 'px-2 py-1 rounded bg-emerald-800 text-white text-[11px] font-bold', '⬇ Excel indir');
+  ind.type = 'button'; ind.onclick = function () { ktIndir(KT_ADM.rows, KT_ADM.gun); }; ust.appendChild(ind);
   box.appendChild(ust);
   var rows = KT_ADM.rows.slice().sort(function (a, b) {
     var f = (Number(b.dilekce) - Number(a.dilekce)) || (Number(b.ziyaret) - Number(a.ziyaret));

@@ -4217,6 +4217,12 @@ if (window.SOHBET_MODU) (function () {
   });
 })();
 
+// Tek yonetici oturumu: baska sekmede/sayfada (index veya gorev) giris ya da cikis yapilinca bu sekme de uyar.
+window.addEventListener('storage', function (e) {
+  if (e.key !== 'gv_admin_pin') return;
+  if (!e.newValue && adminPin) adminLogout();
+  else if (e.newValue && !adminPin) location.reload();
+});
 (async function adminRestore() {
   var raw = null;
   try { raw = JSON.parse(localStorage.getItem('gv_admin_pin') || 'null'); } catch (e) {}
