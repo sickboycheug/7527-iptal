@@ -254,7 +254,7 @@
     for (var i = 1; i < et2.length; i++) if (xUzunluk(out + '\n' + sat + ' ' + et2[i]) <= 280) sat += ' ' + et2[i];
     return out + '\n' + sat;
   }
-  // Platform sınırları: X en çok 2 hashtag + 5 hesap, Facebook 3 hashtag, Instagram 5 hashtag.
+  // Platform sınırları: X en çok 2 hashtag + 5 hesap; Instagram'ın kendi sınırı 5 hashtag.
   // Hesaplar her paylaşımda karışık seçilir; böylece her paylaşım başka vekilleri etiketler.
   function sinirla(t, maxH, maxM) {
     var hs = [], ms = [];
@@ -318,7 +318,7 @@
       b.style.cssText = 'padding:11px 8px;border-radius:12px;border:1px solid #3f3f46;background:' + (ana ? '#dc2626' : '#27272a') + ';color:#fff;font:700 13px Inter,system-ui,sans-serif;cursor:pointer' + (ana ? ';grid-column:1/-1' : '');
       b.onclick = f; g.appendChild(b); return b; }
     // Facebook metni almaz: metin önce panoya kopyalanır, gönderiye yapıştırılır
-    var dgl = hedef.map(function (h) { return dg(h[0], function () { if (h[2]) kopya(sinirla(igHash(t), 3, 25) + '\n\n' + url); window.open(h[1], '_blank', 'noopener'); }); });
+    var dgl = hedef.map(function (h) { return dg(h[0], function () { if (h[2]) kopya(igHash(t) + '\n\n' + url); window.open(h[1], '_blank', 'noopener'); }); });
     if (MOBIL && navigator.share) dgl.push(dg('📱 Telefonun paylaş menüsü', function () { var tam = t + '\n\n' + url; kopya(tam); navigator.share({ title: baslik || '7527 İPTAL', text: tam }).catch(function () {}); }, true));
     var kb = dg('📋 Metni ve linki kopyala', function () { kopya(t + '\n\n' + kU(url)); kb.textContent = '✓ Kopyalandı, istediğin yere yapıştır'; }, true);
     dgl.push(kb);
