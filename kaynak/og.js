@@ -254,11 +254,31 @@
     for (var i = 1; i < et2.length; i++) if (xUzunluk(out + '\n' + sat + ' ' + et2[i]) <= 280) sat += ' ' + et2[i];
     return out + '\n' + sat;
   }
+  // Platform sınırları: X en çok 2 hashtag + 5 hesap, Facebook 3 hashtag, Instagram 5 hashtag.
+  // Hesaplar her paylaşımda karışık seçilir; böylece her paylaşım başka vekilleri etiketler.
+  function sinirla(t, maxH, maxM) {
+    var hs = [], ms = [];
+    var gov = String(t || '').split(/\n{2,}/).filter(function (p) {
+      if (!etiketSatiri(p)) return true;
+      p.trim().split(/\s+/).forEach(function (e) { (e.charAt(0) === '#' ? hs : ms).push(e); });
+      return false;
+    });
+    var govMetin = gov.join('\n\n'), ic = (govMetin.match(/#[^\s#]+/g) || []).length;
+    var i7 = hs.indexOf('#7527İptal'); if (i7 > 0) { hs.splice(i7, 1); hs.unshift('#7527İptal'); }
+    if (ic && hs[0] === '#7527İptal' && govMetin.indexOf('#7527İptal') >= 0) hs.shift();
+    hs = hs.slice(0, Math.max(0, maxH - ic));
+    for (var i = ms.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = ms[i]; ms[i] = ms[j]; ms[j] = x; }
+    ms = ms.slice(0, maxM);
+    var out = govMetin;
+    if (hs.length) out += '\n\n' + hs.join(' ');
+    if (ms.length) out += '\n\n' + ms.join(' ');
+    return out;
+  }
   function igMetin(t) {
     var nh = 0, nm = 0;
     var s2 = String(t || '').split(/\n{2,}/).map(function (p) {
       if (!etiketSatiri(p)) return p;
-      return p.trim().split(/\s+/).filter(function (e) { return e.charAt(0) === '#' ? ++nh <= 30 : ++nm <= 20; }).join(' ');
+      return p.trim().split(/\s+/).filter(function (e) { return e.charAt(0) === '#' ? ++nh <= 5 : ++nm <= 20; }).join(' ');
     }).filter(Boolean).join('\n\n');
     return s2.length > 2200 ? s2.slice(0, 2199) + '…' : s2;
   }
@@ -287,7 +307,7 @@
     var k = document.createElement('div');
     k.style.cssText = 'background:#18181b;border:1px solid #3f3f46;border-radius:16px;padding:16px;width:100%;max-width:340px;font:600 14px Inter,system-ui,sans-serif;color:#f4f4f5';
     k.innerHTML = '<div style="font-weight:800;margin-bottom:10px">📤 Paylaş</div>';
-    var uzun = igHash(o2.xUzun || t) + '\n\n' + url;
+    var uzun = sinirla(igHash(o2.xUzun || t), 2, 5) + '\n\n' + url;
     var hedef = [['💬 WhatsApp', 'https://api.whatsapp.com/send?text=' + e(waKisalt(o2.wa || t, url, o2.waSinir))],
       ['Telegram', 'https://t.me/share/url?url=' + e(url) + '&text=' + e(t)],
       ['𝕏 X · mavi tik (tam metin)', 'https://twitter.com/intent/tweet?text=' + e(uzun)],
@@ -298,7 +318,7 @@
       b.style.cssText = 'padding:11px 8px;border-radius:12px;border:1px solid #3f3f46;background:' + (ana ? '#dc2626' : '#27272a') + ';color:#fff;font:700 13px Inter,system-ui,sans-serif;cursor:pointer' + (ana ? ';grid-column:1/-1' : '');
       b.onclick = f; g.appendChild(b); return b; }
     // Facebook metni almaz: metin önce panoya kopyalanır, gönderiye yapıştırılır
-    var dgl = hedef.map(function (h) { return dg(h[0], function () { if (h[2]) kopya(igHash(t) + '\n\n' + url); window.open(h[1], '_blank', 'noopener'); }); });
+    var dgl = hedef.map(function (h) { return dg(h[0], function () { if (h[2]) kopya(sinirla(igHash(t), 3, 25) + '\n\n' + url); window.open(h[1], '_blank', 'noopener'); }); });
     if (MOBIL && navigator.share) dgl.push(dg('📱 Telefonun paylaş menüsü', function () { var tam = t + '\n\n' + url; kopya(tam); navigator.share({ title: baslik || '7527 İPTAL', text: tam }).catch(function () {}); }, true));
     var kb = dg('📋 Metni ve linki kopyala', function () { kopya(t + '\n\n' + kU(url)); kb.textContent = '✓ Kopyalandı, istediğin yere yapıştır'; }, true);
     dgl.push(kb);
@@ -554,7 +574,7 @@
   };
 
   window.OG = { ozet: ozet, takip: takip, slug: slug, anahtar: anahtar, kart: kart, kucult: kucult, hazirla: hazirla,
-    vaka: vaka, onur: onur, onurLink: onurLink, saha: saha,
+    vaka: vaka, onur: onur, onurLink: onurLink, sinirla: sinirla, saha: saha,
     sayfa: sayfa, hazir: hazir, vakaEtiket: vakaEtiket, vekilHazirla: vekilHazirla, ek: ek, kopya: kopya, paylas: paylas, menu: menu, gorselPaylas: gorselPaylas, sadeceGorsel: sadeceGorsel, sadeceMetin: sadeceMetin, BILGI: BILGI, ETIKET: ETIKET, waKisalt: waKisalt, sahaUrl: sahaUrl, sahaGorsel: sahaGorsel, vekiller: function (il) { return (VK && VK[il]) || []; }, xKisa: xKisa, igMetin: igMetin,
     haritaVeri: haritaVeri, haritaLink: haritaLink, haritaPaylas: haritaPaylas, haritaGorsel: haritaGorsel, et: et };
 })();

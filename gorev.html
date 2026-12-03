@@ -44,7 +44,7 @@ html.sohbet-modu #sohbet-liste{flex:1 1 auto;min-height:0;overflow-y:auto;oversc
 /* Sayfanın kendisinde sohbet yok (sağ alttaki pencerede); burada yalnız giriş/hesap ve çevrimiçi listesi kalır */
 html:not(.sohbet-modu) #sohbet-kart .sohbet-ust,html:not(.sohbet-modu) #sohbet-kart .sohbet-not,html:not(.sohbet-modu) #chat-pins,html:not(.sohbet-modu) #chat-list,html:not(.sohbet-modu) #chat-compose,html:not(.sohbet-modu) #chat-msg,html.sohbet-modu .sohbet-yonlendir{display:none!important}
 .utan{transform-box:fill-box;transform-origin:center;animation:utan 1.6s ease-out infinite}@keyframes utan{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.4);opacity:0}}@media(prefers-reduced-motion:reduce){.utan{animation:none;opacity:.35}}</style>
-<script src="/kaynak/og.js?v=25" defer></script>
+<script src="/kaynak/og.js?v=26" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=2" defer></script>
 <script src="/kaynak/tarayici.js?v=2" defer></script>
@@ -3568,7 +3568,7 @@ function paylasAc(baslik, metin, url) {
   k.appendChild(h('pre', 'text-[12px] text-zinc-300 whitespace-pre-wrap break-words bg-zinc-950 border border-zinc-800 rounded-lg p-2 font-sans max-h-40 overflow-y-auto', tam));
   var g = h('div', 'grid grid-cols-2 gap-2');
   [['💬 WhatsApp', 'https://api.whatsapp.com/send?text=' + e(tam), 'bg-emerald-700 hover:bg-emerald-600'],
-   ['𝕏 X', 'https://twitter.com/intent/tweet?text=' + e(metin) + '&url=' + e(url), 'bg-zinc-800 hover:bg-zinc-700'],
+   ['𝕏 X', 'https://twitter.com/intent/tweet?text=' + e(window.OG && OG.sinirla ? OG.sinirla(metin, 2, 5) : metin) + '&url=' + e(url), 'bg-zinc-800 hover:bg-zinc-700'],
    ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + e(url), 'bg-blue-800 hover:bg-blue-700'],
    ['Telegram', 'https://t.me/share/url?url=' + e(url) + '&text=' + e(metin), 'bg-sky-700 hover:bg-sky-600']].forEach(function (s) {
     var a = h('a', 'btn block text-center text-white ' + s[2], s[0]); a.href = s[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; g.appendChild(a);
