@@ -86,8 +86,27 @@ thead{display:table-header-group}
 @media screen and (max-width:640px){.ust a.ev{font-size:13px}.ust .btn{min-width:0;padding:8px 10px;font-size:12px}.doc{padding:0 12px 30px}.cover{padding:28px 18px;margin:0 -12px 18px}}
 html,body{overflow-x:hidden}.doc{overflow-wrap:break-word}
 @media print{.ust{display:none}}
+.btn.pay{background:#047857;color:#fff;border:0;cursor:pointer}
+@media screen and (max-width:640px){.ust{flex-wrap:wrap}.ust a.ev{width:100%;text-align:center}.ust .bt2{width:100%}.ust .bt2 .btn{flex:1 1 0;padding:8px 4px;font-size:12px;white-space:normal;display:flex;align-items:center;justify-content:center;line-height:1.15}}
+.ps{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}.ps.on{display:flex}
+.ps-in{background:#0b0f0d;color:#f4f4f5;width:100%;max-width:520px;border-radius:14px 14px 0 0;padding:16px 14px 20px;font-family:Inter,Arial,sans-serif}
+.ps-h{display:flex;justify-content:space-between;align-items:center;font:700 16px Oswald,sans-serif;letter-spacing:.04em;margin-bottom:10px}
+.ps-x{background:none;border:0;color:#f4f4f5;font-size:22px;cursor:pointer;line-height:1}
+.ps-k{font:500 12px Oswald,sans-serif;letter-spacing:.1em;color:#34d399;margin:12px 0 6px}
+.ps-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ps-g button{background:#18181b;color:#f4f4f5;border:1px solid #3f3f46;border-radius:8px;padding:11px 4px;font:700 13px Oswald,sans-serif;letter-spacing:.03em;cursor:pointer;min-width:0}
+.ps-g button:active{background:#27272a}
+.ps-t{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#047857;color:#fff;padding:10px 16px;border-radius:8px;font:500 14px Inter,sans-serif;z-index:60;display:none;max-width:90vw;text-align:center}.ps-t.on{display:block}
+@media print{.ps,.ps-t{display:none!important}}
 </style></head><body>
-<nav class="ust"><a class="ev" href="/">7527 İPTAL!</a><div class="bt2"><a class="btn ind" href="/calistay-dosyasi.pdf" download>PDF İNDİR</a><a class="btn dil" href="/dilekce">DİLEKÇE GÖNDER</a></div></nav>
+<nav class="ust"><a class="ev" href="/">7527 İPTAL!</a><div class="bt2"><a class="btn ind" href="/calistay-dosyasi.pdf" download>PDF İNDİR</a><a class="btn dil" href="/dilekce">DİLEKÇE GÖNDER</a><button type="button" class="btn pay" id="ps-ac">PAYLAŞ</button></div></nav>
+<div class="ps" id="ps" role="dialog" aria-label="Paylaş"><div class="ps-in">
+<div class="ps-h"><span>ÇALIŞTAY DOSYASINI PAYLAŞ</span><button type="button" class="ps-x" data-p="kapat" aria-label="Kapat">×</button></div>
+<div class="ps-k">PLATFORM SEÇ</div>
+<div class="ps-g"><button type="button" data-p="wa">WhatsApp</button><button type="button" data-p="x">X</button><button type="button" data-p="fb">Facebook</button><button type="button" data-p="tg">Telegram</button><button type="button" data-p="ig">Instagram</button><button type="button" data-p="link">Linki kopyala</button></div>
+<div class="ps-k">YA DA AYRI AYRI</div>
+<div class="ps-g"><button type="button" data-p="gm">Görsel + metin</button><button type="button" data-p="g">Sadece görsel</button><button type="button" data-p="m">Sadece metin</button></div>
+</div></div><div class="ps-t" id="ps-t"></div>
 <main class="doc"><section class="cover">
 <p class="ck">7527 İPTAL! × ARA ACTIVISTS</p>
 <h1>YAŞAM HAKKI<br><span>ÇALIŞTAYI</span></h1>
@@ -663,4 +682,40 @@ html,body{overflow-x:hidden}.doc{overflow-wrap:break-word}
 <p>19 Soru önergeleri: Gizem Özcan (Muğla, 20.05.2025), Perihan Koca (Mersin, 31.12.2025 ve 06.04.2026), Yüksel Selçuk Türkoğlu (Bursa, 13.02.2025).</p>
 <p>20 7527iptal.org Vaka Almanağı (Kaynarca, Kepez, Manavgat ve bağış vurgunu kayıtları). https://7527iptal.org/hakikat</p>
 
-</main></body></html>
+</main>
+<script>
+(function(){
+var U='https://7527iptal.org/calistay.html',IMG='/calistay-kapak.jpg';
+var T={
+x:"Bugün Ankara'dayız: Hayvanlarla Ortak Yaşam Hakkı ve Sorumluluklarımız Çalıştayı.\n7527'de verilen söz ve sahada olan: TBMM kayıtları, resmî yanıtlar, Vaka Almanağı. Yanında çözüm modelimiz.\n"+U+"\n#7527İptal #YaşamHakkı #Ankara",
+ig:"YAŞAM HAKKI ÇALIŞTAYI DOSYASI\n\nBugün Ankara'da, Hayvanlarla Ortak Yaşam Hakkı ve Sorumluluklarımız Çalıştayı'ndayız.\n\nDosyamızda iki şey var. Birincisi 7527'de verilen sözle sahada yaşananlar: TBMM tutanakları, resmî yanıtlar ve Vaka Almanağı. İkincisi çözüm modelimiz: her ilçeye ücretsiz hayvan hastanesi, mahalle yaşam istasyonları, cezasızlığa karşı vaka ve dava takibi.\n\nDosyayı okumak ve indirmek için profildeki linke gir.\n\n#7527İptal #YaşamHakkı #Ankara #Çankaya #HayvanHakları",
+fb:"YAŞAM HAKKI ÇALIŞTAYI DOSYASI\n\nBugün Ankara'da, Hayvanlarla Ortak Yaşam Hakkı ve Sorumluluklarımız Çalıştayı'ndayız.\n\nDosyamızda iki şey var. Birincisi 7527'de verilen sözle sahada yaşananlar: TBMM tutanakları, resmî yanıtlar ve Vaka Almanağı. İkincisi çözüm modelimiz: her ilçeye ücretsiz hayvan hastanesi, mahalle yaşam istasyonları, cezasızlığa karşı vaka ve dava takibi.\n\n"+U+"\n\n#7527İptal #YaşamHakkı #Ankara",
+wa:"Bugün Ankara'da Yaşam Hakkı Çalıştayı'ndayız. Dosyamızda 7527'de verilen sözle sahada yaşananları yan yana koyduk ve çözüm modelimizi anlattık. Oku, indir, paylaş:\n"+U
+};
+T.tg=T.wa;
+var ps=document.getElementById('ps'),tt=document.getElementById('ps-t');
+function toast(m){tt.textContent=m;tt.classList.add('on');setTimeout(function(){tt.classList.remove('on')},2600)}
+function kopya(x,m){var ok=function(){toast(m)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(ok).catch(function(){prompt('Kopyala:',x)});else prompt('Kopyala:',x)}
+function ac(u){window.open(u,'_blank','noopener')}
+function indir(){var a=document.createElement('a');a.href=IMG;a.download='7527-calistay-dosyasi.jpg';document.body.appendChild(a);a.click();a.remove()}
+function dosya(){return fetch(IMG).then(function(r){return r.blob()}).then(function(b){return new File([b],'7527-calistay-dosyasi.jpg',{type:'image/jpeg'})})}
+function gorselMetin(txt,m){dosya().then(function(f){if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],text:txt});throw 0}).catch(function(e){if(e&&e.name==='AbortError')return;indir();kopya(txt,m)})}
+function gorsel(){dosya().then(function(f){if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]});throw 0}).catch(function(e){if(e&&e.name==='AbortError')return;indir();toast('✓ Görsel indirildi')})}
+document.getElementById('ps-ac').addEventListener('click',function(){ps.classList.add('on')});
+ps.addEventListener('click',function(e){
+ if(e.target===ps){ps.classList.remove('on');return}
+ var b=e.target.closest('[data-p]');if(!b)return;var k=b.getAttribute('data-p');
+ if(k==='kapat')ps.classList.remove('on');
+ else if(k==='wa')ac('https://wa.me/?text='+encodeURIComponent(T.wa));
+ else if(k==='x')ac('https://twitter.com/intent/tweet?text='+encodeURIComponent(T.x));
+ else if(k==='fb'){kopya(T.fb,'✓ Metin kopyalandı, Facebook gönderisine yapıştır');ac('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(U))}
+ else if(k==='tg')ac('https://t.me/share/url?url='+encodeURIComponent(U)+'&text='+encodeURIComponent(T.tg.replace('\n'+U,'')));
+ else if(k==='ig')gorselMetin(T.ig,'✓ Görsel indirildi, metin kopyalandı: Instagram\'da yapıştır');
+ else if(k==='link')kopya(U,'✓ Bağlantı kopyalandı');
+ else if(k==='gm')gorselMetin(T.fb,'✓ Görsel indirildi, metin kopyalandı');
+ else if(k==='g')gorsel();
+ else if(k==='m')kopya(T.fb,'✓ Metin kopyalandı');
+});
+})();
+</script>
+</body></html>
