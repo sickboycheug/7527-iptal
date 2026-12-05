@@ -16,6 +16,17 @@
   if (q && DILLER[q]) yaz(q);
   var dil = (q && DILLER[q]) ? q : (DILLER[oku()] ? oku() : 'tr');
 
+  /* Ayrı dil sayfası olan sayfalar (ör. çalıştay): <html data-dil-sayfa='{"tr":"/a.html","en":"/a-en.html"}'>
+     Bu sayfalarda sözlük yüklenmez; seçilen dilin kendi sayfası açılır.
+     Doğrudan açılan EN/DE sayfası kendi dilinde kalır (paylaşılan link doğru dilde açılsın). */
+  var SAYFA = null;
+  try { SAYFA = JSON.parse(document.documentElement.getAttribute('data-dil-sayfa') || 'null'); } catch (e) {}
+  if (SAYFA) {
+    var bu = document.documentElement.lang || 'tr';
+    if (!(q && DILLER[q]) && bu !== 'tr') { dil = bu; yaz(bu); }
+    if (dil !== bu && SAYFA[dil]) { location.replace(SAYFA[dil]); return; }
+  }
+
   var harita = null, kaliplar = [];
   function nrm(s) { return s.replace(/\s+/g, ' ').trim(); }
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
@@ -100,6 +111,7 @@
       var k = e.target.getAttribute('data-dil');
       if (!k || k === dil) return;
       yaz(k);
+      if (SAYFA && SAYFA[k]) { location.href = SAYFA[k]; return; }
       var u = new URL(location.href);
       if (k === 'tr') u.searchParams.delete('lang'); else u.searchParams.set('lang', k);
       location.href = u.toString();
@@ -110,7 +122,7 @@
   function hazir(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
   hazir(function () {
     dugme();
-    if (dil === 'tr') return;
+    if (dil === 'tr' || SAYFA) return;
     fetch('/dil/' + dil + '.json').then(function (r) { return r.json(); }).then(baslat).catch(function () {});
   });
 })();
