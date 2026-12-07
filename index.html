@@ -124,7 +124,7 @@
 .utan{transform-box:fill-box;transform-origin:center;animation:utan 1.6s ease-out infinite}@keyframes utan{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.4);opacity:0}}@media(prefers-reduced-motion:reduce){.utan{animation:none;opacity:.35}}</style>
 <style>#panel-vekil #hm-alt{display:none !important}</style>
 <script src="/kaynak/dil.js?v=4" defer></script>
-<script src="/kaynak/canlar.js?v=3" defer></script>
+<script src="/kaynak/canlar.js?v=4" defer></script>
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen flex flex-col">
 
@@ -7787,7 +7787,7 @@ function rkNin(s, kesme) { s = String(s).trim(); var u = rkUnlu(s), h = { a: 'ı
 var _rkCanlar = null;
 function rkCan() {
   if (!_rkCanlar) _rkCanlar = fetch('/veri/canlar.json').then(function (x) { return x.ok ? x.json() : []; }).catch(function () { return []; });
-  return _rkCanlar.then(function (a) { return a && a.length ? a[Math.floor(Math.random() * a.length)] : 'Cabbar'; });
+  return _rkCanlar.then(function (a) { a = (a || []).filter(function (x) { return typeof x === 'string'; }); return a.length ? a[Math.floor(Math.random() * a.length)] : 'Cabbar'; });
 }
 function rkSiraMetin(r, can) {
   var yurt = r.ulke && r.ulke !== 'Türkiye', isimsiz = r.etiket === 'Yurttaş';

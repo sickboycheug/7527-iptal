@@ -1,6 +1,7 @@
 // 7527iptal.org · Kaybettiğimiz canlar
 // Sitedeki "Paylaş" ve "Dilekçe gönder" düğmelerinde, Vaka Almanağı'nda öldürüldüğü kayıtlı canların adları
-// sırayla yanıp söner: "Cabbar için gönder", "Eros için paylaş"… Arada düğmenin kendi yazısı da görünür.
+// sırayla yanıp söner: "Cabbar için dilekçe gönder", "Adapazarı’nda 1.500 can için dilekçe gönder", "Eros için paylaş"…
+// Toplu vaka rakamları Vaka Almanağı kayıtlarından alınmıştır. Arada düğmenin kendi yazısı da görünür.
 // Adlar /veri/canlar.json dosyasından gelir. Düğme o an başka bir şey yazıyorsa ("Gönderiliyor…") dokunulmaz.
 (function () {
   // Hangi düğmeler: kısa "… paylaş" düğmeleri (Paylaş, Haritayı paylaş, Mektubu paylaş…) ve her türlü
@@ -11,10 +12,11 @@
   var AD = [], i = 0;
   function sade(t) { return String(t || '').replace(/[^\p{L}\s-]/gu, ' ').replace(/\s+/g, ' ').trim().toLocaleLowerCase('tr'); }
   function dil() { return (document.documentElement.lang || 'tr').slice(0, 2); }
-  function yazi(m, n) {
-    var d = dil();
+  // Toplu vaka kaydı {tr,en,de} olarak gelir ve yalnızca dilekçe düğmelerinde görünür
+  function yazi(m, x) {
+    var d = dil(), n = typeof x === 'string' ? x : (x[d] || x.tr);
     if (m === 'p') return d === 'en' ? 'Share for ' + n : d === 'de' ? 'Für ' + n + ' teilen' : n + ' için paylaş';
-    return d === 'en' ? 'Send for ' + n : d === 'de' ? 'Für ' + n + ' senden' : n + ' için gönder';
+    return d === 'en' ? 'Send a petition for ' + n : d === 'de' ? 'Petition für ' + n + ' senden' : n + ' için dilekçe gönder';
   }
   // Düğmenin son yazı parçasını <span class="cn-ad"> içine alır; emoji ve simgeler yerinde kalır
   function hazirla(el) {
@@ -55,7 +57,12 @@
       L.forEach(function (x) {
         var el = x[0], s = x[1];
         if (!el.contains(s)) return;
-        s.textContent = ad ? yazi(el.getAttribute('data-cn'), ad) : s.getAttribute('data-ilk');
+        var m = el.getAttribute('data-cn'), a = ad;
+        if (a && typeof a !== 'string' && m === 'p') a = AD.filter(function (z) { return typeof z === 'string'; })[k % 24] || '';
+        var h = el.offsetHeight;
+        s.textContent = a ? yazi(m, a) : s.getAttribute('data-ilk');
+        // Uzun toplu vaka yazısı düğmeyi iki satıra taşırıyorsa (sayfa zıplamasın) o düğmede bir can adı gösterilir
+        if (a && typeof a !== 'string' && el.offsetHeight > h + 2) s.textContent = yazi(m, AD.filter(function (z) { return typeof z === 'string'; })[k % 24] || 'Cabbar');
         s.classList.remove('cn-sn');
       });
     }, 450);
