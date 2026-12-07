@@ -9,7 +9,7 @@
   var GRUP = {
     dilekce: { ad: 'Dilekçe', ik: '✉️', url: '/' },
     hakikat: { ad: 'Hakikat', ik: '🐾', url: '/hakikat?s=vakalar#vakalar', alt: [['vakalar', '🐾 Vaka', '/hakikat?s=vakalar#vakalar'], ['barinak', '🏚️ Barınak', '/barinak.html'], ['harita', '🗺️ Harita', '/hakikat?s=harita#harita']] },
-    gorev: { ad: 'Görev', ik: '🎯', url: '/hakikat?s=eylemler#eylemler', alt: [['eylemler', '📢 Eylem / Etkinlik', '/hakikat?s=eylemler#eylemler'], ['hedef', '🎯 Hedef', '/hakikat?s=hedef#hedef'], ['onur', '🏅 Onur', '/?siralama=1']] },
+    gorev: { ad: 'Görev', ik: '🎯', url: '/hakikat?s=eylemler#eylemler', alt: [['eylemler', '📢 Eylem / Etkinlik', '/hakikat?s=eylemler#eylemler'], ['hedef', '🎯 Hedef', '/hakikat?s=hedef#hedef'], ['onur', '🏅 Onur', '/?onur=1']] },
     bulten: { ad: 'Bülten', ik: '📰', url: '/hakikat?s=bulten#bulten' }
   };
   var SEKME_GRUP = { vakalar: 'hakikat', harita: 'hakikat', eylemler: 'gorev', hedef: 'gorev', bulten: 'bulten' };
@@ -17,7 +17,7 @@
   var HAKIKAT = /^\/hakikat$/.test(yol);
 
   function sayfaGrubu() {
-    if (yol === '/' || yol === '/index') return /[?&]siralama=1/.test(location.search) ? ['gorev', 'onur'] : ['dilekce', ''];
+    if (yol === '/' || yol === '/index') return /[?&](onur|siralama)=1/.test(location.search) ? ['gorev', 'onur'] : ['dilekce', ''];
     if (yol === '/gorev') return ['gorev', ''];
     if (yol === '/barinak') return ['hakikat', 'barinak'];
     if (/^\/calistay/.test(yol)) return ['bulten', ''];

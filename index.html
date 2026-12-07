@@ -126,7 +126,7 @@
 <style>#panel-vekil #hm-alt{display:none !important}</style>
 <script src="/kaynak/dil.js?v=4" defer></script>
 <script src="/kaynak/canlar.js?v=4" defer></script>
-<script src="/kaynak/ust.js?v=4" defer></script>
+<script src="/kaynak/ust.js?v=5" defer></script>
 <style>
 /* Canlı sayaçlar (7 Aralık 2026 yeni görünüm) */
 .sy{max-width:32rem;margin-left:auto;margin-right:auto;text-align:left;background:linear-gradient(180deg,#18181b,#0f0f11);border:1px solid #27272a;border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
@@ -148,6 +148,14 @@
 .sy-u b{display:block;font-family:'Oswald','Impact',sans-serif;font-size:clamp(18px,5.4vw,24px);color:#fcd34d;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sy-u span{display:block;font-size:10px;font-weight:700;color:#a1a1aa;margin-top:3px;line-height:1.25;overflow-wrap:anywhere;hyphens:manual}
 </style>
+<style>
+/* Onur Köşesi artık Görev > Onur sekmesinde (/?onur=1). Dilekçe sayfasında görünmez; dilekçe paneli tam genişlik. */
+html:not(.onur-modu) #rk-sag{display:none!important}
+html:not(.onur-modu) #panel-vatandas main>section:first-of-type{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto}
+html.onur-modu #ana-baslik,html.onur-modu #dilekce-basla,html.onur-modu #panel-vatandas main>section:first-of-type,html.onur-modu #hm-section,html.onur-modu .ac-kutu,html.onur-modu #biz,html.onur-modu #panel-vekil,html.onur-modu #vk-arkadas{display:none!important}
+html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto}
+</style>
+<script>if(/[?&](onur|siralama)=1/.test(location.search))document.documentElement.classList.add('onur-modu');</script>
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen flex flex-col">
 
@@ -160,7 +168,7 @@
   // Vaka paylaşım linki (/vaka/N → /?vaka=N): o vaka, Vakalar sekmesinde açılır
   var mVaka = /[?&]vaka=(\d+)/.exec(qs);
   if (mVaka) { window.location.replace('hakikat.html?vaka=' + mVaka[1] + '#vakalar'); return; }
-  var mHarita = /[?&]harita=(vol|pet|mp|case)/.exec(qs), goRep = /[?&]vaka=bildir/.test(qs), goRank = /[?&]siralama=1/.test(qs), goHedef = /[?&]hedef=1/.test(qs), goVekil = /[?&]vekil=(\d+)/.exec(qs), goAdim = /[?&]adim=1/.test(qs), goDil = /[?&]dilekce=1/.test(qs), goMeclis = /[?&]meclis=1/.test(qs), goMeclisVk = /[?&]vk=(\d+)/.exec(qs);
+  var mHarita = /[?&]harita=(vol|pet|mp|case)/.exec(qs), goRep = /[?&]vaka=bildir/.test(qs), goRank = /[?&](siralama|onur)=1/.test(qs), goHedef = /[?&]hedef=1/.test(qs), goVekil = /[?&]vekil=(\d+)/.exec(qs), goAdim = /[?&]adim=1/.test(qs), goDil = /[?&]dilekce=1/.test(qs), goMeclis = /[?&]meclis=1/.test(qs), goMeclisVk = /[?&]vk=(\d+)/.exec(qs);
   var goIl = /[?&]il=([^&#]+)/.exec(qs), goIlce = /[?&]ilce=([^&#]+)/.exec(qs), goUlke = /[?&]ulke=([^&#]+)/.exec(qs), goSehir = /[?&]sehir=([^&#]+)/.exec(qs);
   if (mHarita || goRep || goRank || goHedef || goVekil || goIl || goUlke || goAdim || goDil || goMeclis) {
     if (goMeclis) {
@@ -275,7 +283,7 @@
 </div>
 
 <!-- 2. ANA BAŞLIK & LOGO ALANI -->
-<header class="border-b border-zinc-800 py-8 px-4 text-center bg-zinc-900/80 backdrop-blur-sm">
+<header id="ana-baslik" class="border-b border-zinc-800 py-8 px-4 text-center bg-zinc-900/80 backdrop-blur-sm">
   <div class="max-w-5xl mx-auto space-y-4">
     <div class="inline-block bg-red-600 -rotate-1 px-8 py-2.5 shadow-2xl rounded-sm">
       <h1 class="font-impact text-3xl sm:text-5xl md:text-6xl tracking-wider text-white uppercase italic">
