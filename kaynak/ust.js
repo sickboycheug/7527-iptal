@@ -1,5 +1,5 @@
 /* 7527iptal.org · Ortak üst menü (7 Aralık 2026 düzeni)
-   Beş başlık: Dilekçe (ana sayfa) · Vaka · Barınak (Barınak · Harita) · Görev (Pano · Eylem/Etkinlik · Hedef · Onur) · Bülten.
+   Dört sayfa: Dilekçe (ana sayfa: Vatandaş · Vekil · Biz kimiz) · Hakikat (Vaka · Barınak · Harita) · Görev (Eylem/Etkinlik · Hedef · Onur) · Bülten.
    Vaka kartlarında dava ve imza düğmeleri kartın içinde; ayrı Dava/İmza sekmesi yok. Canlı yayın ve sohbet
    her sayfada sağ altta açılır pencere. Hakikat sayfasındayken sekme değişimi sayfa yenilemeden yapılır. */
 (function () {
@@ -8,19 +8,18 @@
   if (window.top !== window.self || /[?&]sohbet=1/.test(location.search)) return;
   var GRUP = {
     dilekce: { ad: 'Dilekçe', ik: '✉️', url: '/' },
-    vaka: { ad: 'Vaka', ik: '🐾', url: '/hakikat?s=vakalar#vakalar' },
-    barinak: { ad: 'Barınak', ik: '🏚️', url: '/barinak.html', alt: [['barinak', '🏚️ Barınak', '/barinak.html'], ['harita', '🗺️ Harita', '/hakikat?s=harita#harita']] },
-    eylem: { ad: 'Görev', ik: '🎯', url: '/gorev.html', alt: [['gonullu', '🤝 Pano', '/gorev.html'], ['eylemler', '📢 Eylem', '/hakikat?s=eylemler#eylemler'], ['hedef', '🎯 Hedef', '/hakikat?s=hedef#hedef'], ['onur', '🏅 Onur', '/?siralama=1']] },
+    hakikat: { ad: 'Hakikat', ik: '🐾', url: '/hakikat?s=vakalar#vakalar', alt: [['vakalar', '🐾 Vaka', '/hakikat?s=vakalar#vakalar'], ['barinak', '🏚️ Barınak', '/barinak.html'], ['harita', '🗺️ Harita', '/hakikat?s=harita#harita']] },
+    gorev: { ad: 'Görev', ik: '🎯', url: '/hakikat?s=eylemler#eylemler', alt: [['eylemler', '📢 Eylem / Etkinlik', '/hakikat?s=eylemler#eylemler'], ['hedef', '🎯 Hedef', '/hakikat?s=hedef#hedef'], ['onur', '🏅 Onur', '/?siralama=1']] },
     bulten: { ad: 'Bülten', ik: '📰', url: '/hakikat?s=bulten#bulten' }
   };
-  var SEKME_GRUP = { vakalar: 'vaka', harita: 'barinak', eylemler: 'eylem', hedef: 'eylem', bulten: 'bulten' };
+  var SEKME_GRUP = { vakalar: 'hakikat', harita: 'hakikat', eylemler: 'gorev', hedef: 'gorev', bulten: 'bulten' };
   var yol = location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
   var HAKIKAT = /^\/hakikat$/.test(yol);
 
   function sayfaGrubu() {
-    if (yol === '/' || yol === '/index') return /[?&]siralama=1/.test(location.search) ? ['eylem', 'onur'] : ['dilekce', ''];
-    if (yol === '/gorev') return ['eylem', 'gonullu'];
-    if (yol === '/barinak') return ['barinak', 'barinak'];
+    if (yol === '/' || yol === '/index') return /[?&]siralama=1/.test(location.search) ? ['gorev', 'onur'] : ['dilekce', ''];
+    if (yol === '/gorev') return ['gorev', ''];
+    if (yol === '/barinak') return ['hakikat', 'barinak'];
     if (/^\/calistay/.test(yol)) return ['bulten', ''];
     return ['', ''];
   }
@@ -28,8 +27,8 @@
   var st = document.createElement('style');
   st.textContent =
     '#ust-nav{position:sticky;top:0;z-index:9000;background:rgba(9,9,11,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #27272a;font-family:Inter,system-ui,sans-serif}' +
-    '#ust-nav .un{max-width:56rem;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:8px 8px}' +
-    '#ust-nav .un a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;border-radius:12px;border:1px solid #27272a;background:#111113;color:#d4d4d8;text-decoration:none;font:800 11px/1.15 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:4px 2px}' +
+    '#ust-nav .un{max-width:56rem;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px}' +
+    '#ust-nav .un a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;border-radius:12px;border:1px solid #27272a;background:#111113;color:#d4d4d8;text-decoration:none;font:800 12px/1.15 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:4px 2px}' +
     '#ust-nav .un a i{font-style:normal;font-size:17px;line-height:1}' +
     '#ust-nav .un a.on{background:#dc2626;border-color:#dc2626;color:#fff}' +
     '#ust-nav .un a.on.g{background:#059669;border-color:#059669}' +
@@ -77,7 +76,7 @@
     if (document.getElementById('ust-nav')) return;
     nav = document.createElement('nav'); nav.id = 'ust-nav'; nav.setAttribute('aria-label', 'Ana menü');
     ust = document.createElement('div'); ust.className = 'un';
-    ['dilekce', 'vaka', 'barinak', 'eylem', 'bulten'].forEach(function (k) {
+    ['dilekce', 'hakikat', 'gorev', 'bulten'].forEach(function (k) {
       var G = GRUP[k], a = document.createElement('a');
       a.href = G.url; a.setAttribute('data-g', k);
       var i = document.createElement('i'); i.textContent = G.ik; a.appendChild(i);
