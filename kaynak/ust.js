@@ -1,5 +1,5 @@
 /* 7527iptal.org · Ortak üst menü (7 Aralık 2026 düzeni)
-   Dört sayfa: Dilekçe (ana sayfa: Vatandaş · Vekil · Biz kimiz) · Hakikat (Vaka · Barınak · Harita) · Görev (Eylem/Etkinlik · Hedef · Onur) · Bülten.
+   Dört sayfa: Dilekçe (ana sayfa: Vatandaş · Vekil · Biz kimiz) · Vaka (Vaka · Barınak · Harita) · Görev (Eylem/Etkinlik · Hedef · Onur) · Bülten.
    Vaka kartlarında dava ve imza düğmeleri kartın içinde; ayrı Dava/İmza sekmesi yok. Canlı yayın ve sohbet
    her sayfada sağ altta açılır pencere. Hakikat sayfasındayken sekme değişimi sayfa yenilemeden yapılır. */
 (function () {
@@ -8,7 +8,7 @@
   if (window.top !== window.self || /[?&]sohbet=1/.test(location.search)) return;
   var GRUP = {
     dilekce: { ad: 'Dilekçe', ik: '✉️', url: '/' },
-    hakikat: { ad: 'Hakikat', ik: '🐾', url: '/hakikat?s=vakalar#vakalar', alt: [['vakalar', '🐾 Vaka', '/hakikat?s=vakalar#vakalar'], ['barinak', '🏚️ Barınak', '/barinak.html'], ['harita', '🗺️ Harita', '/hakikat?s=harita#harita']] },
+    hakikat: { ad: 'Vaka', ik: '🐾', url: '/hakikat?s=vakalar#vakalar', alt: [['vakalar', '🐾 Vaka', '/hakikat?s=vakalar#vakalar'], ['barinak', '🏚️ Barınak', '/barinak.html'], ['harita', '🗺️ Harita', '/hakikat?s=harita#harita']] },
     gorev: { ad: 'Görev', ik: '🎯', url: '/hakikat?s=eylemler#eylemler', alt: [['eylemler', '📢 Eylem / Etkinlik', '/hakikat?s=eylemler#eylemler'], ['hedef', '🎯 Hedef', '/hakikat?s=hedef#hedef'], ['onur', '🏅 Onur', '/?onur=1']] },
     bulten: { ad: 'Bülten', ik: '📰', url: '/hakikat?s=bulten#bulten' }
   };
