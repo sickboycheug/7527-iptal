@@ -156,6 +156,17 @@ html.onur-modu #ana-baslik,html.onur-modu #dilekce-basla,html.onur-modu #panel-v
 html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto}
 </style>
 <script>if(/[?&](onur|siralama)=1/.test(location.search))document.documentElement.classList.add('onur-modu');</script>
+<style>
+.bant-w{display:inline-grid;grid-template-columns:auto;transform:rotate(-1deg)}
+.bant{display:grid;grid-template-columns:auto auto;margin:0;font-size:clamp(24px,7.4vw,60px);line-height:1.1;letter-spacing:.05em;box-shadow:0 25px 50px -12px rgba(0,0,0,.6)}
+.bant span{display:block;padding:.18em .42em;white-space:nowrap}
+.bant-r{background:#dc2626;color:#fff;border-radius:2px 0 0 2px}
+.bant-g{background:#10b981;color:#0b0f0d;border-radius:0 2px 2px 0}
+.bant-alt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.bant-alt button{font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(10px,2.9vw,14px);padding:6px 8px;border-radius:8px;border:1.5px solid;background:transparent;cursor:pointer;white-space:nowrap}
+.ba-r{color:#f87171;border-color:#b91c1c!important}.ba-r:hover{background:rgba(220,38,38,.15)}
+.ba-g{color:#34d399;border-color:#047857!important}.ba-g:hover{background:rgba(16,185,129,.15)}
+</style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen flex flex-col">
 
@@ -285,10 +296,9 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
 <!-- 2. ANA BAŞLIK & LOGO ALANI -->
 <header id="ana-baslik" class="border-b border-zinc-800 py-8 px-4 text-center bg-zinc-900/80 backdrop-blur-sm">
   <div class="max-w-5xl mx-auto space-y-4">
-    <div class="inline-block bg-red-600 -rotate-1 px-8 py-2.5 shadow-2xl rounded-sm">
-      <h1 class="font-impact text-3xl sm:text-5xl md:text-6xl tracking-wider text-white uppercase italic">
-        7527 İPTAL! İMZACISI OL!
-      </h1>
+    <div class="bant-w">
+      <h1 class="bant font-impact uppercase italic"><span class="bant-r">7527 İPTAL!</span><span class="bant-g">İMZACISI OL!</span></h1>
+      <div class="bant-alt"><button type="button" class="ba-r" onclick="document.getElementById('tab-btn-vatandas').click()">✉️ Dilekçeni gönder</button><button type="button" class="ba-g" onclick="document.getElementById('tab-btn-vekil').click()">🏛️ Vekil, imzacı olun</button></div>
     </div>
     <p class="text-xl md:text-3xl font-extrabold text-zinc-100">
       ÖLDÜREN DEĞİL, YAŞATAN OL!
