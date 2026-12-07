@@ -110,9 +110,13 @@ details summary{cursor:pointer;font-weight:700}details li{color:var(--mut);font-
 .akis{padding:4px 0}
 .eyebrow{font-family:'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--em2);font-size:14px;margin:6px 0 2px}
 .h2b{font-size:clamp(26px,4vw,40px);margin:14px 0 10px}
-.tk{overflow-x:auto;scrollbar-width:none;margin:0 -12px 6px;padding:2px 12px 8px;-webkit-overflow-scrolling:touch}.tk::-webkit-scrollbar{display:none}
-.tk-in{display:flex;gap:12px;width:max-content}
-.tk-c{flex:none;width:min(72vw,260px);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--tx);text-decoration:none}
+.tk{margin:0 0 6px}
+.tk-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.tk-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.tk-in>.tk-c[hidden]{display:none}
+.tk-dm{display:block;width:100%;margin:10px 0 4px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--em2);font-weight:700;font-size:14px;cursor:pointer}
+@media(max-width:900px){.tk-t span{font-size:14px}.tk-t small{font-size:12px}.fd-tl i{font-size:30px}.fd-tl b{font-size:13px}}
+.tk-c{min-width:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--tx);text-decoration:none}
 .tk-c:hover,.tk-c:focus-visible{border-color:var(--em)}.tk-c.gel{border-color:#b91c1c}
 .fd-im{aspect-ratio:16/10;overflow:hidden}
 .fd-tl{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px}
@@ -288,12 +292,10 @@ const kapakU=l=>/^https?:\/\//i.test(l||'')&&!/instagram\.com|facebook\.com|fb\.
 function kart(o){const k=KAP[o.tur];return`<a class="tk-c ${o.gel?'gel':''}" href="${esc(o.link)}"${dis(o.link)}><div class="fd-im" style="background:${k[2]}"${o.fp?` data-fp="${o.fp}"`:''}>${o.img?`<img src="${esc(o.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"${o.tur==='eylem'?' style="object-position:center top"':''}>`:''}<div class="fd-tl"><i>${k[0]}</i><b>${esc(o.kap||k[1])}</b><small>${esc(o.yer||'')}</small>${o.gel?`<em>${esc(o.gel)}</em>`:''}</div></div><div class="tk-t"><b>${esc(o.tag)}${o.gel?` <em class="gl">${esc(o.gel)}</em>`:''}</b><span>${esc(o.t)}</span>${o.d?`<small>${esc(o.d)}</small>`:''}</div></a>`}
 const KAY=[],SRCU={};let FP=null;
 function fpSwap(ic){ic.querySelectorAll('[data-fp]').forEach(async el=>{try{const r=await fetch(SB+'/rest/v1/rpc/gv_fp_image',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:+el.dataset.fp})});if(!r.ok)return;const u=await r.json();if(typeof u==='string'&&/^(data:image\/|https:\/\/)/.test(u)){let i=el.querySelector('img');if(!i){i=document.createElement('img');i.alt='';el.prepend(i)}i.src=u}}catch(e){}})}
-function akis(id,L){const ic=document.getElementById(id);if(!ic)return;ic.innerHTML=L.map(kart).join('');
- const tk=ic.parentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||L.length<3)return;
- ic.innerHTML+=L.map(kart).join('').replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');if(KAY.includes(tk))return;KAY.push(tk);
- let dur=false,zam=0;const bek=()=>{dur=true;clearTimeout(zam)},dev=()=>{clearTimeout(zam);zam=setTimeout(()=>{dur=false},3000)};
- ['pointerenter','pointerdown','touchstart','focusin','wheel'].forEach(e=>tk.addEventListener(e,bek,{passive:true}));['pointerleave','touchend'].forEach(e=>tk.addEventListener(e,dev,{passive:true}));
- fpSwap(ic);(function ad(){if(!dur){tk.scrollLeft+=0.5;if(tk.scrollLeft>=ic.scrollWidth/2)tk.scrollLeft=0}requestAnimationFrame(ad)})()}
+function akis(id,L){const ic=document.getElementById(id);if(!ic)return;const N=4;ic.innerHTML=L.map((o,i)=>kart(o).replace('<a ',i>=N?'<a hidden ':'<a ')).join('');fpSwap(ic);
+ const tk=ic.parentElement;let b=tk.querySelector('.tk-dm');if(b)b.remove();if(L.length<=N)return;
+ b=document.createElement('button');b.type='button';b.className='tk-dm';b.textContent='Daha fazla göster';tk.appendChild(b);
+ b.onclick=()=>{const g=[...ic.querySelectorAll('.tk-c[hidden]')].slice(0,N);g.forEach(x=>x.hidden=false);if(!ic.querySelector('.tk-c[hidden]'))b.remove()}}
 function akisKur(){
  const today=new Date().toISOString().slice(0,10);
  const ev=EYLEM.map(e=>({tur:'eylem',tag:'Eylem · '+trDT(e.t),t:e.bas,yer:'Ankara',kap:'Çalıştay',d:e.yer,link:e.link,img:e.img,gel:gun(e.t)>=0?(gun(e.t)===0?'bugün':gun(e.t)+' gün kaldı'):'' ,s:e.t}));
