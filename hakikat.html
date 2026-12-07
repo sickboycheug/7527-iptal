@@ -112,7 +112,7 @@ footer a.mail{font-size:clamp(20px,3.4vw,28px);font-weight:700;text-decoration:n
 <script>/* Tekil sekme adlarının çevirisi (dil/*.json'a eklenene kadar) */(function(){var EK={de:{"🗺️ Harita":"🗺️ Karte","🐾 Vaka":"🐾 Fall","✍️ İmza":"✍️ Petition","📢 Eylem":"📢 Aktion","⚖️ Dava":"⚖️ Prozess","🏚️ Barınak":"🏚️ Tierheim"},en:{"🗺️ Harita":"🗺️ Map","🐾 Vaka":"🐾 Case","✍️ İmza":"✍️ Petition","📢 Eylem":"📢 Action","⚖️ Dava":"⚖️ Lawsuit","🏚️ Barınak":"🏚️ Shelter"}};var f=window.fetch;window.fetch=function(u){var m=typeof u==='string'&&u.match(/^\/dil\/(\w+)\.json/);if(!m||!EK[m[1]])return f.apply(this,arguments);return f.apply(this,arguments).then(function(r){return r.json().then(function(j){var e=EK[m[1]];for(var k in e)if(!(k in j))j[k]=e[k];return new Response(JSON.stringify(j),{headers:{'Content-Type':'application/json'}})})})}})();</script>
 <script src="/kaynak/dil.js?v=4" defer></script>
 <script src="/kaynak/canlar.js?v=4" defer></script>
-<script src="/kaynak/ust.js?v=1" defer></script>
+<script src="/kaynak/ust.js?v=2" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -536,9 +536,9 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <div class="hd-list" id="hd-list"><p class="vk-n">Yükleniyor…</p></div>
 <button type="button" class="btn dy-ghost vk-more" id="hd-more" hidden>Daha fazla göster</button>
 </section>
-<section id="imzalar" data-tab="imzalar">
+<section id="imzalar" data-tab="vakalar">
 <p class="eyebrow">Sahadan gelenler</p>
-<h2>İmza kampanyaları</h2>
+<h2>Genel imza kampanyaları</h2>
 <div class="vk-top"><p class="vk-sub">İmzala ve yay. Her imza bir can için.</p><a class="btn" href="/gorev.html?saha=ekle">+ Sen de ekle</a></div>
 <div class="fd-f"><input type="search" id="fd-imza-q" autocomplete="off" placeholder="Ara…" aria-label="Ara"><select id="fd-imza-il" autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select><div class="fd-so" role="group" aria-label="Sıralama"><button type="button" class="on" data-so="imza" data-y="1">Yeniden eskiye</button><button type="button" data-so="imza" data-y="-1">Eskiden yeniye</button></div></div>
 <p class="vk-n" id="fd-imza-n"></p>
@@ -554,9 +554,9 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <div class="vk-grid" id="fd-eylem"><p class="vk-n">Yükleniyor…</p></div>
 <button type="button" class="btn dy-ghost vk-more" id="fd-eylem-more" hidden>Daha fazla göster</button>
 </section>
-<section id="davalar" data-tab="davalar">
+<section id="davalar" data-tab="eylemler">
 <p class="eyebrow">Cezasızlığa izin yok</p>
-<h2>Dava takibi</h2>
+<h2>Dava ve duruşmalar</h2>
 <div class="vk-top"><p class="vk-sub">Davayı takip ediyoruz, cezasızlığa izin yok. Salon ne kadar doluysa cezasızlığa göz yummak o kadar zorlaşır.</p><a class="btn" href="/gorev.html?saha=ekle">+ Sen de ekle</a></div>
 <div class="fd-f"><input type="search" id="fd-dava-q" autocomplete="off" placeholder="Ara…" aria-label="Ara"><select id="fd-dava-il" autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select><div class="fd-so" role="group" aria-label="Sıralama"><button type="button" class="on" data-so="dava" data-y="1">Yeniden eskiye</button><button type="button" data-so="dava" data-y="-1">Eskiden yeniye</button></div></div>
 <p class="vk-n" id="fd-dava-n"></p>
@@ -576,6 +576,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <script src="/kaynak/og.js?v=27" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=3" defer></script>
+<script src="/kaynak/canli.js?v=1" defer></script>
 <script src="/kaynak/tarayici.js?v=2" defer></script>
 <script>
 (function(){
@@ -909,7 +910,8 @@ async function ilSinirlari(svg, sonra) {
   async function akGoster(kind){
     var a=akKur(kind);
     if(!a.hazir){
-      var t=await fpAl();a.rows=t.filter(function(x){return x.kind===kind});a.hazir=true;
+      // Bir vakaya bağlı imza kampanyası o vakanın kartında düğme olarak durur; burada yalnızca genel imzalar listelenir
+      var t=await fpAl();a.rows=t.filter(function(x){return x.kind===kind&&!(kind==='imza'&&/\d/.test(x.case_ref||''))});a.hazir=true;
       var se=$('fd-'+kind+'-il'),o={};a.rows.forEach(function(x){var k=x.country||x.city;if(k)o[k]=1});
       Object.keys(o).sort(function(p,s){return p.localeCompare(s,'tr')}).forEach(function(v){var op=el('option',null,v);op.value=v;se.appendChild(op)});
     }
@@ -917,7 +919,7 @@ async function ilSinirlari(svg, sonra) {
   }
   // Şeritten ya da başka yerden bir kayda gidiş: o sekme açılır, kayıt en üstte işaretli görünür
   window.__fdOdak=function(kind,id){
-    var sec={imza:'imzalar',eylem:'eylemler',dava:'davalar'}[kind];if(!sec)return;
+    var sec={imza:'vakalar',eylem:'eylemler',dava:'eylemler'}[kind];if(!sec)return;
     var a=akKur(kind);a.odak=id;$('fd-'+kind+'-q').value='';$('fd-'+kind+'-il').value='';
     if(window.__hkSekme)window.__hkSekme(sec,true);
     setTimeout(function(){var k=$('fd-'+id);if(k)k.scrollIntoView({behavior:'smooth',block:'center'})},500);
@@ -994,9 +996,8 @@ async function ilSinirlari(svg, sonra) {
   // Sekme açılınca yalnızca o bölümün verisi yüklenir (sayfa hafif kalır)
   window.__hkGoster=function(t){
     if(t==='hedef')hdYukle();
-    else if(t==='imzalar')akGoster('imza');
-    else if(t==='eylemler')akGoster('eylem');
-    else if(t==='davalar')akGoster('dava');
+    else if(t==='vakalar')akGoster('imza');
+    else if(t==='eylemler'){akGoster('eylem');akGoster('dava')}
     else if(t==='canli')cnGoster();
     else if(t==='bulten')tkKur();
   };
@@ -1050,23 +1051,24 @@ async function ilSinirlari(svg, sonra) {
 <script>
 // Sekmeler: Bülten / Hedef / Haritalar / Vakalar / İmzalar / Eylemler / Davalar / Canlı / Biz kimiz. Eski bağlantılar (#duyurular, #cabbar, #bildiri...) Bülten'i açar.
 (function(){
-  var TABS=['bulten','hedef','vakalar','imzalar','eylemler','davalar','canli'];
-  // 7 Aralık 2026 düzeni: Biz kimiz ana sayfada; Harita sekmesi Vaka'nın içinde (vaka haritası). Sayfa varsayılanı Vaka.
-  function which(h){h=(h||'').replace('#','');if(h==='biz'){location.replace('/#biz');return 'vakalar'}if(h==='harita')return 'vakalar';if(h==='duyurular')return 'bulten';if(TABS.indexOf(h)!==-1)return h;var el=h&&document.getElementById(h);var sec=el&&el.closest&&el.closest('[data-tab]');return sec?sec.getAttribute('data-tab'):'vakalar'}
+  var TABS=['bulten','hedef','vakalar','harita','eylemler'];
+  // 7 Aralık 2026 düzeni: Biz kimiz ana sayfada; İmza kampanyaları Vaka sekmesinde, dava ve duruşmalar Eylem sekmesinde;
+  // Canlı yayın her sayfada açılır pencere. Eski bağlantılar (#imzalar, #davalar, #canli) yeni yerlerine gider.
+  function which(h){h=(h||'').replace('#','');if(h==='biz'){location.replace('/#biz');return 'vakalar'}if(h==='imzalar')return 'vakalar';if(h==='davalar')return 'eylemler';if(h==='canli'){setTimeout(function(){if(window.__canliAc)window.__canliAc()},600);return 'bulten'}if(h==='duyurular')return 'bulten';if(TABS.indexOf(h)!==-1)return h;var el=h&&document.getElementById(h);var sec=el&&el.closest&&el.closest('[data-tab]');return sec?sec.getAttribute('data-tab'):'vakalar'}
   function ustY(){var n=document.getElementById('ust-nav');return n?n.offsetHeight:0}
-  function secTop(t){var x=document.querySelector('[data-tab="'+(t==='vakalar'?'harita':t)+'"]:not([hidden])')||document.querySelector('[data-tab="'+t+'"]');return x?Math.max(0,x.getBoundingClientRect().top+window.scrollY-ustY()-6):0}
+  function secTop(t){var x=document.querySelector('[data-tab="'+t+'"]');return x?Math.max(0,x.getBoundingClientRect().top+window.scrollY-ustY()-6):0}
   var AKTIF='vakalar';window.__hkAktif=function(){return AKTIF};
   function show(t,scroll){
     try{if(window.__hkGoster)window.__hkGoster(t)}catch(e){}
-    if((t==='harita'||t==='vakalar')&&window.__hkMapGo)try{window.__hkMapGo();if(window.__hkLayer)window.__hkLayer(t==='vakalar'?'case':'mp')}catch(e){}
-    Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'),function(s){var d=s.getAttribute('data-tab');s.hidden=!(d===t||(t==='vakalar'&&d==='harita'))});
+    if(t==='harita'&&window.__hkMapGo)try{window.__hkMapGo()}catch(e){}
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'),function(s){s.hidden=s.getAttribute('data-tab')!==t});
     AKTIF=t;try{if(window.__ustSekme)window.__ustSekme(t)}catch(e){}
     if(scroll)setTimeout(function(){window.scrollTo({top:secTop(t),behavior:'smooth'})},30);
   }
   Array.prototype.forEach.call(document.querySelectorAll('.tabs .tab[data-go]'),function(a){a.addEventListener('click',function(e){e.preventDefault();var t=a.getAttribute('data-go');show(t,true);try{history.replaceState(null,'','?s='+t+'#'+t)}catch(x){}})});
   Array.prototype.forEach.call(document.querySelectorAll('a[href="#harita"],a[href="#vakalar"],a[href="#duyurular"],a[href="#bulten"],a[href="#hedef"],a[href="#imzalar"],a[href="#eylemler"],a[href="#davalar"],a[href="#canli"],a[href="#biz"]'),function(a){if(a.classList.contains('tab'))return;a.addEventListener('click',function(e){e.preventDefault();var t=which(a.getAttribute('href'));show(t,true);try{history.replaceState(null,'','?s='+t+'#'+t)}catch(x){}})});
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.pn-k a[data-git]');if(!a)return;e.preventDefault();window.__hkSekme(a.getAttribute('data-git'),true)});
-  window.__hkSekme=function(t,scroll){show(t,scroll);try{history.replaceState(null,'','?s='+t+'#'+t)}catch(x){}};
+  window.__hkSekme=function(t,scroll){t=which(t);show(t,scroll);try{history.replaceState(null,'','?s='+t+'#'+t)}catch(x){}};
   var _s=(/[?&]s=([\w-]+)/.exec(location.search)||[])[1]||'';if(_s&&!location.hash&&TABS.indexOf(_s)===-1&&/^(cabbar|dilekce|nimet|bildiri|15gun)$/.test(_s))_s='bulten';var ilk=which(location.hash||_s);show(ilk,false);
   if((location.hash&&TABS.indexOf(location.hash.slice(1))!==-1)||(_s&&TABS.indexOf(_s)!==-1))setTimeout(function(){window.scrollTo({top:secTop(ilk)})},120);
   window.addEventListener('hashchange',function(){show(which(location.hash),true)});
@@ -1125,7 +1127,7 @@ async function ilSinirlari(svg, sonra) {
     if(l.source_url&&/^https?:\/\//.test(l.source_url)){var a=el('a',null,'📄 Adli kaynak');a.href=l.source_url;a.target='_blank';a.rel='noopener';b.appendChild(a)}
     return b;
   }
-  var EXT={};
+  var EXT={},FPV={};
   function card(v){
     var c=el('article','vk-c'),m=el('div','vk-m');c.dataset.v=v.id;if(window.__hkKapak)c.appendChild(window.__hkKapak(v.source_url,'vaka',v.city));m.appendChild(el('span','vk-k',v.category||'Vaka'));m.appendChild(el('span',null,[trDate(v.case_date),v.city].filter(Boolean).join(' · ')));
     c.appendChild(m);c.appendChild(el('h4',null,v.title));
@@ -1135,9 +1137,11 @@ async function ilSinirlari(svg, sonra) {
     if(v.source_url&&/^https?:\/\//.test(v.source_url)){var h=el('a',null,'🔗 Haberi oku');h.href=v.source_url;h.target='_blank';h.rel='noopener';a.appendChild(h)}else a.appendChild(el('span'));
     var b=el('button','btn dy-ghost','📤 Paylaş');b.type='button';b.addEventListener('click',function(){openShare(v)});a.appendChild(b);
     c.appendChild(a);
-    var x=EXT[v.id];
-    if(x&&(x.petition_url||(x.sources||[]).length)){var k=el('div','vk-x');
-      if(x.petition_url&&/^https?:\/\//.test(x.petition_url)){var p=el('a','btn dy-ghost','✍️ İmzaya açık: imzala');p.href=x.petition_url;p.target='_blank';p.rel='noopener';k.appendChild(p)}
+    var x=EXT[v.id]||{},fv=FPV[v.id]||{},imzaU=(x.petition_url&&/^https?:\/\//.test(x.petition_url))?x.petition_url:((fv.imza&&/^https?:\/\//.test(fv.imza.link||''))?fv.imza.link:'');
+    // Vakanın kendi penceresinde: imza kampanyası ve dava takibi düğmeleri (varsa)
+    if(imzaU||fv.dava||(x.sources||[]).length){var k=el('div','vk-x');
+      if(imzaU){var p=el('a','btn dy-ghost','✍️ İmzala');p.href=imzaU;p.target='_blank';p.rel='noopener';k.appendChild(p)}
+      if(fv.dava){var dv=el('button','btn dy-ghost','⚖️ Dava takibi');dv.type='button';(function(id){dv.addEventListener('click',function(){if(window.__fdOdak)window.__fdOdak('dava',id)})})(fv.dava.id);k.appendChild(dv)}
       (x.sources||[]).slice(0,4).forEach(function(u,i){if(!/^https?:\/\//.test(u))return;var q=el('a',null,'🔗 Kaynak '+(i+2));q.href=u;q.target='_blank';q.rel='noopener';k.appendChild(q)});
       c.appendChild(k)}
     return c;
@@ -1169,6 +1173,7 @@ async function ilSinirlari(svg, sonra) {
     try{var cs=await (window.__hkRpcTum||rpc)('list_almanac_cases');ALL=Array.isArray(cs)?cs:[]}catch(e){ALL=[]}
     try{var lg=await rpc('list_almanac_legal');(lg||[]).forEach(function(x){LEG[x.case_id]=x})}catch(e){}
     try{var ex=await rpc('list_almanac_extra');(ex||[]).forEach(function(x){EXT[x.id]=x})}catch(e){}
+    try{var fp=await rpc('gv_fp_public');(Array.isArray(fp)?fp:[]).forEach(function(r){var m=/(\d+)\D*$/.exec(r.case_ref||'');if(!m||(r.kind!=='dava'&&r.kind!=='imza'))return;var o=FPV[m[1]]||(FPV[m[1]]={});if(!o[r.kind]||String(r.at||'')>String(o[r.kind].at||''))o[r.kind]=r})}catch(e){}
     $('vk-count').textContent=ALL.length;
     var cities={},cats={};ALL.forEach(function(v){if(v.city)cities[v.city]=1;if(v.category)cats[v.category]=1});
     fill($('vk-city'),Object.keys(cities));fill($('vk-cat'),Object.keys(cats));
@@ -1298,7 +1303,7 @@ async function ilSinirlari(svg, sonra) {
       if(vk.length)kur('vakalar','vaka',vk.map(function(v){return{ref:String(v.id),t:v.title,d:[v.city,trT(v.case_date)].filter(Boolean).join(' · '),tarih:String(v.case_date||''),git:function(){if(window.__vkOdak)window.__vkOdak(v.id)}}}))}catch(e){}
     // İmza, eylem, dava
     try{var fp=await rpc('gv_fp_public');fp=Array.isArray(fp)?fp:[];
-      ['imza','eylem','dava'].forEach(function(k){
+      ['eylem'].forEach(function(k){ // Vaka ve Eylem sekmelerinde birer şerit yeter (imza ve dava aynı sekmelerin alt bölümleri)
         var r=fp.filter(function(x){return x.kind===k});if(!r.length)return;
         kur({imza:'imzalar',eylem:'eylemler',dava:'davalar'}[k],k,r.map(function(x){var t=String(x.event_at||x.at||'').slice(0,10);
           return{ref:String(x.id),t:x.title,d:[x.city||x.country,trT(t)].filter(Boolean).join(' · '),tarih:t,git:function(){if(window.__fdOdak)window.__fdOdak(k,x.id)}}}))});
