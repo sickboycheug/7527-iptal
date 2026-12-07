@@ -1,5 +1,5 @@
 /* 7527iptal.org · Ortak üst menü (7 Aralık 2026 düzeni)
-   Beş başlık: Dilekçe (ana sayfa) · Vaka · Barınak (Barınak · Harita) · Eylem (Eylem/Etkinlik · Hedef · Onur) · Bülten.
+   Beş başlık: Dilekçe (ana sayfa) · Vaka · Barınak (Barınak · Harita) · Görev (Pano · Eylem/Etkinlik · Hedef · Onur) · Bülten.
    Vaka kartlarında dava ve imza düğmeleri kartın içinde; ayrı Dava/İmza sekmesi yok. Canlı yayın ve sohbet
    her sayfada sağ altta açılır pencere. Hakikat sayfasındayken sekme değişimi sayfa yenilemeden yapılır. */
 (function () {
@@ -10,7 +10,7 @@
     dilekce: { ad: 'Dilekçe', ik: '✉️', url: '/' },
     vaka: { ad: 'Vaka', ik: '🐾', url: '/hakikat?s=vakalar#vakalar' },
     barinak: { ad: 'Barınak', ik: '🏚️', url: '/barinak.html', alt: [['barinak', '🏚️ Barınak', '/barinak.html'], ['harita', '🗺️ Harita', '/hakikat?s=harita#harita']] },
-    eylem: { ad: 'Eylem', ik: '📢', url: '/hakikat?s=eylemler#eylemler', alt: [['eylemler', '📢 Eylem / Etkinlik', '/hakikat?s=eylemler#eylemler'], ['hedef', '🎯 Hedef', '/hakikat?s=hedef#hedef'], ['onur', '🏅 Onur', '/?siralama=1']] },
+    eylem: { ad: 'Görev', ik: '🎯', url: '/gorev.html', alt: [['gonullu', '🤝 Pano', '/gorev.html'], ['eylemler', '📢 Eylem', '/hakikat?s=eylemler#eylemler'], ['hedef', '🎯 Hedef', '/hakikat?s=hedef#hedef'], ['onur', '🏅 Onur', '/?siralama=1']] },
     bulten: { ad: 'Bülten', ik: '📰', url: '/hakikat?s=bulten#bulten' }
   };
   var SEKME_GRUP = { vakalar: 'vaka', harita: 'barinak', eylemler: 'eylem', hedef: 'eylem', bulten: 'bulten' };
@@ -19,7 +19,7 @@
 
   function sayfaGrubu() {
     if (yol === '/' || yol === '/index') return /[?&]siralama=1/.test(location.search) ? ['eylem', 'onur'] : ['dilekce', ''];
-    if (yol === '/gorev') return ['', ''];
+    if (yol === '/gorev') return ['eylem', 'gonullu'];
     if (yol === '/barinak') return ['barinak', 'barinak'];
     if (/^\/calistay/.test(yol)) return ['bulten', ''];
     return ['', ''];
@@ -33,7 +33,7 @@
     '#ust-nav .un a i{font-style:normal;font-size:17px;line-height:1}' +
     '#ust-nav .un a.on{background:#dc2626;border-color:#dc2626;color:#fff}' +
     '#ust-nav .un a.on.g{background:#059669;border-color:#059669}' +
-    '#ust-alt{max-width:56rem;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 10px 8px}' +
+    '#ust-alt{max-width:56rem;margin:0 auto;display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:6px;padding:0 10px 8px}' +
     '#ust-alt[hidden]{display:none}' +
     '#ust-alt a{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:10px;border:1px solid #27272a;background:#0b0f0d;color:#a1a1aa;text-decoration:none;font:700 13px/1.2 Inter,system-ui,sans-serif;text-align:center;padding:4px}' +
     '#ust-alt a.on{border-color:#10b981;color:#34d399;background:#052e1f}' +
@@ -52,7 +52,7 @@
     alt.textContent = '';
     var G = GRUP[grup];
     if (!G || !G.alt) { alt.hidden = true; return; }
-    alt.hidden = false;
+    alt.hidden = false; alt.style.setProperty('--n', G.alt.length);
     G.alt.forEach(function (x) {
       var a = document.createElement('a');
       a.href = x[2]; a.textContent = x[1]; a.setAttribute('data-s', x[0]);
