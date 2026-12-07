@@ -456,8 +456,8 @@
         d + ' ilde ' + top + ' vaka belgelendi, ' + b + ' ilde kayıt yok. Şehrindeki vakayı bildir, takipçisi olalım.', '/hakikat?s=harita'],
       vol: [d + ' İLDE GÖNÜLLÜMÜZ VAR', b + ' İLDE SENİ ARIYORUZ', 'GÖNÜLLÜ OL',
         '7527 sayılı yasanın iptali için il il örgütleniyoruz: ' + d + ' ilde gönüllümüz var.',
-        'Henüz gönüllümüz olmayan iller', 'İlinde kampanyanın sesi ol, gönüllü ol.',
-        d + ' ilde gönüllümüz var, ' + b + ' ilde seni arıyoruz. İlinde kampanyanın sesi ol.', '/gorev.html']
+        'Henüz gönüllümüz olmayan iller', 'İlinde kampanyanın sesi ol: dilekçeni gönder, gönüllümüz ol.',
+        d + ' ilde gönüllümüz var, ' + b + ' ilde seni arıyoruz. Dilekçe gönderen herkes gönüllümüzdür.', '/?dilekce=1']
     }[k] || [];
     var etiketler = bos.map(et), mu = k === 'vol' ? '' : MUHATAP;
     var metin = T[3] + (b ? '\n\n' + T[4] + ' (' + b + '):\n' + etiketler.join(' ') : '') + '\n\n' + T[5] + (mu ? '\n\n' + mu : '');
