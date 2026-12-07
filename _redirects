@@ -1,4 +1,6 @@
 # Klasörlemeden önceki adresler yeni yerlerine yönlenir (eski paylaşım linkleri bozulmaz)
+/sahadan /hakikat?s=eylemler#eylemler 302
+/sahadan/ /hakikat?s=eylemler#eylemler 302
 /15gun.png /gorsel/15gun.png 301
 /SECURITY-OPERATIONS.md /belgeler/SECURITY-OPERATIONS.md 301
 /SUPABASE-KURULUM-2.md /belgeler/SUPABASE-KURULUM-2.md 301
