@@ -85,7 +85,7 @@
     if (!k) {
       k = document.createElement('div'); k.id = 'gn-k'; k.setAttribute('role', 'dialog'); k.setAttribute('aria-modal', 'true');
       k.innerHTML = '<div class="k"><h3>Yaşadığın yerde gönüllümüz olur musun?</h3>' +
-        '<p><b>Dilekçe gönderen herkes bu kampanyanın gönüllüsüdür.</b> Yasaya karşı mücadele ederken sahayı da güçlendiriyoruz.</p>' +
+        '<p>Yasaya karşı mücadele ederken sahayı da güçlendiriyoruz.</p>' +
         '<p><b>Aktivist Pratikleri:</b> sahada kurtarma, ilk müdahale, tedavi, davranış ve eğitim. <b>Yaşam İstasyonları:</b> mahallende birlikte kuracağımız istasyonlar. Pilot yerlerle başlıyoruz.</p>' +
         '<p>Sohbete katıl, yaşadığın il ve ilçeyi yaz; sahada başladığımızda ilk sana haber verelim.</p>' +
         '<div class="d"><button type="button" class="s" data-gn="soh">💬 Sohbete katıl</button><a class="t" href="/?dilekce=1">✉️ Dilekçeni gönder</a></div>' +
