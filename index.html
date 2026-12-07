@@ -32,7 +32,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <!-- Supabase JS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" defer></script>
-<script src="/kaynak/sbkopru.js?v=1" defer></script>
+<script src="/kaynak/sbkopru.js?v=2" defer></script>
 <script>/* Sayaç isteği sayfa yüklenmeden hemen başlar */try{window.__sayacErken=fetch('https://mednnlpprdgupdajmrin.supabase.co/rest/v1/rpc/campaign_counts',{method:'POST',headers:{'apikey':'sb_publishable_4xahmL7yt4C53MAJuorucg_qhImIEwn','Content-Type':'application/json'},body:'{}'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});}catch(e){}try{window.__rkErken=fetch('https://mednnlpprdgupdajmrin.supabase.co/rest/v1/rpc/public_petition_ranking',{method:'POST',headers:{'apikey':'sb_publishable_4xahmL7yt4C53MAJuorucg_qhImIEwn','Authorization':'Bearer sb_publishable_4xahmL7yt4C53MAJuorucg_qhImIEwn','Content-Type':'application/json'},body:'{}'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});}catch(e){}</script>
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2040,7 +2040,7 @@ async function callRpcTum(fn, args) {
   var hepsi = [];
   for (var bas = 0; bas < 100000; bas += 1000) {
     var res = await supabaseClient.rpc(fn, args || {}).range(bas, bas + 999);
-    if (res.error) { console.error('[rpc:' + fn + ']', res.error); throw new Error(res.error.message || 'rpc_error'); }
+    if (res.error) { console.error('[rpc:' + fn + ']', (res.error && (res.error.message || res.error.code)) || res.error); throw new Error(res.error.message || 'rpc_error'); }
     var d = Array.isArray(res.data) ? res.data : (res.data ? [res.data] : []);
     hepsi = hepsi.concat(d);
     if (d.length < 1000) break;
@@ -2051,7 +2051,7 @@ async function callRpc(fn, args) {
   if (!(await sbHazir())) throw new Error('no_client');
   var res = await supabaseClient.rpc(fn, args);
   if (res.error) {
-    console.error('[rpc:' + fn + ']', res.error);
+    console.error('[rpc:' + fn + ']', (res.error && (res.error.message || res.error.code)) || res.error);
     if (res.error.code === 'PGRST202') throw new Error('not_installed');
     throw new Error(res.error.message || 'rpc_error');
   }
@@ -4314,14 +4314,11 @@ async function linkKontrol() {
   bilgi.appendChild(lkEl('p', '', 'Dilekçe no: ' + no));
   bilgi.appendChild(lkEl('p', '', 'Gideceği yer: ' + hedef));
   if (email) bilgi.appendChild(lkEl('p', '', 'E-posta adresi: ' + email));
-  bilgi.appendChild(lkEl('p', 'text-amber-300', '1. Aşağıdaki düğmeyle e-postayı aç. 2. Telefonuna/bilgisayarına inen dilekce-' + no + '.pdf dosyasını e-postaya ekle. 3. Gönder, sonra buraya dönüp yeşil düğmeye bas.'));
-  var subject = "7527 Sayılı Kanun'un İptali ve 5199'a Dönülmesi Talebimdir - Dilekçe No: " + no;
-  var body = 'Sayın Yetkili,\n\n7527 sayılı Kanun\'un iptali ve 5199 sayılı Kanun\'a dönülmesi talebimi içeren dilekçem ektedir.\n\nDilekçe No: ' + no + '\n\nSaygılarımla.';
-  if (email) {
-    var a = lkEl('a', 'block w-full py-3 bg-sky-600 hover:bg-sky-500 text-white rounded-xl font-bold text-xs text-center', '✉️ E-posta Uygulamasını Aç');
-    a.href = 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    eylem.appendChild(a);
-  }
+  bilgi.appendChild(lkEl('p', 'text-amber-300', 'Bu dilekçe henüz onaylanmadı. E-postayla gönderdiysen “Gönderdim”e bas. Göndermediysen “Dilekçemi yeniden hazırla”ya bas: dilekçenin tam metni e-postanın içine kendiliğinden yazılır, ek dosya gerekmez.'));
+  var yeni = lkEl('button', 'block w-full py-3 bg-sky-600 hover:bg-sky-500 text-white rounded-xl font-bold text-xs text-center', '✉️ Dilekçemi yeniden hazırla');
+  yeni.type = 'button';
+  yeni.onclick = function () { box.style.display = 'none'; try { switchTab('vatandas'); adim1eGit(); } catch (e) {} };
+  eylem.appendChild(yeni);
   var ok = lkEl('button', 'w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs uppercase', '✓ Gönderdim');
   ok.type = 'button';
   ok.onclick = async function () {
