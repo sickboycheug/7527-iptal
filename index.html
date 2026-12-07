@@ -126,7 +126,7 @@
 <style>#panel-vekil #hm-alt{display:none !important}</style>
 <script src="/kaynak/dil.js?v=4" defer></script>
 <script src="/kaynak/canlar.js?v=4" defer></script>
-<script src="/kaynak/ust.js?v=6" defer></script>
+<script src="/kaynak/ust.js?v=7" defer></script>
 <style>
 /* Canlı sayaçlar (7 Aralık 2026 yeni görünüm) */
 .sy{max-width:32rem;margin-left:auto;margin-right:auto;text-align:left;background:linear-gradient(180deg,#18181b,#0f0f11);border:1px solid #27272a;border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
@@ -182,6 +182,8 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
   if (mVaka) { window.location.replace('hakikat.html?vaka=' + mVaka[1] + '#vakalar'); return; }
   var mHarita = /[?&]harita=(vol|pet|mp|case)/.exec(qs), goRep = /[?&]vaka=bildir/.test(qs), goRank = /[?&](siralama|onur)=1/.test(qs), goHedef = /[?&]hedef=1/.test(qs), goVekil = /[?&]vekil=(\d+)/.exec(qs), goAdim = /[?&]adim=1/.test(qs), goDil = /[?&]dilekce=1/.test(qs), goMeclis = /[?&]meclis=1/.test(qs), goMeclisVk = /[?&]vk=(\d+)/.exec(qs);
   var goIl = /[?&]il=([^&#]+)/.exec(qs), goIlce = /[?&]ilce=([^&#]+)/.exec(qs), goUlke = /[?&]ulke=([^&#]+)/.exec(qs), goSehir = /[?&]sehir=([^&#]+)/.exec(qs);
+  // Tek harita Vaka > Harita sekmesinde: eski ?harita= paylaşım bağlantıları oraya, aynı katmanla gider
+  if (mHarita && !goIl && !goUlke) { window.location.replace('/hakikat?s=harita&k=' + mHarita[1] + '#harita'); return; }
   if (mHarita || goRep || goRank || goHedef || goVekil || goIl || goUlke || goAdim || goDil || goMeclis) {
     if (goMeclis) {
       // Vekile giden mektup/dilekçe linki: doğrudan Meclis Vekil Paneli, imza kartı; vekil numarası varsa adı ve e-postası hazır
@@ -1780,7 +1782,7 @@ function vkaKopya() { var t = vkaMetin() + '\n\n' + vkaLink(), b = document.getE
 .hk-biz .demands li{counter-increment:d;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:clamp(16px,2.4vw,19px);font-weight:600}
 .hk-biz .demands li::before{content:counter(d);font-family:'Oswald',sans-serif;font-size:34px;line-height:1;color:var(--em2);min-width:28px;text-align:center}
 .hk-biz .panels,.hk-biz .pn-k{display:grid;gap:10px;grid-template-columns:1fr}
-@media(min-width:720px){.hk-biz .panels{grid-template-columns:repeat(2,minmax(0,1fr))}.hk-biz .pn-k{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:720px){.hk-biz .panels{grid-template-columns:repeat(2,minmax(0,1fr))}.hk-biz .pn-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hk-biz .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .hk-biz .panel .tag{font-family:'Oswald',sans-serif;color:var(--em2);font-size:14px;letter-spacing:.16em;text-transform:uppercase}
 .hk-biz .panel p{margin:0;font-size:15px;color:#d4e0d9}
@@ -1827,7 +1829,7 @@ function vkaKopya() { var t = vkaMetin() + '\n\n' + vkaLink(), b = document.getE
 <div class="panels">
 <div class="panel"><span class="tag">Dilekçe</span><p>Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve her milletvekiline ayrı ayrı dilekçe gönderiyoruz. Her dilekçe, vekilin masasına düşen bir sorumluluk.</p></div>
 <div class="panel"><span class="tag">Vaka ve dava takibi</span><p>Her ildeki vakayı kaynağıyla belgeliyor, mahkeme sürecini duruşma duruşma izliyoruz.</p></div>
-<div class="panel"><span class="tag">Gönüllülük</span><p>Dilekçe gönderen herkes bu kampanyanın gönüllüsüdür. Ayrıca kayıt ya da form gerekmez.</p></div>
+<div class="panel"><span class="tag">Gönüllülük</span><p>Dilekçe gönderen herkes bu kampanyanın gönüllüsüdür. Sahada da gönüllümüz olmak istersen Görev › Gönüllü’den sohbete katıl, ilini yaz.</p></div>
 <div class="panel"><span class="tag">Şeffaflık</span><p>Rakamları olduğu gibi paylaşıyoruz. Kişisel bilgiler gizli kalır; haritada isim değil, il bazında sayı görünür.</p></div>
 </div>
 
@@ -1849,17 +1851,12 @@ function vkaKopya() { var t = vkaMetin() + '\n\n' + vkaLink(), b = document.getE
 </ol>
 
 <h3 class="biz-h">Site nasıl işler?</h3>
-<p class="biz-why" style="margin:0 0 14px;color:#d4e0d9;max-width:46rem">Her panel tek bir işi yapar. Hepsi aynı hedefe çalışır: yasanın iptali için halk iradesini Meclis’e taşımak.</p>
+<p class="biz-why" style="margin:0 0 14px;color:#d4e0d9;max-width:46rem">Site dört sayfadan oluşur. Hepsi aynı hedefe çalışır: yasanın iptali için halk iradesini Meclis’e taşımak.</p>
 <div class="pn-k">
-<a href="https://7527iptal.org/?dilekce=1"><i>✉️</i><b>Vatandaş Paneli</b><span>Anayasa’nın 74. maddesindeki dilekçe hakkınla Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve 592 milletvekiline kendi e-postandan dilekçe gönderirsin.</span></a>
-<a href="https://7527iptal.org/?meclis=1"><i>🏛️</i><b>Meclis Vekil Paneli</b><span>Milletvekilleri TBMM e-postalarıyla iptal teklifine imzacı olur; imzalayan vekiller herkesin önünde listelenir.</span></a>
-<a href="https://7527iptal.org/?siralama=1"><i>🏅</i><b>Onur Köşesi</b><span>594 dilekçenin tamamını gönderenler burada. Kimin ne kadar yol aldığı sıralamada görünür.</span></a>
-<a href="/hakikat?s=hedef#hedef"><i>🎯</i><b>Bugünün Hedefi</b><span>Hangi vekile kaç dilekçe gittiği açıkça görünür; halkın iradesini görmezden gelen vekiller hatırlatılır.</span></a>
-<a href="#hm-section"><i>🗺️</i><b>Kampanya Haritası</b><span>Dilekçeler, gönüllüler ve vakalar il il haritada. Kişisel bilgi değil, sayı görünür.</span></a>
-<a href="/hakikat?s=vakalar#vakalar"><i>🐾</i><b>Vaka Almanağı</b><span>Her ilde yaşanan ihlaller kaynağıyla, tarihiyle ve yargı aşamasıyla kayıt altında.</span></a>
-<a href="/hakikat?s=davalar#davalar"><i>⚖️</i><b>Dava Takibi</b><span>Duruşma tarihleri ve kararlar; salon ne kadar doluysa cezasızlığa göz yummak o kadar zorlaşır.</span></a>
-<a href="/hakikat?s=bulten#bulten"><i>📰</i><b>7527iptal Bülten</b><span>Kampanyadan son haberler, bildiriler ve paylaşım slaytları tek yerde.</span></a>
-<a href="/hakikat?s=eylemler#eylemler"><i>🎯</i><b>Görev</b><span>Eylem ve etkinlikler, bugünün hedefi ve Onur Köşesi. Sohbet ve canlı yayın her sayfada sağ altta; sorular 24 saat içinde yanıtlanır.</span></a>
+<a href="https://7527iptal.org/?dilekce=1"><i>✉️</i><b>Dilekçe</b><span>Vatandaş: Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve 592 milletvekiline kendi e-postandan dilekçe gönderirsin; dilekçe metni e-postanın içindedir, ek gerekmez. Vekil: TBMM e-postasıyla iptal teklifine imzacı olur.</span></a>
+<a href="/hakikat?s=vakalar#vakalar"><i>🐾</i><b>Vaka</b><span>Vaka Almanağı: her ihlal kaynağıyla, tarihiyle ve yargı aşamasıyla; imza kampanyası ve dava takibi vakanın kendi kartında. Barınak: toplananlar, kapatılanlar, kaybolanlar. Harita: dilekçe, vekil, vaka ve gönüllüler tek haritada.</span></a>
+<a href="/hakikat?s=eylemler#eylemler"><i>🎯</i><b>Görev</b><span>Eylem / Etkinlik: eylemler, etkinlikler ve duruşmalar. Hedef: hangi vekile kaç dilekçe gittiği. Onur: 594 dilekçenin tamamını gönderenler. Gönüllü: yaşadığın yerde sahada birlikte çalışmak için.</span></a>
+<a href="/hakikat?s=bulten#bulten"><i>📰</i><b>Bülten</b><span>Kampanyadan son haberler, bildiriler, basında biz ve paylaşım slaytları. Canlı yayın ve sohbet her sayfada sağ altta; sorular 24 saat içinde yanıtlanır.</span></a>
 </div>
 
 <h3 class="biz-h">Şeffaflık ve veri etiği</h3>
