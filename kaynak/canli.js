@@ -59,7 +59,7 @@
   }
   window.__canliAc = function () { if (dugme) ac(); };
   function kur() {
-    dugme = el('button', 'position:fixed;right:16px;bottom:84px;z-index:10000;height:40px;padding:0 14px;border-radius:999px;border:2px solid #ef4444;background:#18181b;color:#fff;font:800 12px Inter,system-ui,sans-serif;letter-spacing:.06em;display:flex;align-items:center;gap:7px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)');
+    dugme = el('button', 'position:fixed;right:20px;bottom:82px;z-index:10000;height:30px;padding:0 10px;border-radius:999px;border:2px solid #ef4444;background:#18181b;color:#fff;font:800 11px Inter,system-ui,sans-serif;letter-spacing:.06em;display:flex;align-items:center;gap:7px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)');
     dugme.type = 'button'; dugme.id = 'canli-dugme'; dugme.setAttribute('aria-label', 'Canlı yayını aç');
     var n = el('i', 'width:9px;height:9px;border-radius:50%;background:#ef4444;display:inline-block');
     dugme.appendChild(n); dugme.appendChild(document.createTextNode('CANLI'));

@@ -26,7 +26,7 @@
 <script src="/kaynak/og.js?v=28" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=3" defer></script>
-<script src="/kaynak/canli.js?v=1" defer></script>
+<script src="/kaynak/canli.js?v=2" defer></script>
 <script src="/kaynak/tarayici.js?v=2" defer></script>
 <!-- QRCode.js -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
@@ -146,7 +146,7 @@
 .sy-u{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .sy-u div{background:#09090b;border:1px solid #27272a;border-radius:12px;padding:9px 4px;text-align:center;min-width:0}
 .sy-u b{display:block;font-family:'Oswald','Impact',sans-serif;font-size:clamp(18px,5.4vw,24px);color:#fcd34d;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sy-u span{display:block;font-size:10px;font-weight:700;color:#a1a1aa;margin-top:3px;line-height:1.25}
+.sy-u span{display:block;font-size:10px;font-weight:700;color:#a1a1aa;margin-top:3px;line-height:1.25;overflow-wrap:anywhere;hyphens:manual}
 </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen flex flex-col">
@@ -318,11 +318,11 @@
         </div>
       </div>
       <div class="sy-u">
-        <div><b id="cb-counter">0</b><span>Cumhurbaşkanlığı'na</span></div>
-        <div><b id="mb-counter">0</b><span>TBMM Başkanlığı'na</span></div>
-        <div><b id="mp-sent-counter">0</b><span>Vekillere</span></div>
+        <div><b id="cb-counter">0</b><span>Cumhur&shy;başkanlığı</span></div>
+        <div><b id="mb-counter">0</b><span>TBMM Başkanlığı</span></div>
+        <div><b id="mp-sent-counter">0</b><span>Vekiller</span></div>
       </div>
-<script>try{var k7=JSON.parse(localStorage.getItem('7527_sayac')||'null');if(k7&&k7.citizen){document.getElementById('citizen-counter').textContent=Number(k7.citizen).toLocaleString('tr-TR')+' / 3.000.000';document.getElementById('citizen-progress').style.width=Math.min(k7.citizen/3000000*100,100)+'%';document.getElementById('mp-counter').textContent=(k7.mpSigned||0)+' / 592';document.getElementById('mp-progress').style.width=((k7.mpSigned||0)/592*100)+'%';document.getElementById('cb-counter').textContent=k7.cb||0;document.getElementById('mb-counter').textContent=k7.mb||0;document.getElementById('mp-sent-counter').textContent=k7.mpSent||0;}}catch(e){}</script>
+<script>try{var k7=JSON.parse(localStorage.getItem('7527_sayac')||'null');if(k7&&k7.citizen){document.getElementById('citizen-counter').textContent=Number(k7.citizen).toLocaleString('tr-TR')+' / 3.000.000';document.getElementById('citizen-progress').style.width=Math.min(k7.citizen/3000000*100,100)+'%';document.getElementById('mp-counter').textContent=(k7.mpSigned||0)+' / 592';document.getElementById('mp-progress').style.width=((k7.mpSigned||0)/592*100)+'%';document.getElementById('cb-counter').textContent=Number(k7.cb||0).toLocaleString('tr-TR');document.getElementById('mb-counter').textContent=Number(k7.mb||0).toLocaleString('tr-TR');document.getElementById('mp-sent-counter').textContent=Number(k7.mpSent||0).toLocaleString('tr-TR');}}catch(e){}</script>
     </div>
   </div>
 
@@ -5852,9 +5852,9 @@ function updateCountersUI() {
   document.getElementById('mp-counter').textContent = counters.mpSigned + ' / 592';
   document.getElementById('mp-progress').style.width = ((counters.mpSigned / 592) * 100) + '%';
 
-  document.getElementById('cb-counter').textContent = counters.cb;
-  document.getElementById('mb-counter').textContent = counters.mb;
-  document.getElementById('mp-sent-counter').textContent = counters.mpSent;
+  document.getElementById('cb-counter').textContent = Number(counters.cb || 0).toLocaleString('tr-TR');
+  document.getElementById('mb-counter').textContent = Number(counters.mb || 0).toLocaleString('tr-TR');
+  document.getElementById('mp-sent-counter').textContent = Number(counters.mpSent || 0).toLocaleString('tr-TR');
 }
 
 // --- MODALLAR VE SEKME DEĞİŞİMİ ---
