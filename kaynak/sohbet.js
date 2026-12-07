@@ -27,6 +27,11 @@
     var ust = el('div', 'display:flex;align-items:center;gap:6px;padding:8px 8px 8px 12px;border-bottom:1px solid ' + KENAR + ';background:#111113');
     var baslik = el('div', 'flex:1;min-width:0');
     baslik.appendChild(el('div', 'color:#fff;font:800 18px Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis', 'Sohbetler'));
+    // Soru-cevap notu: sorular 24 saat içinde yanıtlanır (sohbette ya da e-postayla)
+    var not = el('div', 'color:#9ca3af;font:600 11px/1.35 Inter,system-ui,sans-serif;white-space:normal');
+    not.appendChild(document.createTextNode('Sorular 24 saat içinde yanıtlanır · '));
+    var ml = el('a', 'color:#34d399;text-decoration:none', 'iletisim@7527iptal.org'); ml.href = 'mailto:iletisim@7527iptal.org';
+    not.appendChild(ml); baslik.appendChild(not);
     ust.appendChild(baslik);
     ust.appendChild(dugme('–', 'Küçült', kucult));
     ust.appendChild(dugme('✕', 'Kapat', kapat));

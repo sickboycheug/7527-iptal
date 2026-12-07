@@ -112,10 +112,10 @@ footer a.mail{font-size:clamp(20px,3.4vw,28px);font-weight:700;text-decoration:n
 <script>/* Tekil sekme adlarının çevirisi (dil/*.json'a eklenene kadar) */(function(){var EK={de:{"🗺️ Harita":"🗺️ Karte","🐾 Vaka":"🐾 Fall","✍️ İmza":"✍️ Petition","📢 Eylem":"📢 Aktion","⚖️ Dava":"⚖️ Prozess","🏚️ Barınak":"🏚️ Tierheim"},en:{"🗺️ Harita":"🗺️ Map","🐾 Vaka":"🐾 Case","✍️ İmza":"✍️ Petition","📢 Eylem":"📢 Action","⚖️ Dava":"⚖️ Lawsuit","🏚️ Barınak":"🏚️ Shelter"}};var f=window.fetch;window.fetch=function(u){var m=typeof u==='string'&&u.match(/^\/dil\/(\w+)\.json/);if(!m||!EK[m[1]])return f.apply(this,arguments);return f.apply(this,arguments).then(function(r){return r.json().then(function(j){var e=EK[m[1]];for(var k in e)if(!(k in j))j[k]=e[k];return new Response(JSON.stringify(j),{headers:{'Content-Type':'application/json'}})})})}})();</script>
 <script src="/kaynak/dil.js?v=4" defer></script>
 <script src="/kaynak/canlar.js?v=4" defer></script>
+<script src="/kaynak/ust.js?v=1" defer></script>
 </head>
 <body>
 <div class="wrap">
-<nav class="nav"><a class="home" href="https://7527iptal.org/">7527iptal.org</a><a class="btn" href="https://7527iptal.org/?dilekce=1">Dilekçeni gönder</a></nav>
 
 <header class="hero">
 <p class="eyebrow">Hakikat ve sorumluluk</p>
@@ -210,89 +210,9 @@ footer a.mail{font-size:clamp(20px,3.4vw,28px);font-weight:700;text-decoration:n
 .cn-fr{aspect-ratio:16/9;width:100%;background:#000;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .cn-fr iframe{width:100%;height:100%;border:0;display:block}
 </style>
-<nav class="tabs" aria-label="Sayfa bölümleri"><div class="tabs-ust">
-<a class="tab" href="#biz" data-go="biz">Biz kimiz</a>
-<a class="tab" href="#bulten" data-go="bulten">📰 7527iptal Bülten</a>
-</div><div class="tabs-in">
-<a class="tab" href="#hedef" data-go="hedef">🎯 Hedef</a>
-<a class="tab" href="#harita" data-go="harita">🗺️ Harita</a>
-<a class="tab" href="/barinak.html">🏚️ Barınak</a>
-<a class="tab" href="#vakalar" data-go="vakalar">🐾 Vaka</a>
-<a class="tab" href="#imzalar" data-go="imzalar">✍️ İmza</a>
-<a class="tab" href="#eylemler" data-go="eylemler">📢 Eylem</a>
-<a class="tab" href="#davalar" data-go="davalar">⚖️ Dava</a>
-<a class="tab" href="#canli" data-go="canli">🔴 Canlı</a>
-<a class="tab tab-dl" href="/">✉️ Dilekçe gönder</a>
-</div></nav>
+<!-- Sekmeler artık sayfanın en üstündeki ortak menüde (kaynak/ust.js) -->
 
-<section id="biz" data-tab="biz">
-<p class="eyebrow">Biz kimiz</p>
-<h2>Bağımsız bir halk iradesi</h2>
-<p class="biz-lead">7527 İPTAL!, yaşam hakkını savunan bağımsız yurttaşların ve hayvan hakları savunucularının ortak sesidir.</p>
 
-<h3 class="biz-h">Ne istiyoruz?</h3>
-<ol class="demands">
-<li>7527 sayılı yasa derhal iptal edilsin.</li>
-<li>Eski yasaya derhal geri dönülsün.</li>
-<li>Yasa, yaşam hakkı esas alınarak iyileştirilsin.</li>
-</ol>
-
-<h3 class="biz-h">Neden varız?</h3>
-<div class="biz-why">
-<p>7527 sayılı yasa sokaktaki canları toplamanın, kapatmanın ve öldürmenin yolunu açtı. Zehirlenen, vurulan, barınaklarda ölüme terk edilen hayvanlar her gün haber oluyor.</p>
-<p>Fail ister bir kişi ister bir kurum olsun, ceza çoğu zaman verilmiyor; verildiğinde de en hafifi. <b>Cezasız kalan her vaka, bir sonrakinin davetiyesidir.</b> Bu yüzden vakaları kayda geçiriyor, davaları sonuna kadar takip ediyoruz.</p>
-<p><b>Anayasa Mahkemesi, 7 Mayıs 2025’te yasanın iptali istemini reddetti.</b> Yargı yolu kapandı; söz artık Meclis’te.</p>
-<p>Yasayı Meclis çıkardı, Meclis geri alabilir. Hedefimiz, milletvekillerinin iptal için imza atması.</p>
-</div>
-
-<h3 class="biz-h">Nasıl çalışıyoruz?</h3>
-<div class="panels">
-<div class="panel"><span class="tag">Dilekçe</span><p>Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve her milletvekiline ayrı ayrı dilekçe gönderiyoruz. Her dilekçe, vekilin masasına düşen bir sorumluluk.</p></div>
-<div class="panel"><span class="tag">Vaka ve dava takibi</span><p>Her ildeki vakayı kaynağıyla belgeliyor, mahkeme sürecini duruşma duruşma izliyoruz.</p></div>
-<div class="panel"><span class="tag">İl gönüllüleri</span><p>Her ilde kampanyanın sesi olacak gönüllülerle, il il örgütleniyoruz.</p></div>
-<div class="panel"><span class="tag">Şeffaflık</span><p>Rakamları olduğu gibi paylaşıyoruz. Kişisel bilgiler gizli kalır; haritada isim değil, il bazında sayı görünür.</p></div>
-</div>
-
-<h3 class="biz-h">Amacımız</h3>
-<div class="biz-why">
-<p>7527 sayılı Kanun’un yaşam hakkını zedeleyen hükümleri kaldırılana kadar kamuoyunu, Meclis’i, yargıyı ve sahadaki uygulamayı izliyoruz. <b>Halkın iradesini, vakaları ve kamu sorumluluğunu görünür kılıyoruz.</b></p>
-<p>Canın değeri türle ölçülmez. İnsan da hayvan da yaşam hakkına sahiptir; bu hakkı çiğneyen ağır eylemler etkili, adil ve caydırıcı yaptırımla karşılanmalıdır.</p>
-</div>
-
-<h3 class="biz-h">Cezasızlığa karşı: vakadan yaptırıma</h3>
-<p class="biz-why" style="margin:0 0 14px;color:#d4e0d9;max-width:46rem">Vaka takibi yalnızca arşiv tutmak değildir. Bir vakayı ilk bildirimden cezanın uygulanmasına kadar adım adım izliyoruz:</p>
-<ol class="zincir">
-<li><b>Bildirim ve kaynak</b><span>Tarih, yer, tür ve ilk kaynak kaydedilir; haber, resmî kayıt ve tanık anlatımı ayrı tutulur.</span></li>
-<li><b>Doğrulama ve delil</b><span>Görüntü, veteriner raporu, kamera kaydı ve tutanak gibi deliller kaybolmadan korunur.</span></li>
-<li><b>Başvuru ve soruşturma</b><span>Suç duyurusu ve bilgi taleplerinin yapılıp yapılmadığı, yanıt süreleri izlenir.</span></li>
-<li><b>Adli süreç</b><span>Dava, duruşma tarihleri, ara kararlar, hüküm, istinaf ve kesinleşme kaydedilir.</span></li>
-<li><b>Yaptırım</b><span>Cezanın gerçekten uygulanıp uygulanmadığı, kamu görevlilerinin sorumluluğu takip edilir.</span></li>
-<li><b>Sistemik değişim</b><span>Aynı ilde, aynı kurumda tekrar eden ihlaller raporlanır; yasa ve denetim için öneriye dönüşür.</span></li>
-</ol>
-
-<h3 class="biz-h">Site nasıl işler?</h3>
-<p class="biz-why" style="margin:0 0 14px;color:#d4e0d9;max-width:46rem">Her panel tek bir işi yapar. Hepsi aynı hedefe çalışır: yasanın iptali için halk iradesini Meclis’e taşımak.</p>
-<div class="pn-k">
-<a href="https://7527iptal.org/?dilekce=1"><i>✉️</i><b>Vatandaş Paneli</b><span>Anayasa’nın 74. maddesindeki dilekçe hakkınla Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve 592 milletvekiline kendi e-postandan dilekçe gönderirsin.</span></a>
-<a href="https://7527iptal.org/?meclis=1"><i>🏛️</i><b>Meclis Vekil Paneli</b><span>Milletvekilleri TBMM e-postalarıyla iptal teklifine imzacı olur; imzalayan vekiller herkesin önünde listelenir.</span></a>
-<a href="https://7527iptal.org/?siralama=1"><i>🏅</i><b>Onur Köşesi</b><span>594 dilekçenin tamamını gönderenler burada. Kimin ne kadar yol aldığı sıralamada görünür.</span></a>
-<a href="#hedef" data-git="hedef"><i>🎯</i><b>Bugünün Hedefi</b><span>Hangi vekile kaç dilekçe gittiği açıkça görünür; halkın iradesini görmezden gelen vekiller hatırlatılır.</span></a>
-<a href="#harita" data-git="harita"><i>🗺️</i><b>Kampanya Haritası</b><span>Dilekçeler, gönüllüler ve vakalar il il haritada. Kişisel bilgi değil, sayı görünür.</span></a>
-<a href="#vakalar" data-git="vakalar"><i>🐾</i><b>Vaka Almanağı</b><span>Her ilde yaşanan ihlaller kaynağıyla, tarihiyle ve yargı aşamasıyla kayıt altında.</span></a>
-<a href="#davalar" data-git="davalar"><i>⚖️</i><b>Dava Takibi</b><span>Duruşma tarihleri ve kararlar; salon ne kadar doluysa cezasızlığa göz yummak o kadar zorlaşır.</span></a>
-<a href="#bulten" data-git="bulten"><i>📰</i><b>7527iptal Bülten</b><span>Kampanyadan son haberler, bildiriler ve paylaşım slaytları tek yerde.</span></a>
-<a href="https://7527iptal.org/gorev.html"><i>💬</i><b>Kampanya Panosu</b><span>Sohbet, görevler, sahadan paylaşımlar (eylem, dava, imza kampanyası) ve canlı yayın.</span></a>
-</div>
-
-<h3 class="biz-h">Şeffaflık ve veri etiği</h3>
-<div class="biz-why">
-<p>Vaka Almanağı kaynağı, tarihçeyi ve yargı aşamasını gösterir. Bilinmeyen “bilinmiyor” olarak kalır; iddia kesin hüküm gibi sunulmaz.</p>
-<p>İhbarcı, tanık ve gönüllülerin kimlik ve iletişim bilgileri, kişilerin güvenliğini ya da soruşturmayı tehlikeye atabilecek belgeler yayımlanmaz.</p>
-</div>
-
-<div class="biz-slogan"><b>Öldüren değil, yaşatan ol!</b><span>Yaşam hakkı için · Hayvanlarımız için · Geleceğimiz için</span></div>
-<div class="cta3"><a class="btn" href="https://7527iptal.org/?dilekce=1">Dilekçeni gönder</a><a class="btn btn-red" href="https://7527iptal.org/?vaka=bildir">🐾 Vakayı bildir</a><a class="btn dy-ghost" href="https://7527iptal.org/gorev.html">İl gönüllüsü ol</a></div>
-</section>
 <!-- BÜLTEN: yeni slayt seti için slaytlar/ klasörüne görselleri koy, aşağıdaki SETS listesine ekle, bülten şeridindeki (tkKur içindeki S listesi) kartlara da ekle. -->
 <style>
 .up{margin:6px 0 34px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px 24px}
@@ -445,12 +365,14 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <div class="up" id="calistay" style="margin-bottom:28px">
 <div class="dy-meta"><span class="dy-tag">Çalıştay</span><span>4 Aralık 2026 · Ankara</span></div>
 <h3>Yaşam Hakkı Çalıştayı Dosyası</h3>
+<a href="https://7527iptal.org/calistay.html"><img src="/calistay-kapak.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Yaşam Hakkı Çalıştayı dosyası kapağı" style="display:block;width:100%;height:auto;border-radius:14px;margin:4px 0 16px"></a>
 <p>Hayvanlarla Ortak Yaşam Hakkı ve Sorumluluklarımız Çalıştayı için hazırladığımız dosya: bulgular, saha gerçeği ve önerilerimiz.</p>
 <div class="up-cta"><a class="btn" href="https://7527iptal.org/calistay.html">Çalıştay dosyasını aç</a></div>
 </div>
 <div class="up" id="irade" style="margin-bottom:28px">
 <div class="dy-meta"><span class="dy-tag">Bildiri</span><span>20 Kasım 2026</span></div>
 <h3>Halkın iradesinden neden rahatsızsınız?</h3>
+<img src="/gorsel/og-halkin-iradesi.png" width="1200" height="630" loading="lazy" decoding="async" alt="Halkın iradesinden neden rahatsızsınız?" style="display:block;width:100%;height:auto;border-radius:14px;margin:4px 0 16px">
 <div class="irade-txt kisa"><p>25 Eylül&#x27;de bir dilekçe kampanyasından çok daha fazlasını başlattık.</p><p>Yıllardır hayvanların yaşam hakkını ortadan kaldıran düzenin nasıl kurulduğunu araştırdık. Meclis tutanaklarını geriye doğru inceledik. Kanunun çıkış sürecini, siyasi sorumlulukları, oylamaları, verilen ve tutulmayan sözleri ortaya koyduk.</p><p>Sahadaki vahşeti, katliamları ve hukuksuzlukları kayda geçiren, halkın iradesini doğrudan karar mercilerine ulaştıran bir sistem kurduk. Yalnızca bugünü değil, yasa iptal edildikten sonra yapılacakları da hazırladık.</p><p>Çünkü biz bu ülkenin hayvanlarını kurtarmak istiyoruz. Bir sonraki felaketi, yeni bir açıklamayı ya da yeni bir çalıştayı beklemek için değil, sorunu kaynağında çözmek için mücadele ediyoruz.</p><p>Bu çalışmayı hayvan hakları dernek ve inisiyatiflerine, siyasi partilere ve milletvekillerine, kamuoyunda tanınan hayvansever isimlere ulaştırdık. Fazlasını istemedik: dilekçenizi gönderin, paylaşın dedik. Katılmanın yolunu gösterdik.</p><p>İki ay boyunca karşılığında sessizlik, ilgisizlik ve karşı duruş gördük. Ardından herkesin yeniden bir şeyler yapmaya başladığını izledik.</p><p>İtirazımız kimsenin kampanya yapmasına, imza toplamasına ya da çalıştay düzenlemesine değil. İtirazımız, hayvanların yaşam hakkını savunduğunu söyleyen dernek, inisiyatif, parti ve kişilerin, halk kendi adına harekete geçtiğinde takındığı tutumadır.</p><p>Bu mücadele hiçbir derneğin, platformun, partinin, grubun ya da kişinin mülkü değildir. Halkın iradesini kurumsal alanlarına, siyasi hesaplarına ve emir-komuta ilişkilerine sığdırmaya çalışanlar bilsin:</p><p class="irade-vurgu">Biz bu savaşta asker değil, savaşçıyız.</p><p>Mücadelemiz birilerinin bayrak taşıması için değil, hayvanların yaşam hakkını güvenceye almak için. Yıllardır konuşulan ama sonuçlandırılamayan şeyin halkın kendi iradesiyle yapılabileceğini gösterdik.</p><p>Bu iradeden vazgeçmeyeceğiz.</p><p class="irade-imza">7527 İPTAL! Halkın iradesiyle, doğrudan, birlikte.</p></div>
 <button type="button" class="btn dy-ghost" id="irade-ac" style="margin:0 0 16px">Tamamını oku ↓</button>
 <div class="up-cta"><a class="btn" href="https://7527iptal.org/?dilekce=1">Dilekçeni gönder</a></div>
@@ -625,7 +547,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 </section>
 <section id="eylemler" data-tab="eylemler">
 <p class="eyebrow">Sahadan gelenler</p>
-<h2>Eylemler</h2>
+<h2>Etkinlik ve eylemler</h2>
 <div class="vk-top"><p class="vk-sub">Sen de gel, sesimizi birlikte yükseltelim.</p><a class="btn" href="/gorev.html?saha=ekle">+ Sen de ekle</a></div>
 <div class="fd-f"><input type="search" id="fd-eylem-q" autocomplete="off" placeholder="Ara…" aria-label="Ara"><select id="fd-eylem-il" autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select><div class="fd-so" role="group" aria-label="Sıralama"><button type="button" class="on" data-so="eylem" data-y="1">Yeniden eskiye</button><button type="button" data-so="eylem" data-y="-1">Eskiden yeniye</button></div></div>
 <p class="vk-n" id="fd-eylem-n"></p>
@@ -653,7 +575,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <script src="/kaynak/sbkopru.js?v=1"></script>
 <script src="/kaynak/og.js?v=27" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
-<script src="/kaynak/sohbet.js?v=2" defer></script>
+<script src="/kaynak/sohbet.js?v=3" defer></script>
 <script src="/kaynak/tarayici.js?v=2" defer></script>
 <script>
 (function(){
@@ -1128,25 +1050,29 @@ async function ilSinirlari(svg, sonra) {
 <script>
 // Sekmeler: Bülten / Hedef / Haritalar / Vakalar / İmzalar / Eylemler / Davalar / Canlı / Biz kimiz. Eski bağlantılar (#duyurular, #cabbar, #bildiri...) Bülten'i açar.
 (function(){
-  var TABS=['bulten','hedef','harita','vakalar','imzalar','eylemler','davalar','canli','biz'];
-  function which(h){h=(h||'').replace('#','');if(h==='duyurular')return 'bulten';if(TABS.indexOf(h)!==-1)return h;var el=h&&document.getElementById(h);var sec=el&&el.closest&&el.closest('[data-tab]');return sec?sec.getAttribute('data-tab'):'bulten'}
+  var TABS=['bulten','hedef','vakalar','imzalar','eylemler','davalar','canli'];
+  // 7 Aralık 2026 düzeni: Biz kimiz ana sayfada; Harita sekmesi Vaka'nın içinde (vaka haritası). Sayfa varsayılanı Vaka.
+  function which(h){h=(h||'').replace('#','');if(h==='biz'){location.replace('/#biz');return 'vakalar'}if(h==='harita')return 'vakalar';if(h==='duyurular')return 'bulten';if(TABS.indexOf(h)!==-1)return h;var el=h&&document.getElementById(h);var sec=el&&el.closest&&el.closest('[data-tab]');return sec?sec.getAttribute('data-tab'):'vakalar'}
+  function ustY(){var n=document.getElementById('ust-nav');return n?n.offsetHeight:0}
+  function secTop(t){var x=document.querySelector('[data-tab="'+(t==='vakalar'?'harita':t)+'"]:not([hidden])')||document.querySelector('[data-tab="'+t+'"]');return x?Math.max(0,x.getBoundingClientRect().top+window.scrollY-ustY()-6):0}
+  var AKTIF='vakalar';window.__hkAktif=function(){return AKTIF};
   function show(t,scroll){
     try{if(window.__hkGoster)window.__hkGoster(t)}catch(e){}
     if((t==='harita'||t==='vakalar')&&window.__hkMapGo)try{window.__hkMapGo();if(window.__hkLayer)window.__hkLayer(t==='vakalar'?'case':'mp')}catch(e){}
     Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'),function(s){var d=s.getAttribute('data-tab');s.hidden=!(d===t||(t==='vakalar'&&d==='harita'))});
-    Array.prototype.forEach.call(document.querySelectorAll('.tabs .tab'),function(a){a.classList.toggle('on',a.getAttribute('data-go')===t)});
-    if(scroll){var n=document.querySelector('.tabs');if(n)window.scrollTo({top:n.offsetTop,behavior:'smooth'})}
+    AKTIF=t;try{if(window.__ustSekme)window.__ustSekme(t)}catch(e){}
+    if(scroll)setTimeout(function(){window.scrollTo({top:secTop(t),behavior:'smooth'})},30);
   }
   Array.prototype.forEach.call(document.querySelectorAll('.tabs .tab[data-go]'),function(a){a.addEventListener('click',function(e){e.preventDefault();var t=a.getAttribute('data-go');show(t,true);try{history.replaceState(null,'','?s='+t+'#'+t)}catch(x){}})});
   Array.prototype.forEach.call(document.querySelectorAll('a[href="#harita"],a[href="#vakalar"],a[href="#duyurular"],a[href="#bulten"],a[href="#hedef"],a[href="#imzalar"],a[href="#eylemler"],a[href="#davalar"],a[href="#canli"],a[href="#biz"]'),function(a){if(a.classList.contains('tab'))return;a.addEventListener('click',function(e){e.preventDefault();var t=which(a.getAttribute('href'));show(t,true);try{history.replaceState(null,'','?s='+t+'#'+t)}catch(x){}})});
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.pn-k a[data-git]');if(!a)return;e.preventDefault();window.__hkSekme(a.getAttribute('data-git'),true)});
   window.__hkSekme=function(t,scroll){show(t,scroll);try{history.replaceState(null,'','?s='+t+'#'+t)}catch(x){}};
   var _s=(/[?&]s=([\w-]+)/.exec(location.search)||[])[1]||'';if(_s&&!location.hash&&TABS.indexOf(_s)===-1&&/^(cabbar|dilekce|nimet|bildiri|15gun)$/.test(_s))_s='bulten';var ilk=which(location.hash||_s);show(ilk,false);
-  if(location.hash&&ilk!=='bulten'){var n=document.querySelector('.tabs');if(n)setTimeout(function(){window.scrollTo({top:n.offsetTop})},60)}
+  if((location.hash&&TABS.indexOf(location.hash.slice(1))!==-1)||(_s&&TABS.indexOf(_s)!==-1))setTimeout(function(){window.scrollTo({top:secTop(ilk)})},120);
   window.addEventListener('hashchange',function(){show(which(location.hash),true)});
   // Paylaşım linki bir duyuruya geliyorsa (#cabbar, #nimet, #bildiri…): o duyuruya in, slaytları varsa doğrudan aç
   (function(){var h=(location.hash||'').slice(1);if(!h||TABS.indexOf(h)!==-1)return;var el=document.getElementById(h);if(!el)return;
-    setTimeout(function(){var n=document.querySelector('.tabs'),off=n?n.offsetHeight+12:0;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off});var ac=el.getAttribute('data-set')&&el.querySelector('[data-open]');if(ac)ac.click()},400)})();
+    setTimeout(function(){var off=ustY()+12;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off});var ac=el.getAttribute('data-set')&&el.querySelector('[data-open]');if(ac)ac.click()},400)})();
 })();
 // Vaka almanağı: veri sunucudan (list_almanac_cases + list_almanac_legal)
 (function(){

@@ -9,7 +9,7 @@ const SEKME = {
   harita:   ['Kampanya haritası', 'Senin şehrinde ne yaşandı? Eski ya da yeni, her vakayı bildir. Belgeleyelim, takipçisi olalım.', G + 'paylas-harita.png'],
   vakalar:  ['Vaka Almanağı', 'Her vaka kayıt altında. Dosyaları, davaları ve cezasızlığı takip ediyoruz.', G + 'og-vaka.png'],
   imzalar:  ['İmza kampanyaları', 'İmzala ve yay. Her imza bir can için.', G + 'og-imzalar.jpg'],
-  eylemler: ['Eylemler', 'Sen de gel, sesimizi birlikte yükseltelim.', G + 'og-eylemler.jpg'],
+  eylemler: ['Etkinlik ve eylemler', 'Sen de gel, sesimizi birlikte yükseltelim.', G + 'og-eylemler.jpg'],
   davalar:  ['Dava takibi', 'Cezasızlığa izin yok. Salon ne kadar doluysa cezasızlığa göz yummak o kadar zorlaşır.', G + 'og-davalar.jpg'],
   canli:    ['Canlı yayın', 'Sahadan, mahkemeden, meclisten: olanları canlı izle, sohbete katıl.', G + 'og-canli.jpg']
 };
