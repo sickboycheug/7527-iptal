@@ -8,11 +8,11 @@
   if (window.top !== window.self || /[?&]sohbet=1/.test(location.search)) return;
   var GRUP = {
     dilekce: { ad: 'Dilekçe', ik: '✉️', url: '/' },
-    hakikat: { ad: 'Vaka', ik: '🐾', url: '/hakikat?s=vakalar#vakalar', alt: [['vakalar', '🐾 Vaka', '/hakikat?s=vakalar#vakalar'], ['barinak', '🏚️ Barınak', '/barinak.html'], ['harita', '🗺️ Harita', '/hakikat?s=harita#harita']] },
+    hakikat: { ad: 'Vaka', ik: '🐾', url: '/hakikat?s=vakalar#vakalar', alt: [['vakalar', '🐾 Vaka', '/hakikat?s=vakalar#vakalar'], ['davalar', '⚖️ Dava / İmza', '/hakikat?s=davalar#davalar'], ['barinak', '🏚️ Barınak', '/barinak.html'], ['harita', '🗺️ Harita', '/hakikat?s=harita#harita']] },
     gorev: { ad: 'Sahadan', ik: '📣', url: '/hakikat?s=eylemler#eylemler', alt: [['eylemler', '📢 Eylem / Etkinlik', '/hakikat?s=eylemler#eylemler'], ['hedef', '🎯 Hedef', '/hakikat?s=hedef#hedef'], ['onur', '🏅 Onur', '/?onur=1'], ['gonullu', '🤝 Gönüllü', '#gonullu']] },
     bulten: { ad: 'Bülten', ik: '📰', url: '/hakikat?s=bulten#bulten' }
   };
-  var SEKME_GRUP = { vakalar: 'hakikat', harita: 'hakikat', eylemler: 'gorev', hedef: 'gorev', bulten: 'bulten' };
+  var SEKME_GRUP = { vakalar: 'hakikat', davalar: 'hakikat', harita: 'hakikat', eylemler: 'gorev', hedef: 'gorev', bulten: 'bulten' };
   var yol = location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
   var HAKIKAT = /^\/hakikat$/.test(yol);
 

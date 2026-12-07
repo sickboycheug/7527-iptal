@@ -10,7 +10,7 @@ const SEKME = {
   vakalar:  ['Vaka Almanağı', 'Her vaka kayıt altında. Dosyaları, davaları ve cezasızlığı takip ediyoruz.', G + 'og-vaka.png'],
   imzalar:  ['İmza kampanyaları', 'İmzala ve yay. Her imza bir can için.', G + 'og-imzalar.jpg'],
   eylemler: ['Etkinlik ve eylemler', 'Sen de gel, sesimizi birlikte yükseltelim.', G + 'og-eylemler.jpg'],
-  davalar:  ['Dava takibi', 'Cezasızlığa izin yok. Salon ne kadar doluysa cezasızlığa göz yummak o kadar zorlaşır.', G + 'og-davalar.jpg'],
+  davalar:  ['Dava ve imza takibi', 'Cezasızlığa izin yok. Salon ne kadar doluysa cezasızlığa göz yummak o kadar zorlaşır.', G + 'og-davalar.jpg'],
   guncelleme: ['7527 İPTAL! Sitemiz yenilendi', 'Dilekçede artık PDF yok: metin e-postanın içinde, sadece Gönder’e bas. Önce Cumhurbaşkanlığı, sonra TBMM Başkanlığı, sonra 592 vekil.', G + 'og-guncelleme.jpg?v=2'],
   canli:    ['Canlı yayın', 'Sahadan, mahkemeden, meclisten: olanları canlı izle, sohbete katıl.', G + 'og-canli.jpg']
 };

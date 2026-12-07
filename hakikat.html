@@ -112,7 +112,7 @@ footer a.mail{font-size:clamp(20px,3.4vw,28px);font-weight:700;text-decoration:n
 <script>/* Tekil sekme adlarının çevirisi (dil/*.json'a eklenene kadar) */(function(){var EK={de:{"🗺️ Harita":"🗺️ Karte","🐾 Vaka":"🐾 Fall","✍️ İmza":"✍️ Petition","📢 Eylem":"📢 Aktion","⚖️ Dava":"⚖️ Prozess","🏚️ Barınak":"🏚️ Tierheim"},en:{"🗺️ Harita":"🗺️ Map","🐾 Vaka":"🐾 Case","✍️ İmza":"✍️ Petition","📢 Eylem":"📢 Action","⚖️ Dava":"⚖️ Lawsuit","🏚️ Barınak":"🏚️ Shelter"}};var f=window.fetch;window.fetch=function(u){var m=typeof u==='string'&&u.match(/^\/dil\/(\w+)\.json/);if(!m||!EK[m[1]])return f.apply(this,arguments);return f.apply(this,arguments).then(function(r){return r.json().then(function(j){var e=EK[m[1]];for(var k in e)if(!(k in j))j[k]=e[k];return new Response(JSON.stringify(j),{headers:{'Content-Type':'application/json'}})})})}})();</script>
 <script src="/kaynak/dil.js?v=4" defer></script>
 <script src="/kaynak/canlar.js?v=4" defer></script>
-<script src="/kaynak/ust.js?v=9" defer></script>
+<script src="/kaynak/ust.js?v=10" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -568,7 +568,16 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <div class="hd-list" id="hd-list"><p class="vk-n">Yükleniyor…</p></div>
 <button type="button" class="btn dy-ghost vk-more" id="hd-more" hidden>Daha fazla göster</button>
 </section>
-<section id="imzalar" data-tab="vakalar">
+<section id="davalar" data-tab="davalar">
+<p class="eyebrow">Cezasızlığa izin yok</p>
+<h2>Dava ve duruşmalar</h2>
+<div class="vk-top"><p class="vk-sub">Davayı takip ediyoruz, cezasızlığa izin yok. Salon ne kadar doluysa cezasızlığa göz yummak o kadar zorlaşır.</p><a class="btn" href="/gorev.html?saha=ekle">+ Sen de ekle</a></div>
+<div class="fd-f"><input type="search" id="fd-dava-q" autocomplete="off" placeholder="Ara…" aria-label="Ara"><select id="fd-dava-il" autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select><div class="fd-so" role="group" aria-label="Sıralama"><button type="button" class="on" data-so="dava" data-y="1">Yeniden eskiye</button><button type="button" data-so="dava" data-y="-1">Eskiden yeniye</button></div></div>
+<p class="vk-n" id="fd-dava-n"></p>
+<div class="vk-grid" id="fd-dava"><p class="vk-n">Yükleniyor…</p></div>
+<button type="button" class="btn dy-ghost vk-more" id="fd-dava-more" hidden>Daha fazla göster</button>
+</section>
+<section id="imzalar" data-tab="davalar">
 <p class="eyebrow">Sahadan gelenler</p>
 <h2>Genel imza kampanyaları</h2>
 <div class="vk-top"><p class="vk-sub">İmzala ve yay. Her imza bir can için.</p><a class="btn" href="/gorev.html?saha=ekle">+ Sen de ekle</a></div>
@@ -586,15 +595,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <div class="vk-grid" id="fd-eylem"><p class="vk-n">Yükleniyor…</p></div>
 <button type="button" class="btn dy-ghost vk-more" id="fd-eylem-more" hidden>Daha fazla göster</button>
 </section>
-<section id="davalar" data-tab="eylemler">
-<p class="eyebrow">Cezasızlığa izin yok</p>
-<h2>Dava ve duruşmalar</h2>
-<div class="vk-top"><p class="vk-sub">Davayı takip ediyoruz, cezasızlığa izin yok. Salon ne kadar doluysa cezasızlığa göz yummak o kadar zorlaşır.</p><a class="btn" href="/gorev.html?saha=ekle">+ Sen de ekle</a></div>
-<div class="fd-f"><input type="search" id="fd-dava-q" autocomplete="off" placeholder="Ara…" aria-label="Ara"><select id="fd-dava-il" autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select><div class="fd-so" role="group" aria-label="Sıralama"><button type="button" class="on" data-so="dava" data-y="1">Yeniden eskiye</button><button type="button" data-so="dava" data-y="-1">Eskiden yeniye</button></div></div>
-<p class="vk-n" id="fd-dava-n"></p>
-<div class="vk-grid" id="fd-dava"><p class="vk-n">Yükleniyor…</p></div>
-<button type="button" class="btn dy-ghost vk-more" id="fd-dava-more" hidden>Daha fazla göster</button>
-</section>
+
 <section id="canli" data-tab="canli">
 <p class="eyebrow">ARA ACTIVISTS</p>
 <h2>Canlı yayın</h2>
@@ -951,7 +952,7 @@ async function ilSinirlari(svg, sonra) {
   }
   // Şeritten ya da başka yerden bir kayda gidiş: o sekme açılır, kayıt en üstte işaretli görünür
   window.__fdOdak=function(kind,id){
-    var sec={imza:'vakalar',eylem:'eylemler',dava:'eylemler'}[kind];if(!sec)return;
+    var sec={imza:'davalar',eylem:'eylemler',dava:'davalar'}[kind];if(!sec)return;
     var a=akKur(kind);a.odak=id;$('fd-'+kind+'-q').value='';$('fd-'+kind+'-il').value='';
     if(window.__hkSekme)window.__hkSekme(sec,true);
     setTimeout(function(){var k=$('fd-'+id);if(k)k.scrollIntoView({behavior:'smooth',block:'center'})},500);
@@ -1028,8 +1029,8 @@ async function ilSinirlari(svg, sonra) {
   // Sekme açılınca yalnızca o bölümün verisi yüklenir (sayfa hafif kalır)
   window.__hkGoster=function(t){
     if(t==='hedef')hdYukle();
-    else if(t==='vakalar')akGoster('imza');
-    else if(t==='eylemler'){akGoster('eylem');akGoster('dava')}
+    else if(t==='davalar'){akGoster('dava');akGoster('imza')}
+    else if(t==='eylemler')akGoster('eylem');
     else if(t==='canli')cnGoster();
     else if(t==='bulten')tkKur();
   };
@@ -1083,10 +1084,10 @@ async function ilSinirlari(svg, sonra) {
 <script>
 // Sekmeler: Bülten / Hedef / Haritalar / Vakalar / İmzalar / Eylemler / Davalar / Canlı / Biz kimiz. Eski bağlantılar (#duyurular, #cabbar, #bildiri...) Bülten'i açar.
 (function(){
-  var TABS=['bulten','hedef','vakalar','harita','eylemler'];
+  var TABS=['bulten','hedef','vakalar','davalar','harita','eylemler'];
   // 7 Aralık 2026 düzeni: Biz kimiz ana sayfada; İmza kampanyaları Vaka sekmesinde, dava ve duruşmalar Eylem sekmesinde;
   // Canlı yayın her sayfada açılır pencere. Eski bağlantılar (#imzalar, #davalar, #canli) yeni yerlerine gider.
-  function which(h){h=(h||'').replace('#','');if(h==='biz'){location.replace('/#biz');return 'vakalar'}if(h==='imzalar')return 'vakalar';if(h==='davalar')return 'eylemler';if(h==='canli'){setTimeout(function(){if(window.__canliAc)window.__canliAc()},600);return 'bulten'}if(h==='duyurular')return 'bulten';if(TABS.indexOf(h)!==-1)return h;var el=h&&document.getElementById(h);var sec=el&&el.closest&&el.closest('[data-tab]');return sec?sec.getAttribute('data-tab'):'vakalar'}
+  function which(h){h=(h||'').replace('#','');if(h==='biz'){location.replace('/#biz');return 'vakalar'}if(h==='imzalar')return 'davalar';if(h==='canli'){setTimeout(function(){if(window.__canliAc)window.__canliAc()},600);return 'bulten'}if(h==='duyurular')return 'bulten';if(TABS.indexOf(h)!==-1)return h;var el=h&&document.getElementById(h);var sec=el&&el.closest&&el.closest('[data-tab]');return sec?sec.getAttribute('data-tab'):'vakalar'}
   function ustY(){var n=document.getElementById('ust-nav');return n?n.offsetHeight:0}
   function secTop(t){var x=document.querySelector('[data-tab="'+t+'"]');return x?Math.max(0,x.getBoundingClientRect().top+window.scrollY-ustY()-6):0}
   var AKTIF='vakalar';window.__hkAktif=function(){return AKTIF};
@@ -1095,7 +1096,7 @@ async function ilSinirlari(svg, sonra) {
     if(t==='harita'&&window.__hkMapGo)try{window.__hkMapGo()}catch(e){}
     Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'),function(s){s.hidden=s.getAttribute('data-tab')!==t});
     // Harita her sekmede, o sekmenin katmanıyla en altta: Vaka → vakalar, Hedef → vekiller, Eylem → gönüllüler
-    try{var hm=document.getElementById('harita'),KAT={vakalar:'case',hedef:'mp',eylemler:'vol'}[t];
+    try{var hm=document.getElementById('harita'),KAT={vakalar:'case',davalar:'case',hedef:'mp',eylemler:'vol'}[t];
       if(!window.__hmYer&&hm){window.__hmYer=document.createComment('harita');hm.parentNode.insertBefore(window.__hmYer,hm)}
       if(hm&&KAT){var son=null;Array.prototype.forEach.call(document.querySelectorAll('[data-tab="'+t+'"]'),function(x){son=x});if(son&&son!==hm)son.parentNode.insertBefore(hm,son.nextSibling);hm.hidden=false;if(window.__hkMapGo)window.__hkMapGo();if(window.__hkLayer)window.__hkLayer(KAT)}
       else if(hm&&t==='harita'&&window.__hmYer){window.__hmYer.parentNode.insertBefore(hm,window.__hmYer.nextSibling)}
