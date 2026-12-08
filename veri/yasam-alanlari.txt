@@ -109,3 +109,24 @@ Ankara|Çankaya|Çayyolu Kayıp Canlar|Kayıp canların bulunması||@cayyolukayi
 Siirt||Siirt Hayvan Kurtarma|Besleme, kısırlaştırma, tedavi||@siirthayvankurtarma|doğrulanmadı
 İzmir|Kemalpaşa|Angels Farm Sanctuary|Engelli, yaşlı ve kurtarılan çiftlik hayvanları, kedi, köpek ve yaban hayvanları||@angelsfarmsanctuary_sibelcakir|doğrulanmadı
 Gaziantep|Oğuzeli|CAHİDE Vakfı|645 hayvan kapasiteli yaşam alanı||@cahide_vakfi|doğrulanmadı
+Balıkesir|Burhaniye|Burhaniye Sokak Hayvanlarını Koruma ve Yaşatma Derneği|Sokak canları||@bshkvyd|doğrulanmadı
+Ankara||Hayvanlara Fısıldayan Kadın|Nihan Demirel Uçaner; sokak canları||@hayvanlarafisildayankadin|doğrulanmadı
+Balıkesir|Edremit|Edremit Patileri Derneği|Sokak canları||@edremitpatileri|doğrulanmadı
+Balıkesir||BALHADER (Balıkesir Patileri)|Sokak canları||@balikesir_patileri|doğrulanmadı
+Balıkesir|Burhaniye|Burhaniye Halk İnisiyatifi|Gönüllü ağı||@burhaniyehalkinsiyatifi|doğrulanmadı
+Balıkesir||Balıkesir Canları Derneği|Sokak canları||@leylanin_paticanlari|doğrulanmadı
+Balıkesir||Balıkesir Hayvan Yuvalandırma|Kalıcı yuvalandırma||@balikesirhayvansahiplendirme|doğrulanmadı
+Diyarbakır||Diyarbakır'ın Öksüz Patileri|Sokak canları||@diyarbakrn.oksuz.patileri|doğrulanmadı
+İstanbul|Kadıköy|Caferağa Mahallesi Hayvan Dostları|Mahalle canları||@caferagapatileri|doğrulanmadı
+Kocaeli|Gebze|GTÜ Hayvanları ve Doğayı Koruma Topluluğu|Kampüs canları||@gtuhadok|doğrulanmadı
+Zonguldak|Karadeniz Ereğli|Karadeniz Ereğli Sahipsiz Patiler|Sokak canları||@_67_kdzeregli_sahipsiz_patiler|doğrulanmadı
+İstanbul||Pati İzleri İstanbul|Sokak canları||@patiizleri.istanbul|doğrulanmadı
+Manisa|Salihli|Zuhal'in Patileri|Sokak canları||@zuhalin_patileri_salihli|doğrulanmadı
+Kilis||Kilis Patileri|Sokak canları||@kilispatileri|doğrulanmadı
+Manisa||Satın Alma Yuvalandır Manisa|Kalıcı yuvalandırma||@satinalmasahiplenmanisa|doğrulanmadı
+Kütahya||Kütahya Ücretsiz Yuvalandırma|Kalıcı yuvalandırma||@kutahyaucretsizsahiplendirme|doğrulanmadı
+İzmir|Torbalı|Ayrancılar Patileri|Sokak canları||@ayrancilarpatileri|doğrulanmadı
+Antalya|Serik|Serik Patileri|Sokak canları; kalıcı yuvalandırma||@patilidunya.serik|doğrulanmadı
+Çanakkale||Çanakkale Morpati Derneği|Sokak canları||@canakkale.morpati|doğrulanmadı
+İstanbul|Silivri|SIHAYDER (Silivri Hayvan Hakları Derneği)|Evde bakılan kedi ve köpekler; Marmara federasyonu||@sukransunc_sihayder_marmarafed|doğrulanmadı
+Kastamonu||Yalnız Değilsiniz (Mavi)|Sokak canları||@kastamonu.373718|doğrulanmadı
