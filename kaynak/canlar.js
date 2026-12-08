@@ -13,60 +13,51 @@
   function sade(t) { return String(t || '').replace(/[^\p{L}\s-]/gu, ' ').replace(/\s+/g, ' ').trim().toLocaleLowerCase('tr'); }
   function dil() { return (document.documentElement.lang || 'tr').slice(0, 2); }
   // Toplu vaka kaydı {tr,en,de} olarak gelir ve yalnızca dilekçe düğmelerinde görünür
-  function yazi(m, x) {
+  // Düğmenin üstüne küçük bir satır: "Cabbar için", "Adapazarı'nda 1.500 can için"… Düğmenin kendi yazısı ("Dilekçe gönder",
+  // "Paylaş") altta hep aynı kalır. İsim satırı düğmeyi genişletmez (kendi kutusunda kısalır), düğme boyu ve yeri hiç oynamaz.
+  function ust(x) {
     var d = dil(), n = typeof x === 'string' ? x : (x[d] || x.tr);
-    if (m === 'p') return d === 'en' ? 'Share for ' + n : d === 'de' ? 'Für ' + n + ' teilen' : n + ' için paylaş';
-    return d === 'en' ? 'Send a petition for ' + n : d === 'de' ? 'Petition für ' + n + ' senden' : n + ' için dilekçe gönder';
+    return d === 'en' ? 'For ' + n : d === 'de' ? 'Für ' + n : n + ' için';
   }
-  // Düğmenin son yazı parçasını <span class="cn-ad"> içine alır; emoji ve simgeler yerinde kalır
   function hazirla(el) {
     if (el.closest('[data-notr],#admin-box,#admin-modal,#adm-box')) return null;
-    var s = el.querySelector('.cn-ad');
+    var s = el.querySelector(':scope > .cn-ust');
     if (s) return s;
-    var m = el.getAttribute('data-cn');
-    if (!m) {
-      var t = sade(el.textContent);
-      if (HARIC.test(el.textContent)) return null;
-      m = DIL.test(t) ? 'd' : PAY.test(t) ? 'p' : '';
-      if (!m) return null;
-      el.setAttribute('data-cn', m);
-    } else { var t2 = sade(el.textContent); if (!DIL.test(t2) && !PAY.test(t2)) return null; }
-    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n, son = null;
-    while ((n = w.nextNode())) if (/\p{L}/u.test(n.nodeValue)) son = n;
-    if (!son) return null;
-    var v = son.nodeValue, a = v.search(/\p{L}/u), b = v.length - v.split('').reverse().join('').search(/\p{L}/u);
-    s = document.createElement('span'); s.className = 'cn-ad'; s.setAttribute('data-notr', '');
-    s.setAttribute('data-ilk', v.slice(a, b)); s.textContent = v.slice(a, b);
-    var p = son.parentNode;
-    if (a > 0) p.insertBefore(document.createTextNode(v.slice(0, a)), son);
-    p.insertBefore(s, son);
-    if (b < v.length) p.insertBefore(document.createTextNode(v.slice(b)), son);
-    p.removeChild(son);
+    if (el.hasAttribute('data-cn-yok')) return null;
+    var t = sade(el.textContent);
+    if (HARIC.test(el.textContent)) { el.setAttribute('data-cn-yok', ''); return null; }
+    var m = DIL.test(t) ? 'd' : PAY.test(t) ? 'p' : '';
+    if (!m) { el.setAttribute('data-cn-yok', ''); return null; }
+    el.setAttribute('data-cn', m);
+    var cs = getComputedStyle(el);
+    s = document.createElement('span'); s.className = 'cn-ust'; s.setAttribute('data-notr', ''); s.setAttribute('aria-hidden', 'true');
+    if (/flex/.test(cs.display) && !/column/.test(cs.flexDirection)) { el.style.flexWrap = 'wrap'; s.style.order = '-1'; s.style.flex = '0 0 100%'; }
+    el.insertBefore(s, el.firstChild);
     return s;
   }
-  // Her düğmeye sayfa açılınca bir can adı verilir ve o ad SABİT kalır: yazı değişip düğme boyu oynamaz, dokunmak kolaylaşır.
-  // Sonradan açılan pencerelerdeki yeni düğmeler de ilk görüldüklerinde bir ad alır.
   function tur() {
     if (document.visibilityState !== 'visible' || !AD.length) return;
-    var tek = AD.filter(function (z) { return typeof z === 'string'; });
+    var k = i++, tek = AD.filter(function (z) { return typeof z === 'string'; });
+    var L = [];
     Array.prototype.forEach.call(document.querySelectorAll('button, a'), function (el) {
-      if (!el.offsetParent || el.hasAttribute('data-cn-ok')) return;
-      var s = hazirla(el); if (!s) return;
-      el.setAttribute('data-cn-ok', '');
-      var m = el.getAttribute('data-cn'), ad = AD[i++ % AD.length];
-      if (typeof ad !== 'string' && m === 'p') ad = tek[i % (tek.length || 1)] || '';
+      if (!el.offsetParent) return;
+      var s = hazirla(el); if (s) L.push([el, s]);
+    });
+    L.forEach(function (x, j) {
+      var s = x[1], m = x[0].getAttribute('data-cn'), ad = AD[(k + j) % AD.length];
+      if (typeof ad !== 'string' && m === 'p') ad = tek[(k + j) % (tek.length || 1)];
       if (!ad) return;
-      var h = el.offsetHeight;
-      s.textContent = yazi(m, ad);
-      // Uzun toplu vaka yazısı düğmeyi iki satıra taşırıyorsa o düğmede tek bir can adı gösterilir
-      if (typeof ad !== 'string' && el.offsetHeight > h + 2) s.textContent = yazi(m, tek[i % (tek.length || 1)] || 'Cabbar');
+      var y = ust(ad);
+      if (!s.textContent) { s.textContent = y; return; }
+      s.classList.add('cn-sn');
+      setTimeout(function () { s.textContent = y; s.classList.remove('cn-sn'); }, 350);
     });
   }
   var st = document.createElement('style');
-  st.textContent = '';
+  st.textContent = '.cn-ust{display:block;width:0;min-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.72em;line-height:1.3;font-weight:600;opacity:.85;text-transform:none;letter-spacing:0;transition:opacity .35s;min-height:1.3em}.cn-ust.cn-sn{opacity:0}';
   document.head.appendChild(st);
   fetch('/veri/canlar.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (a) {
     if (!Array.isArray(a) || !a.length) return;
-    AD = a; i = Math.floor(Math.random() * a.length); tur(); setInterval(tur, 1500);
+    AD = a; i = Math.floor(Math.random() * a.length); tur(); setInterval(tur, 2600);
   }).catch(function () {});
 })();
