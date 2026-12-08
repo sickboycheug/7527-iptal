@@ -1,6 +1,6 @@
 // 7527iptal.org · Kaybettiğimiz canlar
 // Sitedeki "Paylaş" ve "Dilekçe gönder" düğmelerinde, Vaka Almanağı'nda öldürüldüğü kayıtlı canların adları
-// sırayla yanıp söner: "Cabbar için dilekçe gönder", "Adapazarı’nda 1.500 can için dilekçe gönder", "Eros için paylaş"…
+// birer tane yazılır (sayfa açıldığında seçilir, sonra değişmez): "Cabbar için dilekçe gönder", "Adapazarı’nda 1.500 can için dilekçe gönder", "Eros için paylaş"…
 // Toplu vaka rakamları Vaka Almanağı kayıtlarından alınmıştır. Arada düğmenin kendi yazısı da görünür.
 // Adlar /veri/canlar.json dosyasından gelir. Düğme o an başka bir şey yazıyorsa ("Gönderiliyor…") dokunulmaz.
 (function () {
@@ -44,34 +44,29 @@
     p.removeChild(son);
     return s;
   }
+  // Her düğmeye sayfa açılınca bir can adı verilir ve o ad SABİT kalır: yazı değişip düğme boyu oynamaz, dokunmak kolaylaşır.
+  // Sonradan açılan pencerelerdeki yeni düğmeler de ilk görüldüklerinde bir ad alır.
   function tur() {
     if (document.visibilityState !== 'visible' || !AD.length) return;
-    var k = i % (AD.length + 1), ad = k === AD.length ? '' : AD[k]; i++;
-    var L = [];
+    var tek = AD.filter(function (z) { return typeof z === 'string'; });
     Array.prototype.forEach.call(document.querySelectorAll('button, a'), function (el) {
-      if (!el.offsetParent) return;
-      var s = hazirla(el); if (s) L.push([el, s]);
+      if (!el.offsetParent || el.hasAttribute('data-cn-ok')) return;
+      var s = hazirla(el); if (!s) return;
+      el.setAttribute('data-cn-ok', '');
+      var m = el.getAttribute('data-cn'), ad = AD[i++ % AD.length];
+      if (typeof ad !== 'string' && m === 'p') ad = tek[i % (tek.length || 1)] || '';
+      if (!ad) return;
+      var h = el.offsetHeight;
+      s.textContent = yazi(m, ad);
+      // Uzun toplu vaka yazısı düğmeyi iki satıra taşırıyorsa o düğmede tek bir can adı gösterilir
+      if (typeof ad !== 'string' && el.offsetHeight > h + 2) s.textContent = yazi(m, tek[i % (tek.length || 1)] || 'Cabbar');
     });
-    L.forEach(function (x) { x[1].classList.add('cn-sn'); });
-    setTimeout(function () {
-      L.forEach(function (x) {
-        var el = x[0], s = x[1];
-        if (!el.contains(s)) return;
-        var m = el.getAttribute('data-cn'), a = ad;
-        if (a && typeof a !== 'string' && m === 'p') a = AD.filter(function (z) { return typeof z === 'string'; })[k % 24] || '';
-        var h = el.offsetHeight;
-        s.textContent = a ? yazi(m, a) : s.getAttribute('data-ilk');
-        // Uzun toplu vaka yazısı düğmeyi iki satıra taşırıyorsa (sayfa zıplamasın) o düğmede bir can adı gösterilir
-        if (a && typeof a !== 'string' && el.offsetHeight > h + 2) s.textContent = yazi(m, AD.filter(function (z) { return typeof z === 'string'; })[k % 24] || 'Cabbar');
-        s.classList.remove('cn-sn');
-      });
-    }, 450);
   }
   var st = document.createElement('style');
-  st.textContent = '.cn-ad{transition:opacity .45s}.cn-ad.cn-sn{opacity:0}';
+  st.textContent = '';
   document.head.appendChild(st);
   fetch('/veri/canlar.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (a) {
     if (!Array.isArray(a) || !a.length) return;
-    AD = a; setInterval(tur, 2600);
+    AD = a; i = Math.floor(Math.random() * a.length); tur(); setInterval(tur, 1500);
   }).catch(function () {});
 })();
