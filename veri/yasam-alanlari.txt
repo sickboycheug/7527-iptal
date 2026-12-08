@@ -1,5 +1,5 @@
 # Yaşam alanları ve özel bakımevleri (dernek, vakıf, gönüllü) — Kampanya Haritası "Yaşam alanı" katmanı ve barinak.html aynı dosyayı okur.
-# Biçim: il|ilçe|ad|odak|ihtiyaç|bağlantı|durum
+# Biçim: il|ilçe|ad|odak|ihtiyaç|bağlantı|durum|tür   (tür: boş = yaşam alanı, besleme = orman / arazi beslemesi)
 # bağlantı: @instagram ya da https://… ; durum: doğrulanmadı / doğrulandı (saha ya da hesap üzerinden teyit edilince değiştirilir)
 İstanbul|Arnavutköy|Kurtaran Ev Çiftliği|Kedi ve köpek; tedavi, rehabilitasyon, kalıcı yuvalandırma||@kurtaranev|doğrulanmadı
 İstanbul|Silivri|ENCANDER Yaşam Merkezi|Felçli, kanserli, engelli ve tedavisi mümkün olmayan canlar; fizik tedavi, ömür boyu bakım||https://www.encander.org.tr|doğrulanmadı
@@ -42,7 +42,7 @@ Ankara|Elmadağ|Ömürlük Pati Derneği|Dernek; Temizmama barınak listesinde k
 Ankara|Çankaya|DOĞÇEV (Doğa ve Çevreyi Koruma Yaşatma Derneği)|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 Bursa|Nilüfer|GÖL DOĞ DER (Gölyazı Doğal Yaşam Formları Koruma Derneği)|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 Bursa|Osmangazi|Sağır Hayvanseverler Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
-Bursa|Osmangazi|Sahipsiz Patileri Sevenler Koruyanlar Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+Bursa|Osmangazi|Sahipsiz Patileri Sevenler Koruyanlar Derneği|Dağ köyleri ve ormanlık alanlarda beslemeyle başlayan gönüllülerin 4,5 dönümlük yaşam evi; köpek ve kedi||https://haberyorumgazetesi.com/haber/18-yillik-gonulluluk-45-donumluk-yasam-evine-donustu-87601|doğrulanmadı
 Bursa|Nilüfer|Patileri ve Doğayı Sevenler Koruyanlar ve Yaşatanlar Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 İstanbul|Bakırköy|Dost Yürekler Hayvan Sevenler Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 İstanbul|Arnavutköy|Sokaklar Bile Yasak Bize|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
@@ -50,7 +50,7 @@ Bursa|Nilüfer|Patileri ve Doğayı Sevenler Koruyanlar ve Yaşatanlar Derneği|
 İstanbul|Küçükçekmece|Yardıma Muhtaç Hayvanları Koruma ve Yaşatma Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 İstanbul|Üsküdar|Türkiye Hayvanları Koruma Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 İstanbul|Silivri|Silivri Canları 2. Hayat Melekleri Yaşam Bahçesi|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
-İstanbul|Üsküdar|Huysuz İhtiyar Hayvan ve Çevre Aktivistleri Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İstanbul|Beykoz|Huysuz İhtiyar Hayvan ve Çevre Aktivistleri Derneği|Beykoz orman bölgesinde ormana terk edilmiş yaklaşık 1.100 cana haftada üç gün yemek; ormanda kendi yaptıkları kulübeler||https://www.youtube.com/c/Huysuz%C4%B0htiyar|doğrulanmadı|besleme
 İstanbul|Kağıthane|Patilerle Yaşam Derneği (PAYADER)|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 İstanbul|Sultanbeyli|Hayvanlar İçin Merhamet Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 İstanbul|Adalar|Empati Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
@@ -71,3 +71,9 @@ Diyarbakır|Merkez|Diyarbakır Hayvan Koruma Derneği Yaşam Alanı|Derneğin ye
 Denizli|Merkez|Patilerin Sesi Derneği Yaşam Alanı|Köpekler için yaşam alanı; veteriner klinikleriyle iş birliği, koruyucu aile desteği||https://www.denizliaktuel.com/patiler-icin-ornek-seferberlik|doğrulanmadı
 Çanakkale|Lapseki|Lapseki ve Çardak Hayvanları Koruma Derneği|Lapseki, Çardak ve çevre köylerde sokak hayvanları; kedi ve köpek maması ihtiyacı|Kedi ve köpek maması|https://www.facebook.com/p/Lapseki-Ve-%C3%87ardak-Hayvanlar%C4%B1-Koruma-Derne%C4%9Fi-100071582201286/|doğrulanmadı
 İzmir|Kemalpaşa|Engelli Yaşam Bahçesi (bireysel bakım, HipDer desteği)|Bahçeli evde kedi ve köpek bakımı; engelli canlara yürüteç ve fizik tedavi||https://enpati.net/izmir-evinin-bahcesinde-engelli-hayvanlar-icin-yasam-alani-kuruyor/|doğrulanmadı
+İstanbul|Pendik|Orman Çocukları Platformu|Kurtköy ormanında haftanın belirli günlerinde düzenli besleme; ormanda yaptıkları kulübeler|Kuru mama, yaş mama|@ormancocuklari|doğrulanmadı|besleme
+İstanbul|Pendik|Bizim Çocuklar Sokaktaki Canlar|Kurtköy ormanında gönüllü orman beslemesi||http://www.aljazeera.com.tr/al-jazeera-ozel/ormanin-ac-cocuklari|doğrulanmadı|besleme
+İstanbul|Arnavutköy|Pirinççi - Ağaçlı ormanları bireysel besleme|Pirinççi, Ağaçlı, İhsaniye, Işıklar, Akpınar köyleri boyunca ormana terk edilmiş köpeklere düzenli besleme||https://xn--gltekinyldrm-dlb36ecb.com.tr/|doğrulanmadı|besleme
+Kocaeli||Kocaeli Doğa ve Hayvan Dostları Derneği|Ormanlık alanlara ve dağlara bırakılan köpeklere gece gündüz besleme|Mama|https://www.ozgurkocaeli.com.tr/video/5760593/terk-edilen-kopekler-icin-gece-gunduz-mucadele-ediyorlar|doğrulanmadı|besleme
+Antalya|Finike|Finike gönüllü orman beslemesi grubu|Finike-Elmalı karayolunun yüksek kesimlerinde orman ve yol kenarına terk edilen köpeklere besleme; hasta olanları kliniğe götürme|Su, mama, barınak|http://petgazete.com/ormanlik-alanlara-terk-edilen-kopeklerin-gonul-dostu-oldular/|doğrulanmadı|besleme
+Balıkesir||Orman Beslemesi Derneği|Ormanlara ve sokaklara terk edilen kedi ve köpeklere besleme, su ve sağlık; Hayvanlar için Yaşam Merkezi projesi||https://siviltoplumdestek.org/sokak-hayvanlarina-hayat-icin-destek-cemberi/|doğrulanmadı|besleme

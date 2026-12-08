@@ -163,7 +163,7 @@ details summary{cursor:pointer;font-weight:700}details li{color:var(--mut);font-
 <section class="grid">
 <div class="card">
 <div class="ttl"><h2>Barınak haritası</h2>
-<div class="tabs" role="tablist"><button class="tb on" data-m="bar">Barınaklar ve katliamlar</button><button class="tb" data-m="vak">Tüm vakalar</button><button class="tb" data-m="ya">Yaşam alanları</button></div></div>
+<div class="tabs" role="tablist"><button class="tb on" data-m="bar">Barınaklar ve katliamlar</button><button class="tb" data-m="vak">Tüm vakalar</button><button class="tb" data-m="ya">İhtiyaç haritası</button></div></div>
 <div class="map"><svg id="tr" viewBox="0 0 900 384" role="img" aria-label="Türkiye il haritası"></svg></div>
 <div class="lg" id="lg"></div>
 </div>
@@ -208,7 +208,7 @@ details summary{cursor:pointer;font-weight:700}details li{color:var(--mut);font-
 <div class="ttl"><h2>Denetim mekanizması</h2></div>
 <ul class="mx">
 <li><b>Vakalar</b><span>Vaka Almanağı · canlı</span><em class="ok">Aktif</em></li>
-<li><b>Yaşam alanları ve bakımevleri</b><span>kayıt, ihtiyaç ve doğrulama</span><em class="ok">Aktif</em></li>
+<li><b>İhtiyaç haritası</b><span>yaşam alanları, orman / arazi beslemesi; ihtiyaç, ihlal ve kanıt zinciri</span><em class="ok">Aktif</em></li>
 <li><b>Belediye karneleri</b><span>faaliyet raporları</span><em class="wt">Ümraniye hazır</em></li>
 <li><b>Bilgi edinme</b><span>4982 · binde 5 harcaması, ölüm, kapasite</span><em class="wt">Başlayacak</em></li>
 <li><b>Ziyaret ve denetim</b><span>Barınak Takip yürütüyor</span><a class="ok" href="https://barinaktakip.com/barinaklar">Git</a></li>
@@ -318,12 +318,13 @@ function draw(){
  svg.innerHTML=Object.keys(GEO).map(k=>`<path d="${GEO[k][0]}" fill="${P[lvl(val(IL[k]))]}" data-k="${esc(k)}" class="${k===sel?'sel':''}"><title>${esc(nm(k))}: ${val(IL[k])}</title></path>`).join('');
  const p=svg.querySelector('path.sel');if(p)svg.appendChild(p);
  if(mode==='bar'){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=Object.keys(GEO).filter(k=>IL[k].k>0).map(k=>{const r=Math.min(16,4+Math.sqrt(IL[k].k)*2.4);return`<g class="pz" data-k="${esc(k)}"><circle class="pr" cx="${GEO[k][1]}" cy="${GEO[k][2]}" r="${r}"/><circle class="pd" cx="${GEO[k][1]}" cy="${GEO[k][2]}" r="${r*0.55}" data-k="${esc(k)}"><title>${esc(nm(k))}: ${IL[k].k} katliam vakası</title></circle></g>`}).join('');svg.appendChild(g)}
- const s=sc[mode],u={vak:'vaka',bar:'barınak',ya:'yaşam alanı'}[mode];
+ const s=sc[mode],u={vak:'vaka',bar:'barınak',ya:'kayıt'}[mode];
  document.getElementById('lg').innerHTML=[s[0]+'–'+(s[1]-1),s[1]+'–'+(s[2]-1),s[2]+'–'+(s[3]-1),s[3]+'+'].map((t,i)=>`<span><i style="background:${P[i+1]}"></i>${t} ${u}</span>`).join('')+(mode==='bar'?'<span><i class="lgd"></i>katliam vakası (büyüklük = sayı)</span>':'');
 }
 svg.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){sel=k;allV=allB=false;draw();render()}});
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));draw();render()});
 function render(){
+ if(mode==='ya'&&window.YA){document.getElementById('dos').innerHTML=`<div class="ttl"><h2>${esc(nm(sel))}</h2><span class="pill">ihtiyaç dosyası</span></div><div id="ya-in"></div>`;YA.say(nm(sel),document.getElementById('ya-in'),YAS,()=>yaB());return}
  const o=IL[sel];
  const kl=KIY.filter(x=>x[2]===nm(sel));
  const V=live?o.vak:kl.map(([id,d,il,yer,t])=>({id,case_date:d,category:'',title:t,_k:1}));
@@ -370,8 +371,12 @@ function fatura(){
  document.getElementById('ver').innerHTML=`Kapatmak, yerinde yaşatmanın <b class="red">${fmt(top/kis)} katı</b>. Yerinde yaşatma sütununa ilçe hastanesi ve istasyon gideri karnelerle eklenecek.`}
 ['hs','yl','ab'].forEach(i=>document.getElementById(i).oninput=fatura);
 akisKur();draw();render();fatura();vakalar();
-// Yaşam alanları: veri/yasam-alanlari.txt (hakikat Kampanya Haritası ile aynı dosya)
-fetch('/veri/yasam-alanlari.txt').then(r=>r.ok?r.text():'').then(t=>{t.split('\n').forEach(l=>{if(!l.trim()||l[0]==='#')return;const p=l.split('|'),k=RN[p[0]]||p[0];if(IL[k])IL[k].ya.push({ilce:p[1]||'',ad:p[2],odak:p[3]||'',ihtiyac:p[4]||'',bag:p[5]||'',durum:p[6]||'doğrulanmadı'})});draw();render()}).catch(()=>{});
+// Yaşam alanları ve orman / arazi beslemesi: ihtiyaç haritası (kaynak/yasam.js; hakikat Kampanya Haritası ile aynı veri)
+let YAS=[];
+const rpcB=(fn,a)=>fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(a||{})}).then(async r=>{if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||'rpc')}return r.json()});
+async function yaB(){for(let i=0;i<40&&!window.YA;i++)await new Promise(r=>setTimeout(r,150));if(!window.YA)return;YAS=await YA.yukle(rpcB);for(const k in IL)IL[k].ya=[];YAS.forEach(y=>{const k=RN[y.il]||y.il;if(IL[k])IL[k].ya.push({ilce:y.ilce,ad:y.ad,odak:y.odak,bag:y.bag,durum:y.durum,ihtiyac:(y.ihtiyac||[]).filter(i=>(i.tur||'ihtiyac')==='ihtiyac'&&(i.asama==='bildirildi'||i.asama==='dogrulandi')).map(i=>i.kalem).join(', ')})});draw();render()}
+yaB();
 }
 
-</script></body></html>
+</script><script src="/kaynak/yasam.js?v=1" defer></script>
+</body></html>
