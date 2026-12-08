@@ -32,7 +32,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <!-- Supabase JS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" defer></script>
-<script src="/kaynak/sbkopru.js?v=2" defer></script>
+<script src="/kaynak/sbkopru.js?v=3" defer></script>
 <script>/* Sayaç isteği sayfa yüklenmeden hemen başlar */try{window.__sayacErken=fetch('https://mednnlpprdgupdajmrin.supabase.co/rest/v1/rpc/campaign_counts',{method:'POST',headers:{'apikey':'sb_publishable_4xahmL7yt4C53MAJuorucg_qhImIEwn','Content-Type':'application/json'},body:'{}'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});}catch(e){}try{window.__rkErken=fetch('https://mednnlpprdgupdajmrin.supabase.co/rest/v1/rpc/public_petition_ranking',{method:'POST',headers:{'apikey':'sb_publishable_4xahmL7yt4C53MAJuorucg_qhImIEwn','Authorization':'Bearer sb_publishable_4xahmL7yt4C53MAJuorucg_qhImIEwn','Content-Type':'application/json'},body:'{}'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});}catch(e){}</script>
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -8003,8 +8003,24 @@ async function rkLoad() {
     _rkRows = (Array.isArray(rows) ? rows : []).map(function (r) { var e = String(r.etiket || '').trim(); if (!e || e === 'İsimsiz') r.etiket = 'Yurttaş'; return r; });
     rkRender();
     try { localStorage.setItem('rk_onbellek', JSON.stringify(_rkRows)); } catch (e) {}
-  } catch (e) { /* servis kurulu degilse kart gizli kalir */ }
+    _rkDeneme = 0; var uy = document.getElementById('rk-hata'); if (uy) uy.remove();
+  } catch (e) {
+    // Bağlantı anlık koptuysa kendiliğinden yeniden dener; olmazsa Onur sayfasında "Yeniden dene" çıkar (boş sayfa kalmaz)
+    console.error('[onur] sıralama alınamadı:', (e && e.message) || e);
+    if (_rkDeneme < 3) { _rkDeneme++; setTimeout(rkLoad, 2500 * _rkDeneme); return; }
+    if (!_rkRows.length && document.documentElement.classList.contains('onur-modu')) {
+      var sag = document.getElementById('rk-sag');
+      if (sag && !document.getElementById('rk-hata')) {
+        var d = document.createElement('div'); d.id = 'rk-hata';
+        d.className = 'p-5 rounded-2xl border border-zinc-800 bg-zinc-900 text-center text-sm text-zinc-300';
+        d.innerHTML = 'Onur listesi şu an yüklenemedi. <button type="button" class="ml-1 underline text-emerald-400 font-bold">Yeniden dene</button>';
+        d.querySelector('button').onclick = function () { _rkDeneme = 0; d.remove(); rkLoad(); };
+        sag.prepend(d);
+      }
+    }
+  }
 }
+var _rkDeneme = 0;
 try { rkLoad(); } catch (e) {}
 
 // Yönetici: eski dilekçelerin kişi kodunu ve etiketini oluştur (şifre panelde çözülür)
@@ -8257,7 +8273,11 @@ function rkAdminSatirlar(liste) {
         guvenli('vekil listesi', initMpDatabase);
         guvenli('vekil e-postaları', refreshMpEmails);
         guvenli('dilekçe şablonları', loadPetitionTemplates);
-        guvenli('vaka almanağı', loadAlmanacFromServer);
+        // Vaka listesi (~300 KB) dilekçe için gerekmez: bağlantı vaka/il istemiyorsa sayfa açıldıktan sonra yüklenir
+        guvenli('vaka almanağı', function () {
+          if (/[?&](vaka|il|ilce|ulke|harita|onur|siralama)=/.test(location.search)) loadAlmanacFromServer();
+          else setTimeout(loadAlmanacFromServer, 6000);
+        });
         guvenli('karekod', initCampaignQR);
         guvenli('imzacı vekiller', renderSignedMpsList);
         guvenli('vekil beyanı', updateMpDocument);
