@@ -131,3 +131,11 @@ Antalya|Serik|Serik Patileri|Sokak canları; kalıcı yuvalandırma||@patiliduny
 İstanbul|Silivri|SIHAYDER (Silivri Hayvan Hakları Derneği)|Evde bakılan kedi ve köpekler; Marmara federasyonu||@sukransunc_sihayder_marmarafed|doğrulanmadı
 Kastamonu||Yalnız Değilsiniz (Mavi)|Sokak canları||@kastamonu.373718|doğrulanmadı
 Balıkesir||Made in Firstday|Sokak canları||@madeinfirstday|doğrulanmadı
+Zonguldak||Zonguldak Pati Meleği|Sokak canları||@zonguldakpatimelegi|doğrulanmadı
+Amasya|Taşova|Öğretmenin Melekleri|Taşova bakımevi gönüllüsü||@ogretmenin_melekleri|doğrulanmadı|barinak_gonullu
+Bartın||Neşe'nin Bartın Patileri|Sokak canları||@nesenin_bartn_patileri|doğrulanmadı
+Sinop|Boyabat|Boyabat Hayvanseverler|Sokak canları||@boyabat_hayvan_severler|doğrulanmadı
+Düzce||BİPATİVER · Düzce Hayvanları Koruma Derneği|Sokak canları||@bipativer|doğrulanmadı
+İstanbul|Beyoğlu|Cihangir Animal Care|Cihangir'deki sokak canları||@cihangiranimalcare|doğrulanmadı
+Konya|Ereğli|Ereğli Sokak Hayvanları|Sokak canları||@konyaereglisokakcanlari|doğrulanmadı
+Balıkesir||Balıkesir Sokak Hayvanlarını Düşünüyor Derneği|Sokak canları||@balsohaydus|doğrulanmadı
