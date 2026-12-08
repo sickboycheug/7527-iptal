@@ -375,7 +375,7 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
           <span class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0">1</span> KİME GÖNDERECEKSİN?</span>
           <span class="text-xs text-red-400 font-normal">* Zorunlu</span>
         </h2>
-        <div class="grid grid-cols-2 gap-2 sm:gap-3">
+        <div class="grid grid-cols-2 gap-2 sm:gap-3" style="display:none">
           <button type="button" id="btn-target-cb" onclick="selectTarget('cb')" class="border-2 py-3 rounded-xl text-xs font-bold uppercase transition border-amber-700 bg-amber-950/40 text-amber-300 hover:bg-amber-900/60 cursor-pointer">
             🏛️ CUMHURBAŞKANLIĞI
           </button>
@@ -387,14 +387,14 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
           </button>
         </div>
         <p id="target-help-text" class="text-xs text-zinc-400 text-center font-medium">
-          Dilekçenizin iletileceği makamı yukarıdaki butonlardan seçiniz.
+          Sıra kendiliğinden gelir: önce Cumhurbaşkanlığı, sonra TBMM Başkanlığı, sonra vekiller.
         </p>
 
         <!-- Milletvekili Seçim Paneli (Sadece MP seçildiğinde görünür) -->
-        <div id="mp-selector-panel" class="hidden bg-zinc-950 p-4 rounded-xl border border-emerald-800/60 space-y-3 mt-3">
+        <div id="mp-selector-panel" class="bg-zinc-950 p-4 rounded-xl border border-emerald-800/60 space-y-3">
           <div class="flex items-center justify-between border-b border-emerald-900/40 pb-2">
             <h3 class="text-xs font-bold text-emerald-400 uppercase tracking-wide">
-              MECLİS: TBMM BAŞKANLIĞI + 592 VEKİL
+              ALICIYI SEÇ
             </h3>
             <span id="mp-match-count" class="text-[11px] text-zinc-400 font-mono">592 vekil</span>
           </div>
@@ -3249,9 +3249,17 @@ function renderMpList(mps, fallback) {
     var tb = document.createElement('label');
     tb.className = 'flex items-center justify-between p-2.5 rounded-lg text-xs border-2 transition ' + (selectedTarget === 'mb' ? 'bg-amber-900/60 border-amber-500 text-white' : 'border-amber-700 bg-amber-950/40 text-amber-200') + (mbGitti ? ' opacity-60' : ' cursor-pointer');
     tb.innerHTML = '<div class="flex items-center gap-2 min-w-0"><input type="radio" name="mp_choice" value="mb" ' + (selectedTarget === 'mb' ? 'checked' : '') + (mbGitti ? ' disabled' : '') + ' class="accent-amber-500 shrink-0"><span class="truncate"><strong>TBMM BAŞKANLIĞI</strong> <span class="text-amber-300/80">(Meclis Başkanı)</span></span></div>' +
-      '<span class="text-[10px] px-2 py-0.5 rounded-full border shrink-0 ml-2 border-amber-600 text-amber-300">' + (mbGitti ? '✓ Gönderildi' : 'Önce bu') + '</span>';
+      '<span class="text-[10px] px-2 py-0.5 rounded-full border shrink-0 ml-2 border-amber-600 text-amber-300">' + (mbGitti ? '✓ Gönderildi' : '2.') + '</span>';
     if (!mbGitti) tb.querySelector('input').addEventListener('change', function () { selectTarget('mb'); });
     container.insertBefore(tb, container.firstChild);
+    // Cumhurbaşkanlığı listenin en başında (8 Aralık 2026: alıcılar tek listede)
+    var cbGitti = typeof hedefGonderildi === 'function' && hedefGonderildi('cb');
+    var cb = document.createElement('label');
+    cb.className = 'flex items-center justify-between p-2.5 rounded-lg text-xs border-2 transition ' + (selectedTarget === 'cb' ? 'bg-amber-900/60 border-amber-500 text-white' : 'border-amber-700 bg-amber-950/40 text-amber-200') + (cbGitti ? ' opacity-60' : ' cursor-pointer');
+    cb.innerHTML = '<div class="flex items-center gap-2 min-w-0"><input type="radio" name="mp_choice" value="cb" ' + (selectedTarget === 'cb' ? 'checked' : '') + (cbGitti ? ' disabled' : '') + ' class="accent-amber-500 shrink-0"><span class="truncate"><strong>CUMHURBAŞKANLIĞI</strong></span></div>' +
+      '<span class="text-[10px] px-2 py-0.5 rounded-full border shrink-0 ml-2 border-amber-600 text-amber-300">' + (cbGitti ? '✓ Gönderildi' : '1.') + '</span>';
+    if (!cbGitti) cb.querySelector('input').addEventListener('change', function () { selectTarget('cb'); });
+    container.insertBefore(cb, container.firstChild);
   } catch (e) {}
 
   // Performans için ilk 50'yi hemen bas
@@ -3340,7 +3348,8 @@ function selectTarget(target) {
 
   if (target === 'cb') {
     btnCb.className = 'border-2 py-3 rounded-xl text-xs font-bold uppercase transition border-emerald-600 bg-emerald-600 text-white shadow cursor-pointer';
-    mpPanel.classList.add('hidden');
+    mpPanel.classList.remove('hidden');
+    try { filterMps(); } catch (e) {}
     helpText.textContent = 'Hedef: Cumhurbaşkanlığı Makamı (iletisim@tccb.gov.tr)';
     badge.textContent = 'Cumhurbaşkanlığı Makamı';
   } else if (target === 'mb') {
@@ -3725,7 +3734,7 @@ var ADIM_SLAYT = 8, adimSet = 'dil';
 var adimIdx = 1;
 function adimUrl(i) {
   if (adimSet === 'vekil') return '/gorsel/vekil-adim/slayt-0' + i + '.jpg';
-  return '/slaytlar/dilekce/dilekce-' + (i < 10 ? '0' : '') + i + '.png?v=3';
+  return '/slaytlar/dilekce/dilekce-' + (i < 10 ? '0' : '') + i + '.png?v=4';
 }
 function adimGoster(i) {
   if (i < 1) i = 1;
