@@ -557,6 +557,9 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
         #rk-sag{position:relative}
         #rk-sag>#rk-card{position:absolute;inset:0;display:flex}
         #rk-sag>#rk-card.hidden{display:none}
+        /* Onur sayfasında yanında dilekçe paneli yok: kart kendi boyunda durur, liste ekranın içinde kayar */
+        html.onur-modu #rk-sag>#rk-card{position:static}
+        html.onur-modu #rk-card #rk-list{max-height:65vh}
         #rk-card>div{flex:1;display:flex;flex-direction:column;min-height:0}
         #rk-card>div>div:last-child{flex:1;min-height:0;display:flex;flex-direction:column}
         #rk-card>div>div:last-child>*{flex-shrink:0}
