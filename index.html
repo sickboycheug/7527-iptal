@@ -4604,6 +4604,8 @@ function ilpAc() {
   var k = document.getElementById('ilp-kutu'), u = document.getElementById('ilp-ulke');
   if (k.style.display !== 'none') { k.style.display = 'none'; return; }
   ilpEtiketler();
+  // Vaka sayısı sunucudaki güncel almanaktan gelir (sayfadaki gömülü liste eski ve eksik)
+  if (!window.__almSunucu && !window.__almIstek) { window.__almIstek = 1; try { loadAlmanacFromServer(); } catch (e) {} }
   var d = {}; (_hmPet || []).concat(_hmRows || []).forEach(function (r) { if (!ilpTr(r)) d[r.country] = (d[r.country] || 0) + Number(r.n); });
   var var_ = Object.keys(d).sort(function (a, b) { return d[b] - d[a]; });
   var diger = WORLD_COUNTRIES.map(function (x) { return x[1]; }).filter(function (x) { return !d[x]; }).sort(function (a, b) { return a.localeCompare(b, 'tr'); });
@@ -4782,7 +4784,7 @@ async function ilpGorsel(m) {
 function ilpPaylas(tur) {
   var m = ilpVeri(), st = document.getElementById('ilp-durum');
   if (!m) { st.textContent = 'Önce ülke seç.'; return; }
-  if (_hmPet === null || !_ilpBlob) { st.textContent = 'Görsel hazırlanıyor, birazdan tekrar dene.'; return; }
+  if (_hmPet === null || !_ilpBlob || !window.__almSunucu) { st.textContent = 'Görsel hazırlanıyor, birazdan tekrar dene.'; return; }
   var url = _ilpUrl || ilpLink(m, _ilpBlob), ad = '7527-' + OG.slug(m.bas) + (m.L !== 'tr' ? '-' + m.L : '') + '.png';
   if (tur === 'sg') { st.textContent = OG.sadeceGorsel(_ilpBlob, ad) === 'indir' ? '✓ Görsel indirildi.' : ''; return; }
   if (tur === 'sm') { OG.sadeceMetin(m.ig, url, true); st.textContent = '✓ Metin ve link kopyalandı.'; return; }
@@ -5025,6 +5027,9 @@ async function loadAlmanacFromServer() {
       });
       // Adli bilgi yalnizca sunucu listesi geldiginde okunur: gomulu listenin
       // id'leri sunucudakilerle ayni olmayabilir, yanlis vakaya baglanmasin.
+      // İl paylaşım kutusu açıksa güncel vaka sayısıyla yeniden çizilir
+      window.__almSunucu = 1;
+      try { var ik = document.getElementById('ilp-kutu'); if (ik && ik.style.display !== 'none') ilpGoster(); } catch (eIk) {}
       ALMANAC_LEGAL = {};
       try {
         var lg = await callRpc('list_almanac_legal', {});
