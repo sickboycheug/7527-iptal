@@ -975,11 +975,19 @@ async function ilSinirlari(svg, sonra) {
       var a=el('div','hd-a');
       if(x.imza)a.appendChild(el('span','hd-v I','✅ İmzacı'));else if(OY[x.vote])a.appendChild(el('span','hd-v '+x.vote,OY[x.vote]));
       var gn=el('a','btn btn-red','Dilekçe gönder');gn.href='/?vekil='+x.id;a.appendChild(gn);
-      if((x.vote==='K'||x.vote==='R'||x.vote==='Y')&&!x.imza){var mk=el('a','btn dy-ghost','Mektup gönder');mk.href='/gorev.html?mektup='+x.id;a.appendChild(mk)}
-      var pl=el('a','btn dy-ghost','📤 Paylaş');pl.href='/gorev.html?vpaylas='+x.id;a.appendChild(pl);
+      if((x.vote==='K'||x.vote==='R'||x.vote==='Y')&&!x.imza){var mk=el('button','btn dy-ghost','Mektup gönder');mk.type='button';mk.onclick=function(){vkAc('mektup',x)};a.appendChild(mk)}
+      var pl=el('button','btn dy-ghost','📤 Paylaş');pl.type='button';pl.onclick=function(){vkAc('paylas',x)};a.appendChild(pl);
       d.appendChild(a);g.appendChild(d);
     });
     $('hd-more').hidden=r.length<=HD.n;
+  }
+  // Vekil paylaşımı ve açık mektup bu sayfada açılır (eskiden eski panoya, gorev.html'e gidiyordu)
+  var VKP=null;
+  function vkAc(tur,x){
+    if(!VKP)VKP=new Promise(function(ok,no){var sc=document.createElement('script');sc.src='/kaynak/vekil-paylas.js?v=1';sc.onload=ok;sc.onerror=function(){VKP=null;no()};document.body.appendChild(sc)});
+    VKP.then(function(){HD.all.forEach(function(v){if(v.imza)window.__vkImza[v.id]=1});
+      var r={id:x.id,name:x.name,party:x.party,city:x.city,total:x.total,vote:x.vote};
+      if(tur==='mektup')vkMektupAc(r);else vkPaylas(r)}).catch(function(){alert('Paylaşım açılamadı, sayfayı yenileyip tekrar dene.')});
   }
   function hdYukle(){
     if(HD.yuk)return HD.yuk;
@@ -997,6 +1005,8 @@ async function ilSinirlari(svg, sonra) {
           $('hd-q').addEventListener('input',function(){HD.n=6;hdCiz()});$('hd-il').addEventListener('change',function(){HD.n=6;hdCiz()});
           $('hd-more').addEventListener('click',function(){HD.n+=12;hdCiz()})}
         hdCiz();
+        // Eski bağlantılar (?vpaylas=ID, ?mektup=ID): o vekilin paylaşımı ya da mektubu burada bir kez açılır
+        if(!HD.derin){HD.derin=1;var dm=/[?&](vpaylas|mektup)=(\d+)/.exec(location.search),dx=dm&&HD.all.find(function(v){return v.id===Number(dm[2])});if(dx)vkAc(dm[1]==='mektup'?'mektup':'paylas',dx)}
       }catch(e){HD.yuk=null;$('hd-list').textContent='';$('hd-list').appendChild(el('p','vk-n','Liste yüklenemedi, sayfayı yenile.'))}
     })();
     return HD.yuk;

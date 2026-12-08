@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<script>(function(){var m=/[?&](vpaylas|mektup)=(\d+)/.exec(location.search);if(m)location.replace('/hakikat?s=hedef&'+m[1]+'='+m[2]+'#hedef')})();</script>
+<script>if(/[?&]saha=ekle/.test(location.search)){document.documentElement.classList.add('tek-form');setTimeout(function(){document.documentElement.classList.add('tek-hazir')},3000)}</script>
+<style>html.tek-form body{opacity:0}html.tek-form.tek-hazir body{opacity:1}</style>
 <script>(function(){try{if(window.top!==window.self||location.search)return;if(localStorage.getItem('gv_admin_pin'))return;location.replace('/hakikat?s=eylemler#eylemler')}catch(e){}})();</script>
 <meta charset="UTF-8">
 <script>if(location.hostname==='7527-iptal.pages.dev')location.replace('https://7527iptal.org'+location.pathname+location.search+location.hash);</script>
@@ -3910,6 +3913,25 @@ function fpPaylas(r) {
 }
 
 // form
+// "+ Sen de ekle" (Vaka › Dava / İmza, Sahadan › Eylem): yalnızca ekleme formu açılır, eski pano görünmez
+function tekForm() {
+  try {
+    var box = $('fp-box'); if (!box || document.getElementById('tek-form-w')) return;
+    var w = document.createElement('div'); w.id = 'tek-form-w';
+    w.style.cssText = 'max-width:42rem;margin:24px auto 48px;padding:0 16px';
+    Array.prototype.slice.call(document.body.children).forEach(function (c) {
+      if (/^(SCRIPT|STYLE|NOSCRIPT)$/.test(c.tagName) || /^(ust-|kvkk-modal)/.test(c.id || '')) return;
+      c.setAttribute('data-tek-gizli', '1'); c.style.display = 'none';
+    });
+    var ust = document.getElementById('ust-alt') || document.getElementById('ust-nav');
+    if (ust && ust.parentNode === document.body) document.body.insertBefore(w, ust.nextSibling); else document.body.insertBefore(w, document.body.firstChild);
+    w.appendChild(box);
+    ['fp-kinds', 'fp-list', 'bv-box', 'fp-new-btn'].forEach(function (id) { var e = $(id); if (e) e.style.display = 'none'; });
+    var f = $('fp-f-city'); if (f && f.parentElement && f.parentElement !== box) f.parentElement.style.display = 'none';
+    document.title = 'Sahadan paylaş | 7527iptal.org';
+    document.documentElement.classList.add('tek-hazir');
+  } catch (e) {}
+}
 function fpFormAc() {
   $('fp-thanks').classList.add('hidden');
   $('fp-form').classList.remove('hidden');
@@ -4201,7 +4223,7 @@ if (window.SOHBET_MODU) (function () {
     var sh = parseInt(new URLSearchParams(location.search).get('saha') || '', 10);
     if (sh > 0) { fpAcilacak = sh; panoAc('saha', false); }
     // Hakikat sayfasındaki "+ Sen de ekle": Sahadan Paylaş formu açık gelir
-    else if (new URLSearchParams(location.search).get('saha') === 'ekle') { panoAc('saha', true); fpFormAc(); }
+    else if (new URLSearchParams(location.search).get('saha') === 'ekle') { panoAc('saha', false); tekForm(); fpFormAc(); }
     else if (new URLSearchParams(location.search).get('basvuru') === '1') { panoAc('saha', true); fpTurSec('cimer'); }
   } catch (e) {}
   if (window.SOHBET_MODU) { smListeCiz(); refreshChat(true); refreshOnline(); }
