@@ -110,7 +110,7 @@ footer a.mail{font-size:clamp(20px,3.4vw,28px);font-weight:700;text-decoration:n
 @media(prefers-reduced-motion:no-preference){.hero h1,.hero .lead{animation:rise .7s ease-out both}.hero .lead{animation-delay:.12s}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
 .utan{transform-box:fill-box;transform-origin:center;animation:utan 1.6s ease-out infinite}@keyframes utan{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.4);opacity:0}}@media(prefers-reduced-motion:reduce){.utan{animation:none;opacity:.35}}</style>
 <script>/* Tekil sekme adlarının çevirisi (dil/*.json'a eklenene kadar) */(function(){var EK={de:{"🗺️ Harita":"🗺️ Karte","🐾 Vaka":"🐾 Fall","✍️ İmza":"✍️ Petition","📢 Eylem":"📢 Aktion","⚖️ Dava":"⚖️ Prozess","🏚️ Barınak":"🏚️ Tierheim"},en:{"🗺️ Harita":"🗺️ Map","🐾 Vaka":"🐾 Case","✍️ İmza":"✍️ Petition","📢 Eylem":"📢 Action","⚖️ Dava":"⚖️ Lawsuit","🏚️ Barınak":"🏚️ Shelter"}};var f=window.fetch;window.fetch=function(u){var m=typeof u==='string'&&u.match(/^\/dil\/(\w+)\.json/);if(!m||!EK[m[1]])return f.apply(this,arguments);return f.apply(this,arguments).then(function(r){return r.json().then(function(j){var e=EK[m[1]];for(var k in e)if(!(k in j))j[k]=e[k];return new Response(JSON.stringify(j),{headers:{'Content-Type':'application/json'}})})})}})();</script>
-<script src="/kaynak/dil.js?v=4" defer></script>
+<script src="/kaynak/dil.js?v=6" defer></script>
 <script src="/kaynak/canlar.js?v=7" defer></script>
 <script src="/kaynak/ust.js?v=10" defer></script>
 </head>
@@ -488,9 +488,9 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 </div>
 <div class="vk-f">
 <input type="search" id="vk-q" autocomplete="off" placeholder="Vaka, il veya ayrıntı ara…" aria-label="Vakalarda ara">
-<select id="vk-city" autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select>
-<select id="vk-cat" autocomplete="off" aria-label="Kategori"><option value="">Tüm kategoriler</option></select>
-<select id="vk-sort" aria-label="Sıralama"><option value="new">En yeni</option><option value="old">En eski</option></select>
+<select id="vk-city" data-cevir autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select>
+<select id="vk-cat" data-cevir autocomplete="off" aria-label="Kategori"><option value="">Tüm kategoriler</option></select>
+<select id="vk-sort" data-cevir aria-label="Sıralama"><option value="new">En yeni</option><option value="old">En eski</option></select>
 </div>
 <p class="vk-n" id="vk-n"></p>
 <div class="vk-grid" id="vk-grid"><p class="vk-n">Vakalar yükleniyor…</p></div>
@@ -567,7 +567,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <p class="eyebrow">Halkın iradesi vekillerin önünde</p>
 <h2>Bugünün Hedefi</h2>
 <p class="vk-sub">Bu sayılar halk iradesidir. Bu haklar bize verilmedi, kazanıldı. Egemenlik kayıtsız şartsız milletindir; biz de kayıtsız şartsız 7527'nin iptalini istiyoruz.</p>
-<div class="fd-f"><input type="search" id="hd-q" autocomplete="off" placeholder="Vekil, parti veya il ara" aria-label="Vekil, parti veya il ara"><select id="hd-il" autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select><div class="fd-so" role="group" aria-label="Sıralama"><button type="button" class="on" data-so="hd" data-y="1">En çoktan aza</button><button type="button" data-so="hd" data-y="-1">En azdan çoğa</button></div></div>
+<div class="fd-f"><input type="search" id="hd-q" autocomplete="off" placeholder="Vekil, parti veya il ara" aria-label="Vekil, parti veya il ara"><select id="hd-il" data-cevir autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select><div class="fd-so" role="group" aria-label="Sıralama"><button type="button" class="on" data-so="hd" data-y="1">En çoktan aza</button><button type="button" data-so="hd" data-y="-1">En azdan çoğa</button></div></div>
 <p class="vk-n" id="hd-n"></p>
 <div class="hd-list" id="hd-list"><p class="vk-n">Yükleniyor…</p></div>
 <button type="button" class="btn dy-ghost vk-more" id="hd-more" hidden>Daha fazla göster</button>
@@ -576,7 +576,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <p class="eyebrow">Cezasızlığa izin yok</p>
 <h2>Dava ve duruşmalar</h2>
 <div class="vk-top"><p class="vk-sub">Davayı takip ediyoruz, cezasızlığa izin yok. Salon ne kadar doluysa cezasızlığa göz yummak o kadar zorlaşır.</p><a class="btn" href="/gorev.html?saha=ekle">+ Sen de ekle</a></div>
-<div class="fd-f"><input type="search" id="fd-dava-q" autocomplete="off" placeholder="Ara…" aria-label="Ara"><select id="fd-dava-il" autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select><div class="fd-so" role="group" aria-label="Sıralama"><button type="button" class="on" data-so="dava" data-y="1">Yeniden eskiye</button><button type="button" data-so="dava" data-y="-1">Eskiden yeniye</button></div></div>
+<div class="fd-f"><input type="search" id="fd-dava-q" autocomplete="off" placeholder="Ara…" aria-label="Ara"><select id="fd-dava-il" data-cevir autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select><div class="fd-so" role="group" aria-label="Sıralama"><button type="button" class="on" data-so="dava" data-y="1">Yeniden eskiye</button><button type="button" data-so="dava" data-y="-1">Eskiden yeniye</button></div></div>
 <p class="vk-n" id="fd-dava-n"></p>
 <div class="vk-grid" id="fd-dava"><p class="vk-n">Yükleniyor…</p></div>
 <button type="button" class="btn dy-ghost vk-more" id="fd-dava-more" hidden>Daha fazla göster</button>
@@ -585,7 +585,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <p class="eyebrow">Sahadan gelenler</p>
 <h2>Genel imza kampanyaları</h2>
 <div class="vk-top"><p class="vk-sub">İmzala ve yay. Her imza bir can için.</p><a class="btn" href="/gorev.html?saha=ekle">+ Sen de ekle</a></div>
-<div class="fd-f"><input type="search" id="fd-imza-q" autocomplete="off" placeholder="Ara…" aria-label="Ara"><select id="fd-imza-il" autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select><div class="fd-so" role="group" aria-label="Sıralama"><button type="button" class="on" data-so="imza" data-y="1">Yeniden eskiye</button><button type="button" data-so="imza" data-y="-1">Eskiden yeniye</button></div></div>
+<div class="fd-f"><input type="search" id="fd-imza-q" autocomplete="off" placeholder="Ara…" aria-label="Ara"><select id="fd-imza-il" data-cevir autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select><div class="fd-so" role="group" aria-label="Sıralama"><button type="button" class="on" data-so="imza" data-y="1">Yeniden eskiye</button><button type="button" data-so="imza" data-y="-1">Eskiden yeniye</button></div></div>
 <p class="vk-n" id="fd-imza-n"></p>
 <div class="vk-grid" id="fd-imza"><p class="vk-n">Yükleniyor…</p></div>
 <button type="button" class="btn dy-ghost vk-more" id="fd-imza-more" hidden>Daha fazla göster</button>
@@ -594,7 +594,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <p class="eyebrow">Sahadan gelenler</p>
 <h2>Etkinlik ve eylemler</h2>
 <div class="vk-top"><p class="vk-sub">Sen de gel, sesimizi birlikte yükseltelim.</p><div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));width:100%;max-width:460px"><a class="btn" style="justify-content:center;text-align:center" href="/gorev.html?basvuru=1">📝 CİMER başvurusu</a><a class="btn" style="justify-content:center;text-align:center" href="/gorev.html?saha=ekle">+ Sen de ekle</a></div></div>
-<div class="fd-f"><input type="search" id="fd-eylem-q" autocomplete="off" placeholder="Ara…" aria-label="Ara"><select id="fd-eylem-il" autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select><div class="fd-so" role="group" aria-label="Sıralama"><button type="button" class="on" data-so="eylem" data-y="1">Yeniden eskiye</button><button type="button" data-so="eylem" data-y="-1">Eskiden yeniye</button></div></div>
+<div class="fd-f"><input type="search" id="fd-eylem-q" autocomplete="off" placeholder="Ara…" aria-label="Ara"><select id="fd-eylem-il" data-cevir autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select><div class="fd-so" role="group" aria-label="Sıralama"><button type="button" class="on" data-so="eylem" data-y="1">Yeniden eskiye</button><button type="button" data-so="eylem" data-y="-1">Eskiden yeniye</button></div></div>
 <p class="vk-n" id="fd-eylem-n"></p>
 <div class="vk-grid" id="fd-eylem"><p class="vk-n">Yükleniyor…</p></div>
 <button type="button" class="btn dy-ghost vk-more" id="fd-eylem-more" hidden>Daha fazla göster</button>

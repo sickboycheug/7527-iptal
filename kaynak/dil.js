@@ -39,14 +39,14 @@
     if (v != null) return v;
     for (var i = 0; i < kaliplar.length; i++) {
       var m = k.match(kaliplar[i][0]);
-      if (m) return kaliplar[i][1].replace('{n}', m[1]);
+      if (m) { var j = 1; return kaliplar[i][1].replace(/\{n\}/g, function () { return m[j++] || ''; }); }
     }
     return null;
   }
 
   function dugum(n) {
     var p = n.parentElement;
-    if (!p || p.closest(ATLA)) return;
+    if (!p || (p.closest(ATLA) && !p.closest('[data-cevir]'))) return;
     var v = cevir(n.nodeValue);
     if (v == null) return;
     var bas = n.nodeValue.match(/^\s*/)[0], son = n.nodeValue.match(/\s*$/)[0];
@@ -65,7 +65,7 @@
     if (kok.nodeType === 3) { dugum(kok); return; }
     if (kok.nodeType !== 1) return;
     eleman(kok);
-    if (kok.closest && kok.closest(ATLA)) return;
+    if (kok.closest && kok.closest(ATLA) && !kok.closest('[data-cevir]')) return;
     var w = document.createTreeWalker(kok, NodeFilter.SHOW_TEXT, null), n;
     while ((n = w.nextNode())) dugum(n);
     var els = kok.querySelectorAll('[placeholder],[title],[aria-label],[alt]');
@@ -76,7 +76,7 @@
     harita = {};
     Object.keys(json).forEach(function (k) {
       if (k.indexOf('{n}') >= 0) {
-        kaliplar.push([new RegExp('^' + esc(nrm(k)).replace('\\{n\\}', '(\\d[\\d.,]*)') + '$'), json[k]]);
+        kaliplar.push([new RegExp('^' + esc(nrm(k)).split('\\{n\\}').join('(\\d[\\d.,]*)') + '$'), json[k]]);
       } else harita[nrm(k)] = json[k];
     });
     document.documentElement.lang = dil;
