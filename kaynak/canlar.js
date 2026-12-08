@@ -31,7 +31,7 @@
     el.setAttribute('data-cn', m);
     var cs = getComputedStyle(el);
     s = document.createElement('span'); s.className = 'cn-ust'; s.setAttribute('data-notr', ''); s.setAttribute('aria-hidden', 'true');
-    if (/flex/.test(cs.display) && !/column/.test(cs.flexDirection)) { el.style.flexWrap = 'wrap'; s.style.order = '-1'; s.style.flex = '0 0 100%'; }
+    if (/flex/.test(cs.display) && !/column/.test(cs.flexDirection)) { el.style.flexWrap = 'wrap'; s.style.order = '-1'; s.style.flex = '0 0 100%'; s.style.width = 'auto'; s.style.minWidth = '0'; }
     el.insertBefore(s, el.firstChild);
     return s;
   }
@@ -54,7 +54,7 @@
     });
   }
   var st = document.createElement('style');
-  st.textContent = '.cn-ust{display:block;width:0;min-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.72em;line-height:1.3;font-weight:600;opacity:.85;text-transform:none;letter-spacing:0;transition:opacity .35s;min-height:1.3em}.cn-ust.cn-sn{opacity:0}';
+  st.textContent = '.cn-ust{display:block;contain:inline-size;width:0;min-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.72em;line-height:1.3;font-weight:600;opacity:.85;text-transform:none;letter-spacing:0;transition:opacity .35s;min-height:1.3em}.cn-ust.cn-sn{opacity:0}';
   document.head.appendChild(st);
   fetch('/veri/canlar.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (a) {
     if (!Array.isArray(a) || !a.length) return;
