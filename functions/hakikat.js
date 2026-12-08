@@ -59,6 +59,21 @@ async function kaynakGorsel(u) {
   } catch (e) { return ''; }
 }
 
+// Joint Voice görseli sayfada değil API'de: fotoğraf, yoksa video kapağı, yoksa kampanyanın sosyal medya linkinin görseli
+async function jvGorsel(u) {
+  const m = /^https?:\/\/(?:www\.)?jointvoice\.com\/campaign\/(\d+)/i.exec(u || '');
+  if (!m) return '';
+  try {
+    const r = await fetch('https://api.jointvoice.com/campaign/' + m[1] + '/', { headers: { Accept: 'application/json' } });
+    if (!r.ok) return '';
+    const j = await r.json(), md = Array.isArray(j.media) ? j.media : [];
+    const f = md.find((x) => x && x.file && !x.is_video); if (f) return f.file;
+    const p = md.find((x) => x && x.poster); if (p) return p.poster;
+    if (j.social_media_link) return await kaynakGorsel(j.social_media_link);
+  } catch (e) {}
+  return '';
+}
+
 // Tek vaka: kendi başlığı, açıklaması ve haberinin görseli (10 dk önbellek)
 async function vaka(id, waitUntil) {
   const key = new Request('https://7527iptal.org/__og/vaka/' + id);
@@ -74,7 +89,7 @@ async function vaka(id, waitUntil) {
       const c = a[0];
       const yer = [c.city, c.location].filter(Boolean).join(' · ');
       const d = String(c.description || '').replace(/\s+/g, ' ').trim();
-      v = [c.title + (yer ? ' · ' + yer : ''), d.length > 280 ? d.slice(0, 277) + '…' : d, (await kaynakGorsel(c.source_url)) || G + 'og-vaka.png', c.category || '', yer, c.case_date || ''];
+      v = [c.title + (yer ? ' · ' + yer : ''), d.length > 280 ? d.slice(0, 277) + '…' : d, (/jointvoice\.com/i.test(c.source_url || '') ? await jvGorsel(c.source_url) : await kaynakGorsel(c.source_url)) || '', c.category || '', yer, c.case_date || ''];
     }
   } catch (e) {}
   if (v) waitUntil(caches.default.put(key, new Response(JSON.stringify(v), { headers: { 'Cache-Control': 'public, max-age=600', 'Content-Type': 'application/json' } })));
@@ -109,7 +124,8 @@ export async function onRequestGet({ request, env, next, waitUntil }) {
   }
   const res = await next();
   if (!v || !/html/i.test(res.headers.get('content-type') || '')) return res;
-  const [t, d, img] = v;
+  const [t, d, img0] = v;
+  const img = img0 || G + (dil ? 'og-vaka-' + dil + '.jpg' : 'og-vaka.png');
   const link = vid ? 'https://7527iptal.org/hakikat?vaka=' + vid : 'https://7527iptal.org/hakikat?s=' + encodeURIComponent(s);
   const link2 = dil ? link + '&lang=' + dil : link;
   const set = (deger) => ({ element(e) { e.setAttribute('content', deger); } });
