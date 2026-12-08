@@ -499,6 +499,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <div class="vk-sh" id="vk-sh" role="dialog" aria-modal="true" aria-labelledby="vk-sh-t">
 <div class="vk-sh-in">
 <div class="vk-sh-h"><div><h3 id="vk-sh-t">Vakayı paylaş</h3><p id="vk-sh-c"></p></div><button type="button" class="vk-sh-x" id="vk-sh-x" aria-label="Kapat">&times;</button></div>
+<div class="sh-dil" id="vk-sh-dil"><button type="button" data-d="tr">Türkçe</button><button type="button" data-d="en">English</button></div>
 <div class="vk-sh-g">
 <button type="button" class="btn btn-red w" id="vk-sh-nat" hidden>📲 Cihazın paylaş menüsü</button>
 <a class="btn" id="vk-sh-wa" target="_blank" rel="noopener">WhatsApp</a>
@@ -518,6 +519,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 #harita .hm-vw{position:absolute;right:10px;bottom:10px;z-index:2;display:flex;gap:4px;background:rgba(5,12,9,.85);border:1px solid var(--line);border-radius:999px;padding:4px}
 #harita .hm-vw .hm-b{font-size:12px;padding:4px 12px}
 .tek-paylas{display:table!important;margin:14px auto 0!important}
+.sh-dil{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}.sh-dil button{padding:7px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#fff;font:700 12px Inter,system-ui,sans-serif;cursor:pointer}.sh-dil button.on{background:#064e3b;border-color:#10b981}
 #harita .hm-b.on{background:var(--em);color:#052e1f;border-color:var(--em)}
 #harita .hm-sum{color:var(--em2);font-weight:700;margin:6px 0 10px;font-size:16px}
 #harita .hm-sub{color:var(--mut);font-size:15px;margin:0 0 10px}
@@ -608,7 +610,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="/kaynak/sbkopru.js?v=3"></script>
-<script src="/kaynak/og.js?v=32" defer></script>
+<script src="/kaynak/og.js?v=33" defer></script>
 <script src="/kaynak/yasam.js?v=5" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=3" defer></script>
@@ -909,7 +911,7 @@ async function ilSinirlari(svg, sonra) {
     var hz=null;try{if(O&&O.saha)hz=O.saha(r,function(){return fpImg(r)})}catch(e){}
     function ac(){
       if(O&&O.paylas){var et='';try{et=O.vakaEtiket(r.city,r.district)}catch(e){}
-        O.paylas({baslik:r.title,metin:s.join('\n')+(et?'\n\n'+et:''),url:url,
+        O.paylas({baslik:r.title,metin:s.join('\n')+(et?'\n\n'+et:''),url:url,en:O.enSaha?O.enSaha(r,dur):null,
           gorsel:O.sahaGorsel?function(){return O.sahaGorsel(r,dur?['DURUŞMAYA GEL',tarih(r.event_at,true),r.place||'']:[(TUR[r.kind]||TUR.eylem).ad.toLocaleUpperCase('tr')])}:null,
           gorselAd:'7527-saha-'+r.id+'.jpg'})}
       else if(navigator.share)navigator.share({title:r.title,text:s.join('\n')+'\n\n'+url}).catch(function(){});
@@ -1158,6 +1160,7 @@ async function ilSinirlari(svg, sonra) {
   function trDate(d){if(!d)return '';var p=String(d).slice(0,10).split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:d}
   function link(v){return SITE+'/hakikat?vaka='+encodeURIComponent(v.id)+'#vakalar'}
   function text(v,short,withLink){
+    if(window.__shEN&&window.OG&&OG.enVaka){var e=OG.enVaka({title:v.title,city:v.city,location:v.location,date:v.case_date,category:v.category,stage:(LEG[v.id]||{}).stage});return (short?e.x:e.t)+(withLink?'\n\n'+link(v):'')}
     var yer=[v.city,v.location].filter(Boolean).join(' · '),t=trDate(v.case_date),L=[v.title];
     if(yer||t)L.push([yer,t].filter(Boolean).join(' · '));
     if(!short){L.push('');L.push(v.description||'')}
@@ -1173,6 +1176,7 @@ async function ilSinirlari(svg, sonra) {
   var SH=$('vk-sh');
   function openShare(v){
     try{if(window.OG)OG.vaka({id:v.id,title:v.title,city:v.city,location:v.location,date:v.case_date,category:v.category,stage:(LEG[v.id]||{}).stage})}catch(e){}
+    [].forEach.call($('vk-sh-dil').children,function(b){b.classList.toggle('on',(b.dataset.d==='en')===!!window.__shEN);b.onclick=function(){window.__shEN=b.dataset.d==='en';openShare(v)}});
     cur=v;var q=encodeURIComponent,u=link(v),uzun=text(v,false,false),uzunL=text(v,false,true),kisa=text(v,true,false);
     $('vk-sh-c').textContent=v.title;$('vk-sh-p').textContent=uzunL;
     $('vk-sh-wa').href='https://api.whatsapp.com/send?text='+q(uzunL);

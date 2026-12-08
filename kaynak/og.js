@@ -307,6 +307,18 @@
     var k = document.createElement('div');
     k.style.cssText = 'background:#18181b;border:1px solid #3f3f46;border-radius:16px;padding:16px;width:100%;max-width:340px;font:600 14px Inter,system-ui,sans-serif;color:#f4f4f5';
     k.innerHTML = '<div style="font-weight:800;margin-bottom:10px">📤 Paylaş</div>';
+    // Metnin İngilizcesi varsa Türkçe / English seçimi; sitede başka dil seçiliyse İngilizce açılır
+    if (o2.en && o2.en.t && !o2._dil) { var sd = ''; try { sd = localStorage.getItem('dil') || ''; } catch (e0) {} if (sd && sd !== 'tr') { o2 = Object.assign({}, o2, { _dil: 'en', tr: { t: t, x: xt }, wa: null, xUzun: null, ig: null }); t = o2.en.t; xt = o2.en.x; } }
+    if (o2.en && o2.en.t) {
+      var dr = document.createElement('div'); dr.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px';
+      [['tr', 'Türkçe'], ['en', 'English']].forEach(function (L) {
+        var aktif = (o2._dil || 'tr') === L[0], b0 = document.createElement('button'); b0.type = 'button'; b0.textContent = L[1];
+        b0.style.cssText = 'padding:7px;border-radius:999px;border:1px solid ' + (aktif ? '#10b981' : '#3f3f46') + ';background:' + (aktif ? '#064e3b' : 'transparent') + ';color:#fff;font:700 12px Inter,system-ui,sans-serif;cursor:pointer';
+        b0.onclick = function () { if (aktif) return; var tr0 = o2.tr || { t: t, x: xt, wa: o2.wa, xUzun: o2.xUzun, ig: o2.ig }; if (L[0] === 'en') menu(o2.en.t, url, baslik, o2.en.x, bekle, Object.assign({}, o2, { _dil: 'en', tr: tr0, wa: null, xUzun: null, ig: null })); else menu(tr0.t, url, baslik, tr0.x, bekle, Object.assign({}, o2, { _dil: 'tr', tr: null, wa: tr0.wa, xUzun: tr0.xUzun, ig: tr0.ig })); };
+        dr.appendChild(b0);
+      });
+      k.appendChild(dr);
+    }
     var uzun = sinirla(igHash(o2.xUzun || t), 2, 5) + '\n\n' + url;
     var hedef = [['💬 WhatsApp', 'https://api.whatsapp.com/send?text=' + e(waKisalt(o2.wa || t, url, o2.waSinir))],
       ['Telegram', 'https://t.me/share/url?url=' + e(url) + '&text=' + e(t)],
@@ -319,6 +331,7 @@
       b.onclick = f; g.appendChild(b); return b; }
     // Facebook metni almaz: metin önce panoya kopyalanır, gönderiye yapıştırılır
     var dgl = hedef.map(function (h) { return dg(h[0], function () { if (h[2]) kopya(igHash(t) + '\n\n' + url); window.open(h[1], '_blank', 'noopener'); }); });
+    if (dgl.length % 2) dgl[dgl.length - 1].style.gridColumn = '1/-1'; // tek kalan düğme satırı doldurur
     if (MOBIL && navigator.share) dgl.push(dg('📱 Telefonun paylaş menüsü', function () { var tam = t + '\n\n' + url; kopya(tam); navigator.share({ title: baslik || '7527 İPTAL', text: tam }).catch(function () {}); }, true));
     var kb = dg('📋 Metni ve linki kopyala', function () { kopya(t + '\n\n' + kU(url)); kb.textContent = '✓ Kopyalandı, istediğin yere yapıştır'; }, true);
     dgl.push(kb);
@@ -350,10 +363,42 @@
     m.appendChild(k); document.body.appendChild(m);
   }
   // Tek düğme: telefonda telefonun paylaş menüsü; bilgisayarda ya da menü çalışmazsa seçim kutusu
+
+  // ---- İngilizce sürümler (yabancı dildeki gönderilere ve yurtdışına) ----
+  var BILGI_EN = "Turkey's Law 7527 (30.07.2024) forces stray animals to be rounded up and locked in shelters. We demand its repeal and a return to \"Neuter, Vaccinate, Return\".";
+  var KAT_EN = { 'İşkence': 'Cruelty', 'Zehirlenme': 'Poisoning', 'Kamu İhlali': 'Abuse by authorities', 'Kapatılma': 'Confinement / dumping', 'Ateşli Silah': 'Shooting', 'Cinsel Şiddet': 'Sexual violence', 'Trafik': 'Traffic', 'İhmal': 'Neglect', 'Bağış Vurgunu': 'Donation fraud' };
+  var STAGE_EN = { 'soruşturma': 'Under investigation', 'iddianame': 'Indictment filed', 'dava': 'Trial ongoing', 'karar': 'Verdict given', 'kesinleşti': 'Verdict final', 'takipsizlik': 'Case dropped', 'bilinmiyor': 'Legal status unknown' };
+  function enTarih(d, saat) {
+    try { var dt = new Date(d); if (isNaN(dt)) return ''; var sy = dt.getUTCHours() === 0 && dt.getUTCMinutes() === 0;
+      return dt.toLocaleDateString('en-GB', { timeZone: sy ? 'UTC' : 'Europe/Istanbul', weekday: saat ? 'long' : undefined, day: 'numeric', month: 'long', year: 'numeric' }) +
+        (saat && !sy ? ', ' + dt.toLocaleTimeString('en-GB', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' (Turkey)' : ''); } catch (e) { return ''; }
+  }
+  function enSon(govde, kisa) { return { t: govde + '\n\n' + BILGI_EN + '\n\n#7527İptal', x: (kisa || govde) + ' #7527İptal' }; }
+  // v: { title, city, location, date, category, stage }
+  function enVaka(v) {
+    var yer = [v.city, v.location].filter(Boolean).join(' · '), k = KAT_EN[v.category];
+    var bas = 'Documented case' + (k ? ' (' + k + ')' : '') + ' in ' + (yer ? yer + ', ' : '') + 'Turkey' + (v.date ? ', ' + enTarih(v.date) : '') + ':';
+    var g = bas + '\n“' + v.title + '”' + (STAGE_EN[v.stage] ? '\n⚖️ ' + STAGE_EN[v.stage] : '') + '\n\nWe document every case and follow it to court. No impunity.';
+    return enSon(g, bas + ' “' + v.title + '”');
+  }
+  // r: Sahadan kaydı (eylem, dava, cimer, imza); dur: duruşma çağrısı mı
+  function enSaha(r, dur) {
+    var y = [r.city, r.district].filter(Boolean).join(' / ') || r.country || '', yer = [r.place, y].filter(Boolean).join(' · '), tr = enTarih(r.event_at, true), b = '“' + String(r.title || '').replace(/^Duruşma takibi:\s*/i, '') + '”', s = [];
+    if (dur) { s.push('⚖️ COURT HEARING, BE THERE: ' + tr); if (yer) s.push('📍 ' + yer + ', Turkey'); s.push('The fuller the courtroom, the harder it is to let cruelty go unpunished.'); s.push(''); s.push('🐾 ' + b); }
+    else if (r.kind === 'dava') { s.push('⚖️ Court case: ' + b); if (yer) s.push('📍 ' + yer + ', Turkey'); if (tr) s.push('🗓 ' + tr); s.push('We follow this case. No impunity.'); }
+    else if (r.kind === 'cimer') { s.push('📝 Complaint to CİMER (Turkey’s presidential complaints line): ' + b); s.push('The text is ready: copy, paste, send.'); }
+    else if (r.kind === 'imza') { s.push('✍️ Petition: ' + b); s.push('Sign and share. Every signature counts for a life.'); }
+    else { s.push('📣 Protest: ' + b); if (yer) s.push('📍 ' + yer + ', Turkey'); if (tr) s.push('🗓 ' + tr); s.push('Join us and raise our voice together.'); }
+    return enSon(s.join('\n'), s[0]);
+  }
+  // Kendi İngilizcesi olmayan paylaşımlar için: başlık + yasa bilgisi
+  function enGenel(o) { var b = String(o.baslik || '').trim(); return enSon((b ? '“' + b + '”\n\n' : '') + 'Join the campaign to repeal Turkey’s Law 7527. Details at the link (in Turkish).', (b ? '“' + b + '” ' : '') + 'Repeal Turkey’s Law 7527.'); }
+  try { if (window.__shEN === undefined) { var sd0 = localStorage.getItem('dil'); window.__shEN = !!(sd0 && sd0 !== 'tr'); } } catch (e) {}
   function paylas(o) {
     var t = o.ham ? String(o.metin || '') : ek(o.metin);
     var key = String(o.url || '').split('/p/k/')[1];
     // Telefonda da önce seçim kutusu: WhatsApp 700 karakter, X mavi tik / kısa ayrı; telefonun paylaş menüsü de içinde
+    if (!o.en && o.en !== false) o = Object.assign({}, o, { en: enGenel(o) });
     menu(t, o.url, o.baslik, o.x, !!(key && HAZ[key] && HAZD[key] !== 1), o); return 'menu';
   }
   // Ayrı ayrı: yoruma görsel eklemek, metni başka yere yapıştırmak için
@@ -453,22 +498,22 @@
     var bos = iller.filter(function (c) { return !(Number(say[c] || 0) > 0); }).sort(function (a, b) { return a.localeCompare(b, 'tr'); });
     var top = dolu.reduce(function (s, c) { return s + Number(say[c]); }, 0), d = dolu.length, b = bos.length;
     var T = {
-      pet: [d + ' İLDEN DİLEKÇE GELDİ', b + ' İLDEN HENÜZ SES YOK', 'DİLEKÇENİ GÖNDER',
-        '7527 sayılı yasanın iptali için dilekçe kampanyası sürüyor: ' + d + ' ilden dilekçe geldi, ' + b + ' ilden henüz ses yok.',
+      pet: [d + ' İLDEN DİLEKÇE GELDİ', b ? b + ' İLDEN HENÜZ SES YOK' : '81 İLİN HEPSİNDEN', 'DİLEKÇENİ GÖNDER',
+        '7527 sayılı yasanın iptali için dilekçe kampanyası sürüyor: ' + d + ' ilden dilekçe geldi' + (b ? ', ' + b + ' ilden henüz ses yok.' : '.'),
         'Henüz hiç dilekçe gelmeyen iller', 'Bu illerdensen ya da tanıdığın varsa 1 dakikanı ayır, dilekçeni gönder.',
-        d + ' ilden dilekçe geldi, ' + b + ' ilden henüz ses yok. Senin ilinden ses ver, dilekçeni gönder.', '/?dilekce=1'],
-      mp: [d + ' İLİN VEKİLLERİNE DİLEKÇE ULAŞTI', b + ' İLİN VEKİLLERİNE HENÜZ GİTMEDİ', 'VEKİLİNE DİLEKÇENİ GÖNDER',
+        d + ' ilden dilekçe geldi' + (b ? ', ' + b + ' ilden henüz ses yok' : '') + '. Senin ilinden ses ver, dilekçeni gönder.', '/?dilekce=1'],
+      mp: [d + ' İLİN VEKİLLERİNE DİLEKÇE ULAŞTI', b ? b + ' İLİN VEKİLLERİNE HENÜZ GİTMEDİ' : '81 İLİN VEKİLLERİNE', 'VEKİLİNE DİLEKÇENİ GÖNDER',
         '7527 sayılı yasanın iptali için vekillere dilekçe gönderiyoruz: ' + d + ' ilin vekillerine ' + top + ' dilekçe ulaştı.',
         'Vekillerine henüz dilekçe gitmeyen iller', "Kendi ilinin vekillerine dilekçeni gönder. Her vekile giden dilekçe, Meclis'te iptal için bir ses daha.",
-        d + ' ilin vekillerine dilekçe ulaştı, ' + b + ' ilin vekillerine henüz gitmedi. Vekiline sen de dilekçeni gönder.', '/?dilekce=1'],
-      case: [top + ' VAKA, ' + d + ' İLDE BELGELENDİ', b + ' İLDE HENÜZ KAYIT YOK', 'VAKAYI BİLDİR',
-        "7527 sonrası Türkiye'de " + d + ' ilde ' + top + ' vaka belgelendi: zehirlenen, vurulan, barınaklarda ölüme terk edilen canlar. ' + b + ' ilde ise henüz kayıt yok; bu, orada yaşanmadığı anlamına gelmiyor.',
+        d + ' ilin vekillerine dilekçe ulaştı' + (b ? ', ' + b + ' ilin vekillerine henüz gitmedi' : '') + '. Vekiline sen de dilekçeni gönder.', '/?dilekce=1'],
+      case: [top + ' VAKA, ' + d + ' İLDE BELGELENDİ', b ? b + ' İLDE HENÜZ KAYIT YOK' : '81 İLİN HEPSİNDE', 'VAKAYI BİLDİR',
+        "7527 sonrası Türkiye'de " + d + ' ilde ' + top + ' vaka belgelendi: zehirlenen, vurulan, barınaklarda ölüme terk edilen canlar.' + (b ? ' ' + b + ' ilde ise henüz kayıt yok; bu, orada yaşanmadığı anlamına gelmiyor.' : ''),
         'Henüz vaka kaydı olmayan iller', 'Şehrindeki eski-yeni her şiddet, ihmal ve barınak vakasını bildir. Belgeleyelim, davasının takipçisi olalım.',
-        d + ' ilde ' + top + ' vaka belgelendi, ' + b + ' ilde kayıt yok. Şehrindeki vakayı bildir, takipçisi olalım.', '/hakikat?s=harita'],
-      vol: [d + ' İLDE GÖNÜLLÜMÜZ VAR', b + ' İLDE SENİ ARIYORUZ', 'GÖNÜLLÜ OL',
+        d + ' ilde ' + top + ' vaka belgelendi' + (b ? ', ' + b + ' ilde kayıt yok' : '') + '. Şehrindeki vakayı bildir, takipçisi olalım.', '/hakikat?s=harita'],
+      vol: [d + ' İLDE GÖNÜLLÜMÜZ VAR', b ? b + ' İLDE SENİ ARIYORUZ' : '81 İLİN HEPSİNDE', 'GÖNÜLLÜ OL',
         '7527 sayılı yasanın iptali için il il örgütleniyoruz: ' + d + ' ilde gönüllümüz var.',
         'Henüz gönüllümüz olmayan iller', 'İlinde kampanyanın sesi ol: dilekçeni gönder, gönüllümüz ol.',
-        d + ' ilde gönüllümüz var, ' + b + ' ilde seni arıyoruz. İlinde kampanyanın sesi ol.', '/?dilekce=1'],
+        d + ' ilde gönüllümüz var' + (b ? ', ' + b + ' ilde seni arıyoruz' : '') + '. İlinde kampanyanın sesi ol.', '/?dilekce=1'],
       bar: [d + ' İLDE ' + top + ' BARINAK', b + ' İLDE KAYIT YOK', 'BARINAK DEĞİL, YERİNDE YAŞAM',
         '7527 ile toplanan canlar barınaklara kapatılıyor: ' + d + ' ilde ' + top + ' barınak kayıtlı. Barınak çözüm değil: toplanan her 50 köpeğe 1 yer düşüyor.',
         'Barınak kaydı olmayan iller', 'İlindeki barınağı biliyorsan bildir; koşullarını belgeleyelim, takipçisi olalım. Kısırlaştır, aşıla, yerinde yaşat.',
@@ -484,7 +529,17 @@
     var x = T[6] + (mu ? ' ' + mu : '') + ' #7527İptal', kalan = 280 - 24 - x.length - 1, ek2 = [];
     for (var i = 0; i < etiketler.length; i++) { if (etiketler[i].length + 1 > kalan) break; ek2.push(etiketler[i]); kalan -= etiketler[i].length + 1; }
     if (ek2.length) x += '\n' + ek2.join(' ');
-    return { k: k, say: say, xy: xy, d: d, b: b, top: top, bos: bos, b1: T[0], b2: T[1], cta: T[2], metin: metin, x: x, hedef: T[7] };
+    // İngilizce sürüm (İngilizce gönderilere ve yurtdışına)
+    var E = {
+      pet: ["Petitions to repeal Turkey's Law 7527 have come from " + d + ' provinces' + (b ? '; ' + b + ' provinces are still silent.' : '.'), 'Send your petition: it takes one minute.'],
+      mp: ['Petitions have reached the MPs of ' + d + ' provinces (' + top + ' petitions).', 'Send your petition to your MPs.'],
+      case: ['Since Law 7527, ' + top + ' cases have been documented in ' + d + ' provinces of Turkey: animals poisoned, shot, left to die in shelters.' + (b ? ' No record yet in ' + b + ' provinces; that does not mean nothing happened there.' : ''), 'Report violence, neglect or shelter cases in your city. We document them and follow the court cases.'],
+      vol: ['Volunteers in ' + d + ' provinces are working to repeal Law 7527.', 'Be the voice of the campaign in your province.'],
+      bar: ['Animals rounded up under Law 7527 are being locked in shelters: ' + top + ' shelters recorded in ' + d + ' provinces. There is 1 place for every 50 dogs collected.', 'Shelters are not the answer: neuter, vaccinate, let them live where they are.'],
+      ya: ['Needs map: ' + top + ' sanctuaries, shelter volunteer groups and forest feeders in ' + d + ' provinces. Food, kennels, medicine, treatment: see what is missing where.', 'Meet a need yourself.']
+    }[k];
+    var en = E ? { t: E[0] + '\n\n' + E[1] + "\n\nTurkey's Law 7527 (30.07.2024) forces stray animals to be rounded up and locked in shelters. We demand its repeal and a return to \"Neuter, Vaccinate, Return\".\n\n#7527İptal", x: E[0] + ' ' + E[1] + ' #7527İptal' } : null;
+    return { k: k, say: say, xy: xy, d: d, b: b, top: top, bos: bos, b1: T[0], b2: T[1], cta: T[2], metin: metin, x: x, hedef: T[7], en: en };
   }
   function haritaGorsel(v) {
     return function () {
@@ -543,7 +598,7 @@
     if (dugme) { dugme.disabled = true; dugme.textContent = 'Harita görseli hazırlanıyor…'; }
     return hazir(v.url).then(function () {
       if (dugme) { dugme.disabled = false; dugme.textContent = eski; }
-      paylas({ baslik: v.b1, metin: v.metin, url: v.url, x: v.x });
+      paylas({ baslik: v.b1, metin: v.metin, url: v.url, x: v.x, en: v.en });
     });
   }
 
@@ -595,5 +650,5 @@
   window.OG = { ozet: ozet, takip: takip, slug: slug, anahtar: anahtar, kart: kart, kucult: kucult, hazirla: hazirla,
     vaka: vaka, onur: onur, onurLink: onurLink, sinirla: sinirla, saha: saha,
     sayfa: sayfa, hazir: hazir, vakaEtiket: vakaEtiket, hesapSira: hesapSira, vekilHazirla: vekilHazirla, ek: ek, kopya: kopya, paylas: paylas, menu: menu, gorselPaylas: gorselPaylas, sadeceGorsel: sadeceGorsel, sadeceMetin: sadeceMetin, BILGI: BILGI, ETIKET: ETIKET, waKisalt: waKisalt, sahaUrl: sahaUrl, sahaGorsel: sahaGorsel, vekiller: function (il) { return (VK && VK[il]) || []; }, xKisa: xKisa, igMetin: igMetin,
-    haritaVeri: haritaVeri, haritaLink: haritaLink, haritaPaylas: haritaPaylas, haritaGorsel: haritaGorsel, et: et };
+    haritaVeri: haritaVeri, haritaLink: haritaLink, haritaPaylas: haritaPaylas, haritaGorsel: haritaGorsel, et: et, enVaka: enVaka, enSaha: enSaha, BILGI_EN: BILGI_EN };
 })();

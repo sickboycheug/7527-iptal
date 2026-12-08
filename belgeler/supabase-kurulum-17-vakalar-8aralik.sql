@@ -1,4 +1,4 @@
--- 7527iptal.org · 8 Aralık 2026 · Yeni vakalar (Joint Voice imza bağlantısıyla). Yalnızca EKLER; aynı bağlantı varsa atlanır.
+-- 7527iptal.org · 8 Aralık 2026 · Yeni vakalar (Joint Voice imza bağlantısıyla). Yoksa ekler; varsa imza linki ve ek kaynakları tamamlar.
 begin;
 insert into public.almanac_cases (case_date,city,location,category,title,description,source_url,petition_url,extra_sources,published)
 select '2026-12-08'::date,'Yozgat','Boğazlıyan','İşkence','Boğazlıyan’da gebe sokak köpeği uyuşturulup kemerle sürüklendi','Boğazlıyan’da gebe bir sokak köpeği sakinleştirici iğneyle uyuşturulduktan sonra kemerle bağlanıp yerde sürüklendi ve bir araca atıldı. Vatandaşların müdahalesiyle kurtarılan köpek bir köye bırakıldı; kendisinin ve yavrularının durumu bilinmiyor.','https://jointvoice.com/campaign/1743/','https://jointvoice.com/campaign/1743/','["https://www.instagram.com/reel/Dgr-v5JgYRW/"]'::jsonb,true
@@ -36,6 +36,19 @@ where not exists (select 1 from public.almanac_cases where source_url='https://j
 insert into public.almanac_cases (case_date,city,location,category,title,description,source_url,petition_url,extra_sources,published)
 select '2026-12-06'::date,'Ankara','Kahramankazan · Barınak','Kamu İhlali','Kahramankazan barınağında hayvanlar ağır koşullarda','Kahramankazan barınağını ziyaret eden gönüllüler köpek ve kedilerin yetersiz beslendiğini, temizlik, havalandırma ve tedavi eksikliği içinde tutulduğunu, birçoğunun hasta göründüğünü belgeledi.','https://jointvoice.com/campaign/1728/','https://jointvoice.com/campaign/1728/','[]'::jsonb,true
 where not exists (select 1 from public.almanac_cases where source_url='https://jointvoice.com/campaign/1728/' or petition_url='https://jointvoice.com/campaign/1728/');
+-- Sitede elle eklenmiş olanlara imza linki ve ek kaynaklar
+update public.almanac_cases set petition_url='https://jointvoice.com/campaign/1743/', extra_sources='["https://www.instagram.com/reel/Dgr-v5JgYRW/"]'::jsonb where source_url='https://jointvoice.com/campaign/1743/' and petition_url is null;
+update public.almanac_cases set petition_url='https://jointvoice.com/campaign/1742/', extra_sources='["https://www.instagram.com/p/DgsX4VrAL_l/"]'::jsonb where source_url='https://jointvoice.com/campaign/1742/' and petition_url is null;
+update public.almanac_cases set petition_url='https://jointvoice.com/campaign/1740/', extra_sources='["https://www.instagram.com/reel/DgrnJs5IEgN/"]'::jsonb where source_url='https://jointvoice.com/campaign/1740/' and petition_url is null;
+update public.almanac_cases set petition_url='https://jointvoice.com/campaign/1739/', extra_sources='["https://www.instagram.com/p/DgpLSjrTp0v/"]'::jsonb where source_url='https://jointvoice.com/campaign/1739/' and petition_url is null;
+update public.almanac_cases set petition_url='https://jointvoice.com/campaign/1738/', extra_sources='["https://www.instagram.com/reel/DgqHi2NtXB7/"]'::jsonb where source_url='https://jointvoice.com/campaign/1738/' and petition_url is null;
+update public.almanac_cases set petition_url='https://jointvoice.com/campaign/1737/', extra_sources='["https://www.instagram.com/p/DgoKwBtAvV9/"]'::jsonb where source_url='https://jointvoice.com/campaign/1737/' and petition_url is null;
+update public.almanac_cases set petition_url='https://jointvoice.com/campaign/1736/', extra_sources='["https://www.instagram.com/reel/DgnvmBIvVr2/"]'::jsonb where source_url='https://jointvoice.com/campaign/1736/' and petition_url is null;
+update public.almanac_cases set petition_url='https://jointvoice.com/campaign/1735/', extra_sources='["https://www.instagram.com/reel/Dgpew4FyQGm/"]'::jsonb where source_url='https://jointvoice.com/campaign/1735/' and petition_url is null;
+update public.almanac_cases set petition_url='https://jointvoice.com/campaign/1734/', extra_sources='["https://jointvoice.com/campaign/1733/","https://www.instagram.com/reel/Dgp72LyqXYU/","https://www.instagram.com/reel/DgpbkOmIQQ6/"]'::jsonb where source_url='https://jointvoice.com/campaign/1734/' and petition_url is null;
+update public.almanac_cases set petition_url='https://jointvoice.com/campaign/1731/', extra_sources=coalesce(extra_sources,'[]'::jsonb) where source_url='https://jointvoice.com/campaign/1731/' and petition_url is null;
+update public.almanac_cases set petition_url='https://jointvoice.com/campaign/1730/', extra_sources='["https://www.instagram.com/reel/DgjrqpbOoiK/"]'::jsonb where source_url='https://jointvoice.com/campaign/1730/' and petition_url is null;
+update public.almanac_cases set petition_url='https://jointvoice.com/campaign/1728/', extra_sources=coalesce(extra_sources,'[]'::jsonb) where source_url='https://jointvoice.com/campaign/1728/' and petition_url is null;
 -- Erenler geçici bakımevi (1729) mevcut vakanın (1710) ek kaynağıdır: aynı konu tek vaka
 update public.almanac_cases set extra_sources = coalesce(extra_sources,'[]'::jsonb) || '["https://jointvoice.com/campaign/1729/","https://www.instagram.com/reel/DgeuY3Tt13I/"]'::jsonb
 where source_url='https://jointvoice.com/campaign/1710/' and not (coalesce(extra_sources,'[]'::jsonb) ? 'https://jointvoice.com/campaign/1729/');

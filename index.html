@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://7527iptal.org/gorsel/halk-iradesi.png?v=2">
 <!-- Tailwind: hazır CSS dosyası -->
 <link rel="stylesheet" href="/kaynak/tailwind.css?v=1">
-<script src="/kaynak/og.js?v=32" defer></script>
+<script src="/kaynak/og.js?v=33" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=3" defer></script>
 <script src="/kaynak/canli.js?v=2" defer></script>
@@ -1207,6 +1207,7 @@ window.addEventListener('load', function () {
     </div>
 
     <div class="overflow-y-auto p-5 space-y-3">
+      <div id="share-dil" class="grid grid-cols-2 gap-2"><button type="button" data-d="tr" class="py-1.5 rounded-full border border-zinc-700 text-white text-xs font-bold cursor-pointer">Türkçe</button><button type="button" data-d="en" class="py-1.5 rounded-full border border-zinc-700 text-white text-xs font-bold cursor-pointer">English</button></div>
       <button type="button" id="share-native" onclick="shareNative()" class="hidden w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-bold text-xs transition cursor-pointer bg-red-600 hover:bg-red-500 text-white">
         <span>📲</span> Cihazın Paylaş Menüsü
       </button>
@@ -5184,6 +5185,10 @@ var shareCase = null;
 // Paylasilacak metni kurar. 'short' surumu X'in karakter sinirina gore kisadir.
 function caseLink(item) { return item.adim ? SITE_URL + '/paylas/paylas-adim.html' : SITE_URL + '/hakikat?vaka=' + encodeURIComponent(item.id) + '#vakalar'; }
 function buildShareText(item, short, withLink) {
+  if (!item.adim && window.__shEN && window.OG && OG.enVaka) {
+    var en = OG.enVaka({ title: item.title, city: item.city, location: item.location, date: item.date, category: item.category, stage: (typeof ALMANAC_LEGAL !== 'undefined' && ALMANAC_LEGAL[item.id] || {}).stage });
+    return (short ? en.x : en.t) + (withLink ? '\n\n' + caseLink(item) : '');
+  }
   if (item.adim) {
     var ml = short ? 'Dilekçeni adım adım gönder: 6 adımı sırayla izle, hiçbir adımı atlama. #7527İptal' : adimMetni();
     return withLink ? ml + '\n\n7527iptal.org/paylas/paylas-adim.html' : ml;
@@ -5213,6 +5218,8 @@ function openShareModal(caseId) {
   // Linkin önizlemesinde bu vakanın kendi kartı çıksın (bir kez üretilir)
   try { if (window.OG) OG.vaka({ id: item.id, title: item.title, city: item.city, location: item.location, date: item.date, category: item.category, stage: (typeof ALMANAC_LEGAL !== 'undefined' && ALMANAC_LEGAL[item.id] || {}).stage }); } catch (e) {}
 
+  var dl = document.getElementById('share-dil');
+  if (dl) { dl.style.display = item.adim ? 'none' : ''; [].forEach.call(dl.children, function (b) { var on = (b.dataset.d === 'en') === !!window.__shEN; b.style.background = on ? '#064e3b' : 'transparent'; b.style.borderColor = on ? '#10b981' : ''; b.onclick = function () { window.__shEN = b.dataset.d === 'en'; openShareModal(caseId); }; }); }
   var uzun = buildShareText(item, false, false);
   var uzunL = buildShareText(item, false, true);
   var kisa = buildShareText(item, true, false);
