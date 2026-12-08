@@ -19,22 +19,47 @@ Tekirdağ|Çorlu|Patili Yaşam Derneği|Doğal yaşam alanı kurulumu, saha besl
 İzmir|Seferihisar|SEHAYDER Yaşam Alanı|Rehabilitasyon alanı||@sehayder|doğrulanmadı
 Muğla|Ortaca|HAYDOS Yaşam Alanı|Engelli, yaşlı ve terk edilmiş kedi ve köpekler (Dalyan)||@haydos_turkandagdelen|doğrulanmadı
 Muğla|Dalaman|HAYTAP Emekli Hayvanlar Çiftliği|Yaralı yük ve çiftlik hayvanları; rehabilitasyon||@haytap|doğrulanmadı
-Afyonkarahisar|Merkez|GENÇPATİLİKÖY|Barınma ve tedavi destek alanı|||doğrulanmadı
+Afyonkarahisar|Merkez|GENÇPATİLİKÖY (Afyonkarahisar Sokak Hayvanları Koruma ve Yaşatma Derneği)|Barınma ve tedavi destek alanı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 Kütahya|Merkez|Hayvanları Koruma Gönüllüleri Teşkilatı|Ameliyatlı ve tedavili hayvanlar için yaşam alanı, kedi evi|Kulübe, arpa, temizlik malzemesi, mama|@kgtdernegi|doğrulanmadı
 Ankara|Gölbaşı|Hayvan Kurtarma Derneği Yaşam Alanı|Kulübe ve padok düzeninde köpekler||@hayvankurtarmadernegi|doğrulanmadı
 Ankara|Keçiören|İnci Anne Yaşam Alanı|Köpek yaşam alanı (Ankara Patili Canları Yaşatma ve Koruma Derneği)||@incianne06|doğrulanmadı
 Ankara||HAYKOD (Melekler Bahçesi / Mor Salkımlı Ev)|Kedi, köpek, at ve eşek bakım alanları||@haykod1955|doğrulanmadı
-Adana|Çukurova|Melekler Yaşam Köyü Derneği|Barınma ve tedavi alanı|||doğrulanmadı
+Adana|Çukurova|Melekler Yaşam Köyü Derneği|Barınma ve tedavi alanı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 Hatay|İskenderun|İskenderun Engelli Patiler Derneği|Engelli ve bakıma muhtaç canlar için yaşam alanı|||doğrulanmadı
 Antalya|Merkez|Candost Derneği|Yaralı ve bakıma muhtaç kedi ve köpekler; geçici korunaklı alanlar||@candost_canoduman|doğrulanmadı
-Sakarya|Adapazarı|Sokak Hayvanları Yaşam Alanları (Sivil Ağlar)|Yerel gönüllülerin tedavi ve geçici bakım noktaları|||doğrulanmadı
-Yalova|Merkez|Yalova Yerel Gönüllü Yaşam Alanı|Yerel dernek ve gönüllülerin mama ve tedavi desteğiyle yürüttüğü alan|||doğrulanmadı
-Çanakkale|Merkez|Çanakkale Gönüllü Yaşam Alanları|Yerel hayvansever inisiyatiflerinin bakım ve rehabilitasyon noktaları|||doğrulanmadı
-Aydın|Kuşadası|Aydın Yerel Dernek Yaşam Alanları|Kısırlaştırma sonrası bakım ve yaşlı canlar için yerel dernek alanları (Kuşadası-Didim)|||doğrulanmadı
+Sakarya|Kocaali|El Ele Hayat Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+Yalova|Merkez|Renkli Patiler Derneği|Dernek; Temizmama barınak listesinde kayıtlı (Sugören)||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+Aydın|Kuşadası|Sevgi Onur Adalet Patiler Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 Ankara||Altın Patiler & Pativista Alanları|Ulusal federasyonların kulübe desteğiyle yürütülen sivil besleme ve barınma alanları (çevre ilçeler)||https://haytap.org|doğrulanmadı
 Nevşehir|Hacıbektaş|Hacıbektaş Gönüllü Yaşam Alanı|Kırsal alanda yalıtımlı kulübelerle kurulan sivil köpek yaşam alanı||https://haytap.org|doğrulanmadı
 Yozgat|Yerköy|Yerköy Gönüllü Yaşam Alanı|Yerel gönüllülerce işletilen kırsal koruma ve besleme alanı||https://haytap.org|doğrulanmadı
-Bolu|Merkez|Bolu Gönüllü Yaşam Alanı|Yerel gönüllülerin mama ve kulübe desteğiyle sürdürdüğü bakım noktası|||doğrulanmadı
-Gaziantep|Merkez|Gaziantep Özel Gönüllü Yaşam Alanı|Bölgedeki bakıma muhtaç hayvanlar için sivil koruma alanı|||doğrulanmadı
-Elazığ|Merkez|Elazığ Gönüllü Yaşam Alanı|Yerel gönüllülerce yürütülen destek ve barınma noktası|||doğrulanmadı
+Bolu|Mengen|Mengen Canları Koruma Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+Gaziantep|Şehitkamil|Canlar İçin Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+Elazığ|Merkez|Kimsesiz Canlara Dostluk ve Güven Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 Kars|Susuz|Susuz Gönüllü Yaşam Alanı|Ağır kış koşullarına uygun yalıtımlı kulübelerle kurulan sivil alan||https://haytap.org|doğrulanmadı
+Ankara|Gölbaşı|Sokak Hayvanları Yardım ve Yaşatma Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+Ankara|Elmadağ|Ömürlük Pati Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+Ankara|Çankaya|DOĞÇEV (Doğa ve Çevreyi Koruma Yaşatma Derneği)|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+Bursa|Nilüfer|GÖL DOĞ DER (Gölyazı Doğal Yaşam Formları Koruma Derneği)|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+Bursa|Osmangazi|Sağır Hayvanseverler Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+Bursa|Osmangazi|Sahipsiz Patileri Sevenler Koruyanlar Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+Bursa|Nilüfer|Patileri ve Doğayı Sevenler Koruyanlar ve Yaşatanlar Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İstanbul|Bakırköy|Dost Yürekler Hayvan Sevenler Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İstanbul|Arnavutköy|Sokaklar Bile Yasak Bize|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İstanbul|Çatalca|Sokak Hayvanlarını Koruma ve Kurtarma Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İstanbul|Küçükçekmece|Yardıma Muhtaç Hayvanları Koruma ve Yaşatma Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İstanbul|Üsküdar|Türkiye Hayvanları Koruma Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İstanbul|Silivri|Silivri Canları 2. Hayat Melekleri Yaşam Bahçesi|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İstanbul|Üsküdar|Huysuz İhtiyar Hayvan ve Çevre Aktivistleri Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İstanbul|Kağıthane|Patilerle Yaşam Derneği (PAYADER)|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İstanbul|Sultanbeyli|Hayvanlar İçin Merhamet Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İstanbul|Adalar|Empati Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İzmir|Menderes|Merhamet Bahçesi|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İzmir|Narlıdere|Urla Barınak Gönüllüleri Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İzmir|Foça|Patiköylüler Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İzmir|Kemalpaşa|Islak Burunlar Hayvan Koruma Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İzmir|Foça|Yaşam Ağı Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İzmir|Çeşme|CESAL Doğa ve Hayvan Severler Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+Muğla|Fethiye|Doğa Dostu Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+Muğla|Marmaris|Turunç Kedilerini Kurtarma ve Koruma Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+Tekirdağ|Saray|Cennet Bahçesi Yaşam Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı

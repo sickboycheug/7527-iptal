@@ -214,3 +214,4 @@ Van|Van Belediyesi Geçici Hayvan Barınağı|Merkez
 Yalova|Yalova Belediyesi Sokak Hayvanları Doğal Yaşam Merkezi (Safran / Paşakent)|Merkez
 Zonguldak|Çaycuma Sahipsiz Hayvan Bakımevi ve Doğal Yaşam Alanı|Çaycuma
 Zonguldak|Zonguldak ZOSHAB Sokak Hayvanları Doğal Yaşam Alanı (Sofular / Tombaklar)|Merkez
+İzmir|Selçuk Belediyesi Hayvan Bakımevi|Selçuk
