@@ -258,3 +258,4 @@ Balıkesir||Balıkesir Sokak Hayvanlarını Düşünüyor Derneği|Sokak canlar�
 İli belirsiz||Talha Baran Patileri (Öznur Bodur)|Sokak canları||@talha_baran_patileri|doğrulanmadı
 İli belirsiz||Highway Paws (Otoyol Patileri)|Otoyol çevresindeki canlar||@otoyol_patileri|doğrulanmadı
 İli belirsiz||Fırat Sert|Sokak canları||@firathaysev|doğrulanmadı
+İli belirsiz||Nuran Kaya|Sokak canları||https://www.facebook.com/nuran.kaya.980|doğrulanmadı

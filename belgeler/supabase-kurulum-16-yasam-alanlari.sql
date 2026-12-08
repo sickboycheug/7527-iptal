@@ -510,5 +510,6 @@ insert into public.ya_alan (il,ilce,ad,odak,bag,durum,tur) values ($q$İli belir
 insert into public.ya_alan (il,ilce,ad,odak,bag,durum,tur) values ($q$İli belirsiz$q$,$q$$q$,$q$Talha Baran Patileri (Öznur Bodur)$q$,$q$Sokak canları$q$,$q$@talha_baran_patileri$q$,$q$doğrulanmadı$q$,$q$yasam_alani$q$) on conflict (il,ad) do nothing;
 insert into public.ya_alan (il,ilce,ad,odak,bag,durum,tur) values ($q$İli belirsiz$q$,$q$$q$,$q$Highway Paws (Otoyol Patileri)$q$,$q$Otoyol çevresindeki canlar$q$,$q$@otoyol_patileri$q$,$q$doğrulanmadı$q$,$q$yasam_alani$q$) on conflict (il,ad) do nothing;
 insert into public.ya_alan (il,ilce,ad,odak,bag,durum,tur) values ($q$İli belirsiz$q$,$q$$q$,$q$Fırat Sert$q$,$q$Sokak canları$q$,$q$@firathaysev$q$,$q$doğrulanmadı$q$,$q$yasam_alani$q$) on conflict (il,ad) do nothing;
+insert into public.ya_alan (il,ilce,ad,odak,bag,durum,tur) values ($q$İli belirsiz$q$,$q$$q$,$q$Nuran Kaya$q$,$q$Sokak canları$q$,$q$https://www.facebook.com/nuran.kaya.980$q$,$q$doğrulanmadı$q$,$q$yasam_alani$q$) on conflict (il,ad) do nothing;
 commit;
 -- Kontrol: select jsonb_array_length(public.ya_public());  -- 76 çıkmalı
