@@ -351,20 +351,22 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
 
 <!-- 3. VATANDAŞ PANELİ -->
 <div id="panel-vatandas" class="flex-1">
-  <div id="dilekce-basla" class="max-w-7xl mx-auto px-4 pt-8 w-full text-center" style="scroll-margin-top:12px">
-    <h2 class="font-impact text-2xl sm:text-3xl text-white uppercase tracking-wide">✉️ Dilekçeni gönder</h2>
-    <p class="text-xs text-zinc-400 mt-1">3 adım: kime gönderilecek · bilgilerin · gönder</p>
+  <div id="dilekce-basla" class="max-w-7xl mx-auto px-4 pt-4 w-full text-center" style="scroll-margin-top:12px">
     <p id="dil-karsi" class="hidden mt-3 mx-auto max-w-xl text-sm text-emerald-200 bg-emerald-950/60 border border-emerald-700 rounded-xl px-4 py-2.5"></p>
   </div>
-  <main class="max-w-7xl mx-auto px-4 py-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+  <main class="max-w-7xl mx-auto px-4 pt-4 pb-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
     
     <!-- SOL KOLON: Form, Seçim ve Önizleme -->
     <section class="lg:col-span-6 space-y-6">
 
 
     <div id="dilekce-panel" class="lg:sticky bg-zinc-900 rounded-2xl border border-zinc-800 border-l-4 border-l-red-600 shadow-xl min-w-0">
-    <!-- NASIL GÖNDERİLİR (1. adımın üstü) -->
+    <!-- NASIL GÖNDERİLİR (1. adımın üstü); başlık modülün içinde (8 Aralık 2026) -->
     <div class="p-4 sm:p-6 border-b border-zinc-800">
+      <div class="text-center mb-4">
+        <h2 class="font-impact text-2xl sm:text-3xl text-white uppercase tracking-wide">✉️ Dilekçeni gönder</h2>
+        <p class="text-xs text-zinc-400 mt-1">3 adım: kime gönderilecek · bilgilerin · gönder</p>
+      </div>
       <button type="button" onclick="openAdimModal()" class="w-full flex items-center justify-center gap-2 bg-emerald-950/50 hover:bg-emerald-900/60 border-2 border-emerald-700 text-emerald-300 font-bold text-sm uppercase py-3 rounded-2xl transition cursor-pointer">
         📲 Dilekçe nasıl gönderilir? Adım adım gör
       </button>
