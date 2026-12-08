@@ -90,3 +90,22 @@ Bursa|Orhangazi|Orhangazi Hayvanlarla Yaşam Derneği (ORHAYDER)|Pati bahçesi, 
 Ankara||Lorin'in Çiftliği|Köpek yaşam alanı; yuvalar ve geniş koşu alanları||@lorininciftligi|doğrulanmadı
 Balıkesir|Sındırgı|Sındırgı Pati Dostu|Sokak canları; kısırlaştırma, tedavi (Balıkesir ve Tekirdağ)||@sindirgipatidostu|doğrulanmadı
 Ankara||Ankara Pati Gönüllüleri Grubu|Gönüllü grubu||@ankarapatigonullulerigrubu|doğrulanmadı
+Ankara||SANHAYDER|Sanayi bölgesi canları; kısırlaştırma, kayıt ve barınak verisi takibi||@sanayicocuklarim|doğrulanmadı
+Balıkesir|Edremit|Bir Mucize Lazım|Hayvan hakları ve dayanışma; gönüllü ağı||@birmucizelazim_tr|doğrulanmadı
+Hatay||Hatay Kedilerim|Deprem bölgesi canları; tedavi, kısırlaştırma, besleme||@hatay.kedilerim|doğrulanmadı
+Ankara|Mamak|Mavigöl Patileri|200'den fazla can||@mavigolpatileri|doğrulanmadı
+Ankara||Ankara Patili Canları Koruma ve Yaşatma Derneği|İnci Anne Barınağı gönüllülerinin kurduğu dernek||@patikanka|doğrulanmadı
+Ankara||İnci Anne Barınağı|Kurtarılan canlar; kalıcı yuvalandırma||@incivecanlari|doğrulanmadı
+İstanbul||Engelli Canlara Yuva Arıyorum|Sokakta yaşayan üç bacaklı engelli canlar||@engellicanlarayuvaariyorum|doğrulanmadı
+İzmir||Paticenneti|Barınağa ve sokağa terk edilen canlar; tedavi, kısırlaştırma||@paticennetii_|doğrulanmadı
+Burdur|Yeşilova|Yeşilova Salda Canları|Salda çevresindeki canlar (DOHAK)||@yesilovasaldacanlari|doğrulanmadı
+Karabük||Karabük Minik Dostlar|Kedi ve köpekler; mama desteği||@minikdostlar___|doğrulanmadı
+Şırnak|Cizre|Cizreli Pati Dostu|Sokak canlarına bakım||@cizreli_pati_dostu|doğrulanmadı
+Eskişehir||Es Pati Kurtarma|Sokak canlarını kurtarma ve tedavi||@espatikurtarma|doğrulanmadı
+İstanbul||İyilik İyidir|İstanbul ve Ankara başta olmak üzere sokak canları||@_iyilik_iyidir|doğrulanmadı
+Adana|Kozan|Kozan Hayvanları ve Doğayı Koruma Derneği|Sokak canları||@nevraunlu01|doğrulanmadı
+Ankara|Mamak|Masalın Patileri|Hüseyingazi çevresindeki canlar||@masalinpatiler|doğrulanmadı
+Ankara|Çankaya|Çayyolu Kayıp Canlar|Kayıp canların bulunması||@cayyolukayipcanlar|doğrulanmadı
+Siirt||Siirt Hayvan Kurtarma|Besleme, kısırlaştırma, tedavi||@siirthayvankurtarma|doğrulanmadı
+İzmir|Kemalpaşa|Angels Farm Sanctuary|Engelli, yaşlı ve kurtarılan çiftlik hayvanları, kedi, köpek ve yaban hayvanları||@angelsfarmsanctuary_sibelcakir|doğrulanmadı
+Gaziantep|Oğuzeli|CAHİDE Vakfı|645 hayvan kapasiteli yaşam alanı||@cahide_vakfi|doğrulanmadı
