@@ -139,3 +139,122 @@ Düzce||BİPATİVER · Düzce Hayvanları Koruma Derneği|Sokak canları||@bipat
 İstanbul|Beyoğlu|Cihangir Animal Care|Cihangir'deki sokak canları||@cihangiranimalcare|doğrulanmadı
 Konya|Ereğli|Ereğli Sokak Hayvanları|Sokak canları||@konyaereglisokakcanlari|doğrulanmadı
 Balıkesir||Balıkesir Sokak Hayvanlarını Düşünüyor Derneği|Sokak canları||@balsohaydus|doğrulanmadı
+İli belirsiz||Patili Dostlarımıza ve Doğaya Gönül Verenler Derneği (Bener Durukan)|Köpek yaşam alanı||@bener.inpatiler_dernegi|doğrulanmadı
+İli belirsiz||Yaşamak Hak Derneği|Kurtarma, koruyucu aile||@itsanimalguards|doğrulanmadı
+İli belirsiz||Melek Hareketi|Acil yuva ve yardım çağrıları||@melekhareketi|doğrulanmadı
+İli belirsiz||Ömürlük Pati Dog Farms|Bakanlık kayıtlı, 937 köpeğin yaşadığı 20 dönüm yaşam merkezi||@kopekvelisiii.i|doğrulanmadı
+İli belirsiz||Eda Menzilci Kuru|Besleme||@edatopic|doğrulanmadı
+İli belirsiz||Hayvanları Koruma ve Kurtarma Hareketi Derneği|Sokak canları||@patiumut|doğrulanmadı
+İli belirsiz||Canlar İçin Birlik Harekâtı|Sokak canları||@pati_canlar11|doğrulanmadı
+İli belirsiz||Can Dostlarım|13 köpek, 70 kedi||@askpatican|doğrulanmadı
+İli belirsiz||A.park Çocuklarım|Issız bölgedeki canlara her gün besleme||@a.park_cocuklarim|doğrulanmadı
+İli belirsiz||Dünyam Patilerim|Sokak canları||@dunyampatilerim|doğrulanmadı
+İli belirsiz||Tuba'nın Çocukları|Kedi evi, sokak canları, besleme||@tubanincocuklari|doğrulanmadı
+İli belirsiz||Allah'ın Sessiz Kulları|Sokak canları||@sokakhayvanlar82|doğrulanmadı
+İli belirsiz||HavPati|Kurtarma, tedavi, mama||@havpati|doğrulanmadı
+İli belirsiz||Bağ Evleri Patileri|Sokak canları||@bag_evleri_patileri|doğrulanmadı
+İli belirsiz||Hakan Kalkan|Sokak canları||@hakankal01|doğrulanmadı
+İli belirsiz||Alaybey Kedileri|2013'ten beri evde bakılan 1400'den fazla kedi||@alaybeykedileri|doğrulanmadı
+İli belirsiz||Hayvanlar Olmadan Asla Derneği|Sokak canları||@hayvanlar_olmadan_asla_dernegi|doğrulanmadı
+İli belirsiz||Kandemir|Sokak canları||@kandemir20242024|doğrulanmadı
+İli belirsiz||HİPDER (Hayvanlar İçin Projeler Derneği)|Kısırlaştırma; 250 engelli ve yaşlı köpeğin yaşam alanı||@hipder|doğrulanmadı
+İli belirsiz||Angel Paws Family|Sokak canları||@angelpawsfamily|doğrulanmadı
+İli belirsiz||Yaşam Hakkına Saygı Derneği|Hayvan hakları||@yasamhakkinasaygi|doğrulanmadı
+İli belirsiz||Nur'un Patileri|Sokak canları||@nurun_patisleri|doğrulanmadı
+İli belirsiz||Max'in Yeri|Köy evinde bakılan canlar||@maxinyeri|doğrulanmadı
+İli belirsiz||DOHAYKO (Doğayı Hayvanları Koruma Derneği)|1991'den beri hayvanların yaşam hakkı||@dohaykodernek|doğrulanmadı
+İli belirsiz||Melek Akarmut|Sokak canları||@__melekkkarahann__|doğrulanmadı
+İli belirsiz||Can Dostlar (İbrahim Gülmez)|Sokak canları||@ibrahimgulmez2009|doğrulanmadı
+İli belirsiz||Kıtmir Sokak Hayvanları Koruma ve Yaşatma Derneği|Sokak canları||@kitmir_dernegi|doğrulanmadı
+İli belirsiz||Pet Nanny · SOYAD|Sokak Hayvanlarına Yardım ve Yaşatma Derneği||@petnanny_tr|doğrulanmadı
+İli belirsiz||Patilerin Gezegeni|Kurtarılmış 40 can ve sokaktaki yüzlercesi||@patileringezegeni|doğrulanmadı
+İli belirsiz||Umay Patileri|Çiftlik, besleme, kısırlaştırma||@umaypatilerii|doğrulanmadı
+İli belirsiz||Nerfide Demirkapı|Sokak canları||@nerfide_demirkapi|doğrulanmadı
+İli belirsiz||Ölü Adam Aşevi|Hayvan hakları ve iyileştirme||@olu_adam_asevi|doğrulanmadı
+İli belirsiz||Masum Patilerimi Kurtarma ve Yaşatma Derneği|Sokak canları||@masum.patiler06|doğrulanmadı
+İli belirsiz||Parkın Çocukları|Sokak canları||@parkincocuklari|doğrulanmadı
+İli belirsiz||Kedi Köpek Sever|Besleme gönüllüsü||@kedikopeksever|doğrulanmadı
+İli belirsiz||Engelsiz Hayvanlar|Firma: yürüteç, ortez ve protez||@engelsizhayvanlar|doğrulanmadı
+İli belirsiz||Pati Huzur|Firma: evcil hayvan mezarlığı||@pati_huzur|doğrulanmadı
+İli belirsiz||Mama Kumbarası (Patifood)|Firma: mama kumbarası||@mama_kumbarasi|doğrulanmadı
+İli belirsiz||Animal Care Group|Gazze'de sokak canları||@animal.care.group|doğrulanmadı
+İli belirsiz||KaradenizFed (Karadeniz Hayvan Hakları Federasyonu)|Karadeniz bölgesi||@karadeniz_hayvan_haklar|doğrulanmadı
+İli belirsiz||Özgür Çelik|Sokak canları||@ozqrcelik|doğrulanmadı
+İli belirsiz||Bir Adım İyilik Hareketi Derneği|Sokak canları||@biradimiyilikhareketidernegi|doğrulanmadı
+İli belirsiz||Dünya Sadece İnsanların Değil|Sokak canları||@sokaktakidostlarimizz|doğrulanmadı
+İli belirsiz||Didem (Le0na)|Sokak canları||@le0na_didem_|doğrulanmadı
+İli belirsiz||Pati Melekleri Derneği (Paw Angels)|Sokak canları||@pawangels.association|doğrulanmadı
+İli belirsiz||Pati Canların Sesi|Sokak canları||@paticanlarin_sesi|doğrulanmadı
+İli belirsiz||Nüket Duruk|Sokak canları||@nuketduruk|doğrulanmadı
+İli belirsiz||Cadı Kazanı|Sokak canları||@cadikazani17|doğrulanmadı
+İli belirsiz||Mutlu Pitler|Sokak canları||@mutlupitler|doğrulanmadı
+İli belirsiz||Tutkuyla Patile|Sokak canları||@burcintutkud|doğrulanmadı
+İli belirsiz||Rabia Öztürk|Sokak canları||@dogatemalikadin|doğrulanmadı
+İli belirsiz||Ayşe Taşkıran · Patili Bir Dünya|Sokak canları||@ayseyleyasat|doğrulanmadı
+İli belirsiz||Füsun Yağcı|Sokak canları||@fusunyagci|doğrulanmadı
+İli belirsiz||Peri ve Patileri|Sokak canları||@peri_ve_patileri|doğrulanmadı
+İli belirsiz||Guns N' Paws (Yasemin Pölzl)|Sokak canları||@guns_n_paws|doğrulanmadı
+İli belirsiz||Atomkarıncalı Patiler|Sokak canları||@atomkarincalipatiler|doğrulanmadı
+İli belirsiz||Özlem Ayman|Sokak canları||@ozlemayman75|doğrulanmadı
+İli belirsiz||Güzel Patiler (Makbule Ayral Oğuzkut)|Sokak canları||@guzel_patiler|doğrulanmadı
+İli belirsiz||Nogay Akıllıoğlu|Sokak canları||@nnogayakillioglu|doğrulanmadı
+İli belirsiz||Dilsiz Dostlar|Sokak canları||@dilsizdostlar19|doğrulanmadı
+İli belirsiz||Yasaklı Irklar Komisyonu|Yasaklı ırk ilan edilen köpekler||@yasakli.irklar.komisyonu|doğrulanmadı
+İli belirsiz||Emel Üçüncüoğlu Tekin|Sokak canları||@emelucuncuoglu|doğrulanmadı
+İli belirsiz||Arazi Çocukları|Arazideki canlar||@arazicocuklari|doğrulanmadı
+İli belirsiz||Mevlüde Taşkın|Sokak canları||@taskin_mevlude|doğrulanmadı
+İli belirsiz||Yusuf Selçuk|Sokak canları||@yusuf.selcuk47|doğrulanmadı
+İli belirsiz||ESHDER|Sokak canları||@eshder10|doğrulanmadı
+İli belirsiz||Hayvanları Hayvanseverlerden Koruma Derneği|Sokak canları||@sincapdernegi|doğrulanmadı
+İli belirsiz||Paws of Glass (Camdan Patiler)|Sokak canları||@camdanpatilertr|doğrulanmadı
+İli belirsiz||Müjgan'ın Patileri|Sokak canları||@sessizmeleklerinsesii|doğrulanmadı
+İli belirsiz||Can Dost Pati Derneği|Sokak canları||@candostpatidernegi|doğrulanmadı
+İli belirsiz||Üç Melek (Selahattin Koca)|Sokak canları||@ucmeleklerr|doğrulanmadı
+İli belirsiz||Fulsen Türker|Sokak canları||@fulsfulss|doğrulanmadı
+İli belirsiz||Işkın Moğol Alçı|Sokak canları||@iskinmogolalci|doğrulanmadı
+İli belirsiz||Melih Can|Sokak canları||@melihcanpaw|doğrulanmadı
+İli belirsiz||Emre Demir|Sokak canları||@emr.dmr|doğrulanmadı
+İli belirsiz||Mutlu Patiler Uygulaması|Uygulama||@mutlupatiler.app|doğrulanmadı
+İli belirsiz||Senay Haznedaroğlu|Sokak canları||@haznedaroglusenay|doğrulanmadı
+İli belirsiz||Umutlu Patiler|Sokak canları||@umutlupatiler|doğrulanmadı
+İli belirsiz||Her Kap Bir Umut|Mama desteği||@herkap_bir_umut|doğrulanmadı
+İli belirsiz||Warrior Paws (Maya Zeyna)|Sokak canları||@savasci.patiler|doğrulanmadı
+İli belirsiz||Anonim Aktivistler|Hayvan hakları||@anonimaktivistler|doğrulanmadı
+İli belirsiz||Altın Patiler|Sokak canları||@altinpatilerturkey|doğrulanmadı
+İli belirsiz||World Animal Rescue|Kurtarma||@sohaykokurtarma|doğrulanmadı
+İli belirsiz||Stormy Herz & Pfote|Sokak canları||@stormy_herzundpfote|doğrulanmadı
+İli belirsiz||Hayvan, Yaşam, Özgürlük İnisiyatifi|Hayvan hakları||@hayvanyasamozgurluk|doğrulanmadı
+İli belirsiz||Hale Bayraktar|Sokak canları||@patispanyalar|doğrulanmadı
+İli belirsiz||Edwina|Sokak canları||@edasheldon|doğrulanmadı
+İli belirsiz||Hayvanlara Özgürlük Platformu|Hayvan hakları||@hayvanlara_ozgurluk_platformu|doğrulanmadı
+İli belirsiz||Damla'nın Patili Dostları|Sokak canları||@damlaninpatilidostlari|doğrulanmadı
+İli belirsiz||Pati Velisi|Trakya||@trakyapatile|doğrulanmadı
+İli belirsiz||Mert Tuncel|Sokak canları||@merttuncel.tr|doğrulanmadı
+İli belirsiz||Banu Aydın|Sokak canları||@bnydn|doğrulanmadı
+İli belirsiz||Sokak Anneleri|Sokak canları||@sokak.anneleri|doğrulanmadı
+İli belirsiz||Seda Mercan|Sokak canları||@patiliseda|doğrulanmadı
+İli belirsiz||HİPDER İktisadi İşletmesi|HİPDER'in işletmesi||@hipexpress|doğrulanmadı
+İli belirsiz||Pati Pusula|Sokak canları||@patipusula|doğrulanmadı
+İli belirsiz||Bir Can Bir Nefes Derneği|Sokak canları||@bircanbirnefesdernegi|doğrulanmadı
+İli belirsiz||Can Pati Dostu|Sokak canları||@canpatidostu|doğrulanmadı
+İli belirsiz||Feryal Gurayer|Sokak canları||@fgurayer|doğrulanmadı
+İli belirsiz||Karadeniz Patileri|Karadeniz||@karadenizpatileri|doğrulanmadı
+İli belirsiz||Pati Manifesto|Hayvan hakları||@patimanifesto|doğrulanmadı
+İli belirsiz||Cana Değer Derneği|Sokak canları||@canadegerdernek|doğrulanmadı
+İli belirsiz||Stichting Adopt.nl|Hollanda'da yuvalandırma vakfı||@adopt.nl|doğrulanmadı
+İli belirsiz||Pati Çiftliği (Yasemin Kübra Kalkan)|Sokak canları||@paticiftligi|doğrulanmadı
+İli belirsiz||Pati Sever Dostlar|Sokak canları||@patiseverdostlar|doğrulanmadı
+İli belirsiz||Kuzey Ege Ortak Yaşam Derneği|Kuzey Ege||@kuzeyegeortakyasam|doğrulanmadı
+İli belirsiz||Nesil Arıyürek|Köpek eğitmeni||@rott_ike|doğrulanmadı
+İli belirsiz||AFALİNA Hayvan Hakları Topluluğu|Hayvan hakları||@afalinahayvanhaklaritoplulugu|doğrulanmadı
+İli belirsiz||RİHAYKO Derneği|Sokak canları||@rihayko_dernegi|doğrulanmadı
+İli belirsiz||Hatice Şenoğul|Sokak canları||@__hatice_____|doğrulanmadı
+İli belirsiz||Saniye Güvendi|Sokak canları||@semaninpatileri|doğrulanmadı
+İli belirsiz||İrem Yaylacı|Sokak canları||@papyon2890|doğrulanmadı
+İli belirsiz||Nilgül Sayar|Sokak canları||@nilgulsayar|doğrulanmadı
+İli belirsiz||Patili GOP Çocukları|Sokak canları||@patiligop_cocuklari|doğrulanmadı
+İli belirsiz||Patili Canlar|Sokak canları||@patilicanlar0101|doğrulanmadı
+İli belirsiz||Patili Dünya|Sokak canları||@patilidunya26|doğrulanmadı
+İli belirsiz||Talha Baran Patileri (Öznur Bodur)|Sokak canları||@talha_baran_patileri|doğrulanmadı
+İli belirsiz||Highway Paws (Otoyol Patileri)|Otoyol çevresindeki canlar||@otoyol_patileri|doğrulanmadı
+İli belirsiz||Fırat Sert|Sokak canları||@firathaysev|doğrulanmadı
