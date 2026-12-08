@@ -374,9 +374,11 @@ akisKur();draw();render();fatura();vakalar();
 // Yaşam alanları ve orman / arazi beslemesi: ihtiyaç haritası (kaynak/yasam.js; hakikat Kampanya Haritası ile aynı veri)
 let YAS=[];
 const rpcB=(fn,a)=>fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(a||{})}).then(async r=>{if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||'rpc')}return r.json()});
-async function yaB(){for(let i=0;i<40&&!window.YA;i++)await new Promise(r=>setTimeout(r,150));if(!window.YA)return;YAS=await YA.yukle(rpcB);for(const k in IL)IL[k].ya=[];YAS.forEach(y=>{const k=RN[y.il]||y.il;if(IL[k])IL[k].ya.push({ilce:y.ilce,ad:y.ad,odak:y.odak,bag:y.bag,durum:y.durum,ihtiyac:(y.ihtiyac||[]).filter(i=>(i.tur||'ihtiyac')==='ihtiyac'&&(i.asama==='bildirildi'||i.asama==='dogrulandi')).map(i=>i.kalem).join(', ')})});draw();render()}
+const fnB=(fn,b)=>fetch(SB+'/functions/v1/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(async r=>{if(!r.ok)throw new Error('fn');return r.json()});
+window.CITIES=window.CITIES||Object.keys(GEO).map(k=>nm(k)).sort((a,b)=>a.localeCompare(b,'tr'));
+async function yaB(){for(let i=0;i<40&&!window.YA;i++)await new Promise(r=>setTimeout(r,150));if(!window.YA)return;YAS=await YA.yukle(rpcB,fnB);for(const k in IL)IL[k].ya=[];YAS.forEach(y=>{const k=RN[y.il]||y.il;if(IL[k])IL[k].ya.push({ilce:y.ilce,ad:y.ad,odak:y.odak,bag:y.bag,durum:y.durum,ihtiyac:(y.ihtiyac||[]).filter(i=>(i.tur||'ihtiyac')==='ihtiyac'&&(i.asama==='bildirildi'||i.asama==='dogrulandi')).map(i=>i.kalem).join(', ')})});draw();render()}
 yaB();
 }
 
-</script><script src="/kaynak/yasam.js?v=1" defer></script>
+</script><script src="/kaynak/yasam.js?v=2" defer></script>
 </body></html>

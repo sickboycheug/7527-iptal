@@ -4,11 +4,11 @@
    Açık adres yok: yalnız il ve ilçe. Bildirenin telefon ve e-postası yalnız yöneticiye görünür. */
 (function () {
   var ASAMA = { bildirildi: ['Bildirildi', '#fbbf24'], dogrulandi: ['Doğrulandı', '#38bdf8'], karsilandi: ['Karşılandı', '#34d399'], reddedildi: ['Reddedildi', '#a1a1aa'] };
-  var KALEM = ['Mama', 'Kulübe', 'İlaç', 'Hasta bezi', 'Isıtma', 'Tedavi / klinik', 'Padok / tel', 'Su', 'Diğer'];
+  var KALEM = ['Mama', 'Kulübe', 'Branda / yalıtım', 'Isıtma', 'Gölgelik', 'Su', 'İlaç', 'Parazit damlası', 'Hasta bezi', 'Tedavi / klinik', 'Kısırlaştırma', 'Padok / tel', 'Diğer'];
   var IHLAL = ['Bakımsızlık / ihmal', 'Aç / susuz bırakma', 'Tedavi edilmeyen hasta canlar', 'Kapasite aşımı', 'Şiddet', 'Kaybolan / ölen canlar', 'Beslemenin engellenmesi', 'Diğer'];
   var TUR = { yasam_alani: '🏡 Yaşam alanı', besleme: '🌲 Orman / arazi beslemesi' };
   function asAd(i, a) { return i.tur === 'ihlal' && a === 'karsilandi' ? 'Giderildi' : ASAMA[a][0]; }
-  var DB = false, RPC = null;
+  var ADM = null, DB = false, RPC = null, FN = null, SITE = 'https://7527iptal.org';
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function gun(d) { return d ? Math.floor((Date.now() - new Date(d).getTime()) / 864e5) : 0; }
   function trT(d) { try { return new Date(d).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
@@ -16,8 +16,8 @@
   function acik(i) { return i.asama === 'bildirildi' || i.asama === 'dogrulandi'; }
 
   // Veri: önce sunucu, olmazsa dosya
-  async function yukle(rpc) {
-    RPC = rpc;
+  async function yukle(rpc, fn) {
+    RPC = rpc; if (fn) FN = fn;
     try { var d = await rpc('ya_public'); if (Array.isArray(d) && d.length) { DB = true; return d; } } catch (e) {}
     DB = false;
     try {
@@ -131,6 +131,46 @@
     });
   }
 
+  // PAYLAŞIM: il ihtiyaç listesi ve tek ihtiyaç (sitenin ortak Paylaş penceresi, il etiketleri ve yerel hesaplarla)
+  function ilLink(city) { return SITE + '/hakikat?s=harita&k=ya&il=' + encodeURIComponent(city) + '#harita'; }
+  function paylas(baslik, metin, url, city, ilce) {
+    var et = ''; try { et = window.OG && OG.vakaEtiket ? OG.vakaEtiket(city, ilce || '') : ''; } catch (e) {}
+    var t = metin + (et ? '\n\n' + et : '\n\n#7527İptal');
+    if (window.OG && OG.paylas) { OG.paylas({ baslik: baslik, metin: t, url: url, ham: true }); return; }
+    if (navigator.share) navigator.share({ title: baslik, text: t, url: url }).catch(function () {}); else { try { navigator.clipboard.writeText(t + '\n\n' + url); } catch (e) {} }
+  }
+  var SON = 'Burada para istenmiyor; ihtiyacın kendisi götürülür ve teslimi kanıtla takip edilir. 7527 iptal edilene kadar bu canları birlikte yaşatıyoruz.';
+  function ilPaylas(city, yas) {
+    var A = (yas || []).filter(function (x) { return x.il === city; }), L = [];
+    A.forEach(function (x) { (x.ihtiyac || []).forEach(function (i) { if (acik(i) && i.tur !== 'ihlal') L.push((i.acil ? '🚨 ' : '• ') + i.kalem + (i.miktar ? ' (' + i.miktar + ')' : '') + ' · ' + x.ad + (x.ilce ? ' / ' + x.ilce : '')); }); });
+    var m = city.toLocaleUpperCase('tr') + ' İHTİYAÇ LİSTESİ\n\n' + (L.length ? city + "'de yaşam alanlarında ve orman / arazi beslemelerinde açık ihtiyaçlar:\n" + L.slice(0, 12).join('\n') + (L.length > 12 ? '\n… ve ' + (L.length - 12) + ' ihtiyaç daha' : '') : city + "'de " + A.length + ' yaşam alanı ve besleme kayıtlı. Bildiğin bir ihtiyaç varsa ekle.') + '\n\n' + SON;
+    paylas(city + ' ihtiyaç listesi', m, ilLink(city), city);
+  }
+  function ihtiyacPaylas(x, i) {
+    var m = (i.acil ? '🚨 ACİL · ' : '') + x.il + (x.ilce ? ' / ' + x.ilce : '') + ' · ' + x.ad + '\n\n' + i.kalem + (i.miktar ? ': ' + i.miktar : '') + ' gerekiyor.' + (i.aciklama ? '\n' + i.aciklama : '') + '\n\nKarşılayabilirsen haritada "Ben karşılarım"a bas; adres ve iletişim yalnız sana iletilir.\n' + SON;
+    paylas(x.ad + ' · ' + i.kalem, m, ilLink(x.il), x.il, x.ilce);
+  }
+  function yardimTeklif(x, i, yenile) {
+    pencere('Ben karşılarım · ' + i.kalem + ' · ' + x.ad, [{ k: 'ad', ad: 'Adın soyadın *' }, { k: 'ne', ad: 'Ne götüreceksin, ne kadar? *', ph: 'Örn. 100 kg kuru mama, 2 kulübe' }].concat(ILETISIM), async function (d) {
+      kvkk(d); if (!d.ad || !d.ne) throw new Error('onay: Adını ve ne götüreceğini yaz.');
+      await RPC('ya_yardim_teklif', { p_ihtiyac_id: i.id, p_ad: d.ad, p_tel: d.tel, p_eposta: d.eposta, p_ne: d.ne });
+      if (yenile) yenile(); return '✓ Teşekkürler. Onaydan sonra alanın adresi ve iletişimi e-postana gelecek.';
+    });
+  }
+  function alanEkle(city, yenile) {
+    var IL = (window.CITIES || window.TR_ILLER || []);
+    pencere('Yaşam alanını ya da beslemeni ekle', [{ k: 'tur', ad: 'Tür *', secim: [['yasam_alani', '🏡 Yaşam alanı'], ['besleme', '🌲 Orman / arazi beslemesi']] },
+      IL.length ? { k: 'il', ad: 'İl *', secim: IL.map(function (c) { return [c, c]; }) } : { k: 'il', ad: 'İl *' }, { k: 'ilce', ad: 'İlçe' },
+      { k: 'ad', ad: 'Alanın / grubun adı *' }, { k: 'odak', ad: 'Ne yapıyorsunuz?', uzun: 1, ph: 'Engelli, yaşlı canlar; haftada iki gün orman beslemesi…' }, { k: 'can', ad: 'Yaklaşık can sayısı', ph: 'Örn. 120 köpek, 30 kedi' },
+      { k: 'bag', ad: 'Instagram / Facebook / web', ph: '@hesap ya da https://…' }, { k: 'adres', ad: 'Açık adres / konum (gizli, yalnız yardım edene iletilir)', uzun: 1 },
+      { k: 'sorumlu', ad: 'Sorumlu kişi *' }].concat(ILETISIM), async function (d) {
+      kvkk(d); if (!d.il || !d.ad || !d.sorumlu) throw new Error('onay: İl, ad ve sorumlu kişi zorunlu.');
+      await RPC('ya_alan_ekle', { p_tur: d.tur, p_il: d.il, p_ilce: d.ilce, p_ad: d.ad, p_odak: d.odak, p_can: d.can, p_bag: d.bag, p_adres: d.adres, p_sorumlu: d.sorumlu, p_tel: d.tel, p_eposta: d.eposta });
+      if (yenile) yenile(); return '✓ Kaydın alındı. Kontrolden sonra haritada il ve ilçesiyle görünecek; adres ve iletişim gizli kalır.';
+    });
+    if (city) setTimeout(function () { var f = document.querySelector('body > div:last-child form select:nth-of-type(1)'); var s2 = document.querySelectorAll('body > div:last-child form select'); if (s2[1]) s2[1].value = city; }, 0);
+  }
+
   // Bir ilin kartları
   function say(city, info, yas, yenile) {
     info.textContent = '';
@@ -138,11 +178,31 @@
     function puan(x) { var p = 0; (x.ihtiyac || []).forEach(function (i) { if (acik(i)) p += i.tur === 'ihlal' || i.acil ? 10 : 1; }); return p; }
     var YL = (yas || []).filter(function (x) { return x.il === city; }).sort(function (a, c) { return puan(c) - puan(a); });
     var b = el('div'); b.appendChild(el('b', null, city + ' — ' + YL.length + ' kayıt (yaşam alanı ve orman / arazi beslemesi)')); info.appendChild(b);
+    // İl ihtiyaç listesi: tüm alanların açık ihtiyaçları tek listede
+    var IH = []; YL.forEach(function (x) { (x.ihtiyac || []).forEach(function (i) { if (acik(i) && i.tur !== 'ihlal') IH.push([x, i]); }); });
+    IH.sort(function (a, c) { return (c[1].acil ? 1 : 0) - (a[1].acil ? 1 : 0); });
+    var lb = el('div'); lb.style.cssText = 'margin-top:10px;padding:10px 12px;border:1px solid #92400e;border-radius:12px;text-align:left;background:rgba(251,191,36,.05)';
+    lb.appendChild(el('div', null, '📋 ' + city + ' ihtiyaç listesi · ' + IH.length + ' açık ihtiyaç')).style.cssText = 'font-weight:800';
+    IH.forEach(function (p, n) {
+      var x = p[0], i = p[1], r = el('div'); if (n >= 5) r.hidden = true; r.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:14px';
+      r.appendChild(el('span', null, (i.acil ? '🚨 ' : '• ') + i.kalem + (i.miktar ? ' (' + i.miktar + ')' : '') + ' · ' + x.ad + (x.ilce ? ' / ' + x.ilce : '')));
+      r.appendChild(el('span', null, asAd(i, i.asama))).style.cssText = 'font-size:12px;color:' + ASAMA[i.asama][1];
+      if (i.yardim) r.appendChild(el('span', null, '🤝 ' + i.yardim + ' kişi karşılıyor')).style.cssText = 'font-size:12px;color:#34d399';
+      if (DB && i.id) { var yb = el('button', 'btn', '🤝 Ben karşılarım'); yb.type = 'button'; yb.style.cssText = 'padding:3px 10px;font-size:12px'; yb.onclick = function () { yardimTeklif(x, i, yenile); }; r.appendChild(yb); }
+      var pb = el('button', 'btn dy-ghost', '📤 Paylaş'); pb.type = 'button'; pb.style.cssText = 'padding:3px 10px;font-size:12px'; pb.onclick = function () { ihtiyacPaylas(x, i); }; r.appendChild(pb);
+      lb.appendChild(r);
+    });
+    if (!IH.length) lb.appendChild(el('div', null, 'Şu an bildirilmiş açık ihtiyaç yok. Bildiğin bir ihtiyaç varsa ilgili alanın kartından ekle.')).style.cssText = 'margin-top:6px;color:#a1a1aa;font-size:14px';
+    if (IH.length > 5) { var lm = el('button', 'btn dy-ghost', 'Tüm liste (' + IH.length + ')'); lm.type = 'button'; lm.style.cssText = 'margin-top:8px;padding:4px 12px;font-size:12px'; lm.onclick = function () { Array.prototype.forEach.call(lb.querySelectorAll('div[hidden]'), function (z) { z.hidden = false; }); lm.remove(); }; lb.appendChild(lm); }
+    var ust = el('div'); ust.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px';
+    var ps = el('button', 'btn', '📤 ' + city + ' ihtiyaç listesini paylaş'); ps.type = 'button'; ps.style.justifyContent = 'center'; ps.onclick = function () { ilPaylas(city, yas); }; ust.appendChild(ps);
+    if (DB) { var ae = el('button', 'btn dy-ghost', '➕ Alanını / beslemeni ekle'); ae.type = 'button'; ae.style.justifyContent = 'center'; ae.onclick = function () { alanEkle(city, yenile); }; ust.appendChild(ae); }
+    lb.appendChild(ust); info.appendChild(lb);
     YL.forEach(function (x, n) {
       var k = el('div'); if (n >= 3) k.hidden = true;
       k.style.cssText = 'margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-align:left';
       var tr_ = el('div', null, TUR[x.tur] || TUR.yasam_alani); tr_.style.cssText = 'font-size:12px;font-weight:700;color:#9fb3a8;margin-bottom:2px'; k.appendChild(tr_);
-      k.appendChild(el('b', null, x.ad + (x.ilce ? ' · ' + x.ilce : ''))); if (x.odak) k.appendChild(el('div', null, x.odak));
+      k.appendChild(el('b', null, x.ad + (x.ilce ? ' · ' + x.ilce : ''))); if (x.odak) k.appendChild(el('div', null, x.odak)); if (x.can) k.appendChild(el('div', null, '🐾 ' + x.can)).style.cssText = 'font-size:14px;color:#9fb3a8';
       [['ihtiyac', 'İhtiyaçlar'], ['ihlal', 'İhlal / ihmal bildirimleri']].forEach(function (BL) {
       var L = (x.ihtiyac || []).filter(function (i) { return (i.tur || 'ihtiyac') === BL[0]; }).sort(function (a, c) { return (acik(c) ? 1 : 0) - (acik(a) ? 1 : 0); });
       if (L.length) {
@@ -155,6 +215,7 @@
             var gec = ['bildirildi', 'dogrulandi', 'karsilandi'].indexOf(i.asama) >= j;
             var c = el('span', null, asAd(i, a)); c.style.cssText = 'font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid ' + (gec ? ASAMA[a][1] : '#3f3f46') + ';color:' + (gec ? ASAMA[a][1] : '#71717a'); s.appendChild(c);
           });
+          if (i.yardim) s.appendChild(el('span', null, '🤝 ' + i.yardim + ' kişi karşılıyor')).style.cssText = 'font-size:12px;color:#34d399';
           r.appendChild(s);
           if (i.aciklama) r.appendChild(el('div', null, i.aciklama)).style.cssText = 'font-size:14px;margin-top:4px';
           var alt = el('div'); alt.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:4px;font-size:13px;color:#a1a1aa';
@@ -187,10 +248,46 @@
     var bx = el('div'); bx.style.cssText = 'margin-top:14px;padding:10px;border:1px dashed #b45309;border-radius:12px;text-align:left;font-size:14px';
     bx.appendChild(el('b', null, '🔑 Yönetici · ' + (city || 'tüm iller'))); kap.appendChild(bx);
     var d; try { d = await RPC('ya_admin_list', { p_pin: pin() }); } catch (e) { bx.appendChild(el('div', null, hata(e))); return; }
-    var ad = {}; (yas || []).forEach(function (x) { ad[x.id] = x; });
+    ADM = d;
+    var ad = {}; (yas || []).forEach(function (x) { ad[x.id] = x; }); (d.alan || []).forEach(function (a) { ad[a.id] = Object.assign({}, ad[a.id] || {}, a); });
     var IH = (d.ihtiyac || []).filter(function (i) { return !city || (ad[i.alan_id] && ad[i.alan_id].il === city); });
     var KN = (d.kanit || []).filter(function (k) { var i = (d.ihtiyac || []).find(function (z) { return z.id === k.ihtiyac_id; }); return i && (!city || (ad[i.alan_id] && ad[i.alan_id].il === city)); });
     function dg(t, f, renk) { var b = el('button', 'btn dy-ghost', t); b.type = 'button'; b.style.cssText = 'padding:3px 9px;font-size:12px' + (renk ? ';border-color:' + renk + ';color:' + renk : ''); b.onclick = async function () { b.disabled = true; try { await f(); yenile(); } catch (e) { b.disabled = false; alert(hata(e)); } }; return b; }
+    // Siteden gelen, onay bekleyen alanlar (gizli bilgileriyle)
+    var BA = (d.alan || []).filter(function (a) { return !a.onay && (!city || a.il === city); });
+    if (BA.length) { bx.appendChild(el('div', null, '⏳ Onay bekleyen yeni alan: ' + BA.length)).style.cssText = 'margin-top:8px;font-weight:800'; }
+    BA.forEach(function (a) {
+      var r = el('div'); r.style.cssText = 'margin-top:6px;padding:8px;border-radius:10px;background:rgba(255,255,255,.04)';
+      r.appendChild(el('div', null, (TUR[a.tur] || '') + ' · ' + a.ad + ' · ' + a.il + (a.ilce ? ' / ' + a.ilce : '') + (a.can_sayisi ? ' · ' + a.can_sayisi : '')));
+      if (a.odak) r.appendChild(el('div', null, a.odak)).style.color = '#a1a1aa';
+      r.appendChild(el('div', null, '🔒 ' + (a.adres || 'adres yok') + ' · ' + (a.sorumlu || '') + ' · ☎ ' + (a.tel || '') + ' · ✉ ' + (a.eposta || ''))).style.color = '#a1a1aa';
+      var s2 = el('div'); s2.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:6px';
+      s2.appendChild(dg('Onayla', function () { return RPC('ya_admin_alan_onay', { p_pin: pin(), p_id: a.id, p_onay: true }); }, '#34d399'));
+      s2.appendChild(dg('Düzenle', function () { return new Promise(function (ok) { alanForm(a, city, ok); }); }));
+      s2.appendChild(dg('Sil', function () { return RPC('ya_admin_sil', { p_pin: pin(), p_tablo: 'alan', p_id: a.id }); }, '#f87171'));
+      r.appendChild(s2); bx.appendChild(r);
+    });
+    // Yardım teklifleri: onaylanınca iki taraf birbirinin bilgisini sistemden e-postayla alır
+    var IHall = {}; (d.ihtiyac || []).forEach(function (i) { IHall[i.id] = i; });
+    var YD = (d.yardim || []).filter(function (y) { var i = IHall[y.ihtiyac_id]; return i && (!city || (ad[i.alan_id] && ad[i.alan_id].il === city)); });
+    if (YD.length) bx.appendChild(el('div', null, '🤝 Yardım teklifleri: ' + YD.length + ' (bekleyen ' + YD.filter(function (y) { return y.durum === 'teklif'; }).length + ')')).style.cssText = 'margin-top:8px;font-weight:800';
+    YD.forEach(function (y) {
+      var i = IHall[y.ihtiyac_id], a = ad[i.alan_id] || {}, r = el('div'); r.style.cssText = 'margin-top:6px;padding:8px;border-radius:10px;background:rgba(255,255,255,.04)';
+      r.appendChild(el('div', null, ({ teklif: '⏳ Teklif', onaylandi: '✓ Onaylandı', teslim: '📦 Teslim edildi', iptal: '✕ İptal' }[y.durum]) + ' · ' + y.ad + ' → ' + (a.ad || '?') + ' · ' + i.kalem + ' · ' + (y.ne || '')));
+      r.appendChild(el('div', null, '☎ ' + y.tel + ' · ✉ ' + y.eposta)).style.color = '#a1a1aa';
+      var s3 = el('div'); s3.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:6px';
+      if (y.durum === 'teklif') s3.appendChild(dg('Onayla ve iki tarafa bilgi gönder', async function () {
+        await RPC('ya_admin_yardim', { p_pin: pin(), p_id: y.id, p_durum: 'onaylandi' });
+        if (!FN) throw new Error('onay: Onaylandı, ama e-posta bu sayfadan gönderilemedi.');
+        var yer = a.il + (a.ilce ? ' / ' + a.ilce : '');
+        await FN('send-invite', { pin: pin(), to: y.eposta, subject: y.ad + ', ' + a.ad + ' için yardım bilgileri', text: 'Merhaba ' + y.ad + ',\n\n' + a.ad + ' (' + yer + ') için "' + i.kalem + (i.miktar ? ' – ' + i.miktar : '') + '" ihtiyacını karşılama teklifin onaylandı.\n\nAdres / konum: ' + (a.adres || 'sorumlu kişiyle görüşerek öğrenebilirsin') + '\nSorumlu: ' + (a.sorumlu || '-') + '\nTelefon: ' + (a.tel || '-') + '\nE-posta: ' + (a.eposta || '-') + '\n\nBu bilgiler yalnızca sana iletildi; lütfen başkalarıyla paylaşma. Teslimden sonra haritada ihtiyacın altındaki "Kanıt gönder" ile teslim fotoğrafını ekle.\n\n7527 İPTAL · 7527iptal.org' });
+        if (a.eposta) await FN('send-invite', { pin: pin(), to: a.eposta, subject: (a.sorumlu || a.ad) + ', ' + i.kalem + ' ihtiyacınız için yardım geliyor', text: 'Merhaba ' + (a.sorumlu || '') + ',\n\n' + a.ad + ' için bildirilen "' + i.kalem + '" ihtiyacını ' + y.ad + ' karşılayacak: ' + (y.ne || '') + '\nTelefon: ' + y.tel + '\nE-posta: ' + y.eposta + '\n\nTeslim aldığınızda haritada ihtiyacın altındaki "Kanıt gönder" ile teslim ve kullanım fotoğrafını ekleyin; denetim bu kanıtlarla yapılır.\n\n7527 İPTAL · 7527iptal.org' });
+      }, '#34d399'));
+      if (y.durum !== 'teslim') s3.appendChild(dg('Teslim edildi', function () { return RPC('ya_admin_yardim', { p_pin: pin(), p_id: y.id, p_durum: 'teslim' }); }));
+      if (y.durum !== 'iptal') s3.appendChild(dg('İptal', function () { return RPC('ya_admin_yardim', { p_pin: pin(), p_id: y.id, p_durum: 'iptal' }); }));
+      s3.appendChild(dg('Sil', function () { return RPC('ya_admin_sil', { p_pin: pin(), p_tablo: 'yardim', p_id: y.id }); }, '#f87171'));
+      r.appendChild(s3); bx.appendChild(r);
+    });
     bx.appendChild(el('div', null, 'İhtiyaçlar: ' + IH.length + ' (onay bekleyen ' + IH.filter(function (i) { return !i.onay; }).length + ') · Kanıtlar: ' + KN.length + ' (onay bekleyen ' + KN.filter(function (k) { return !k.onay; }).length + ')'));
     IH.forEach(function (i) {
       var r = el('div'); r.style.cssText = 'margin-top:8px;padding:8px;border-radius:10px;background:rgba(255,255,255,.04)';
@@ -227,17 +324,17 @@
     dt.appendChild(al); bx.appendChild(dt);
   }
   function alanForm(x, city, bitti) {
-    x = x || {};
+    x = x || {}; if (x.id && ADM) { var gz = (ADM.alan || []).find(function (a) { return a.id === x.id; }); if (gz) x = Object.assign({}, x, gz, { can: gz.can_sayisi }); }
     pencere(x.id ? 'Alanı düzenle' : 'Yeni yaşam alanı', [{ k: 'il', ad: 'İl *' }, { k: 'ilce', ad: 'İlçe' }, { k: 'ad', ad: 'Ad *' }, { k: 'odak', ad: 'Ne için çalışıyor', uzun: 1 },
-      { k: 'bag', ad: 'Bağlantı (@instagram ya da https://…)' }, { k: 'durum', ad: 'Alan durumu', secim: [['doğrulanmadı', 'Doğrulanmadı'], ['doğrulandı', 'Doğrulandı']] }, { k: 'tur', ad: 'Tür', secim: [['yasam_alani', 'Yaşam alanı'], ['besleme', 'Orman / arazi beslemesi']] }, { k: 'sil', ad: 'Bu alanı ihtiyaç ve kanıtlarıyla birlikte SİL', tip: 'checkbox' }], async function (d) {
+      { k: 'bag', ad: 'Bağlantı (@instagram ya da https://…)' }, { k: 'durum', ad: 'Alan durumu', secim: [['doğrulanmadı', 'Doğrulanmadı'], ['doğrulandı', 'Doğrulandı']] }, { k: 'tur', ad: 'Tür', secim: [['yasam_alani', 'Yaşam alanı'], ['besleme', 'Orman / arazi beslemesi']] }, { k: 'can', ad: 'Yaklaşık can sayısı' }, { k: 'adres', ad: '🔒 Açık adres / konum (gizli)', uzun: 1 }, { k: 'sorumlu', ad: '🔒 Sorumlu kişi' }, { k: 'tel', ad: '🔒 Telefon' }, { k: 'eposta', ad: '🔒 E-posta' }, { k: 'sil', ad: 'Bu alanı ihtiyaç ve kanıtlarıyla birlikte SİL', tip: 'checkbox' }], async function (d) {
       if (d.sil && x.id) { await RPC('ya_admin_sil', { p_pin: pin(), p_tablo: 'alan', p_id: x.id }); bitti(); return '✓ Silindi.'; }
       if (!d.il || !d.ad) throw new Error('onay: İl ve ad zorunlu.');
-      await RPC('ya_admin_alan', { p_pin: pin(), p_id: x.id || null, p_il: d.il, p_ilce: d.ilce, p_ad: d.ad, p_odak: d.odak, p_bag: d.bag, p_durum: d.durum, p_tur: d.tur });
+      await RPC('ya_admin_alan', { p_pin: pin(), p_id: x.id || null, p_il: d.il, p_ilce: d.ilce, p_ad: d.ad, p_odak: d.odak, p_bag: d.bag, p_durum: d.durum, p_tur: d.tur, p_can: d.can, p_adres: d.adres, p_sorumlu: d.sorumlu, p_tel: d.tel, p_eposta: d.eposta });
       bitti(); return '✓ Kaydedildi.';
     });
     // formu mevcut değerlerle doldur
-    setTimeout(function () { var f = document.querySelectorAll('body > div:last-child form [type],body > div:last-child form select,body > div:last-child form textarea'); var v = [x.il || city || '', x.ilce || '', x.ad || '', x.odak || '', x.bag || '', x.durum || 'doğrulanmadı', x.tur || 'yasam_alani']; for (var j = 0; j < 7 && j < f.length; j++) f[j].value = v[j]; }, 0);
+    setTimeout(function () { var f = document.querySelectorAll('body > div:last-child form [type],body > div:last-child form select,body > div:last-child form textarea'); var v = [x.il || city || '', x.ilce || '', x.ad || '', x.odak || '', x.bag || '', x.durum || 'doğrulanmadı', x.tur || 'yasam_alani', x.can || '', x.adres || '', x.sorumlu || '', x.tel || '', x.eposta || '']; for (var j = 0; j < 12 && j < f.length; j++) f[j].value = v[j]; }, 0);
   }
 
-  window.YA = { yukle: yukle, say: say, renk: renk, ozet: ozet, db: function () { return DB; }, admin: function () { return !!pin(); }, yonetici: yonetici };
+  window.YA = { yukle: yukle, say: say, alanEkle: alanEkle, ilPaylas: ilPaylas, renk: renk, ozet: ozet, db: function () { return DB; }, admin: function () { return !!pin(); }, yonetici: yonetici };
 })();

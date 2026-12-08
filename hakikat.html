@@ -609,7 +609,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="/kaynak/sbkopru.js?v=3"></script>
 <script src="/kaynak/og.js?v=29" defer></script>
-<script src="/kaynak/yasam.js?v=1" defer></script>
+<script src="/kaynak/yasam.js?v=2" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=3" defer></script>
 <script src="/kaynak/canli.js?v=2" defer></script>
@@ -686,7 +686,9 @@ async function ilSinirlari(svg, sonra) {
   // Barınaklar katmanı: veri/barinaklar.txt (il|ad|ilçe). Yaşam alanı ve pansiyon kayıtları henüz yok (toplanıyor).
   function barRows(){var m={};(bars||[]).forEach(function(x){m[x.il]=(m[x.il]||0)+1});return Object.keys(m).map(function(c){return{country:'',city:c,n:m[c]}})}
   // Kayıt/onay sonrası: veri yeniden okunur, harita çizilir, aynı ilin kartları yeniden açılır
-  async function yaYenile(city){try{yas=await window.YA.yukle(rpc)}catch(e){}render();var cs=[].slice.call(document.querySelectorAll('#hm-map circle')).find(function(c){return c.getAttribute('data-il')===city});if(cs)cs.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+  function yaFn(n,b){if(!sb)return Promise.reject(new Error('no_client'));return sb.functions.invoke(n,{body:b}).then(function(r){if(r.error)throw r.error;return r.data})}
+  window.CITIES=window.CITIES||Object.keys(TR_XY).sort(function(a,b){return a.localeCompare(b,'tr')});
+  async function yaYenile(city){try{yas=await window.YA.yukle(rpc,yaFn)}catch(e){}render();var cs=[].slice.call(document.querySelectorAll('#hm-map circle')).find(function(c){return c.getAttribute('data-il')===city});if(cs)cs.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
   function yaRows(){var m={};(yas||[]).forEach(function(x){m[x.il]=(m[x.il]||0)+1});return Object.keys(m).map(function(c){return{country:'',city:c,n:m[c]}})}
   function caseRows(){var m={};(cases||[]).forEach(function(x){if(x.city)m[x.city]=(m[x.city]||0)+1});return Object.keys(m).map(function(c){return{country:'',city:c,n:m[c]}})}
   function mpStats(){var st={};MPC.forEach(function(c,i){var s=st[c]||(st[c]={n:0,vekil:0,alan:0});var k=Number((mpc||{})[i+1]||0);s.vekil++;s.n+=k;if(k>0)s.alan++});return st}
@@ -724,7 +726,8 @@ async function ilSinirlari(svg, sonra) {
     }
     function barSay(city,n){info.textContent='';var b=el('div');b.appendChild(el('b',null,city+' — '+n+' barınak'));info.appendChild(b);
       (bars||[]).filter(function(x){return x.il===city}).forEach(function(x){info.appendChild(el('div',null,x.ad+(x.ilce?' · '+x.ilce:'')))});
-      var a=el('a',null,'Barınak sayfasında aç →');a.href='/barinak';a.style.cssText='display:block;margin-top:6px;color:#34d399;font-weight:700';info.appendChild(a)}
+      var a=el('a',null,'Barınak sayfasında aç →');a.href='/barinak';a.style.cssText='display:block;margin-top:6px;color:#34d399;font-weight:700';info.appendChild(a);
+      var bp=el('button','btn','📤 '+city+' barınaklarını paylaş');bp.type='button';bp.style.margin='10px auto 0';bp.onclick=function(){var BL=(bars||[]).filter(function(x){return x.il===city});var t=city.toLocaleUpperCase('tr')+' BARINAKLARI\n\n'+city+"'de "+BL.length+' barınak kayıtlı:\n'+BL.slice(0,10).map(function(x){return '• '+x.ad+(x.ilce?' / '+x.ilce:'')}).join('\n')+(BL.length>10?'\n… ve '+(BL.length-10)+' barınak daha':'')+'\n\nBarınak çözüm değil: toplanan her 50 köpeğe 1 yer düşüyor. Kısırlaştır, aşıla, yerinde yaşat.\n\n'+(window.OG&&OG.vakaEtiket?OG.vakaEtiket(city,''):'#7527İptal'),u='https://7527iptal.org/hakikat?s=harita&k=bar&il='+encodeURIComponent(city)+'#harita';if(window.OG&&OG.paylas)OG.paylas({baslik:city+' barınakları',metin:t,url:u,ham:true});else if(navigator.share)navigator.share({title:city+' barınakları',text:t,url:u}).catch(function(){})};info.appendChild(bp)}
     // Yaşam alanı: ihtiyaç haritası ve ihtiyaç üzerinden denetim (kaynak/yasam.js)
     function yaSay(city,n){if(!window.YA){info.textContent=city+' — '+n+' yaşam alanı';return}window.YA.say(city,info,yas,function(){yaYenile(city)})}
     function say(t,n,x){info.textContent='';var b=el('div');b.appendChild(el('b',null,t+' — '+n+' '+W));info.appendChild(b);if(x)info.appendChild(el('small',null,x))}
@@ -749,6 +752,7 @@ async function ilSinirlari(svg, sonra) {
       else list.appendChild(el('div','hm-note',PET?'Henüz yurtdışından dilekçe yok.':'Henüz yurtdışından gönüllümüz yok. Yurtdışı gönüllüsü arıyoruz.'))
     }
     box.textContent='';box.appendChild(svg)
+    if(YA&&window.YA){var yr=el('div');yr.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:12px 0';if(window.YA.db()){var ae=el('button','btn','➕ Yaşam alanını / beslemeni ekle');ae.type='button';ae.style.justifyContent='center';ae.onclick=function(){window.YA.alanEkle('',function(){yaYenile('')})};yr.appendChild(ae)}if(yr.children.length)list.insertBefore(yr,list.firstChild)}
   }
   $('hm-l-vol').onclick=function(){layer='vol';render()};$('hm-l-pet').onclick=function(){layer='pet';render()};$('hm-l-mp').onclick=function(){layer='mp';render()};$('hm-l-case').onclick=function(){layer='case';render()};$('hm-l-bar').onclick=function(){layer='bar';render()};$('hm-l-ya').onclick=function(){layer='ya';render()};
   $('hm-t-tr').onclick=function(){view='tr';render()};$('hm-t-world').onclick=function(){view='world';render()};
@@ -768,14 +772,15 @@ async function ilSinirlari(svg, sonra) {
       try{var m=await rpc('mp_petition_counts');mpc={};(Array.isArray(m)?m:[]).forEach(function(x){mpc[x.mp_id]=Number(x.total)})}catch(e){mpc={}}
       try{var cs=await rpcTum('list_almanac_cases');cases=Array.isArray(cs)?cs:[]}catch(e){cases=[]}
       try{var bt=await (await fetch('/veri/barinaklar.txt')).text();bars=bt.split('\n').filter(function(l){return l&&l[0]!=='#'}).map(function(l){var p=l.split('|');return{il:p[0],ad:p[1],ilce:p[2]||''}})}catch(e){bars=[]}
-      try{for(var yb=0;yb<40&&!window.YA;yb++)await new Promise(function(r){setTimeout(r,150)});yas=window.YA?await window.YA.yukle(rpc):[]}catch(e){yas=[]}
+      try{for(var yb=0;yb<40&&!window.YA;yb++)await new Promise(function(r){setTimeout(r,150)});yas=window.YA?await window.YA.yukle(rpc,yaFn):[]}catch(e){yas=[]}
+      try{var qil=new URLSearchParams(location.search).get('il');if(qil&&(layer==='ya'||layer==='bar')){render();setTimeout(function(){var c=document.querySelector('#hm-map circle[data-il="'+qil+'"]');if(c)c.dispatchEvent(new MouseEvent('click',{bubbles:true}))},50)}}catch(e){}
       render()
     }catch(e){box.textContent='Harita şu an yüklenemedi.'}
   }
   var started=false;function go(){if(started)return;started=true;load()}
   window.__hkMapGo=go;
   // Sekmeye göre katman: Vakalar sekmesinde Vakalar, Harita sekmesinde Vekiller önde ve seçili
-  window.__hkLayer=function(l){layer=l;var k=$('hm-l-mp'),p=k&&k.parentNode;if(p)(l==='case'?['case','mp','pet','vol','bar','ya']:['mp','pet','case','vol','bar','ya']).forEach(function(v){var b=$('hm-l-'+v);if(b)p.appendChild(b)});render()};
+  window.__hkLayer=function(l){var qk=(/[?&]k=(vol|pet|mp|case|bar|ya)/.exec(location.search)||[])[1];if(qk)l=qk;layer=l;var k=$('hm-l-mp'),p=k&&k.parentNode;if(p)(l==='case'?['case','mp','pet','vol','bar','ya']:['mp','pet','case','vol','bar','ya']).forEach(function(v){var b=$('hm-l-'+v);if(b)p.appendChild(b)});render()};
   if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){go();o.disconnect()}},{rootMargin:'300px'}).observe($('harita'))}else go();
 })();
 </script>
