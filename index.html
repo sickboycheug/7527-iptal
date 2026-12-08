@@ -1087,8 +1087,8 @@ window.addEventListener('load', function () {
     <p class="text-xs text-amber-300 font-bold">Son adımı yapmazsan dilekçen sayılmaz.</p>
     <div class="text-left space-y-4">
       <div class="space-y-2">
-        <p class="text-sm text-white font-bold"><span class="inline-block w-6 h-6 rounded-full bg-sky-600 text-center leading-6 mr-2">1</span>E-postayı aç</p>
-        <button id="mail-ac-btn" type="button" onclick="epostaAc()" class="w-full py-3 bg-sky-600 hover:bg-sky-500 text-white rounded-xl font-bold text-sm transition shadow">✉️ E-posta Uygulamasını Aç</button>
+        <p class="text-sm text-white font-bold"><span class="inline-block w-6 h-6 rounded-full bg-sky-600 text-center leading-6 mr-2">1</span>E-postan kendiliğinden açılıyor</p>
+        <button id="mail-ac-btn" type="button" onclick="epostaAc()" class="w-full py-3 bg-sky-600 hover:bg-sky-500 text-white rounded-xl font-bold text-sm transition shadow">✉️ Açılmadıysa buraya bas</button>
         <p class="text-[11px] text-zinc-400">Kime, konu ve metin kendiliğinden dolar.</p>
       </div>
       <div class="space-y-1">
@@ -1099,7 +1099,7 @@ window.addEventListener('load', function () {
       <div class="space-y-2">
         <p class="text-sm text-white font-bold"><span class="inline-block w-6 h-6 rounded-full bg-emerald-600 text-center leading-6 mr-2">3</span>Gönderdikten sonra buraya dön</p>
         <button id="mail-onay-btn" onclick="confirmPetitionSent(true)" disabled class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-sm uppercase transition shadow disabled:opacity-40 disabled:cursor-not-allowed">✓ Gönderdim, Sıradakine Geç</button>
-        <p id="mail-onay-not" class="text-[11px] text-zinc-500">Bu düğme, 1. adımdaki düğmeye bastıktan sonra açılır.</p>
+        <p id="mail-onay-not" class="text-[11px] text-zinc-500">E-postayı gönderdikten sonra bu düğmeye bas.</p>
       </div>
     </div>
     <details class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-left">
@@ -3734,7 +3734,7 @@ var ADIM_SLAYT = 8, adimSet = 'dil';
 var adimIdx = 1;
 function adimUrl(i) {
   if (adimSet === 'vekil') return '/gorsel/vekil-adim/slayt-0' + i + '.jpg';
-  return '/slaytlar/dilekce/dilekce-' + (i < 10 ? '0' : '') + i + '.png?v=4';
+  return '/slaytlar/dilekce/dilekce-' + (i < 10 ? '0' : '') + i + '.png?v=5';
 }
 function adimGoster(i) {
   if (i < 1) i = 1;
@@ -4166,7 +4166,7 @@ async function _dilekceGonder() {
     step('E-posta açılıyor...');
 
     try { alanDoldur(); } catch (x) {}
-    try { var ob = document.getElementById('mail-onay-btn'); if (ob) ob.disabled = true; var on = document.getElementById('mail-onay-not'); if (on) on.textContent = 'Bu düğme, 1. adımdaki düğmeye bastıktan sonra açılır.'; } catch (x) {}
+    try { var ob = document.getElementById('mail-onay-btn'); if (ob) ob.disabled = true; var on = document.getElementById('mail-onay-not'); if (on) on.textContent = 'E-postayı gönderdikten sonra bu düğmeye bas.'; } catch (x) {}
     document.getElementById('confirm-modal').style.display = 'flex';
     setTimeout(function () { try { epostaAc(); } catch (x) {} }, 800);
   } catch (e) {
