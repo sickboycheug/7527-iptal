@@ -70,3 +70,4 @@ Bursa|Orhangazi|Bir Can Bir Candır Derneği Yaşam Alanı Projesi|Orhangazi Bel
 Diyarbakır|Merkez|Diyarbakır Hayvan Koruma Derneği Yaşam Alanı|Derneğin yeni kurduğu yaşam alanı||https://kreosus.com/Deniz2121/about|doğrulanmadı
 Denizli|Merkez|Patilerin Sesi Derneği Yaşam Alanı|Köpekler için yaşam alanı; veteriner klinikleriyle iş birliği, koruyucu aile desteği||https://www.denizliaktuel.com/patiler-icin-ornek-seferberlik|doğrulanmadı
 Çanakkale|Lapseki|Lapseki ve Çardak Hayvanları Koruma Derneği|Lapseki, Çardak ve çevre köylerde sokak hayvanları; kedi ve köpek maması ihtiyacı|Kedi ve köpek maması|https://www.facebook.com/p/Lapseki-Ve-%C3%87ardak-Hayvanlar%C4%B1-Koruma-Derne%C4%9Fi-100071582201286/|doğrulanmadı
+İzmir|Kemalpaşa|Engelli Yaşam Bahçesi (bireysel bakım, HipDer desteği)|Bahçeli evde kedi ve köpek bakımı; engelli canlara yürüteç ve fizik tedavi||https://enpati.net/izmir-evinin-bahcesinde-engelli-hayvanlar-icin-yasam-alani-kuruyor/|doğrulanmadı
