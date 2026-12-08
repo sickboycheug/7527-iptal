@@ -4,9 +4,19 @@
    Açık adres yok: yalnız il ve ilçe. Bildirenin telefon ve e-postası yalnız yöneticiye görünür. */
 (function () {
   var ASAMA = { bildirildi: ['Bildirildi', '#fbbf24'], dogrulandi: ['Doğrulandı', '#38bdf8'], karsilandi: ['Karşılandı', '#34d399'], reddedildi: ['Reddedildi', '#a1a1aa'] };
-  var KALEM = ['Mama', 'Kulübe', 'Branda / yalıtım', 'Isıtma', 'Gölgelik', 'Su', 'İlaç', 'Parazit damlası', 'Hasta bezi', 'Tedavi / klinik', 'Kısırlaştırma', 'Padok / tel', 'Diğer'];
+  var KALEM = ['Kulübe', 'Branda / yalıtım', 'Saman / altlık', 'Isıtma', 'Kuru mama', 'Yaş mama', 'Su', 'İlaç', 'Parazit damlası', 'Hasta bezi', 'Tedavi / klinik', 'Kısırlaştırma', 'Nakil', 'Padok / tel', 'Gölgelik', 'Diğer'];
+  var KIS = { 'Kulübe': 1, 'Branda / yalıtım': 1, 'Saman / altlık': 1, 'Isıtma': 1, 'Kuru mama': 1, 'Yaş mama': 1, 'Mama': 1 };
+  function kis(i) { var m = new Date().getMonth(); return (m >= 10 || m <= 2) && KIS[i.kalem]; }
+  var KANIT = { dekont: '🧾 Dekont', kargo: '📦 Kargo', teslim: '📷 Teslim', kullanim: '🎥 Kullanım', fatura: '🧾 Fatura', dogrulama: '👁 Sahada görüldü' };
+  var YONTEM = { dogrudan_siparis: 'Satıcıdan doğrudan alana kargo', kargo: 'Kargoyla gönderim', elden: 'Elden teslim' };
+  // Güven: kayıtlar konuşur. Kanıtlı karşılanan ihtiyaç ve uyarı sayısına göre
+  function guven(x) {
+    var k = 0, t = 0; (x.ihtiyac || []).forEach(function (i) { if (i.asama === 'karsilandi' && i.tur !== 'ihlal') { t++; if ((i.kanit || []).some(function (z) { return z.tur === 'kullanim' || z.tur === 'teslim'; })) k++; } });
+    var u = uyarilar(x).length;
+    if (u) return ['⚠ Takipte', '#fbbf24']; if (k) return ['✓ Kanıtlı yardım: ' + k, '#34d399']; if (t) return ['Kullanım kanıtı bekleniyor', '#a1a1aa']; return null;
+  }
   var IHLAL = ['Bakımsızlık / ihmal', 'Aç / susuz bırakma', 'Tedavi edilmeyen hasta canlar', 'Kapasite aşımı', 'Şiddet', 'Kaybolan / ölen canlar', 'Beslemenin engellenmesi', 'Diğer'];
-  var TUR = { yasam_alani: '🏡 Yaşam alanı', besleme: '🌲 Orman / arazi beslemesi' };
+  var TUR = { yasam_alani: '🏡 Yaşam alanı', besleme: '🌲 Orman / arazi beslemesi', barinak_gonullu: '🏛 Belediye barınağı (gönüllü grubu)' };
   function asAd(i, a) { return i.tur === 'ihlal' && a === 'karsilandi' ? 'Giderildi' : ASAMA[a][0]; }
   var ADM = null, DB = false, RPC = null, FN = null, SITE = 'https://7527iptal.org';
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
@@ -24,7 +34,7 @@
       var t = await (await fetch('/veri/yasam-alanlari.txt')).text();
       return t.split('\n').filter(function (l) { return l.trim() && l[0] !== '#'; }).map(function (l) {
         var p = l.split('|');
-        return { il: p[0], ilce: p[1] || '', ad: p[2], odak: p[3] || '', bag: p[5] || '', durum: p[6] || 'doğrulanmadı', tur: p[7] === 'besleme' ? 'besleme' : 'yasam_alani',
+        return { il: p[0], ilce: p[1] || '', ad: p[2], odak: p[3] || '', bag: p[5] || '', durum: p[6] || 'doğrulanmadı', tur: TUR[p[7]] ? p[7] : 'yasam_alani',
           ihtiyac: (p[4] || '').split(',').map(function (k) { return k.trim(); }).filter(Boolean).map(function (k) { return { kalem: k, asama: 'bildirildi', kanit: [] }; }) };
       });
     } catch (e) { return []; }
@@ -36,7 +46,8 @@
     L.forEach(function (i) {
       if (i.asama === 'bildirildi' && i.tarih && gun(i.tarih) > 30) U.push(i.kalem + ': ' + gun(i.tarih) + ' gündür sahadan doğrulanmadı');
       if (i.tur === 'ihlal' && acik(i)) U.push('İhlal / ihmal: ' + i.kalem + ' (' + asAd(i, i.asama) + ')');
-      if (i.tur !== 'ihlal' && i.asama === 'karsilandi' && !(i.kanit || []).some(function (k) { return k.tur === 'teslim' || k.tur === 'kullanim'; })) U.push(i.kalem + ': karşılandı denildi ama teslim kanıtı yok');
+      if (i.tur !== 'ihlal' && i.asama === 'karsilandi' && !(i.kanit || []).some(function (k) { return k.tur === 'teslim' || k.tur === 'kullanim' || k.tur === 'kargo' || k.tur === 'fatura'; })) U.push(i.kalem + ': karşılandı, teslim kanıtı yok');
+      if (i.tur !== 'ihlal' && i.asama === 'karsilandi' && i.guncel && gun(i.guncel) > 14 && !(i.kanit || []).some(function (k) { return k.tur === 'kullanim'; })) U.push(i.kalem + ': teslimden ' + gun(i.guncel) + ' gün sonra kullanım kanıtı yok');
     });
     var say = {};
     L.forEach(function (i) { if (i.tur !== 'ihlal' && i.tarih && gun(i.tarih) <= 90) say[i.kalem] = (say[i.kalem] || 0) + 1; });
@@ -123,10 +134,12 @@
     });
   }
   function kanitGonder(x, i, yenile) {
-    pencere('Kanıt gönder · ' + i.kalem, [{ k: 'tur', ad: 'Ne gösteriyor? *', secim: i.tur === 'ihlal' ? [['dogrulama', 'Sahada gördüm (ihlal gerçek)'], ['kullanim', 'Durum düzeltildi']] : [['dogrulama', 'İhtiyaç gerçek (sahada gördüm)'], ['teslim', 'Teslim edildi'], ['kullanim', 'Canlar için kullanıldı']] },
-      { k: 'url', ad: 'Fotoğraf / gönderi bağlantısı', tip: 'url', ph: 'https://…' }, { k: 'aciklama', ad: 'Açıklama', uzun: 1, ph: 'Ne zaman, ne gördün, ne teslim edildi…' }].concat(ILETISIM), async function (d) {
+    var SEC = i.tur === 'ihlal' ? [['dogrulama|gonullu', 'Sahada gördüm (ihlal gerçek)'], ['kullanim|alan', 'Durum düzeltildi (video / foto)']] :
+      [['dekont|yardim_eden', 'Yardım eden: dekont / makbuz'], ['kargo|yardim_eden', 'Yardım eden: kargo takip numarası'], ['teslim|alan', 'Alan: teslim aldım (foto / video)'], ['kullanim|alan', 'Alan: kullanım videosu'], ['fatura|alan', 'Alan: fatura / fiş'], ['dogrulama|gonullu', 'Gönüllü: sahada gördüm']];
+    pencere('Kanıt gönder · ' + i.kalem, [{ k: 'tur', ad: 'Kanıt *', secim: SEC },
+      { k: 'url', ad: 'Bağlantı (foto, video, dekont görseli, kargo takip)', tip: 'url', ph: 'https://…' }, { k: 'aciklama', ad: 'Açıklama', uzun: 1, ph: 'Kargo firması ve takip no, tutar, tarih…' }].concat(ILETISIM), async function (d) {
       kvkk(d);
-      await RPC('ya_kanit_gonder', { p_ihtiyac_id: i.id, p_tur: d.tur, p_url: d.url, p_aciklama: d.aciklama, p_tel: d.tel, p_eposta: d.eposta });
+      var tk = String(d.tur).split('|'); await RPC('ya_kanit_gonder', { p_ihtiyac_id: i.id, p_tur: tk[0], p_url: d.url, p_aciklama: d.aciklama, p_tel: d.tel, p_eposta: d.eposta, p_kimden: tk[1] });
       if (yenile) yenile(); return '✓ Kanıt alındı. Kontrolden sonra ihtiyacın altında görünecek.';
     });
   }
@@ -151,15 +164,15 @@
     paylas(x.ad + ' · ' + i.kalem, m, ilLink(x.il), x.il, x.ilce);
   }
   function yardimTeklif(x, i, yenile) {
-    pencere('Ben karşılarım · ' + i.kalem + ' · ' + x.ad, [{ k: 'ad', ad: 'Adın soyadın *' }, { k: 'ne', ad: 'Ne götüreceksin, ne kadar? *', ph: 'Örn. 100 kg kuru mama, 2 kulübe' }].concat(ILETISIM), async function (d) {
+    pencere('Ben karşılarım · ' + i.kalem + ' · ' + x.ad, [{ k: 'ad', ad: 'Adın soyadın *' }, { k: 'ne', ad: 'Ne, ne kadar? *', ph: 'Örn. 100 kg kuru mama, 2 kulübe' }, { k: 'yontem', ad: 'Nasıl ulaştıracaksın? *', secim: [['dogrudan_siparis', 'Satıcıdan doğrudan alana kargo (önerilen)'], ['kargo', 'Ben kargoyla gönderirim'], ['elden', 'Elden teslim ederim']] }].concat(ILETISIM), async function (d) {
       kvkk(d); if (!d.ad || !d.ne) throw new Error('onay: Adını ve ne götüreceğini yaz.');
-      await RPC('ya_yardim_teklif', { p_ihtiyac_id: i.id, p_ad: d.ad, p_tel: d.tel, p_eposta: d.eposta, p_ne: d.ne });
-      if (yenile) yenile(); return '✓ Teşekkürler. Onaydan sonra alanın adresi ve iletişimi e-postana gelecek.';
+      await RPC('ya_yardim_teklif', { p_ihtiyac_id: i.id, p_ad: d.ad, p_tel: d.tel, p_eposta: d.eposta, p_ne: d.ne, p_yontem: d.yontem });
+      if (yenile) yenile(); return '✓ Alındı. Onaydan sonra alanın adresi ve iletişimi e-postana gelecek. Gönderince dekont ya da kargo takip numarasını "Kanıt gönder"den ekle.';
     });
   }
-  function alanEkle(city, yenile) {
+  function alanEkle(city, yenile, tur) {
     var IL = (window.CITIES || window.TR_ILLER || []);
-    pencere('Yaşam alanını ya da beslemeni ekle', [{ k: 'tur', ad: 'Tür *', secim: [['yasam_alani', '🏡 Yaşam alanı'], ['besleme', '🌲 Orman / arazi beslemesi']] },
+    pencere('Alanını ekle: yaşam alanı, orman beslemesi ya da barınak gönüllü grubu', [{ k: 'tur', ad: 'Tür *', secim: [['yasam_alani', '🏡 Yaşam alanı'], ['besleme', '🌲 Orman / arazi beslemesi'], ['barinak_gonullu', '🏛 Belediye barınağı (gönüllü grubu olarak)']] },
       IL.length ? { k: 'il', ad: 'İl *', secim: IL.map(function (c) { return [c, c]; }) } : { k: 'il', ad: 'İl *' }, { k: 'ilce', ad: 'İlçe' },
       { k: 'ad', ad: 'Alanın / grubun adı *' }, { k: 'odak', ad: 'Ne yapıyorsunuz?', uzun: 1, ph: 'Engelli, yaşlı canlar; haftada iki gün orman beslemesi…' }, { k: 'can', ad: 'Yaklaşık can sayısı', ph: 'Örn. 120 köpek, 30 kedi' },
       { k: 'bag', ad: 'Instagram / Facebook / web', ph: '@hesap ya da https://…' }, { k: 'adres', ad: 'Açık adres / konum (gizli, yalnız yardım edene iletilir)', uzun: 1 },
@@ -168,7 +181,7 @@
       await RPC('ya_alan_ekle', { p_tur: d.tur, p_il: d.il, p_ilce: d.ilce, p_ad: d.ad, p_odak: d.odak, p_can: d.can, p_bag: d.bag, p_adres: d.adres, p_sorumlu: d.sorumlu, p_tel: d.tel, p_eposta: d.eposta });
       if (yenile) yenile(); return '✓ Kaydın alındı. Kontrolden sonra haritada il ve ilçesiyle görünecek; adres ve iletişim gizli kalır.';
     });
-    if (city) setTimeout(function () { var f = document.querySelector('body > div:last-child form select:nth-of-type(1)'); var s2 = document.querySelectorAll('body > div:last-child form select'); if (s2[1]) s2[1].value = city; }, 0);
+    setTimeout(function () { var s2 = document.querySelectorAll('body > div:last-child form select'); if (tur && s2[0]) s2[0].value = tur; if (city && s2[1]) s2[1].value = city; }, 0);
   }
 
   // Bir ilin kartları
@@ -177,15 +190,15 @@
     // Açık ihlali / ihtiyacı olan alanlar önce
     function puan(x) { var p = 0; (x.ihtiyac || []).forEach(function (i) { if (acik(i)) p += i.tur === 'ihlal' || i.acil ? 10 : 1; }); return p; }
     var YL = (yas || []).filter(function (x) { return x.il === city; }).sort(function (a, c) { return puan(c) - puan(a); });
-    var b = el('div'); b.appendChild(el('b', null, city + ' — ' + YL.length + ' kayıt (yaşam alanı ve orman / arazi beslemesi)')); info.appendChild(b);
+    var b = el('div'); b.appendChild(el('b', null, city + ' — ' + YL.length + ' kayıt')); info.appendChild(b);
     // İl ihtiyaç listesi: tüm alanların açık ihtiyaçları tek listede
     var IH = []; YL.forEach(function (x) { (x.ihtiyac || []).forEach(function (i) { if (acik(i) && i.tur !== 'ihlal') IH.push([x, i]); }); });
-    IH.sort(function (a, c) { return (c[1].acil ? 1 : 0) - (a[1].acil ? 1 : 0); });
+    IH.sort(function (a, c) { return ((c[1].acil ? 2 : 0) + (kis(c[1]) ? 1 : 0)) - ((a[1].acil ? 2 : 0) + (kis(a[1]) ? 1 : 0)); });
     var lb = el('div'); lb.style.cssText = 'margin-top:10px;padding:10px 12px;border:1px solid #92400e;border-radius:12px;text-align:left;background:rgba(251,191,36,.05)';
     lb.appendChild(el('div', null, '📋 ' + city + ' ihtiyaç listesi · ' + IH.length + ' açık ihtiyaç')).style.cssText = 'font-weight:800';
     IH.forEach(function (p, n) {
       var x = p[0], i = p[1], r = el('div'); if (n >= 5) r.hidden = true; r.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:14px';
-      r.appendChild(el('span', null, (i.acil ? '🚨 ' : '• ') + i.kalem + (i.miktar ? ' (' + i.miktar + ')' : '') + ' · ' + x.ad + (x.ilce ? ' / ' + x.ilce : '')));
+      r.appendChild(el('span', null, (i.acil ? '🚨 ' : kis(i) ? '❄️ ' : '• ') + i.kalem + (i.miktar ? ' (' + i.miktar + ')' : '') + ' · ' + x.ad + (x.ilce ? ' / ' + x.ilce : '')));
       r.appendChild(el('span', null, asAd(i, i.asama))).style.cssText = 'font-size:12px;color:' + ASAMA[i.asama][1];
       if (i.yardim) r.appendChild(el('span', null, '🤝 ' + i.yardim + ' kişi karşılıyor')).style.cssText = 'font-size:12px;color:#34d399';
       if (DB && i.id) { var yb = el('button', 'btn', '🤝 Ben karşılarım'); yb.type = 'button'; yb.style.cssText = 'padding:3px 10px;font-size:12px'; yb.onclick = function () { yardimTeklif(x, i, yenile); }; r.appendChild(yb); }
@@ -201,7 +214,7 @@
     YL.forEach(function (x, n) {
       var k = el('div'); if (n >= 3) k.hidden = true;
       k.style.cssText = 'margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-align:left';
-      var tr_ = el('div', null, TUR[x.tur] || TUR.yasam_alani); tr_.style.cssText = 'font-size:12px;font-weight:700;color:#9fb3a8;margin-bottom:2px'; k.appendChild(tr_);
+      var tr_ = el('div', null, TUR[x.tur] || TUR.yasam_alani); tr_.style.cssText = 'font-size:12px;font-weight:700;color:#9fb3a8;margin-bottom:2px'; var gv = guven(x); if (gv) { var gb = el('span', null, ' · ' + gv[0]); gb.style.color = gv[1]; tr_.appendChild(gb); } k.appendChild(tr_);
       k.appendChild(el('b', null, x.ad + (x.ilce ? ' · ' + x.ilce : ''))); if (x.odak) k.appendChild(el('div', null, x.odak)); if (x.can) k.appendChild(el('div', null, '🐾 ' + x.can)).style.cssText = 'font-size:14px;color:#9fb3a8';
       [['ihtiyac', 'İhtiyaçlar'], ['ihlal', 'İhlal / ihmal bildirimleri']].forEach(function (BL) {
       var L = (x.ihtiyac || []).filter(function (i) { return (i.tur || 'ihtiyac') === BL[0]; }).sort(function (a, c) { return (acik(c) ? 1 : 0) - (acik(a) ? 1 : 0); });
@@ -221,7 +234,7 @@
           var alt = el('div'); alt.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:4px;font-size:13px;color:#a1a1aa';
           if (i.tarih) alt.appendChild(el('span', null, 'Bildirim: ' + trT(i.tarih)));
           (i.kanit || []).forEach(function (kn) {
-            var ad = { dogrulama: '📷 Doğrulama', teslim: '📦 Teslim', kullanim: '✅ Kullanım' }[kn.tur] || 'Kanıt';
+            var ad = KANIT[kn.tur] || 'Kanıt';
             if (kn.url) { var a2 = el('a', null, ad); a2.href = kn.url; a2.target = '_blank'; a2.rel = 'noopener'; a2.style.color = '#34d399'; alt.appendChild(a2); }
             else alt.appendChild(el('span', null, ad + ': ' + (kn.aciklama || '')));
           });
@@ -273,15 +286,15 @@
     if (YD.length) bx.appendChild(el('div', null, '🤝 Yardım teklifleri: ' + YD.length + ' (bekleyen ' + YD.filter(function (y) { return y.durum === 'teklif'; }).length + ')')).style.cssText = 'margin-top:8px;font-weight:800';
     YD.forEach(function (y) {
       var i = IHall[y.ihtiyac_id], a = ad[i.alan_id] || {}, r = el('div'); r.style.cssText = 'margin-top:6px;padding:8px;border-radius:10px;background:rgba(255,255,255,.04)';
-      r.appendChild(el('div', null, ({ teklif: '⏳ Teklif', onaylandi: '✓ Onaylandı', teslim: '📦 Teslim edildi', iptal: '✕ İptal' }[y.durum]) + ' · ' + y.ad + ' → ' + (a.ad || '?') + ' · ' + i.kalem + ' · ' + (y.ne || '')));
+      r.appendChild(el('div', null, ({ teklif: '⏳ Teklif', onaylandi: '✓ Onaylandı', teslim: '📦 Teslim edildi', iptal: '✕ İptal' }[y.durum]) + ' · ' + y.ad + ' → ' + (a.ad || '?') + ' · ' + i.kalem + ' · ' + (y.ne || '') + (y.yontem ? ' · ' + (YONTEM[y.yontem] || y.yontem) : '')));
       r.appendChild(el('div', null, '☎ ' + y.tel + ' · ✉ ' + y.eposta)).style.color = '#a1a1aa';
       var s3 = el('div'); s3.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:6px';
       if (y.durum === 'teklif') s3.appendChild(dg('Onayla ve iki tarafa bilgi gönder', async function () {
         await RPC('ya_admin_yardim', { p_pin: pin(), p_id: y.id, p_durum: 'onaylandi' });
         if (!FN) throw new Error('onay: Onaylandı, ama e-posta bu sayfadan gönderilemedi.');
         var yer = a.il + (a.ilce ? ' / ' + a.ilce : '');
-        await FN('send-invite', { pin: pin(), to: y.eposta, subject: y.ad + ', ' + a.ad + ' için yardım bilgileri', text: 'Merhaba ' + y.ad + ',\n\n' + a.ad + ' (' + yer + ') için "' + i.kalem + (i.miktar ? ' – ' + i.miktar : '') + '" ihtiyacını karşılama teklifin onaylandı.\n\nAdres / konum: ' + (a.adres || 'sorumlu kişiyle görüşerek öğrenebilirsin') + '\nSorumlu: ' + (a.sorumlu || '-') + '\nTelefon: ' + (a.tel || '-') + '\nE-posta: ' + (a.eposta || '-') + '\n\nBu bilgiler yalnızca sana iletildi; lütfen başkalarıyla paylaşma. Teslimden sonra haritada ihtiyacın altındaki "Kanıt gönder" ile teslim fotoğrafını ekle.\n\n7527 İPTAL · 7527iptal.org' });
-        if (a.eposta) await FN('send-invite', { pin: pin(), to: a.eposta, subject: (a.sorumlu || a.ad) + ', ' + i.kalem + ' ihtiyacınız için yardım geliyor', text: 'Merhaba ' + (a.sorumlu || '') + ',\n\n' + a.ad + ' için bildirilen "' + i.kalem + '" ihtiyacını ' + y.ad + ' karşılayacak: ' + (y.ne || '') + '\nTelefon: ' + y.tel + '\nE-posta: ' + y.eposta + '\n\nTeslim aldığınızda haritada ihtiyacın altındaki "Kanıt gönder" ile teslim ve kullanım fotoğrafını ekleyin; denetim bu kanıtlarla yapılır.\n\n7527 İPTAL · 7527iptal.org' });
+        await FN('send-invite', { pin: pin(), to: y.eposta, subject: y.ad + ', ' + a.ad + ' için yardım bilgileri', text: 'Merhaba ' + y.ad + ',\n\n' + a.ad + ' (' + yer + ') için "' + i.kalem + (i.miktar ? ' – ' + i.miktar : '') + '" ihtiyacını karşılama teklifin onaylandı.\n\nAdres / konum: ' + (a.adres || 'sorumlu kişiyle görüşerek öğrenebilirsin') + '\nSorumlu: ' + (a.sorumlu || '-') + '\nTelefon: ' + (a.tel || '-') + '\nE-posta: ' + (a.eposta || '-') + '\n\n' + (y.yontem === 'dogrudan_siparis' ? 'Siparişi satıcıdan doğrudan bu adrese kargolat. ' : '') + 'Gönderince dekontu ya da kargo takip numarasını haritada ihtiyacın altındaki "Kanıt gönder" ile ekle. Bu bilgiler yalnızca sana iletildi.\n\n7527 İPTAL · 7527iptal.org' });
+        if (a.eposta) await FN('send-invite', { pin: pin(), to: a.eposta, subject: (a.sorumlu || a.ad) + ', ' + i.kalem + ' ihtiyacınız için yardım geliyor', text: 'Merhaba ' + (a.sorumlu || '') + ',\n\n' + a.ad + ' için bildirilen "' + i.kalem + '" ihtiyacını ' + y.ad + ' karşılayacak: ' + (y.ne || '') + '\nTelefon: ' + y.tel + '\nE-posta: ' + y.eposta + (y.yontem ? '\nGönderim: ' + (YONTEM[y.yontem] || y.yontem) : '') + '\n\nTeslim aldığınızda haritada ihtiyacın altındaki "Kanıt gönder" ile teslim fotoğrafı ve kullanım videosu (ya da fatura) ekleyin.\n\n7527 İPTAL · 7527iptal.org' });
       }, '#34d399'));
       if (y.durum !== 'teslim') s3.appendChild(dg('Teslim edildi', function () { return RPC('ya_admin_yardim', { p_pin: pin(), p_id: y.id, p_durum: 'teslim' }); }));
       if (y.durum !== 'iptal') s3.appendChild(dg('İptal', function () { return RPC('ya_admin_yardim', { p_pin: pin(), p_id: y.id, p_durum: 'iptal' }); }));
@@ -326,7 +339,7 @@
   function alanForm(x, city, bitti) {
     x = x || {}; if (x.id && ADM) { var gz = (ADM.alan || []).find(function (a) { return a.id === x.id; }); if (gz) x = Object.assign({}, x, gz, { can: gz.can_sayisi }); }
     pencere(x.id ? 'Alanı düzenle' : 'Yeni yaşam alanı', [{ k: 'il', ad: 'İl *' }, { k: 'ilce', ad: 'İlçe' }, { k: 'ad', ad: 'Ad *' }, { k: 'odak', ad: 'Ne için çalışıyor', uzun: 1 },
-      { k: 'bag', ad: 'Bağlantı (@instagram ya da https://…)' }, { k: 'durum', ad: 'Alan durumu', secim: [['doğrulanmadı', 'Doğrulanmadı'], ['doğrulandı', 'Doğrulandı']] }, { k: 'tur', ad: 'Tür', secim: [['yasam_alani', 'Yaşam alanı'], ['besleme', 'Orman / arazi beslemesi']] }, { k: 'can', ad: 'Yaklaşık can sayısı' }, { k: 'adres', ad: '🔒 Açık adres / konum (gizli)', uzun: 1 }, { k: 'sorumlu', ad: '🔒 Sorumlu kişi' }, { k: 'tel', ad: '🔒 Telefon' }, { k: 'eposta', ad: '🔒 E-posta' }, { k: 'sil', ad: 'Bu alanı ihtiyaç ve kanıtlarıyla birlikte SİL', tip: 'checkbox' }], async function (d) {
+      { k: 'bag', ad: 'Bağlantı (@instagram ya da https://…)' }, { k: 'durum', ad: 'Alan durumu', secim: [['doğrulanmadı', 'Doğrulanmadı'], ['doğrulandı', 'Doğrulandı']] }, { k: 'tur', ad: 'Tür', secim: [['yasam_alani', 'Yaşam alanı'], ['besleme', 'Orman / arazi beslemesi'], ['barinak_gonullu', 'Belediye barınağı (gönüllü grubu)']] }, { k: 'can', ad: 'Yaklaşık can sayısı' }, { k: 'adres', ad: '🔒 Açık adres / konum (gizli)', uzun: 1 }, { k: 'sorumlu', ad: '🔒 Sorumlu kişi' }, { k: 'tel', ad: '🔒 Telefon' }, { k: 'eposta', ad: '🔒 E-posta' }, { k: 'sil', ad: 'Bu alanı ihtiyaç ve kanıtlarıyla birlikte SİL', tip: 'checkbox' }], async function (d) {
       if (d.sil && x.id) { await RPC('ya_admin_sil', { p_pin: pin(), p_tablo: 'alan', p_id: x.id }); bitti(); return '✓ Silindi.'; }
       if (!d.il || !d.ad) throw new Error('onay: İl ve ad zorunlu.');
       await RPC('ya_admin_alan', { p_pin: pin(), p_id: x.id || null, p_il: d.il, p_ilce: d.ilce, p_ad: d.ad, p_odak: d.odak, p_bag: d.bag, p_durum: d.durum, p_tur: d.tur, p_can: d.can, p_adres: d.adres, p_sorumlu: d.sorumlu, p_tel: d.tel, p_eposta: d.eposta });
