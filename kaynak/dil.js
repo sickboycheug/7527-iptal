@@ -39,7 +39,7 @@
     if (v != null) return v;
     for (var i = 0; i < kaliplar.length; i++) {
       var m = k.match(kaliplar[i][0]);
-      if (m) { var j = 1; return kaliplar[i][1].replace(/\{n\}/g, function () { return m[j++] || ''; }); }
+      if (m) { var j = 1; return kaliplar[i][1].replace(/\{[nx]\}/g, function () { return m[j++] || ''; }); }
     }
     return null;
   }
@@ -75,8 +75,9 @@
   function baslat(json) {
     harita = {};
     Object.keys(json).forEach(function (k) {
-      if (k.indexOf('{n}') >= 0) {
-        kaliplar.push([new RegExp('^' + esc(nrm(k)).split('\\{n\\}').join('(\\d[\\d.,]*)') + '$'), json[k]]);
+      if (k.indexOf('{n}') >= 0 || k.indexOf('{x}') >= 0) {
+        // {n}: sayı, {x}: il / ad gibi değişen kelime
+        kaliplar.push([new RegExp('^' + esc(nrm(k)).split('\\{n\\}').join('(\\d[\\d.,]*)').split('\\{x\\}').join('(.+?)') + '$'), json[k]]);
       } else harita[nrm(k)] = json[k];
     });
     document.documentElement.lang = dil;
