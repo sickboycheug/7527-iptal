@@ -608,7 +608,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="/kaynak/sbkopru.js?v=3"></script>
-<script src="/kaynak/og.js?v=29" defer></script>
+<script src="/kaynak/og.js?v=30" defer></script>
 <script src="/kaynak/yasam.js?v=2" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=3" defer></script>
@@ -696,7 +696,7 @@ async function ilSinirlari(svg, sonra) {
     var box=$('hm-map'),list=$('hm-list'),info=$('hm-info'),sum=$('hm-sum');
     if(!box||rows===null)return;
     var MPL=layer==='mp',CASE=layer==='case',BAR=layer==='bar',YA=layer==='ya',GRI=CASE||BAR||YA,PET=layer==='pet'||MPL,W=CASE?'vaka':BAR?'barınak':YA?'yaşam alanı / besleme':PET?'dilekçe':'gönüllü',MPST=MPL?mpStats():null;
-    if(BAR||YA)view='tr';var vw=document.querySelector('#harita .hm-vw');if(vw)vw.style.display=(BAR||YA)?'none':'';var hp=$('hm-paylas');if(hp)hp.style.display=(BAR||YA)?'none':'';
+    if(BAR||YA)view='tr';var vw=document.querySelector('#harita .hm-vw');if(vw)vw.style.display=(BAR||YA)?'none':'';
     var SRC=BAR?barRows():YA?yaRows():CASE?caseRows():MPL?Object.keys(MPST).map(function(c){return{country:'',city:c,n:MPST[c].n}}):(PET?(pet||[]):rows);
     ['vol','pet','mp','case','bar','ya'].forEach(function(v){$('hm-l-'+v).classList.toggle('on',v===layer)});
     var ctaA=CASE?'case':(layer==='vol'?'vol':'pet');['case','vol','pet'].forEach(function(k){var c=$('hm-cta-'+k);if(c)c.style.display=k===ctaA?'':'none'});
@@ -759,7 +759,7 @@ async function ilSinirlari(svg, sonra) {
   // Harita paylasimi: onizleme gorseli haritanin kendisi (og.js), bos iller #etiket, muhatap @TBMMresmi
   $('hm-paylas').addEventListener('click',function(){
     if(rows===null||!window.OG||!OG.haritaPaylas)return;
-    var m={},src=layer==='case'?caseRows():layer==='pet'?(pet||[]):layer==='mp'?[]:rows;
+    var m={},src=layer==='case'?caseRows():layer==='bar'?barRows():layer==='ya'?yaRows():layer==='pet'?(pet||[]):layer==='mp'?[]:rows;
     if(layer==='mp'){var st=mpStats();Object.keys(st).forEach(function(c){m[c]=st[c].n})}
     src.forEach(function(r){if((!r.country||r.country==='Türkiye')&&r.city)m[r.city]=(m[r.city]||0)+Number(r.n)});
     OG.haritaPaylas({katman:layer,sayim:m,xy:TR_XY},this);

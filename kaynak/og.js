@@ -468,9 +468,17 @@
       vol: [d + ' İLDE GÖNÜLLÜMÜZ VAR', b + ' İLDE SENİ ARIYORUZ', 'GÖNÜLLÜ OL',
         '7527 sayılı yasanın iptali için il il örgütleniyoruz: ' + d + ' ilde gönüllümüz var.',
         'Henüz gönüllümüz olmayan iller', 'İlinde kampanyanın sesi ol: dilekçeni gönder, gönüllümüz ol.',
-        d + ' ilde gönüllümüz var, ' + b + ' ilde seni arıyoruz. Dilekçe gönderen herkes gönüllümüzdür.', '/?dilekce=1']
+        d + ' ilde gönüllümüz var, ' + b + ' ilde seni arıyoruz. İlinde kampanyanın sesi ol.', '/?dilekce=1'],
+      bar: [d + ' İLDE ' + top + ' BARINAK', b + ' İLDE KAYIT YOK', 'BARINAK DEĞİL, YERİNDE YAŞAM',
+        '7527 ile toplanan canlar barınaklara kapatılıyor: ' + d + ' ilde ' + top + ' barınak kayıtlı. Barınak çözüm değil: toplanan her 50 köpeğe 1 yer düşüyor.',
+        'Barınak kaydı olmayan iller', 'İlindeki barınağı biliyorsan bildir; koşullarını belgeleyelim, takipçisi olalım. Kısırlaştır, aşıla, yerinde yaşat.',
+        d + ' ilde ' + top + ' barınak kayıtlı. Barınak çözüm değil: kısırlaştır, aşıla, yerinde yaşat.', '/hakikat?s=harita&k=bar'],
+      ya: [d + ' İLDE İHTİYAÇ HARİTASI', top + ' YAŞAM ALANI VE BESLEME', 'İHTİYACI GÖR, KARŞILA',
+        'İhtiyaç haritası: ' + d + ' ilde ' + top + ' yaşam alanı ve orman / arazi beslemesi kayıtlı. İline bak, ne gerektiğini gör, "Ben karşılarım" de. Burada para istenmiyor; ihtiyacın kendisi götürülür ve teslimi kanıtla takip edilir.',
+        'Henüz kaydı olmayan iller', 'İlinde yaşam alanı ya da orman / arazi beslemesi yapıyorsan haritaya ekle; ihtiyaçlarını birlikte karşılayalım. 7527 iptal edilene kadar bu canları birlikte yaşatıyoruz.',
+        d + ' ilde ' + top + ' yaşam alanı ve besleme: ihtiyacı gör, karşıla. Para değil, ihtiyacın kendisi.', '/hakikat?s=harita&k=ya']
     }[k] || [];
-    var etiketler = bos.map(et), mu = k === 'vol' ? '' : MUHATAP;
+    var etiketler = bos.map(et), mu = k === 'vol' || k === 'ya' ? '' : MUHATAP;
     var metin = T[3] + (b ? '\n\n' + T[4] + ' (' + b + '):\n' + etiketler.join(' ') : '') + '\n\n' + T[5] + (mu ? '\n\n' + mu : '');
     // X: 280 karakter (link 23 sayılır); sığdığı kadar il etiketi
     var x = T[6] + (mu ? ' ' + mu : '') + ' #7527İptal', kalan = 280 - 24 - x.length - 1, ek2 = [];
@@ -482,7 +490,7 @@
     return function () {
       return Promise.resolve(document.fonts && document.fonts.load ? document.fonts.load('700 50px Oswald', 'İĞŞÇÖÜığşçöü0→').catch(function () {}) : 0).then(geo).then(function (gj) {
         var W = 1200, H = 630, c = document.createElement('canvas'); c.width = W; c.height = H;
-        var x = c.getContext('2d'), O = 'Oswald, "Arial Narrow", sans-serif', RENK = v.k === 'case' ? '#dc2626' : '#10b981';
+        var x = c.getContext('2d'), O = 'Oswald, "Arial Narrow", sans-serif', RENK = v.k === 'case' ? '#dc2626' : v.k === 'bar' ? '#d97706' : '#10b981';
         var S = 59, X0 = 150, Y0 = 186;
         function px(lat, lon) { return [X0 + (lon - 25.5) * 0.777 * S, Y0 + (42.3 - lat) * S]; }
         x.fillStyle = '#09090b'; x.fillRect(0, 0, W, H);
