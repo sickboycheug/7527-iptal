@@ -27,7 +27,7 @@ main{display:grid;gap:12px;padding-top:12px;padding-bottom:12px}
 h2{font-size:20px}h3{font-size:15px;color:var(--mut);margin:14px 0 6px;font-weight:500;letter-spacing:.02em}
 .pill{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.tb{font:600 14px 'Oswald';padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--mut);cursor:pointer}
+.tb{font:600 14px 'Oswald',system-ui,sans-serif;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--mut);cursor:pointer}
 .tb.on{background:var(--em);color:#052e1f;border-color:var(--em)}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
 .map{background:var(--card2);border-radius:12px;padding:6px}.map svg{width:100%;height:auto;display:block}
@@ -163,7 +163,7 @@ details summary{cursor:pointer;font-weight:700}details li{color:var(--mut);font-
 <section class="grid">
 <div class="card">
 <div class="ttl"><h2>Barınak haritası</h2>
-<div class="tabs" role="tablist"><button class="tb on" data-m="bar">Barınaklar ve katliamlar</button><button class="tb" data-m="vak">Tüm vakalar</button><button class="tb" data-m="ya">İhtiyaç haritası</button></div></div>
+<div class="tabs" role="tablist"><button class="tb on" data-m="bar">Barınaklar ve katliamlar</button><button class="tb" data-m="vak">Tüm vakalar</button><button class="tb" data-m="ya">Yaşam alanı</button></div></div>
 <div class="map"><svg id="tr" viewBox="0 0 900 384" role="img" aria-label="Türkiye il haritası"></svg></div>
 <div class="lg" id="lg"></div>
 <button class="btn" id="br-paylas" type="button" style="width:100%;margin-top:10px">📤 Haritayı paylaş</button>
@@ -209,7 +209,7 @@ details summary{cursor:pointer;font-weight:700}details li{color:var(--mut);font-
 <div class="ttl"><h2>Denetim mekanizması</h2></div>
 <ul class="mx">
 <li><b>Vakalar</b><span>Vaka Almanağı · canlı</span><em class="ok">Aktif</em></li>
-<li><b>İhtiyaç haritası</b><span>yaşam alanları, orman / arazi beslemesi; ihtiyaç, ihlal ve kanıt zinciri</span><em class="ok">Aktif</em></li>
+<li><b>Yaşam alanı</b><span>yaşam alanları, orman / arazi beslemesi; ihtiyaç, ihlal ve kanıt zinciri</span><em class="ok">Aktif</em></li>
 <li><b>Belediye karneleri</b><span>faaliyet raporları</span><em class="wt">Ümraniye hazır</em></li>
 <li><b>Bilgi edinme</b><span>4982 · binde 5 harcaması, ölüm, kapasite</span><em class="wt">Başlayacak</em></li>
 <li><b>Ziyaret ve denetim</b><span>Barınak Takip yürütüyor</span><a class="ok" href="https://barinaktakip.com/barinaklar">Git</a></li>
@@ -289,7 +289,7 @@ function feed(){
 
 // Bülten gibi kayan kartlar (hakikat.html ile aynı düzen)
 const KAP={eylem:['📢','Eylem','linear-gradient(135deg,#7f1d1d,#2a0f0f)'],durusma:['⚖️','Duruşma','linear-gradient(135deg,#7c2d12,#1c1208)'],katliam:['🐾','Katliam','linear-gradient(135deg,#450a0a,#140707)'],dava:['⚖️','Dava takibi','linear-gradient(135deg,#0b3b2c,#0d1914)']};
-const kapakU=l=>/^https?:\/\//i.test(l||'')&&!/instagram\.com|facebook\.com|fb\.watch|tiktok\.com|jointvoice\.com/i.test(l)?SITE+'/kapak?u='+encodeURIComponent(l):'';
+const kapakU=l=>/^https?:\/\//i.test(l||'')&&!/facebook\.com|fb\.watch|tiktok\.com/i.test(l)?SITE+'/kapak?v=2&u='+encodeURIComponent(l):'';
 function kart(o){const k=KAP[o.tur];return`<a class="tk-c ${o.gel?'gel':''}" href="${esc(o.link)}"${dis(o.link)}><div class="fd-im" style="background:${k[2]}"${o.fp?` data-fp="${o.fp}"`:''}>${o.img?`<img src="${esc(o.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"${o.tur==='eylem'?' style="object-position:center top"':''}>`:''}<div class="fd-tl"><i>${k[0]}</i><b>${esc(o.kap||k[1])}</b><small>${esc(o.yer||'')}</small>${o.gel?`<em>${esc(o.gel)}</em>`:''}</div></div><div class="tk-t"><b>${esc(o.tag)}${o.gel?` <em class="gl">${esc(o.gel)}</em>`:''}</b><span>${esc(o.t)}</span>${o.d?`<small>${esc(o.d)}</small>`:''}</div></a>`}
 const KAY=[],SRCU={};let FP=null;
 function fpSwap(ic){ic.querySelectorAll('[data-fp]').forEach(async el=>{try{const r=await fetch(SB+'/rest/v1/rpc/gv_fp_image',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:+el.dataset.fp})});if(!r.ok)return;const u=await r.json();if(typeof u==='string'&&/^(data:image\/|https:\/\/)/.test(u)){let i=el.querySelector('img');if(!i){i=document.createElement('img');i.alt='';el.prepend(i)}i.src=u}}catch(e){}})}
@@ -316,10 +316,11 @@ const val=o=>mode==='vak'?o.n:mode==='bar'?o.bar.length:o.ya.length;
 const lvl=v=>{const s=sc[mode];return v>=s[3]?4:v>=s[2]?3:v>=s[1]?2:v>=s[0]?1:0};
 function draw(){
  const P=mode==='bar'?BC:RC;
- svg.innerHTML=Object.keys(GEO).map(k=>`<path d="${GEO[k][0]}" fill="${P[lvl(val(IL[k]))]}" data-k="${esc(k)}" class="${k===sel?'sel':''}"><title>${esc(nm(k))}: ${val(IL[k])}</title></path>`).join('');
+ svg.innerHTML=Object.keys(GEO).map(k=>`<path d="${GEO[k][0]}" fill="${mode==='ya'?(val(IL[k])&&window.YA?YA.renk(nm(k),YAS):P[0]):P[lvl(val(IL[k]))]}" data-k="${esc(k)}" class="${k===sel?'sel':''}"><title>${esc(nm(k))}: ${val(IL[k])}</title></path>`).join('');
  const p=svg.querySelector('path.sel');if(p)svg.appendChild(p);
  if(mode==='bar'){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=Object.keys(GEO).filter(k=>IL[k].k>0).map(k=>{const r=Math.min(16,4+Math.sqrt(IL[k].k)*2.4);return`<g class="pz" data-k="${esc(k)}"><circle class="pr" cx="${GEO[k][1]}" cy="${GEO[k][2]}" r="${r}"/><circle class="pd" cx="${GEO[k][1]}" cy="${GEO[k][2]}" r="${r*0.55}" data-k="${esc(k)}"><title>${esc(nm(k))}: ${IL[k].k} katliam vakası</title></circle></g>`}).join('');svg.appendChild(g)}
  const s=sc[mode],u={vak:'vaka',bar:'barınak',ya:'kayıt'}[mode];
+ if(mode==='ya'){document.getElementById('lg').innerHTML='<span><i style="background:#dc2626"></i>acil ihtiyaç / ihlal</span><span><i style="background:#d97706"></i>ihtiyaç var</span><span><i style="background:#059669"></i>ihtiyaç yok</span>';return}
  document.getElementById('lg').innerHTML=[s[0]+'–'+(s[1]-1),s[1]+'–'+(s[2]-1),s[2]+'–'+(s[3]-1),s[3]+'+'].map((t,i)=>`<span><i style="background:${P[i+1]}"></i>${t} ${u}</span>`).join('')+(mode==='bar'?'<span><i class="lgd"></i>katliam vakası (büyüklük = sayı)</span>':'');
 }
 svg.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){sel=k;allV=allB=false;draw();render()}});
@@ -384,6 +385,6 @@ const BR_XY={"Adana":[37,35.32],"Adıyaman":[37.76,38.28],"Afyonkarahisar":[38.7
 document.getElementById('br-paylas').onclick=function(){if(!window.OG||!OG.haritaPaylas)return;const m={};for(const k in IL){const v=val(IL[k]);if(v>0)m[nm(k)]=v}OG.haritaPaylas({katman:mode==='bar'?'bar':mode==='ya'?'ya':'case',sayim:m,xy:BR_XY},this)};
 }
 
-</script><script src="/kaynak/og.js?v=33" defer></script>
+</script><script src="/kaynak/og.js?v=35" defer></script>
 <script src="/kaynak/yasam.js?v=5" defer></script>
 </body></html>

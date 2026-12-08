@@ -610,7 +610,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="/kaynak/sbkopru.js?v=3"></script>
-<script src="/kaynak/og.js?v=33" defer></script>
+<script src="/kaynak/og.js?v=35" defer></script>
 <script src="/kaynak/yasam.js?v=5" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=3" defer></script>
@@ -885,7 +885,7 @@ async function ilSinirlari(svg, sonra) {
   function karo(tur,alt){var t=TUR[tur]||TUR.vaka,d=el('div','fd-tl');d.style.background=t.bg;d.appendChild(el('i',null,t.ik));d.appendChild(el('b',null,t.ad));if(alt)d.appendChild(el('small',null,alt));return d}
   function kapak(link,tur,alt,img){
     var k=el('div','fd-im');
-    var src=img||(/^https?:\/\//i.test(link||'')&&!/instagram\.com|facebook\.com|fb\.watch|tiktok\.com|jointvoice\.com/i.test(link)?'/kapak?u='+encodeURIComponent(link):'');
+    var src=img||(/^https?:\/\//i.test(link||'')&&!/facebook\.com|fb\.watch|tiktok\.com/i.test(link)?'/kapak?v=2&u='+encodeURIComponent(link):'');
     if(!src){k.appendChild(karo(tur,alt));return k}
     var i=el('img');i.alt='';i.loading='lazy';i.decoding='async';i.referrerPolicy='no-referrer';
     i.onerror=function(){k.textContent='';k.appendChild(karo(tur,alt))};
@@ -1158,7 +1158,7 @@ async function ilSinirlari(svg, sonra) {
   function $(i){return document.getElementById(i)}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function trDate(d){if(!d)return '';var p=String(d).slice(0,10).split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:d}
-  function link(v){return SITE+'/hakikat?vaka='+encodeURIComponent(v.id)+'#vakalar'}
+  function link(v){return SITE+'/hakikat?vaka='+encodeURIComponent(v.id)+(window.__shEN?'&lang=en':'')+'#vakalar'}
   function text(v,short,withLink){
     if(window.__shEN&&window.OG&&OG.enVaka){var e=OG.enVaka({title:v.title,city:v.city,location:v.location,date:v.case_date,category:v.category,stage:(LEG[v.id]||{}).stage});return (short?e.x:e.t)+(withLink?'\n\n'+link(v):'')}
     var yer=[v.city,v.location].filter(Boolean).join(' · '),t=trDate(v.case_date),L=[v.title];

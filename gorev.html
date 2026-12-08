@@ -48,7 +48,7 @@ html.sohbet-modu #sohbet-liste{flex:1 1 auto;min-height:0;overflow-y:auto;oversc
 /* Sayfanın kendisinde sohbet yok (sağ alttaki pencerede); burada yalnız giriş/hesap ve çevrimiçi listesi kalır */
 html:not(.sohbet-modu) #sohbet-kart .sohbet-ust,html:not(.sohbet-modu) #sohbet-kart .sohbet-not,html:not(.sohbet-modu) #chat-pins,html:not(.sohbet-modu) #chat-list,html:not(.sohbet-modu) #chat-compose,html:not(.sohbet-modu) #chat-msg,html.sohbet-modu .sohbet-yonlendir{display:none!important}
 .utan{transform-box:fill-box;transform-origin:center;animation:utan 1.6s ease-out infinite}@keyframes utan{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.4);opacity:0}}@media(prefers-reduced-motion:reduce){.utan{animation:none;opacity:.35}}</style>
-<script src="/kaynak/og.js?v=33" defer></script>
+<script src="/kaynak/og.js?v=35" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=3" defer></script>
 <script src="/kaynak/canli.js?v=2" defer></script>
@@ -3810,7 +3810,7 @@ function fpKart(r) {
   // Haber akışı: kartın başında kaydın kendi afişi, yoksa linkteki haberin/kampanyanın kapak görseli, o da yoksa türün görseli
   var kp = h('div', 'fp-kp'), kpAlt = [r.city, r.district].filter(Boolean).join(' / ') || r.country || '';
   function kpKaro() { kp.textContent = ''; var d = h('div', 'fp-tl ' + (FP_KARO[r.kind] || FP_KARO.eylem)); d.appendChild(h('i', '', T.ik)); d.appendChild(h('b', '', T.ad)); if (kpAlt) d.appendChild(h('small', '', kpAlt)); kp.appendChild(d); }
-  var kpLink = /^https?:\/\//i.test(r.link || '') && !/instagram\.com|facebook\.com|fb\.watch|tiktok\.com|jointvoice\.com/i.test(r.link) ? '/kapak?u=' + encodeURIComponent(r.link) : '';
+  var kpLink = /^https?:\/\//i.test(r.link || '') && !/facebook\.com|fb\.watch|tiktok\.com/i.test(r.link) ? '/kapak?v=2&u=' + encodeURIComponent(r.link) : '';
   if (r.has_image) {
     kpKaro();
     var im = h('img', 'cursor-pointer'); im.alt = r.title; im.loading = 'lazy';

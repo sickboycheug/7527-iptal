@@ -299,6 +299,7 @@
   }
   // Kopyalanan linke 'kop' etiketi (paylaşım takibi: kaynak/kt.js)
   function kU(u) { try { return window.KT ? window.KT.etiketle(u, 'kop') : u; } catch (e) { return u; } }
+  function beklet(u) { var key = String(u || '').split('/p/k/')[1]; return !!(key && HAZ[key] && HAZD[key] !== 1); }
   function menu(t, url, baslik, xt, bekle, o2) {
     o2 = o2 || {};
     var e = encodeURIComponent, eski = document.getElementById('og-menu'); if (eski) eski.remove();
@@ -308,13 +309,13 @@
     k.style.cssText = 'background:#18181b;border:1px solid #3f3f46;border-radius:16px;padding:16px;width:100%;max-width:340px;font:600 14px Inter,system-ui,sans-serif;color:#f4f4f5';
     k.innerHTML = '<div style="font-weight:800;margin-bottom:10px">📤 Paylaş</div>';
     // Metnin İngilizcesi varsa Türkçe / English seçimi; sitede başka dil seçiliyse İngilizce açılır
-    if (o2.en && o2.en.t && !o2._dil) { var sd = ''; try { sd = localStorage.getItem('dil') || ''; } catch (e0) {} if (sd && sd !== 'tr') { o2 = Object.assign({}, o2, { _dil: 'en', tr: { t: t, x: xt }, wa: null, xUzun: null, ig: null }); t = o2.en.t; xt = o2.en.x; } }
+    if (o2.en && o2.en.t && !o2._dil) { var sd = ''; try { sd = localStorage.getItem('dil') || ''; } catch (e0) {} if (sd && sd !== 'tr') { o2 = Object.assign({}, o2, { _dil: 'en', tr: { t: t, x: xt, u: url }, wa: null, xUzun: null, ig: null, gorsel: o2.en.gorsel || o2.gorsel }); t = o2.en.t; xt = o2.en.x; url = o2.en.url || dilUrl(url, 'en'); bekle = beklet(url); } }
     if (o2.en && o2.en.t) {
       var dr = document.createElement('div'); dr.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px';
       [['tr', 'Türkçe'], ['en', 'English']].forEach(function (L) {
         var aktif = (o2._dil || 'tr') === L[0], b0 = document.createElement('button'); b0.type = 'button'; b0.textContent = L[1];
         b0.style.cssText = 'padding:7px;border-radius:999px;border:1px solid ' + (aktif ? '#10b981' : '#3f3f46') + ';background:' + (aktif ? '#064e3b' : 'transparent') + ';color:#fff;font:700 12px Inter,system-ui,sans-serif;cursor:pointer';
-        b0.onclick = function () { if (aktif) return; var tr0 = o2.tr || { t: t, x: xt, wa: o2.wa, xUzun: o2.xUzun, ig: o2.ig }; if (L[0] === 'en') menu(o2.en.t, url, baslik, o2.en.x, bekle, Object.assign({}, o2, { _dil: 'en', tr: tr0, wa: null, xUzun: null, ig: null })); else menu(tr0.t, url, baslik, tr0.x, bekle, Object.assign({}, o2, { _dil: 'tr', tr: null, wa: tr0.wa, xUzun: tr0.xUzun, ig: tr0.ig })); };
+        b0.onclick = function () { if (aktif) return; var tr0 = o2.tr || { t: t, x: xt, u: url, wa: o2.wa, xUzun: o2.xUzun, ig: o2.ig, g: o2.gorsel }; if (L[0] === 'en') { var eu = o2.en.url || dilUrl(tr0.u, 'en'); menu(o2.en.t, eu, baslik, o2.en.x, beklet(eu), Object.assign({}, o2, { _dil: 'en', tr: tr0, wa: null, xUzun: null, ig: null, gorsel: o2.en.gorsel || tr0.g })); } else menu(tr0.t, tr0.u, baslik, tr0.x, beklet(tr0.u), Object.assign({}, o2, { _dil: 'tr', tr: null, wa: tr0.wa, xUzun: tr0.xUzun, ig: tr0.ig, gorsel: tr0.g })); };
         dr.appendChild(b0);
       });
       k.appendChild(dr);
@@ -368,6 +369,10 @@
   var BILGI_EN = "Turkey's Law 7527 (30.07.2024) forces stray animals to be rounded up and locked in shelters. We demand its repeal and a return to \"Neuter, Vaccinate, Return\".";
   var KAT_EN = { 'İşkence': 'Cruelty', 'Zehirlenme': 'Poisoning', 'Kamu İhlali': 'Abuse by authorities', 'Kapatılma': 'Confinement / dumping', 'Ateşli Silah': 'Shooting', 'Cinsel Şiddet': 'Sexual violence', 'Trafik': 'Traffic', 'İhmal': 'Neglect', 'Bağış Vurgunu': 'Donation fraud' };
   var STAGE_EN = { 'soruşturma': 'Under investigation', 'iddianame': 'Indictment filed', 'dava': 'Trial ongoing', 'karar': 'Verdict given', 'kesinleşti': 'Verdict final', 'takipsizlik': 'Case dropped', 'bilinmiyor': 'Legal status unknown' };
+  // Sitenin kendi sayfası İngilizce açılsın (/p/ paylaşım sayfaları hariç: onların İngilizcesi ayrı kayıt)
+  function dilUrl(u, dil) {
+    try { var o = new URL(u, 'https://7527iptal.org'); if (!/(^|\.)7527iptal\.org$/.test(o.hostname) || /^\/p\//.test(o.pathname)) return u; o.searchParams.set('lang', dil); return /^https?:/.test(u) ? o.href : o.pathname + o.search + o.hash; } catch (e) { return u; }
+  }
   function enTarih(d, saat) {
     try { var dt = new Date(d); if (isNaN(dt)) return ''; var sy = dt.getUTCHours() === 0 && dt.getUTCMinutes() === 0;
       return dt.toLocaleDateString('en-GB', { timeZone: sy ? 'UTC' : 'Europe/Istanbul', weekday: saat ? 'long' : undefined, day: 'numeric', month: 'long', year: 'numeric' }) +
@@ -389,7 +394,15 @@
     else if (r.kind === 'cimer') { s.push('📝 Complaint to CİMER (Turkey’s presidential complaints line): ' + b); s.push('The text is ready: copy, paste, send.'); }
     else if (r.kind === 'imza') { s.push('✍️ Petition: ' + b); s.push('Sign and share. Every signature counts for a life.'); }
     else { s.push('📣 Protest: ' + b); if (yer) s.push('📍 ' + yer + ', Turkey'); if (tr) s.push('🗓 ' + tr); s.push('Join us and raise our voice together.'); }
-    return enSon(s.join('\n'), s[0]);
+    var o = enSon(s.join('\n'), s[0]);
+    var et = { eylem: ['📣 PROTEST', '#dc2626'], dava: ['⚖️ COURT CASE', '#b45309'], cimer: ['📝 CİMER COMPLAINT', '#0369a1'], imza: ['✍️ PETITION', '#047857'] }[r.kind] || ['📣 PROTEST', '#dc2626'];
+    var bolum = { eylem: 'eylemler', dava: 'davalar', imza: 'imzalar', cimer: 'eylemler' }[r.kind] || 'eylemler';
+    try {
+      o.url = sayfa({ tur: 'saha-en', id: r.id, parcalar: [r.title, r.kind, r.city, r.district, r.place, r.event_at, r.has_image ? 1 : 0, 'en'], baslik: s[0].replace(/^\S+\s/, ''), aciklama: s.slice(1).join(' ').slice(0, 300), hedef: '/hakikat?s=' + bolum + '&lang=en#' + bolum, w: 1200, h: 630,
+        gorsel: r.has_image ? function () { return fetch('https://7527iptal.org/p/img/' + sahaKey(r) + '.jpg').then(function (x) { if (!x.ok) throw 0; return x.blob(); }); }
+          : function () { return kart({ ust: 'FROM THE FIELD  ·  7527 İPTAL', etiket: et[0], renk: et[1], baslik: String(r.title || '').replace(/^Duruşma takibi:\s*/i, ''), satirlar: [yer ? '📍 ' + yer + ', Turkey' : '', tr ? '🗓 ' + tr : ''], alt: dur ? 'Be in the courtroom.' : r.kind === 'imza' ? 'Sign and share.' : 'Raise your voice with us.' }); } });
+    } catch (e) {}
+    return o;
   }
   // Kendi İngilizcesi olmayan paylaşımlar için: başlık + yasa bilgisi
   function enGenel(o) { var b = String(o.baslik || '').trim(); return enSon((b ? '“' + b + '”\n\n' : '') + 'Join the campaign to repeal Turkey’s Law 7527. Details at the link (in Turkish).', (b ? '“' + b + '” ' : '') + 'Repeal Turkey’s Law 7527.'); }
@@ -518,8 +531,8 @@
         '7527 ile toplanan canlar barınaklara kapatılıyor: ' + d + ' ilde ' + top + ' barınak kayıtlı. Barınak çözüm değil: toplanan her 50 köpeğe 1 yer düşüyor.',
         'Barınak kaydı olmayan iller', 'İlindeki barınağı biliyorsan bildir; koşullarını belgeleyelim, takipçisi olalım. Kısırlaştır, aşıla, yerinde yaşat.',
         d + ' ilde ' + top + ' barınak kayıtlı. Barınak çözüm değil: kısırlaştır, aşıla, yerinde yaşat.', '/hakikat?s=harita&k=bar'],
-      ya: [d + ' İLDE İHTİYAÇ HARİTASI', top + ' YAŞAM ALANI VE BESLEME', 'İLİNİ AÇ, İHTİYACI KARŞILA',
-        'İhtiyaç haritası: ' + d + ' ilde ' + top + ' yaşam alanı ve orman beslemesi. Mama, kulübe, ilaç, tedavi: hangi ilde ne eksik, haritada. İlini aç, bir ihtiyacı sen karşıla.',
+      ya: [d + ' İLDE YAŞAM ALANI HARİTASI', top + ' YAŞAM ALANI VE BESLEME', 'İLİNİ AÇ, İHTİYACI KARŞILA',
+        'Yaşam alanı haritası: ' + d + ' ilde ' + top + ' yaşam alanı ve orman beslemesi. Mama, kulübe, ilaç, tedavi: hangi ilde ne eksik, haritada. İlini aç, bir ihtiyacı sen karşıla.',
         'Henüz kaydı olmayan iller', 'İlinde yaşam alanı ya da orman beslemesi varsa haritaya ekle.',
         d + ' ilde ' + top + ' yaşam alanı ve orman beslemesi. Hangi ilde ne eksik, haritada; bir ihtiyacı sen karşıla.', '/hakikat?s=harita&k=ya']
     }[k] || [];
@@ -536,9 +549,17 @@
       case: ['Since Law 7527, ' + top + ' cases have been documented in ' + d + ' provinces of Turkey: animals poisoned, shot, left to die in shelters.' + (b ? ' No record yet in ' + b + ' provinces; that does not mean nothing happened there.' : ''), 'Report violence, neglect or shelter cases in your city. We document them and follow the court cases.'],
       vol: ['Volunteers in ' + d + ' provinces are working to repeal Law 7527.', 'Be the voice of the campaign in your province.'],
       bar: ['Animals rounded up under Law 7527 are being locked in shelters: ' + top + ' shelters recorded in ' + d + ' provinces. There is 1 place for every 50 dogs collected.', 'Shelters are not the answer: neuter, vaccinate, let them live where they are.'],
-      ya: ['Needs map: ' + top + ' sanctuaries, shelter volunteer groups and forest feeders in ' + d + ' provinces. Food, kennels, medicine, treatment: see what is missing where.', 'Meet a need yourself.']
+      ya: ['Sanctuary map: ' + top + ' sanctuaries, shelter volunteer groups and forest feeders in ' + d + ' provinces. Food, kennels, medicine, treatment: see what is missing where.', 'Meet a need yourself.']
     }[k];
-    var en = E ? { t: E[0] + '\n\n' + E[1] + "\n\nTurkey's Law 7527 (30.07.2024) forces stray animals to be rounded up and locked in shelters. We demand its repeal and a return to \"Neuter, Vaccinate, Return\".\n\n#7527İptal", x: E[0] + ' ' + E[1] + ' #7527İptal' } : null;
+    var EB = {
+      pet: [d + ' PROVINCES SENT PETITIONS', b ? b + ' PROVINCES STILL SILENT' : 'FROM ALL 81 PROVINCES', 'SEND YOUR PETITION'],
+      mp: ['MPs OF ' + d + ' PROVINCES GOT PETITIONS', b ? b + ' PROVINCES STILL TO GO' : 'ALL 81 PROVINCES', 'PETITION YOUR MPs'],
+      case: [top + ' CASES IN ' + d + ' PROVINCES', b ? 'NO RECORD YET IN ' + b + ' PROVINCES' : 'ALL 81 PROVINCES', 'REPORT A CASE'],
+      vol: ['VOLUNTEERS IN ' + d + ' PROVINCES', b ? b + ' PROVINCES NEED YOU' : 'ALL 81 PROVINCES', 'VOLUNTEER'],
+      bar: [top + ' SHELTERS IN ' + d + ' PROVINCES', b + ' PROVINCES WITH NO RECORD', 'NOT SHELTERS: LIFE IN PLACE'],
+      ya: ['SANCTUARY MAP: ' + d + ' PROVINCES', top + ' SANCTUARIES AND FEEDING SITES', 'OPEN YOUR PROVINCE, MEET A NEED']
+    }[k];
+    var en = E ? { t: E[0] + '\n\n' + E[1] + "\n\nTurkey's Law 7527 (30.07.2024) forces stray animals to be rounded up and locked in shelters. We demand its repeal and a return to \"Neuter, Vaccinate, Return\".\n\n#7527İptal", x: E[0] + ' ' + E[1] + ' #7527İptal', b1: EB && EB[0], b2: EB && EB[1], cta: EB && EB[2] } : null;
     return { k: k, say: say, xy: xy, d: d, b: b, top: top, bos: bos, b1: T[0], b2: T[1], cta: T[2], metin: metin, x: x, hedef: T[7], en: en };
   }
   function haritaGorsel(v) {
@@ -590,6 +611,7 @@
   function haritaLink(o) {
     var v = haritaVeri(o), parca = [v.k].concat(Object.keys(v.say).filter(function (c) { return Number(v.say[c]) > 0; }).sort().map(function (c) { return c + ':' + v.say[c]; }));
     v.url = sayfa({ tur: 'harita', id: v.k, parcalar: parca, baslik: v.b1 + ' · ' + v.b2, aciklama: v.metin.split('\n')[0].slice(0, 300), hedef: v.hedef, gorsel: haritaGorsel(v), w: 1200, h: 630 });
+    if (v.en && v.en.b1) v.en.url = sayfa({ tur: 'harita-en', id: v.k, parcalar: parca.concat('en'), baslik: v.en.b1 + ' · ' + v.en.b2, aciklama: v.en.t.split('\n')[0].slice(0, 300), hedef: dilUrl(v.hedef, 'en'), gorsel: haritaGorsel(Object.assign({}, v, { b1: v.en.b1, b2: v.en.b2, cta: v.en.cta })), w: 1200, h: 630 });
     return v;
   }
   // Tek düğme: görsel hazırlanır (en çok 10 sn), sonra paylaş menüsü

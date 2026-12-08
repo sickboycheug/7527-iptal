@@ -14,6 +14,33 @@ const SEKME = {
   guncelleme: ['7527 İPTAL! Sitemiz yenilendi', 'Dilekçede artık PDF yok: metin e-postanın içinde, sadece Gönder’e bas. Önce Cumhurbaşkanlığı, sonra TBMM Başkanlığı, sonra 592 vekil.', G + 'og-guncelleme.jpg?v=2'],
   canli:    ['Canlı yayın', 'Sahadan, mahkemeden, meclisten: olanları canlı izle, sohbete katıl.', G + 'og-canli.jpg']
 };
+// İngilizce / Almanca önizleme (?lang=en|de): kendi başlığı, açıklaması ve görseli
+const SEKME_DIL = {
+  en: {
+    bulten:   ['7527iptal Bulletin', 'Latest from the campaign: statements, announcements, court and protest dates, share slides.', G + 'og-bulten-en.jpg'],
+    hedef:    ["Today's Target", 'The people’s will before the MPs. We demand the repeal of Turkey’s Law 7527.', G + 'og-hedef-en.jpg'],
+    harita:   ['Campaign map', 'What happened in your city? Report every case, old or new. Let’s document it and follow it up.', G + 'og-harita-en.jpg'],
+    vakalar:  ['Case Almanac', 'Every case on record. We follow the files, the trials and the impunity.', G + 'og-vaka-en.jpg'],
+    imzalar:  ['Petition campaigns', 'Sign and share. Every signature counts for a life.', G + 'og-imzalar-en.jpg'],
+    eylemler: ['Events and protests', 'Join us and raise our voice together.', G + 'og-eylemler-en.jpg'],
+    davalar:  ['Court case follow-up', 'No impunity. The fuller the courtroom, the harder it is to turn a blind eye.', G + 'og-davalar-en.jpg'],
+    canli:    ['Live stream', 'From the field, the courts and parliament: watch live and join the chat.', G + 'og-canli-en.jpg']
+  },
+  de: {
+    bulten:   ['7527iptal Bulletin', 'Neues aus der Kampagne: Erklärungen, Ankündigungen, Prozess- und Protesttermine, Folien.', G + 'og-bulten-de.jpg'],
+    hedef:    ['Ziel des Tages', 'Der Volkswille vor den Abgeordneten. Wir fordern die Aufhebung des türkischen Gesetzes 7527.', G + 'og-hedef-de.jpg'],
+    harita:   ['Kampagnenkarte', 'Was geschah in deiner Stadt? Melde jeden Fall, alt oder neu. Wir dokumentieren und verfolgen ihn.', G + 'og-harita-de.jpg'],
+    vakalar:  ['Fall-Almanach', 'Jeder Fall dokumentiert. Wir verfolgen Akten, Prozesse und Straflosigkeit.', G + 'og-vaka-de.jpg'],
+    imzalar:  ['Petitionen', 'Unterschreiben und teilen. Jede Unterschrift zählt für ein Leben.', G + 'og-imzalar-de.jpg'],
+    eylemler: ['Veranstaltungen und Proteste', 'Komm dazu und lass uns gemeinsam laut werden.', G + 'og-eylemler-de.jpg'],
+    davalar:  ['Prozessbeobachtung', 'Keine Straflosigkeit. Je voller der Gerichtssaal, desto schwerer lässt sie sich übersehen.', G + 'og-davalar-de.jpg'],
+    canli:    ['Livestream', 'Aus dem Feld, vom Gericht, aus dem Parlament: live zusehen und mitreden.', G + 'og-canli-de.jpg']
+  }
+};
+const KAT = {
+  en: { 'İşkence': 'Cruelty', 'Zehirlenme': 'Poisoning', 'Kamu İhlali': 'Abuse by authorities', 'Kapatılma': 'Confinement', 'Ateşli Silah': 'Shooting', 'Cinsel Şiddet': 'Sexual violence', 'Trafik': 'Traffic', 'İhmal': 'Neglect', 'Bağış Vurgunu': 'Donation fraud' },
+  de: { 'İşkence': 'Tierquälerei', 'Zehirlenme': 'Vergiftung', 'Kamu İhlali': 'Behördenwillkür', 'Kapatılma': 'Wegsperren', 'Ateşli Silah': 'Schusswaffe', 'Cinsel Şiddet': 'Sexuelle Gewalt', 'Trafik': 'Verkehr', 'İhmal': 'Vernachlässigung', 'Bağış Vurgunu': 'Spendenbetrug' }
+};
 const SET = { cabbar: 'paylas-cabbar-12kasim', dilekce: 'paylas-dilekce', nimet: 'paylas-nimet', bildiri: 'paylas-bildiri', '15gun': 'paylas-15gun' };
 
 const SB = 'https://mednnlpprdgupdajmrin.supabase.co', SBK = 'sb_publishable_4xahmL7yt4C53MAJuorucg_qhImIEwn';
@@ -39,7 +66,7 @@ async function vaka(id, waitUntil) {
   if (hit) return hit.json();
   let v = null;
   try {
-    const r = await fetch(SB + '/rest/v1/rpc/list_almanac_cases?id=eq.' + id + '&select=id,title,description,city,location,source_url', {
+    const r = await fetch(SB + '/rest/v1/rpc/list_almanac_cases?id=eq.' + id + '&select=id,title,description,city,location,source_url,category,case_date', {
       method: 'POST', headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'application/json' }, body: '{}'
     });
     const a = r.ok ? await r.json() : [];
@@ -47,7 +74,7 @@ async function vaka(id, waitUntil) {
       const c = a[0];
       const yer = [c.city, c.location].filter(Boolean).join(' · ');
       const d = String(c.description || '').replace(/\s+/g, ' ').trim();
-      v = [c.title + (yer ? ' · ' + yer : ''), d.length > 280 ? d.slice(0, 277) + '…' : d, (await kaynakGorsel(c.source_url)) || G + 'og-vaka.png'];
+      v = [c.title + (yer ? ' · ' + yer : ''), d.length > 280 ? d.slice(0, 277) + '…' : d, (await kaynakGorsel(c.source_url)) || G + 'og-vaka.png', c.category || '', yer, c.case_date || ''];
     }
   } catch (e) {}
   if (v) waitUntil(caches.default.put(key, new Response(JSON.stringify(v), { headers: { 'Cache-Control': 'public, max-age=600', 'Content-Type': 'application/json' } })));
@@ -64,7 +91,14 @@ export async function onRequestGet({ request, env, next, waitUntil }) {
   const url = new URL(request.url);
   const s = url.searchParams.get('s') || ((url.searchParams.get('il') || url.searchParams.get('vaka')) ? 'vakalar' : '');
   const vid = /^\d{1,7}$/.test(url.searchParams.get('vaka') || '') ? url.searchParams.get('vaka') : '';
-  let v = vid ? await vaka(vid, waitUntil) : SEKME[s];
+  const dil = ({ en: 1, de: 1 })[url.searchParams.get('lang')] ? url.searchParams.get('lang') : '';
+  let v = vid ? await vaka(vid, waitUntil) : ((dil && SEKME_DIL[dil][s]) || SEKME[s]);
+  if (vid && v && dil) {
+    const k = KAT[dil][v[3]] || '', yer = v[4] ? v[4] + (dil === 'de' ? ', Türkei' : ', Turkey') : (dil === 'de' ? 'Türkei' : 'Turkey');
+    v = dil === 'de'
+      ? ['Dokumentierter Fall' + (k ? ' (' + k + ')' : '') + ' · ' + yer, 'Fall-Almanach von 7527iptal.org: Wir dokumentieren jeden Fall und verfolgen ihn bis vor Gericht. Keine Straflosigkeit.', v[2]]
+      : ['Documented case' + (k ? ' (' + k + ')' : '') + ' · ' + yer, 'Case Almanac of 7527iptal.org: we document every case and follow it to court. No impunity.', v[2]];
+  }
   if (!v && SET[s]) {
     try {
       const r = await env.ASSETS.fetch(new URL('/paylas/' + SET[s], url));
@@ -77,13 +111,15 @@ export async function onRequestGet({ request, env, next, waitUntil }) {
   if (!v || !/html/i.test(res.headers.get('content-type') || '')) return res;
   const [t, d, img] = v;
   const link = vid ? 'https://7527iptal.org/hakikat?vaka=' + vid : 'https://7527iptal.org/hakikat?s=' + encodeURIComponent(s);
+  const link2 = dil ? link + '&lang=' + dil : link;
   const set = (deger) => ({ element(e) { e.setAttribute('content', deger); } });
   return new HTMLRewriter()
     .on('title', { element(e) { e.setInnerContent(t + ' | 7527iptal.org'); } })
+    .on('html', { element(e) { if (dil) e.setAttribute('lang', dil); } })
     .on('meta[name="description"]', set(d))
     .on('meta[property="og:title"]', set(t))
     .on('meta[property="og:description"]', set(d))
-    .on('meta[property="og:url"]', set(link))
+    .on('meta[property="og:url"]', set(link2))
     .on('meta[property="og:image"]', set(img))
     .on('meta[name="twitter:title"]', set(t))
     .on('meta[name="twitter:description"]', set(d))

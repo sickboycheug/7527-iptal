@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://7527iptal.org/gorsel/halk-iradesi.png?v=2">
 <!-- Tailwind: hazır CSS dosyası -->
 <link rel="stylesheet" href="/kaynak/tailwind.css?v=1">
-<script src="/kaynak/og.js?v=33" defer></script>
+<script src="/kaynak/og.js?v=35" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=3" defer></script>
 <script src="/kaynak/canli.js?v=2" defer></script>
@@ -5183,7 +5183,7 @@ var VOL_URL = SITE_URL + '/paylas/paylas-gonullu.html?v=2';
 var shareCase = null;
 
 // Paylasilacak metni kurar. 'short' surumu X'in karakter sinirina gore kisadir.
-function caseLink(item) { return item.adim ? SITE_URL + '/paylas/paylas-adim.html' : SITE_URL + '/hakikat?vaka=' + encodeURIComponent(item.id) + '#vakalar'; }
+function caseLink(item) { return item.adim ? SITE_URL + '/paylas/paylas-adim.html' : SITE_URL + '/hakikat?vaka=' + encodeURIComponent(item.id) + (window.__shEN ? '&lang=en' : '') + '#vakalar'; }
 function buildShareText(item, short, withLink) {
   if (!item.adim && window.__shEN && window.OG && OG.enVaka) {
     var en = OG.enVaka({ title: item.title, city: item.city, location: item.location, date: item.date, category: item.category, stage: (typeof ALMANAC_LEGAL !== 'undefined' && ALMANAC_LEGAL[item.id] || {}).stage });
