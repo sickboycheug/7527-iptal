@@ -2,7 +2,7 @@
 # Biçim: il|ilçe|ad|odak|ihtiyaç|bağlantı|durum
 # bağlantı: @instagram ya da https://… ; durum: doğrulanmadı / doğrulandı (saha ya da hesap üzerinden teyit edilince değiştirilir)
 İstanbul|Arnavutköy|Kurtaran Ev Çiftliği|Kedi ve köpek; tedavi, rehabilitasyon, kalıcı yuvalandırma||@kurtaranev|doğrulanmadı
-İstanbul|Silivri|ENCANDER Yaşam Merkezi|Felçli, engelli ve kronik bakıma muhtaç canlar; fizik tedavi, ömür boyu bakım||@encandernegi|doğrulanmadı
+İstanbul|Silivri|ENCANDER Yaşam Merkezi|Felçli, kanserli, engelli ve tedavisi mümkün olmayan canlar; fizik tedavi, ömür boyu bakım||https://www.encander.org.tr|doğrulanmadı
 İstanbul|Fatih|Yedikule Hayvan Barınağı|Kedi ve köpek; belediye arazisinde dernek ve gönüllü yönetimi||@yedikulebarinak_official|doğrulanmadı
 İstanbul|Beykoz|SHKD Doğal Yaşam Alanı|Sahipsiz Hayvanları Koruma Derneği'nin Tepeköy'deki merkezi||@shkd_official|doğrulanmadı
 İstanbul|Çekmeköy|HAYKURDER Yaşam Alanı|Tedavi ve koruma alanı (Çekmeköy-Şile hattı)||@haykurder|doğrulanmadı
@@ -59,7 +59,14 @@ Bursa|Nilüfer|Patileri ve Doğayı Sevenler Koruyanlar ve Yaşatanlar Derneği|
 İzmir|Foça|Patiköylüler Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 İzmir|Kemalpaşa|Islak Burunlar Hayvan Koruma Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 İzmir|Foça|Yaşam Ağı Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
-İzmir|Çeşme|CESAL Doğa ve Hayvan Severler Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+İzmir|Çeşme|ÇESAL Doğa ve Hayvan Severler Derneği|Engelli, yaşlı ve bakıma muhtaç hayvanların barındığı yaşam alanı||@cesaldernegi|doğrulanmadı
 Muğla|Fethiye|Doğa Dostu Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 Muğla|Marmaris|Turunç Kedilerini Kurtarma ve Koruma Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
 Tekirdağ|Saray|Cennet Bahçesi Yaşam Derneği|Dernek; Temizmama barınak listesinde kayıtlı||https://www.temizmama.com/barinak-listesi|doğrulanmadı
+Ankara|Etimesgut|PATİKO Patileri Koruma Derneği Yaşam Alanı|Engelli ve bakıma muhtaç köpekler; yürüteç ve protez desteği||https://www.sondakika.com/guncel/haber-etimesgut-ta-engelli-ve-bakima-muhtac-hayvanlar-ic-17208113/|doğrulanmadı
+Ankara|Gölbaşı|Yaşama Tutunan Patiler Derneği|Engelli ve travma geçirmiş köpekler; felçli köpek rehabilitasyonu||https://www.ilgazetesi.com.tr/yasa-pati-dernegi-300den-fazla-engelli-kopege-umut-oldu-301498h.htm|doğrulanmadı
+Trabzon|Merkez|Trahayko Hayvanları Koruma ve Yaşatma Derneği|Gönüllülerin kurduğu dernek barınağı; bakım ve yuvalandırma||https://kopekcinsleri.com.tr/trahayko-hayvanlari-koruma-ve-yasatma-dernegi-hayvan-barinagi/|doğrulanmadı
+Bursa|Orhangazi|Bir Can Bir Candır Derneği Yaşam Alanı Projesi|Orhangazi Belediyesi ile yaşam alanı iş birliği protokolü; padok, rehabilitasyon, karantina bölümleri planlı||https://www.bircanbircandir.org|doğrulanmadı
+Diyarbakır|Merkez|Diyarbakır Hayvan Koruma Derneği Yaşam Alanı|Derneğin yeni kurduğu yaşam alanı||https://kreosus.com/Deniz2121/about|doğrulanmadı
+Denizli|Merkez|Patilerin Sesi Derneği Yaşam Alanı|Köpekler için yaşam alanı; veteriner klinikleriyle iş birliği, koruyucu aile desteği||https://www.denizliaktuel.com/patiler-icin-ornek-seferberlik|doğrulanmadı
+Çanakkale|Lapseki|Lapseki ve Çardak Hayvanları Koruma Derneği|Lapseki, Çardak ve çevre köylerde sokak hayvanları; kedi ve köpek maması ihtiyacı|Kedi ve köpek maması|https://www.facebook.com/p/Lapseki-Ve-%C3%87ardak-Hayvanlar%C4%B1-Koruma-Derne%C4%9Fi-100071582201286/|doğrulanmadı
