@@ -382,5 +382,6 @@ insert into public.ya_alan (il,ilce,ad,odak,bag,durum,tur) values ($q$Antalya$q$
 insert into public.ya_alan (il,ilce,ad,odak,bag,durum,tur) values ($q$Çanakkale$q$,$q$$q$,$q$Çanakkale Morpati Derneği$q$,$q$Sokak canları$q$,$q$@canakkale.morpati$q$,$q$doğrulanmadı$q$,$q$yasam_alani$q$) on conflict (il,ad) do nothing;
 insert into public.ya_alan (il,ilce,ad,odak,bag,durum,tur) values ($q$İstanbul$q$,$q$Silivri$q$,$q$SIHAYDER (Silivri Hayvan Hakları Derneği)$q$,$q$Evde bakılan kedi ve köpekler; Marmara federasyonu$q$,$q$@sukransunc_sihayder_marmarafed$q$,$q$doğrulanmadı$q$,$q$yasam_alani$q$) on conflict (il,ad) do nothing;
 insert into public.ya_alan (il,ilce,ad,odak,bag,durum,tur) values ($q$Kastamonu$q$,$q$$q$,$q$Yalnız Değilsiniz (Mavi)$q$,$q$Sokak canları$q$,$q$@kastamonu.373718$q$,$q$doğrulanmadı$q$,$q$yasam_alani$q$) on conflict (il,ad) do nothing;
+insert into public.ya_alan (il,ilce,ad,odak,bag,durum,tur) values ($q$Balıkesir$q$,$q$$q$,$q$Made in Firstday$q$,$q$Sokak canları$q$,$q$@madeinfirstday$q$,$q$doğrulanmadı$q$,$q$yasam_alani$q$) on conflict (il,ad) do nothing;
 commit;
 -- Kontrol: select jsonb_array_length(public.ya_public());  -- 76 çıkmalı

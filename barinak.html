@@ -145,7 +145,7 @@ details summary{cursor:pointer;font-weight:700}details li{color:var(--mut);font-
 
 <main class="wrap">
 <section class="kpis">
-<div class="kpi"><span>Vaka Almanağı</span><b id="k-t">1.277</b><i>kayıtlı vaka</i></div>
+<div class="kpi"><span>Vaka Almanağı</span><b id="k-t">1.357</b><i>kayıtlı vaka</i></div>
 <div class="kpi"><span>Barınak ve toplamada</span><b class="amb" id="k-b">501</b><i>vaka: kapatma, kamu eliyle ihlal</i></div>
 <div class="kpi"><span>Katliam, toplarken öldürme, kayıp</span><b class="red" id="k-k">199</b><i>vaka</i></div>
 <div class="kpi"><span>Barınağa sığmayan</span><b class="red">3,79 mn</b><i>köpek nerede?</i></div>
@@ -337,7 +337,7 @@ function render(){
  <a class="lnk" href="${SITE}/hakikat.html?il=${encodeURIComponent(nm(sel))}#vakalar">${esc(nm(sel))} vakalarının tamamı →</a>
  ${(()=>{const D=DAVA.filter(d=>d[1]===nm(sel));return D.length?`<h3>Davalar · ${D.length}</h3><ul class="vl">${D.map(([id,il,t,court,st,hd])=>`<li><a href="${vlink(id)}">${esc(t)}</a><small><span class="sp ${STG[st]?STG[st][1]:'mu'} xs">${STG[st]?STG[st][0]:esc(st)}</span> ${esc(court)}${hd?' · duruşma '+esc(trD(hd)):''}</small></li>`).join('')}</ul>`:''})()}
  <h3>Barınaklar · ${o.bar.length}</h3>${o.bar.length?`<ul class="vl">${LB.map(b=>`<li>${esc(b.ad)}<small>${esc(b.ilce)} · ${tip(b.ad)}</small></li>`).join('')}</ul>${o.bar.length>3?`<button class="lnk" id="bm">${allB?'Daha az':'Daha fazla ('+(o.bar.length-3)+')'}</button>`:''}`:'<p class="emp">Listede barınak yok.</p>'}
- <h3>Yaşam alanları ve bakımevleri · ${o.ya.length}</h3>${o.ya.length?`<ul class="vl">${o.ya.map(y=>`<li>${esc(y.ad)}${y.bag?` <a href="${esc(y.bag[0]==='@'?'https://www.instagram.com/'+y.bag.slice(1)+'/':y.bag)}" target="_blank" rel="noopener">${esc(y.bag[0]==='@'?y.bag:'web')}</a>`:''}<small>${esc([y.ilce,y.odak].filter(Boolean).join(' · '))}${y.ihtiyac?' · <b class="amb">İhtiyaç: '+esc(y.ihtiyac)+'</b>':''} · ${y.durum==='doğrulandı'?'✓ doğrulandı':'doğrulanmadı'}</small></li>`).join('')}</ul>`:'<p class="emp">Bu ilden henüz kayıt yok.</p>'}
+ <h3>Yaşam alanları ve bakımevleri · ${o.ya.length}</h3>${o.ya.length?`<ul class="vl">${o.ya.map(y=>`<li>${esc(y.ad)}${y.bag?` <a href="${esc(y.bag[0]==='@'?'https://www.instagram.com/'+y.bag.slice(1)+'/':y.bag)}" target="_blank" rel="noopener">${esc(y.bag[0]==='@'?y.bag:'web')}</a>`:''}<small>${esc([y.ilce,y.odak].filter(Boolean).join(' · '))}${y.ihtiyac?' · <b class="amb">İhtiyaç: '+esc(y.ihtiyac)+'</b>':''} · <span>${y.durum==='doğrulandı'?'✓ doğrulandı':'doğrulanmadı'}</span></small></li>`).join('')}</ul>`:'<p class="emp">Bu ilden henüz kayıt yok.</p>'}
  <div class="acts"><a class="btn red" href="${SITE}/?vaka=bildir">🐾 Vakayı bildir</a><a class="btn" href="https://barinaktakip.com/barinaklar">Barınak ziyareti / ihbar</a></div>`;
  const m=document.getElementById('dm');if(m)m.onclick=()=>{allV=!allV;render()};const bm=document.getElementById('bm');if(bm)bm.onclick=()=>{allB=!allB;render()}}
 // canlı veri (sitede)

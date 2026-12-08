@@ -130,3 +130,4 @@ Antalya|Serik|Serik Patileri|Sokak canları; kalıcı yuvalandırma||@patiliduny
 Çanakkale||Çanakkale Morpati Derneği|Sokak canları||@canakkale.morpati|doğrulanmadı
 İstanbul|Silivri|SIHAYDER (Silivri Hayvan Hakları Derneği)|Evde bakılan kedi ve köpekler; Marmara federasyonu||@sukransunc_sihayder_marmarafed|doğrulanmadı
 Kastamonu||Yalnız Değilsiniz (Mavi)|Sokak canları||@kastamonu.373718|doğrulanmadı
+Balıkesir||Made in Firstday|Sokak canları||@madeinfirstday|doğrulanmadı
