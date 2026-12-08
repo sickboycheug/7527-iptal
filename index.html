@@ -826,19 +826,7 @@ window.addEventListener('load', function () {
         </div>
         <div class="max-w-sm mx-auto mt-2">
           <button type="button" onclick="ilpAc()" class="w-full py-3 bg-pink-700 hover:bg-pink-600 text-white rounded-xl font-bold text-xs">📍 Ülke / İl / İlçe Seç ve Paylaş</button>
-          <div id="ilp-kutu" style="display:none" class="mt-2 text-left space-y-2">
-            <div class="grid grid-cols-2 gap-2">
-              <select id="ilp-ulke" onchange="ilpUlkeDegisti()" aria-label="Ülke" class="w-full min-w-0 bg-zinc-950 border border-zinc-700 rounded-lg px-2 py-2 text-zinc-100 text-xs"></select>
-              <select id="ilp-yer" onchange="ilpYerDegisti()" aria-label="İl veya şehir" class="w-full min-w-0 bg-zinc-950 border border-zinc-700 rounded-lg px-2 py-2 text-zinc-100 text-xs"></select>
-            </div>
-            <select id="ilp-alt" onchange="ilpGoster()" aria-label="İlçe" style="display:none" class="w-full min-w-0 bg-zinc-950 border border-zinc-700 rounded-lg px-2 py-2 text-zinc-100 text-xs"></select>
-            <img id="ilp-gorsel" alt="Seçilen yerin harita görseli" class="rounded-lg border border-zinc-800" style="display:none;width:100%;max-width:100%">
-            <p id="ilp-metin" class="whitespace-pre-line break-words bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-[11px] text-zinc-200"></p>
-            <button type="button" id="ilp-sh" onclick="ilpPaylas('link')" class="w-full py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl font-bold text-xs">📤 Paylaş</button>
-            <button type="button" id="ilp-ig" onclick="ilpPaylas('gorsel')" class="w-full py-2 bg-zinc-800 border border-zinc-600 text-zinc-200 rounded-xl font-bold text-[11px]">🖼 Görsel + metin (Instagram için)</button>
-            <div class="grid grid-cols-2 gap-2"><button type="button" onclick="ilpPaylas('sg')" class="py-2 bg-zinc-800 border border-zinc-600 text-zinc-200 rounded-xl font-bold text-[11px]">🖼 Sadece görsel</button><button type="button" onclick="ilpPaylas('sm')" class="py-2 bg-zinc-800 border border-zinc-600 text-zinc-200 rounded-xl font-bold text-[11px]">📋 Sadece metin</button></div>
-            <p id="ilp-durum" class="text-[11px] text-emerald-400 text-center"></p>
-          </div>
+          
         </div>
         <p class="text-[10px] text-zinc-500 mt-2">Haritada isim gösterilmez, sadece il bazında sayı gösterilir.</p>
       </div>
@@ -853,7 +841,20 @@ window.addEventListener('load', function () {
 .ac-btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;max-width:28rem;margin:0 auto;border:1px solid #9d174d;background:#831843;border-radius:14px;padding:13px;font:800 14px Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;cursor:pointer}
 .ac-kutu[open]>summary{border-color:#10b981;color:#34d399;margin-bottom:10px}
 </style>
-<div class="ac-kutu"><button type="button" class="ac-btn" onclick="ilpAc()">📍 İlini seç ve paylaş</button></div>
+<div class="ac-kutu"><button type="button" class="ac-btn" onclick="ilpAc()">📍 İlini seç ve paylaş</button>
+<div style="max-width:28rem;margin:0 auto"><div id="ilp-kutu" style="display:none" class="mt-2 text-left space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="ilp-ulke" onchange="ilpUlkeDegisti()" aria-label="Ülke" class="w-full min-w-0 bg-zinc-950 border border-zinc-700 rounded-lg px-2 py-2 text-zinc-100 text-xs"></select>
+              <select id="ilp-yer" onchange="ilpYerDegisti()" aria-label="İl veya şehir" class="w-full min-w-0 bg-zinc-950 border border-zinc-700 rounded-lg px-2 py-2 text-zinc-100 text-xs"></select>
+            </div>
+            <select id="ilp-alt" onchange="ilpGoster()" aria-label="İlçe" style="display:none" class="w-full min-w-0 bg-zinc-950 border border-zinc-700 rounded-lg px-2 py-2 text-zinc-100 text-xs"></select>
+            <img id="ilp-gorsel" alt="Seçilen yerin harita görseli" class="rounded-lg border border-zinc-800" style="display:none;width:100%;max-width:100%">
+            <p id="ilp-metin" class="whitespace-pre-line break-words bg-zinc-950 border border-zinc-800 rounded-lg p-2 text-[11px] text-zinc-200"></p>
+            <button type="button" id="ilp-sh" onclick="ilpPaylas('link')" class="w-full py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl font-bold text-xs">📤 Paylaş</button>
+            <button type="button" id="ilp-ig" onclick="ilpPaylas('gorsel')" class="w-full py-2 bg-zinc-800 border border-zinc-600 text-zinc-200 rounded-xl font-bold text-[11px]">🖼 Görsel + metin (Instagram için)</button>
+            <div class="grid grid-cols-2 gap-2"><button type="button" onclick="ilpPaylas('sg')" class="py-2 bg-zinc-800 border border-zinc-600 text-zinc-200 rounded-xl font-bold text-[11px]">🖼 Sadece görsel</button><button type="button" onclick="ilpPaylas('sm')" class="py-2 bg-zinc-800 border border-zinc-600 text-zinc-200 rounded-xl font-bold text-[11px]">📋 Sadece metin</button></div>
+            <p id="ilp-durum" class="text-[11px] text-emerald-400 text-center"></p>
+          </div></div></div>
 <details class="ac-kutu" id="ac-gurbet"><summary>🌍 Yurtdışındaki yurttaşlara çağrı · 20 dil</summary>
 <!-- Yurtdışı çağrısı: seçilen dil üstte büyük, diğer diller altta; paylaşım sayfadan çıkmadan -->
 <section id="gurbet-cagrisi" style="width:100%;max-width:56rem;min-width:0;box-sizing:border-box;margin:0 auto;padding:28px 16px;text-align:center;overflow:hidden">
@@ -900,6 +901,13 @@ window.addEventListener('load', function () {
         </div>
       </div>
     </div>
+    <div id="qr-git" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px">
+      <a href="/?onur=1" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 6px;border-radius:12px;border:1px solid #3f3f46;background:#18181b;color:#f4f4f5;font:700 13px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap">🏅 Onur</a>
+      <a href="/hakikat?s=harita#harita" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 6px;border-radius:12px;border:1px solid #3f3f46;background:#18181b;color:#f4f4f5;font:700 13px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap">🗺️ Harita</a>
+      <a href="/hakikat?s=hedef#hedef" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 6px;border-radius:12px;border:1px solid #3f3f46;background:#18181b;color:#f4f4f5;font:700 13px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap">🎯 Hedef</a>
+      <a href="/hakikat?s=eylemler#eylemler" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 6px;border-radius:12px;border:1px solid #3f3f46;background:#18181b;color:#f4f4f5;font:700 13px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap">📣 Eylem</a>
+    </div>
+    <style>@media(max-width:420px){#qr-git{grid-template-columns:repeat(2,minmax(0,1fr))!important}}</style>
   </div>
 </section>
 </details>
@@ -4605,6 +4613,10 @@ function ilpAc() {
   var ay = document.createElement('option'); ay.disabled = true; ay.textContent = '── Tüm ülkeler ──'; u.appendChild(ay);
   diger.forEach(function (x) { var o = document.createElement('option'); o.value = x; o.textContent = x; u.appendChild(o); });
   u.value = v; k.style.display = ''; ilpUlkeDegisti();
+  // İlk açılışta gönderenin kendi il/ilçesi (dilekçe formundan) seçili gelir
+  if (!window.__ilpIlk) { window.__ilpIlk = 1; try { var pl = getPlace(), ys = document.getElementById('ilp-yer'), as = document.getElementById('ilp-alt');
+    if (!pl.country && pl.city && u.value === 'Türkiye') { ys.value = pl.city; ilpYerDegisti(); if (pl.district) { as.value = pl.district; ilpGoster(); } } } catch (e) {} }
+  try { k.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
 }
 function ilpUlkeDegisti() {
   var ul = document.getElementById('ilp-ulke').value, y = document.getElementById('ilp-yer'), m = {};
@@ -4669,6 +4681,8 @@ function ilpVeri() {
     (ILP_SEHIR[ul] || []).forEach(function (c) { etk.push(et(c)); });
     ((EJ.ulke || {})[ul] || []).forEach(function (h) { hIG.push('@' + h); });
   }
+  var hsr = (window.OG && OG.hesapSira) || function (a, b, l) { return l; };
+  hIG = hsr(tr ? y : ul, tr ? alt : y, hIG); hX = hsr(tr ? y : ul, tr ? alt : y, hX);
   hX = hX.slice(0, 20);
   var ETK = ['#7527İptal'].concat(etk).filter(function (x, i, a) { return x.length > 2 && a.indexOf(x) === i; }).join(' ');
   var R = { d: d, v: v, g: g, bas: bas, yurtdisi: !tr, dunya: dn, tumTr: tr && !y, y: tr ? y : ul, yol: lnk.replace(SITE_URL, '') || '/', s1: s1, L: L, link: lnk };
@@ -5610,7 +5624,7 @@ function generateAndDownloadShareCard() {
 
     ctx.fillStyle = '#ef4444';
     ctx.font = 'bold 36px monospace';
-    ctx.fillText('#7527İptal #Yaşatacağız', 540, 950);
+    ctx.fillText('#7527İptal', 540, 950);
 
     ctx.fillStyle = '#71717a';
     ctx.font = '22px Inter, sans-serif';
@@ -7905,7 +7919,7 @@ function rkOnurPencere(r, blob, dosyaAdi, metin) {
     var yurt = r.ulke && r.ulke !== 'Türkiye', yerAd = String((yurt ? r.ulke : r.il) || '').trim();
     var l = ((yurt ? d.ulke : d.il) || {})[yerAd] || [], hs = yurt ? [] : ((d.il_hashtag || {})[yerAd] || []);
     if ((!l.length && !hs.length) || !m.isConnected) return;
-    var et = l.slice(0, 10).map(function (h) { return '@' + h; }).concat(hs).join(' ');
+    var et = ((window.OG && OG.hesapSira) ? OG.hesapSira(yerAd, '', l) : l).slice(0, 10).map(function (h) { return '@' + h; }).concat(hs).join(' ');
     m.querySelector('[data-k="eb"]').textContent = 'Instagram etiketleri · ' + yerAd;
     m.querySelector('[data-k="et"]').textContent = et;
     m.querySelector('[data-k="ec"]').onclick = async function () {

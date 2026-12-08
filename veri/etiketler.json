@@ -497,5 +497,29 @@
   "Kocaeli": [
    "KOHAYDER"
   ]
+ },
+ "ilce_ek": {
+  "İstanbul": {
+   "Kadıköy": [
+    "bostanci",
+    "caferaga",
+    "kozyatagi",
+    "osmanaga",
+    "suadiye",
+    "bagdatcd"
+   ],
+   "Beyoğlu": [
+    "cihangir"
+   ],
+   "Eyüpsultan": [
+    "gokturk"
+   ],
+   "Gaziosmanpaşa": [
+    "patiligop"
+   ],
+   "Küçükçekmece": [
+    "kcekmece"
+   ]
+  }
  }
 }

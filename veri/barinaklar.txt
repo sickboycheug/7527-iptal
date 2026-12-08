@@ -1,0 +1,216 @@
+# Barınak listesi (barinak.html RAW ile aynı kaynak): il|ad|ilçe — Kampanya Haritası Barınaklar katmanı
+Adana|Adana Büyükşehir Belediyesi Hayvan Barınağı|Merkez
+Adana|Adana Çukurova Belediyesi Sokak Hayvanları Rehabilitasyon Merkezi|Çukurova
+Adana|Ceyhan Belediyesi Geçici Hayvan Bakımevi|Ceyhan
+Adana|Ceyhan Belediyesi Hayvan Bakımevi – Kelemeti|Ceyhan
+Adana|Seyhan Belediyesi Sokak Hayvanları Bakım ve Kısırlaştırma Merkezi (İsmetpaşa)|Seyhan
+Adıyaman|Adıyaman Belediyesi Veteriner Müdürlüğü|Merkez
+Adıyaman|Kahta Belediyesi Hayvan Barınağı|Kahta
+Afyonkarahisar|Afyonkarahisar Belediyesi Hayvan Barınağı|Merkez
+Afyonkarahisar|Dinar Belediyesi Hayvan Bakımevi|Dinar
+Ağrı|Ağrı Belediyesi Hayvan Bakımevi|Merkez
+Ağrı|Doğubayazıt Belediyesi Hayvan Bakımevi Barınağı|Doğubayazıt
+Aksaray|Aksaray Belediyesi Hayvan Barınağı|Merkez
+Aksaray|Aksaray İli Sahipsiz Hayvanları Koruma Birliği Sahipsiz Hayvan Bakımevi ve Doğal Yaşam Alanı|Merkez
+Amasya|Amasya Belediyesi Hayvan Barınağı ve Hastanesi (Patidostum)|Merkez
+Amasya|Amasya İl Özel İdaresi Sahipsiz Hayvan Bakımevi ve Doğal Yaşam Alanı Yerleşkesi (Fındıklı)|Merkez
+Amasya|Amasya Taşova Hayvan Bakımevi|Taşova
+Ankara|Ankara Büyükşehir Belediyesi Gökçeyurt Köpek Doğal Yaşam Alanı|Mamak
+Ankara|Ankara Büyükşehir Belediyesi Karataş Hayvan Bakımevi ve Rehabilitasyon Merkezi|Çankaya
+Ankara|Ankara Büyükşehir Belediyesi Sincan Sokak Hayvanları Bakımevi ve Rehabilitasyon Merkezi|Sincan
+Ankara|Ankara Macunköy sahipsiz hayvan barınağı|Yenimahalle
+Ankara|Çankaya Belediyesi Sahipsiz Hayvan Rehabilitasyon Merkezi|Çankaya
+Ankara|Etimesgut Belediyesi Hayvan Barınağı|Etimesgut
+Ankara|Gölbaşı Hayvan Barınağı|Gölbaşı
+Ankara|Hayvan Kurtarma Rehabilitasyon Merkezi|Çankaya
+Ankara|Keçiören Belediyesi Hayvan Barınağı|Keçiören
+Ankara|KISAMER Ankara Büyükşehir Belediyesi Sokak Hayvanları Kısırlaştırma ve Sahiplendirme Merkezi|Gölbaşı
+Ankara|Macunköy Hayvan Barınağı|Yenimahalle
+Ankara|Mamak Belediyesi Sokak Hayvanları Rehabilitasyon ve Geçici Bakım Merkezi|Mamak
+Ankara|Polatlı Belediyesi Geçici Hayvan Barınağı / Bakım Evi|Polatlı
+Ankara|Sokak Hayvanları Bakım Evi ve Rehabilitasyon Merkezi - Sincan Belediyesi|Sincan
+Ankara|Yenimahalle Belediyesi Sahipsiz Hayvanlar Bakımevi|Yenimahalle
+Antalya|Aksu Belediyesi Sahipsiz Hayvan Bakımevi ve Doğal Yaşam Alanı (Yeşilkaraman)|Aksu
+Antalya|Alanya Belediyesi Demirtaş Sahipsiz Hayvan Geçici Bakımevi ve Rehabilitasyon Merkezi|Alanya
+Antalya|Antalya Büyükşehir Belediyesi Sokak Hayvanları Geçici Bakımevi ve Rehabilitasyon Merkezi|Kepez
+Antalya|Gazipaşa Barınağı|Gazipaşa
+Antalya|Kaş Belediyesi Geçici Hayvan Bakımevi ve Rehabilitasyon Merkezi (Çomucak / Ağullu)|Kaş
+Antalya|Kemer Belediyesi Hayvan Barındırma, Tedavi ve Rehabilitasyon Merkezi (Arslanbucak)|Kemer
+Antalya|Konyaaltı Belediyesi Sokak Hayvanları Geçici Bakımevi (Zümrüt)|Konyaaltı
+Antalya|Manavgat Belediyesi Sokak Hayvanları Geçici Barındırma ve Bakım Merkezi|Manavgat
+Antalya|Muratpaşa Belediyesi Sokak Hayvanları Geçici Bakımevi ve Rehabilitasyon Merkezi (Ermenek)|Muratpaşa
+Ardahan|Ardahan İl Özel İdaresi Sahipsiz Hayvan Barınağı / Doğal Yaşam Alanı (Çıldır Eski Beyrehatun)|Çıldır
+Artvin|Arhavi Belediyesi Hayvan Bakımevi|Arhavi
+Artvin|Artvin Belediyesi Hayvan Bakımevi (Merkez)|Merkez
+Aydın|Aydın Büyükşehir Belediyesi Sokak Hayvanları Rehabilitasyon Merkezi (Merkez Barınak — Efeler)|Efeler
+Aydın|Didim Belediyesi Sokak Hayvanları Koruma ve Rehabilitasyon Merkezi|Didim
+Aydın|Kuşadası Belediyesi Evcil Hayvan Bakım ve Rehabilitasyon Merkezi|Kuşadası
+Aydın|Söke Belediyesi Sokak Hayvanları Bakım Evi ve Rehabilitasyon Merkezi|Söke
+Balıkesir|Altıeylül Belediyesi Hayvan Bakımevi ve Doğal Yaşam Alanı|Altıeylül
+Balıkesir|Ayvalık Belediyesi - Köpek Barınağı|Ayvalık
+Balıkesir|Balıkesir Büyükşehir Belediyesi Can Dost Doğal Yaşam Alanı (Yeniköy / Karesi)|Karesi
+Balıkesir|Bandırma Belediyesi Hayvan Barınağı / Doğal Yaşam Alanı|Bandırma
+Balıkesir|Burhaniye Belediyesi Hayvan Barınağı|Burhaniye
+Balıkesir|Edremit Çıkrıkçı Hayvan Barınağı ve Doğal Yaşam Alanı|Edremit
+Bartın|Bartın Belediyesi Sahipsiz Hayvan Bakımevi / Geçici Bakım ve Rehabilitasyon Merkezi|Merkez
+Batman|Batman Belediyesi Hayvan Tedavi, Bakım ve Rehabilitasyon Merkezi|Merkez
+Bayburt|Bayburt Belediyesi Sokak Hayvanları Geçici Bakım ve Rehabilitasyon Merkezi|Merkez
+Bilecik|Bilecik Belediyesi Sokak Hayvanları Tedavi ve Rehabilitasyon Merkezi|Merkez
+Bilecik|Bozüyük Belediyesi Hayvan Bakımevi ve Rehabilitasyon Merkezi|Bozüyük
+Bolu|Bolu Belediyesi Sahipsiz Hayvan Bakım Ve Rehabilitasyon Merkezi|Merkez
+Burdur|Burdur Belediye Hayvan Barınağı|Merkez
+Burdur|Burdur İl Özel İdaresi Sahipsiz Hayvanlar Rehabilitasyon, Bakım Evi ve Doğal Yaşam Alanı (Boğaziçi)|Merkez
+Bursa|Bursa Büyükşehir Belediyesi Başköy Sahipsiz Sokak Hayvanları Doğal Yaşam Alanı|Nilüfer
+Bursa|Bursa Yıldırım Belediyesi Barınağı|Yıldırım
+Bursa|Canka Pati Bahçesi|Mudanya
+Bursa|Gemlik Belediyesi Sahipsiz Hayvan Bakımevi, Rehabilitasyon Merkezi ve Doğal Yaşam Alanı (Kurtul)|Gemlik
+Bursa|HEPAD Pati Bahçesi|Nilüfer
+Bursa|Mudanya Belediyesi Hayvan Bakım ve rehabilitasyon merkezi|Mudanya
+Bursa|Nilüfer Belediyesi Hayvan Bakım ve Tedavi Merkezi (Alaaddinbey)|Nilüfer
+Bursa|Nilüfer Belediyesi Umut Ağacı Sahipsiz Hayvanlar Doğal Yaşam ve Sahiplendirme Merkezi (Karacaoba)|Nilüfer
+Bursa|Osmangazi Belediyesi Sahipsiz Hayvanlar Doğal Yaşam ve Tedavi Merkezi|Osmangazi
+Çanakkale|Çanakkale Belediyesi Can Dostlar Bakım ve Rehabilitasyon Merkezi|Merkez
+Çanakkale|Çanakkale İl Özel İdaresi Sahipsiz Hayvanlar Bakımevi ve Doğal Yaşam Alanı (70 dönüm)|Merkez
+Çanakkale|Saraycık Hayvan Bakım ve Rehabilitasyon Merkezi / Doğal Yaşam Alanı|Merkez
+Çorum|Çorum Belediyesi Sokak Hayvanları Geçici Bakımevi|Merkez
+Çorum|Çorum İli Sahipsiz Hayvanları Koruma Birliği Hayvan Barınağı ve Doğal Yaşam Alanı (Yaydığın)|Merkez
+Denizli|Çivril Belediyesi Sokak Hayvanları Rehabilitasyon Merkezi ve Geçici Bakımevi|Çivril
+Denizli|Denizli Büyükşehir Belediyesi Sokak Hayvanları Barınma, Rehabilitasyon Merkezi ve Doğal Yaşam Parkı|Pamukkale
+Düzce|Düzce Kurtsuyu Sokak Hayvanları Bakımevi ve Rehabilitasyon Merkezi (Hayvan Konukevi)|Merkez
+Düzce|Düzce Mergiç Hayvan Bakımevi|Merkez
+Edirne|Edirne Belediyesi Hayvan Bakımevi / Çamlık Doğal Yaşam Alanı|Merkez
+Edirne|Edirne Süloğlu Sahipsiz Hayvan Doğal Yaşam Alanı|Süloğlu
+Edirne|Keşan Belediyesi Sahipsiz Sokak Hayvanları Geçici Bakımevi (Paşayiğit / Koca Yarma)|Keşan
+Edirne|Uzunköprü Belediyesi Doğal Yaşam Alanı|Uzunköprü
+Elazığ|Elazığ Belediyesi Geçici Hayvan Bakımevi ve Rehabilitasyon Merkezi (Hankendi)|Merkez
+Erzurum|Erzurum Büyükşehir Belediyesi Hayvan Bakım Evi ve Rehabilitasyon Merkezi (Palandöken)|Palandöken
+Eskişehir|Eskişehir Büyükşehir Belediyesi Hayvan Bakımevi (Sarısungur)|Seyitgazi
+Eskişehir|Odunpazarı Belediyesi Hayvan Barınağı|Odunpazarı
+Eskişehir|Tepebaşı Belediyesi Doğal Yaşam Merkezi|Tepebaşı
+Gaziantep|Gaziantep Büyükşehir Belediyesi Hayvan Barınağı ve Rehabilitasyon Merkezi (Burç Yazıbağ)|Şahinbey
+Gaziantep|Nizip Belediyesi Hayvan Bakımevi|Nizip
+Giresun|Giresun Belediyesi Hayvan Barınağı|Merkez
+Gümüşhane|Gümüşhane Belediyesi Hayvan Bakım Evi (Çamlıca)|Merkez
+Gümüşhane|Gümüşhane Belediyesi Sokak Hayvanları Doğal Yaşam Alanı (Çamlıca)|Merkez
+Hakkari|Hakkari Belediyesi Hayvan Bakım ve Barınma Merkezi|Merkez
+Hakkari|Hakkari Sokak Hayvanlarını Koruma Birliği Barınağı ve Doğal Yaşam Alanı (Yüksekova Akocak)|Yüksekova
+Hakkari|Hakkari Yüksekova Barınağı|Yüksekova
+Iğdır|Iğdır Belediyesi Hayvan Bakımevi|Merkez
+Isparta|Isparta Belediyesi Hayvan Barınağı|Merkez
+İstanbul|Bakırköy Belediyesi Sokak Hayvanları Geçici Bakım ve Rehabilitasyon Merkezi|Bakırköy
+İstanbul|Cevatpaşa geçici hayvan bakım evi|Bayrampaşa
+İstanbul|Çekmeköy Belediyesi Ömerli Doğal Yaşam Alanı (Ayvalı-Çataldağı)|Çekmeköy
+İstanbul|ENCANDER Geçici Özel Bakımevi / Yaşam Merkezi|Silivri
+İstanbul|Eyüpsultan Belediyesi Kemerburgaz Sokak Hayvanları Kliniği (Sahipsiz Hayvan Rehabilitasyon Merkezi)|Eyüpsultan
+İstanbul|HAÇİKO Eğitim ve Yaşam Çiftliği|Çekmeköy
+İstanbul|İBB Gümüşdere Sahipsiz Hayvan Bakımevi ve Doğal Yaşam Alanı|Sarıyer
+İstanbul|İstanbul Büyükşehir Belediyesi Kemerburgaz Sahipsiz Hayvan Bakımevi|Eyüpsultan
+İstanbul|İstanbul Büyükşehir Belediyesi Kısırkaya Sahipsiz Hayvan Bakımevi ve Doğal Yaşam Alanı|Sarıyer
+İstanbul|İstanbul Büyükşehir Belediyesi Tepeören Sahipsiz Hayvan Bakımevi ve Doğal Yaşam Alanı|Pendik
+İstanbul|Kadıköy Belediyesi Geçici Hayvan Bakımevi (Çamlık / Ümraniye yerleşimli)|Ümraniye
+İstanbul|Kadıköy Belediyesi Sahipsiz Hayvanlar Rehabilitasyon ve Eğitim Merkezi (Merdivenköy)|Kadıköy
+İstanbul|Kağıthane sahipsiz hayvanlar|Çatalca
+İstanbul|Kurtaran Ev Derneği Çiftliği|Arnavutköy
+İstanbul|Kurtaran Ev Derneği Kedi Evi|Beşiktaş
+İstanbul|Ömerli doğal yaşam alanı|Çekmeköy
+İstanbul|Pendik Hayvan Barınağı|Pendik
+İstanbul|Sokak Hayvanları Kısırlaştırma ve Rehabilitasyon Merkezi (Ortaköy)|Beşiktaş
+İstanbul|Ümraniye Hekimbaşı Sahipsiz Hayvan Bakımevi|Ümraniye
+İstanbul|Üsküdar Belediyesi Hayvan Bakım ve Rehabilitasyon Merkezi|Üsküdar
+İstanbul|Yedikule Hayvan Barınağı|Fatih
+İzmir|Angels Farm Sanctuary / Melekler Çiftliği|Kemalpaşa
+İzmir|Bornova Belediyesi Pınarbaşı Bakımevi ve Rehabilitasyon Merkezi|Bornova
+İzmir|Buca Belediyesi Sokak Hayvanları Rehabilitasyon Merkezi|Buca
+İzmir|Güzelbahçe Belediyesi İzmir Özel Türk Koleji Can Dostlar Yaşam Merkezi|Güzelbahçe
+İzmir|İzmir Büyükşehir Belediyesi Işıkkent Sahipsiz Hayvan Bakımevi|Bornova
+İzmir|İzmir Büyükşehir Belediyesi PAKO Sokak Hayvanları Sosyal Yaşam Kampüsü|Bornova
+İzmir|İzmir Büyükşehir Belediyesi Seyrek Sahipsiz Hayvan Bakımevi|Menemen
+İzmir|Karaburun Belediyesi Hayvan Bakım Evi ve Rehabilitasyon Merkezi|Karaburun
+İzmir|Menemen Belediyesi Geçici Hayvan Barınağı|Menemen
+İzmir|Seferihisar Bakımevi|Seferihisar
+İzmir|Urla Belediyesi Geçici Hayvan Bakımevi ve Rehabilitasyon Merkezi|Urla
+Kahramanmaraş|Elbistan Sokak Hayvanları Barınağı / Doğal Yaşam Alanı|Elbistan
+Kahramanmaraş|Kahramanmaraş Büyükşehir Belediyesi Kapıçam Sahipsiz Hayvan Bakımevi / Sokak Hayvanları Rehabilitasyon Merkezi|Dulkadiroğlu
+Karabük|Karabük Belediyesi Sahipsiz Hayvan Bakımevi ve Rehabilitasyon Merkezi (Yeşilköy / Yenice Yolu)|Merkez
+Karaman|Karaman Belediyesi Hayvan Barınağı (Veteriner İşleri)|Merkez
+Kars|Kars Belediyesi Geçici Hayvan Bakım Merkezi|Merkez
+Kastamonu|Kastamonu Belediyesi Geçici Hayvan Bakımevi|Merkez
+Kayseri|Kayseri Büyükşehir Belediyesi Beştepeler Geçici Kedi Bakım Evi|Kocasinan
+Kayseri|Kayseri Büyükşehir Belediyesi Fatma-Yusuf Özkan Sahipsiz Hayvan Bakım ve Rehabilitasyon Merkezi (Molu)|Melikgazi
+Kayseri|Talas Belediyesi Pati Evi ve Doğal Yaşam Alanı (Zincidere / Başakpınar)|Talas
+Kırıkkale|Kırıkkale Belediyesi Sahipsiz Başıboş Hayvan Bakımevi (Hasandede)|Merkez
+Kırklareli|Yündalan hayvan barınağı|Merkez
+Kırşehir|Kırşehir Belediyesi Sokak Hayvanları Rehabilitasyon Merkezi (Çukurçayır)|Merkez
+Kırşehir|Kırşehir İl Özel İdaresi Özbağ Hayvan Bakım ve Rehabilitasyon Merkezi|Merkez
+Kilis|Kilis Geçici Rehabilitasyon ve Doğal Koruma Alanı|Merkez
+Kocaeli|Kocaeli Büyükşehir Belediyesi Patilik Mutlu Sokak Hayvanları Kasabası|İzmit
+Kocaeli|Kocaeli Büyükşehir Belediyesi Umuttepe Hayvan Barınağı|İzmit
+Konya|Konya Büyükşehir Belediyesi Sahipsiz Hayvan Bakımevi ve Rehabilitasyon Merkezi|Meram
+Konya|Meram Belediyesi Sahipsiz Hayvan Bakımevi (4000 kapasite, tamamlanma aşamasında)|Meram
+Kütahya|Kütahya barınağı (valiliğe ait)|Merkez
+Kütahya|Kütahya Belediyesi Sokak Hayvanları Bakım Evi|Merkez
+Kütahya|Kütahya Sahipsiz Hayvanları Koruma Birliği İshak Seydi Doğal Yaşam Alanı|Merkez
+Malatya|Battalgazi Belediyesi Hayvan Barınağı|Battalgazi
+Manisa|Akhisar Belediyesi Doğal Yaşam Alanı (Kayalıoğlu–Rahmiye)|Akhisar
+Manisa|Alaşehir Belediyesi Sokak Hayvanları Doğal Yaşam Alanı (Evrenli)|Alaşehir
+Manisa|Gördes Belediyesi Geçici Barınma ve Rehabilitasyon Merkezi (Nakıpağa / Çaltılı)|Gördes
+Manisa|Kula Belediyesi Doğal Yaşam Alanı (Seyitali)|Kula
+Manisa|Manisa Büyükşehir Belediyesi / Yunusemre Hayvan Yaşam Merkezi (Barbaros — Fatış Tımarı)|Yunusemre
+Manisa|Sarıgöl Belediyesi Yeşiltepe Hayvan Bakım Evi ve Doğal Yaşam Alanı|Sarıgöl
+Manisa|Saruhanlı Belediyesi Doğal Yaşam Alanı (Hacımusa)|Saruhanlı
+Manisa|Turgutlu Belediyesi İzzettin Doğal Yaşam Alanı|Turgutlu
+Manisa|Yunusemre Belediyesi Hayvan Yaşam Merkezi (Bağyolu)|Yunusemre
+Mardin|Mardin Büyükşehir Belediyesi Hayvan Bakımevi ve Rehabilitasyon Merkezi|Artuklu
+Mersin|Akdeniz doğal yaşam alanı|Akdeniz
+Mersin|Mersin Büyükşehir Belediyesi Bozyazı Geçici Hayvan Bakımevi|Bozyazı
+Mersin|Mersin Büyükşehir Belediyesi Kaşlı Geçici Hayvan Bakımevi ve Rehabilitasyon Merkezi|Toroslar
+Mersin|Silifke Cemil Sungur Hayvan Rehabilitasyon Bakımevi ve Yaşam Alanı|Silifke
+Mersin|Tarsus Hayvan Barınağı|Tarsus
+Mersin|Toroslar Belediyesi Sokak Hayvanları Doğal Yaşam Alanı (Kerimler)|Toroslar
+Mersin|Yenişehir Belediyesi Geçici Hayvan Bakımevi ve Rehabilitasyon Merkezi|Yenişehir
+Muğla|Bodrum Belediyesi Sokak Hayvanları Geçici Bakım Merkezi|Bodrum
+Muğla|Dalaman Belediyesi Geçici Hayvan Bakımevi ve Doğal Yaşam Alanı (Dereköy)|Dalaman
+Muğla|Fethiye Belediyesi Hayvan Geçici Bakımevi (Çatalarık)|Fethiye
+Muğla|Muğla Büyükşehir Belediyesi Geçici Hayvan Bakımevi|Menteşe
+Muğla|Torba barınağı Bodrum|Bodrum
+Nevşehir|Nevşehir Hayvan Kasabası (2000 Evler)|Merkez
+Niğde|Niğde Belediyesi Sokak Hayvanları Geçici Bakım Evi ve Rehabilitasyon Merkezi|Merkez
+Ordu|Fatsa Belediyesi Sokak Hayvanları Doğal Yaşam Alanı (Sazcılar)|Fatsa
+Ordu|Gölköy Belediyesi Sahipsiz Hayvan Barınağı / Doğal Yaşam Alanı|Gölköy
+Ordu|Kumru Belediyesi Can Dostlar Doğal Yaşam Alanı|Kumru
+Ordu|Ordu Büyükşehir Belediyesi Sahipsiz Sokak Hayvanları Barınağı ve Rehabilitasyon Merkezi (Karapınar)|Altınordu
+Ordu|Patiköy Doğal Yaşam Alanı|Altınordu
+Ordu|Ünye Belediyesi Can Dostlar Mavi-Yeşil Doğal Yaşam Alanı|Ünye
+Osmaniye|Osmaniye Belediyesi Geçici Hayvan Barınağı ve Rehabilitasyon Merkezi|Merkez
+Rize|Ardeşen Belediyesi Sokak Hayvanları Bakım ve Rehabilitasyon Merkezi|Ardeşen
+Rize|Rize Belediyesi Sahipsiz Hayvanlar Bakım ve Rehabilitasyon Merkezi|Merkez
+Sakarya|Canissakarya|Akyazı
+Sakarya|Kaynarca Belediyesi Hayvan Toplama İstasyonu (Kaynarca Barınağı)|Kaynarca
+Sakarya|Sakarya Büyükşehir Belediyesi Sokak Hayvanları Geçici Bakımevi Tedavi ve Rehabilitasyon Merkezi (Karakamış)|Adapazarı
+Sakarya|Sakarya Sahipsiz Hayvanlar Geçici Bakımevi|Dağdibi
+Sakarya|Serdivan Belediyesi Sahipsiz Hayvanlar Bakımevi|Serdivan
+Samsun|Bafra Belediyesi Hayvan Bakımevi|Bafra
+Samsun|Çarşamba Belediyesi Hayvan Bakımevi|Çarşamba
+Samsun|İlkadım Belediyesi Çelikalan Sokak Hayvanları Doğal Yaşam Alanı|İlkadım
+Samsun|Samsun Büyükşehir Belediyesi Güçten Düşmüş Sahipsiz Hayvan Bakım ve Rehabilitasyon Merkezi|İlkadım
+Siirt|Siirt Belediyesi Sokak Hayvanları Bakımevi ve Rehabilitasyon Merkezi|Merkez
+Sinop|Boyabat Belediyesi Barınağı|Boyabat
+Sinop|Sinop Belediyesi Can Dostları Doğal Yaşam Alanı|Merkez
+Sinop|Tülay Sevgi Erşahin Can Dostları Bakımevi|Merkez
+Sivas|Sivas Belediyesi Sokak Hayvanları Bakım ve Rehabilite Merkezi|Merkez
+Sivas|Sivas Meraküm Sokak Hayvanları Geçici Rehabilitasyon ve Bakımevi|Merkez
+Şanlıurfa|Eyyübiye Belediyesi Hayvan Bakımevi ve Doğal Yaşam Alanı|Eyyübiye
+Şanlıurfa|Şanlıurfa Büyükşehir Belediyesi Sokak Hayvanları Rehabilitasyon Merkezi (Bakımlı)|Haliliye
+Şırnak|Şırnak Belediyesi Sokak Hayvanları Rehabilitasyon Merkezi (Bahçelievler)|Merkez
+Şırnak|Şırnak Silopi Kösreli Sokak Hayvanları Koruma ve Rehabilite Merkezi / Doğal Yaşam Alanı|Silopi
+Tekirdağ|Çerkezköy Doğal Yaşam Alanı|Çerkezköy
+Tekirdağ|Kapaklı Belediyesi Hayvan Bakımevi|Kapaklı
+Tekirdağ|Tekirdağ Büyükşehir Belediyesi Hayvan Bakımevi ve Doğal Yaşam Alanı|Süleymanpaşa
+Tokat|Tokat İli Sahipsiz Hayvanları Koruma Birliği Sahipsiz Hayvanlar Bakım ve Rehabilitasyon Merkezi (Çamlıbel)|Merkez
+Trabzon|Trabzon Büyükşehir Belediyesi Sahipsiz Hayvan Bakımevi ve Rehabilitasyon Merkezi (Çağlayan)|Ortahisar
+Tunceli|Tunceli Sahipsiz Hayvan Bakımevi ve Doğal Yaşam Alanı (DER-KAB)|Merkez
+Uşak|Uşak Belediyesi Sokak Hayvanları Geçici Bakım Evi|Merkez
+Van|Van Belediyesi Geçici Hayvan Barınağı|Merkez
+Yalova|Yalova Belediyesi Sokak Hayvanları Doğal Yaşam Merkezi (Safran / Paşakent)|Merkez
+Zonguldak|Çaycuma Sahipsiz Hayvan Bakımevi ve Doğal Yaşam Alanı|Çaycuma
+Zonguldak|Zonguldak ZOSHAB Sokak Hayvanları Doğal Yaşam Alanı (Sofular / Tombaklar)|Merkez

@@ -416,6 +416,17 @@
   var ETJ = {}; try { fetch('/veri/etiketler.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { ETJ = d || {}; }).catch(function () {}); } catch (e) {}
   // Bütün yer paylaşımlarında aynı etiket: #7527İptal, ilçe, il, ilin hashtag'leri, ilin bütün ilçeleri;
   // altında o ilin yerel hesapları (Instagram) ve vekillerinin X hesapları
+  // Hesap sırası: gönderenin/seçilen ilçenin hesapları önce, ilin kalan hesapları her paylaşımda karışık
+  // (ilçe eşleşmesi: hesap adında ilçe adı ya da veri/etiketler.json > ilce_ek'teki semt adları geçerse)
+  function nrm(s) { return String(s || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9]/g, ''); }
+  function karistir(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function hesapSira(il, ilce, liste) {
+    liste = (liste || []).filter(function (h, i, a) { return h && a.indexOf(h) === i; });
+    var ic = nrm(ilce), ek = (((ETJ.ilce_ek || {})[il] || {})[ilce] || []).map(nrm);
+    function yakin(h) { var n = nrm(String(h).replace(/^@/, '')); return (ic.length > 3 && n.indexOf(ic) >= 0) || ek.some(function (e) { return e && n.indexOf(e) >= 0; }); }
+    if (!ic) return karistir(liste);
+    return karistir(liste.filter(yakin)).concat(karistir(liste.filter(function (h) { return !yakin(h); })));
+  }
   function vakaEtiket(il, yer) {
     if (!il) return '';
     var ilce = String(yer || '').split(/[·\/,]/)[0].trim(), tags = ['#7527İptal'], ekle = function (h) { if (h && h.length > 2 && tags.indexOf(h) < 0) tags.push(h); };
@@ -424,8 +435,8 @@
     ((ETJ.il_hashtag || {})[il] || []).forEach(ekle);
     ((ILCE || {})[il] || []).forEach(function (x) { ekle(/^merkez$/i.test(x) ? et(il + ' Merkez') : et(x)); });
     var v = (VK && VK[il]) || [];
-    var ig = ((ETJ.il || {})[il] || []).map(function (h) { return '@' + h; });
-    var x = ((ETJ.il_x || {})[il] || []).map(function (h) { return '@' + h; }).concat(v.map(function (k) { return k.x ? '@' + k.x : ''; }).filter(Boolean)).slice(0, 25);
+    var ig = hesapSira(il, ilce, ((ETJ.il || {})[il] || []).map(function (h) { return '@' + h; }));
+    var x = hesapSira(il, ilce, ((ETJ.il_x || {})[il] || []).map(function (h) { return '@' + h; }).concat(v.map(function (k) { return k.x ? '@' + k.x : ''; }).filter(Boolean))).slice(0, 25);
     return [tags.join(' '), ig.join(' '), x.join(' ')].filter(Boolean).join('\n\n');
   }
   try { vekilHazirla(); } catch (e) {}
@@ -575,6 +586,6 @@
 
   window.OG = { ozet: ozet, takip: takip, slug: slug, anahtar: anahtar, kart: kart, kucult: kucult, hazirla: hazirla,
     vaka: vaka, onur: onur, onurLink: onurLink, sinirla: sinirla, saha: saha,
-    sayfa: sayfa, hazir: hazir, vakaEtiket: vakaEtiket, vekilHazirla: vekilHazirla, ek: ek, kopya: kopya, paylas: paylas, menu: menu, gorselPaylas: gorselPaylas, sadeceGorsel: sadeceGorsel, sadeceMetin: sadeceMetin, BILGI: BILGI, ETIKET: ETIKET, waKisalt: waKisalt, sahaUrl: sahaUrl, sahaGorsel: sahaGorsel, vekiller: function (il) { return (VK && VK[il]) || []; }, xKisa: xKisa, igMetin: igMetin,
+    sayfa: sayfa, hazir: hazir, vakaEtiket: vakaEtiket, hesapSira: hesapSira, vekilHazirla: vekilHazirla, ek: ek, kopya: kopya, paylas: paylas, menu: menu, gorselPaylas: gorselPaylas, sadeceGorsel: sadeceGorsel, sadeceMetin: sadeceMetin, BILGI: BILGI, ETIKET: ETIKET, waKisalt: waKisalt, sahaUrl: sahaUrl, sahaGorsel: sahaGorsel, vekiller: function (il) { return (VK && VK[il]) || []; }, xKisa: xKisa, igMetin: igMetin,
     haritaVeri: haritaVeri, haritaLink: haritaLink, haritaPaylas: haritaPaylas, haritaGorsel: haritaGorsel, et: et };
 })();
