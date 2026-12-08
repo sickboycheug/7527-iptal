@@ -139,15 +139,15 @@
     if (window.OG && OG.paylas) { OG.paylas({ baslik: baslik, metin: t, url: url, ham: true }); return; }
     if (navigator.share) navigator.share({ title: baslik, text: t, url: url }).catch(function () {}); else { try { navigator.clipboard.writeText(t + '\n\n' + url); } catch (e) {} }
   }
-  var SON = 'Burada para istenmiyor; ihtiyacın kendisi götürülür ve teslimi kanıtla takip edilir. 7527 iptal edilene kadar bu canları birlikte yaşatıyoruz.';
+  var SON = 'Karşıladığın ihtiyaç doğrudan alana ulaşır; teslimi haritada görünür.';
   function ilPaylas(city, yas) {
     var A = (yas || []).filter(function (x) { return x.il === city; }), L = [];
     A.forEach(function (x) { (x.ihtiyac || []).forEach(function (i) { if (acik(i) && i.tur !== 'ihlal') L.push((i.acil ? '🚨 ' : '• ') + i.kalem + (i.miktar ? ' (' + i.miktar + ')' : '') + ' · ' + x.ad + (x.ilce ? ' / ' + x.ilce : '')); }); });
-    var m = city.toLocaleUpperCase('tr') + ' İHTİYAÇ LİSTESİ\n\n' + (L.length ? city + "'de yaşam alanlarında ve orman / arazi beslemelerinde açık ihtiyaçlar:\n" + L.slice(0, 12).join('\n') + (L.length > 12 ? '\n… ve ' + (L.length - 12) + ' ihtiyaç daha' : '') : city + "'de " + A.length + ' yaşam alanı ve besleme kayıtlı. Bildiğin bir ihtiyaç varsa ekle.') + '\n\n' + SON;
+    var m = city.toLocaleUpperCase('tr') + ' İHTİYAÇ LİSTESİ\n\n' + (L.length ? city + "'deki yaşam alanlarında ve orman beslemelerinde şu an eksik olanlar:\n" + L.slice(0, 12).join('\n') + (L.length > 12 ? '\n… ve ' + (L.length - 12) + ' ihtiyaç daha' : '') : city + "'de " + A.length + ' yaşam alanı ve orman beslemesi kayıtlı. İhtiyaçlar bildirildikçe burada görünecek.') + '\n\n' + SON;
     paylas(city + ' ihtiyaç listesi', m, ilLink(city), city);
   }
   function ihtiyacPaylas(x, i) {
-    var m = (i.acil ? '🚨 ACİL · ' : '') + x.il + (x.ilce ? ' / ' + x.ilce : '') + ' · ' + x.ad + '\n\n' + i.kalem + (i.miktar ? ': ' + i.miktar : '') + ' gerekiyor.' + (i.aciklama ? '\n' + i.aciklama : '') + '\n\nKarşılayabilirsen haritada "Ben karşılarım"a bas; adres ve iletişim yalnız sana iletilir.\n' + SON;
+    var m = (i.acil ? '🚨 ACİL · ' : '') + x.il + (x.ilce ? ' / ' + x.ilce : '') + ' · ' + x.ad + '\n\n' + i.kalem + (i.miktar ? ': ' + i.miktar : '') + ' gerekiyor.' + (i.aciklama ? '\n' + i.aciklama : '') + '\n\nKarşılayabilirsen haritada "Ben karşılarım"a bas.\n' + SON;
     paylas(x.ad + ' · ' + i.kalem, m, ilLink(x.il), x.il, x.ilce);
   }
   function yardimTeklif(x, i, yenile) {

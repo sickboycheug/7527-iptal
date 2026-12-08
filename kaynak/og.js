@@ -473,10 +473,10 @@
         '7527 ile toplanan canlar barınaklara kapatılıyor: ' + d + ' ilde ' + top + ' barınak kayıtlı. Barınak çözüm değil: toplanan her 50 köpeğe 1 yer düşüyor.',
         'Barınak kaydı olmayan iller', 'İlindeki barınağı biliyorsan bildir; koşullarını belgeleyelim, takipçisi olalım. Kısırlaştır, aşıla, yerinde yaşat.',
         d + ' ilde ' + top + ' barınak kayıtlı. Barınak çözüm değil: kısırlaştır, aşıla, yerinde yaşat.', '/hakikat?s=harita&k=bar'],
-      ya: [d + ' İLDE İHTİYAÇ HARİTASI', top + ' YAŞAM ALANI VE BESLEME', 'İHTİYACI GÖR, KARŞILA',
-        'İhtiyaç haritası: ' + d + ' ilde ' + top + ' yaşam alanı ve orman / arazi beslemesi kayıtlı. İline bak, ne gerektiğini gör, "Ben karşılarım" de. Burada para istenmiyor; ihtiyacın kendisi götürülür ve teslimi kanıtla takip edilir.',
-        'Henüz kaydı olmayan iller', 'İlinde yaşam alanı ya da orman / arazi beslemesi yapıyorsan haritaya ekle; ihtiyaçlarını birlikte karşılayalım. 7527 iptal edilene kadar bu canları birlikte yaşatıyoruz.',
-        d + ' ilde ' + top + ' yaşam alanı ve besleme: ihtiyacı gör, karşıla. Para değil, ihtiyacın kendisi.', '/hakikat?s=harita&k=ya']
+      ya: [d + ' İLDE İHTİYAÇ HARİTASI', top + ' YAŞAM ALANI VE BESLEME', 'İLİNİ AÇ, İHTİYACI KARŞILA',
+        'İhtiyaç haritası: ' + d + ' ilde ' + top + ' yaşam alanı ve orman beslemesi. Mama, kulübe, ilaç, tedavi: hangi ilde ne eksik, haritada. İlini aç, bir ihtiyacı sen karşıla.',
+        'Henüz kaydı olmayan iller', 'İlinde yaşam alanı ya da orman beslemesi varsa haritaya ekle.',
+        d + ' ilde ' + top + ' yaşam alanı ve orman beslemesi. Hangi ilde ne eksik, haritada; bir ihtiyacı sen karşıla.', '/hakikat?s=harita&k=ya']
     }[k] || [];
     var etiketler = bos.map(et), mu = k === 'vol' || k === 'ya' ? '' : MUHATAP;
     var metin = T[3] + (b ? '\n\n' + T[4] + ' (' + b + '):\n' + etiketler.join(' ') : '') + '\n\n' + T[5] + (mu ? '\n\n' + mu : '');
