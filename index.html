@@ -901,16 +901,17 @@ window.addEventListener('load', function () {
         </div>
       </div>
     </div>
-    <div id="qr-git" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px">
-      <a href="/?onur=1" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 6px;border-radius:12px;border:1px solid #3f3f46;background:#18181b;color:#f4f4f5;font:700 13px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap">🏅 Onur</a>
-      <a href="/hakikat?s=harita#harita" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 6px;border-radius:12px;border:1px solid #3f3f46;background:#18181b;color:#f4f4f5;font:700 13px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap">🗺️ Harita</a>
-      <a href="/hakikat?s=hedef#hedef" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 6px;border-radius:12px;border:1px solid #3f3f46;background:#18181b;color:#f4f4f5;font:700 13px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap">🎯 Hedef</a>
-      <a href="/hakikat?s=eylemler#eylemler" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 6px;border-radius:12px;border:1px solid #3f3f46;background:#18181b;color:#f4f4f5;font:700 13px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap">📣 Eylem</a>
-    </div>
-    <style>@media(max-width:420px){#qr-git{grid-template-columns:repeat(2,minmax(0,1fr))!important}}</style>
   </div>
 </section>
 </details>
+<!-- Onur · Hedef · Harita · Eylem: her biri kendi bölümünü açar, paylaşımı orada -->
+<div class="ac-kutu"><div id="qr-git" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:28rem;margin:0 auto">
+  <a href="/?onur=1" class="ac-git">🏅 Onur</a>
+  <a href="/hakikat?s=hedef#hedef" class="ac-git">🎯 Hedef</a>
+  <a href="/hakikat?s=harita#harita" class="ac-git">🗺️ Harita</a>
+  <a href="/hakikat?s=eylemler#eylemler" class="ac-git">📣 Eylem</a>
+</div></div>
+<style>.ac-git{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 4px;border-radius:14px;border:1px solid #27272a;background:#111113;color:#e4e4e7;font:800 13px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}@media(max-width:420px){#qr-git{grid-template-columns:repeat(2,minmax(0,1fr))!important}}</style>
 
 
 

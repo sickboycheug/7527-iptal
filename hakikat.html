@@ -780,7 +780,9 @@ async function ilSinirlari(svg, sonra) {
   var started=false;function go(){if(started)return;started=true;load()}
   window.__hkMapGo=go;
   // Sekmeye göre katman: Vakalar sekmesinde Vakalar, Harita sekmesinde Vekiller önde ve seçili
-  window.__hkLayer=function(l){var qk=(/[?&]k=(vol|pet|mp|case|bar|ya)/.exec(location.search)||[])[1];if(qk)l=qk;layer=l;var k=$('hm-l-mp'),p=k&&k.parentNode;if(p)(l==='case'?['case','mp','pet','vol','bar','ya']:['mp','pet','case','vol','bar','ya']).forEach(function(v){var b=$('hm-l-'+v);if(b)p.appendChild(b)});render()};
+  // Her sayfada o sayfanın katmanı seçili ve ilk sırada: vakada vaka, dilekçede dilekçe, vekilde vekil, gönüllüde gönüllü, barınakta barınak, yaşam alanında yaşam alanı
+  var _qkKullan=true;
+  window.__hkLayer=function(l){var qk=(/[?&]k=(vol|pet|mp|case|bar|ya)/.exec(location.search)||[])[1];if(qk&&_qkKullan)l=qk;_qkKullan=false;layer=l;var k=$('hm-l-mp'),p=k&&k.parentNode;if(p)[l].concat(['case','pet','mp','vol','bar','ya'].filter(function(v){return v!==l})).forEach(function(v){var b=$('hm-l-'+v);if(b)p.appendChild(b)});render()};
   if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){go();o.disconnect()}},{rootMargin:'300px'}).observe($('harita'))}else go();
 })();
 </script>
@@ -1131,6 +1133,7 @@ async function ilSinirlari(svg, sonra) {
       if(!window.__hmYer&&hm){window.__hmYer=document.createComment('harita');hm.parentNode.insertBefore(window.__hmYer,hm)}
       if(hm&&KAT){var son=null;Array.prototype.forEach.call(document.querySelectorAll('[data-tab="'+t+'"]'),function(x){son=x});if(son&&son!==hm)son.parentNode.insertBefore(hm,son.nextSibling);hm.hidden=false;if(window.__hkMapGo)window.__hkMapGo();if(window.__hkLayer)window.__hkLayer(KAT)}
       else if(hm&&t==='harita'&&window.__hmYer){window.__hmYer.parentNode.insertBefore(hm,window.__hmYer.nextSibling)}
+      if(t==='harita'&&window.__hkLayer&&/[?&]k=(vol|pet|mp|case|bar|ya)/.test(location.search))window.__hkLayer('mp');
     }catch(e){}
     AKTIF=t;try{if(window.__ustSekme)window.__ustSekme(t)}catch(e){}
     if(scroll)setTimeout(function(){window.scrollTo({top:secTop(t),behavior:'smooth'})},30);
