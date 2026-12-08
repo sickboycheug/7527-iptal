@@ -27,3 +27,14 @@ Ankara||HAYKOD (Melekler Bahçesi / Mor Salkımlı Ev)|Kedi, köpek, at ve eşek
 Adana|Çukurova|Melekler Yaşam Köyü Derneği|Barınma ve tedavi alanı|||doğrulanmadı
 Hatay|İskenderun|İskenderun Engelli Patiler Derneği|Engelli ve bakıma muhtaç canlar için yaşam alanı|||doğrulanmadı
 Antalya|Merkez|Candost Derneği|Yaralı ve bakıma muhtaç kedi ve köpekler; geçici korunaklı alanlar||@candost_canoduman|doğrulanmadı
+Sakarya|Adapazarı|Sokak Hayvanları Yaşam Alanları (Sivil Ağlar)|Yerel gönüllülerin tedavi ve geçici bakım noktaları|||doğrulanmadı
+Yalova|Merkez|Yalova Yerel Gönüllü Yaşam Alanı|Yerel dernek ve gönüllülerin mama ve tedavi desteğiyle yürüttüğü alan|||doğrulanmadı
+Çanakkale|Merkez|Çanakkale Gönüllü Yaşam Alanları|Yerel hayvansever inisiyatiflerinin bakım ve rehabilitasyon noktaları|||doğrulanmadı
+Aydın|Kuşadası|Aydın Yerel Dernek Yaşam Alanları|Kısırlaştırma sonrası bakım ve yaşlı canlar için yerel dernek alanları (Kuşadası-Didim)|||doğrulanmadı
+Ankara||Altın Patiler & Pativista Alanları|Ulusal federasyonların kulübe desteğiyle yürütülen sivil besleme ve barınma alanları (çevre ilçeler)||https://haytap.org|doğrulanmadı
+Nevşehir|Hacıbektaş|Hacıbektaş Gönüllü Yaşam Alanı|Kırsal alanda yalıtımlı kulübelerle kurulan sivil köpek yaşam alanı||https://haytap.org|doğrulanmadı
+Yozgat|Yerköy|Yerköy Gönüllü Yaşam Alanı|Yerel gönüllülerce işletilen kırsal koruma ve besleme alanı||https://haytap.org|doğrulanmadı
+Bolu|Merkez|Bolu Gönüllü Yaşam Alanı|Yerel gönüllülerin mama ve kulübe desteğiyle sürdürdüğü bakım noktası|||doğrulanmadı
+Gaziantep|Merkez|Gaziantep Özel Gönüllü Yaşam Alanı|Bölgedeki bakıma muhtaç hayvanlar için sivil koruma alanı|||doğrulanmadı
+Elazığ|Merkez|Elazığ Gönüllü Yaşam Alanı|Yerel gönüllülerce yürütülen destek ve barınma noktası|||doğrulanmadı
+Kars|Susuz|Susuz Gönüllü Yaşam Alanı|Ağır kış koşullarına uygun yalıtımlı kulübelerle kurulan sivil alan||https://haytap.org|doğrulanmadı
