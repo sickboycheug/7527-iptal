@@ -1,0 +1,29 @@
+# Yaşam alanları ve özel bakımevleri (dernek, vakıf, gönüllü) — Kampanya Haritası "Yaşam alanı" katmanı ve barinak.html aynı dosyayı okur.
+# Biçim: il|ilçe|ad|odak|ihtiyaç|bağlantı|durum
+# bağlantı: @instagram ya da https://… ; durum: doğrulanmadı / doğrulandı (saha ya da hesap üzerinden teyit edilince değiştirilir)
+İstanbul|Arnavutköy|Kurtaran Ev Çiftliği|Kedi ve köpek; tedavi, rehabilitasyon, kalıcı yuvalandırma||@kurtaranev|doğrulanmadı
+İstanbul|Silivri|ENCANDER Yaşam Merkezi|Felçli, engelli ve kronik bakıma muhtaç canlar; fizik tedavi, ömür boyu bakım||@encandernegi|doğrulanmadı
+İstanbul|Fatih|Yedikule Hayvan Barınağı|Kedi ve köpek; belediye arazisinde dernek ve gönüllü yönetimi||@yedikulebarinak_official|doğrulanmadı
+İstanbul|Beykoz|SHKD Doğal Yaşam Alanı|Sahipsiz Hayvanları Koruma Derneği'nin Tepeköy'deki merkezi||@shkd_official|doğrulanmadı
+İstanbul|Çekmeköy|HAYKURDER Yaşam Alanı|Tedavi ve koruma alanı (Çekmeköy-Şile hattı)||@haykurder|doğrulanmadı
+İstanbul||Sokaktaki Patili Canları Yaşatma Derneği|Kısırlaştırma, tedavi, geçici ve kalıcı korunaklı alan (Anadolu Yakası)||@dokuzolmaz|doğrulanmadı
+Bursa|Nilüfer|HEPAD Terk Edilmişlerin Pati Bahçesi|Köpek bahçesi; hafta sonu gönüllü çalışmasına açık||@hepad_bursa|doğrulanmadı
+Bursa|Nilüfer|HAYTAP Emekli Hayvanlar Çiftliği|Yük ve çiftlik hayvanları için kalıcı yuva||@haytap|doğrulanmadı
+Bursa|Nilüfer|Hayvanlarla Yaşam Derneği Alanı|Kedi, köpek ve kurtarılmış at, eşek, inek|Mama, klinik, halı|@hayvanlarla.yasam.dernegi|doğrulanmadı
+Bursa|Nilüfer|Patisev Derneği Bahçesi|Köpek bakım bahçesi; belirli saatlerde ziyarete açık||https://patisev.org.tr|doğrulanmadı
+Tekirdağ|Marmaraereğlisi|YASAMAKHAKDER Yaşam Alanı|Köpek yaşam alanı||@yasamakhakder|doğrulanmadı
+Tekirdağ|Çorlu|Patili Yaşam Derneği|Doğal yaşam alanı kurulumu, saha besleme ve tedavi||@patiliyasamdernegi|doğrulanmadı
+İzmir|Kemalpaşa|Angels Farm Sanctuary|Kurtarılmış, engelli ve yaşlı hayvanlar; çok türlü|Yem, mama, ilaç, enerji|@angelsfarmsanctuary_sibelcakir|doğrulanmadı
+İzmir|Bergama|HAYTAP Emekli Hayvanlar Çiftliği|İstismar görmüş, yaşlanmış çiftlik ve yük hayvanları||@haytap|doğrulanmadı
+İzmir|Menderes|Şopengazi Nebiha D. Bakımevi|Engelli, yaşlı ve kronik hasta köpekler||@sopengazi|doğrulanmadı
+İzmir|Seferihisar|SEHAYDER Yaşam Alanı|Rehabilitasyon alanı||@sehayder|doğrulanmadı
+Muğla|Ortaca|HAYDOS Yaşam Alanı|Engelli, yaşlı ve terk edilmiş kedi ve köpekler (Dalyan)||@haydos_turkandagdelen|doğrulanmadı
+Muğla|Dalaman|HAYTAP Emekli Hayvanlar Çiftliği|Yaralı yük ve çiftlik hayvanları; rehabilitasyon||@haytap|doğrulanmadı
+Afyonkarahisar|Merkez|GENÇPATİLİKÖY|Barınma ve tedavi destek alanı|||doğrulanmadı
+Kütahya|Merkez|Hayvanları Koruma Gönüllüleri Teşkilatı|Ameliyatlı ve tedavili hayvanlar için yaşam alanı, kedi evi|Kulübe, arpa, temizlik malzemesi, mama|@kgtdernegi|doğrulanmadı
+Ankara|Gölbaşı|Hayvan Kurtarma Derneği Yaşam Alanı|Kulübe ve padok düzeninde köpekler||@hayvankurtarmadernegi|doğrulanmadı
+Ankara|Keçiören|İnci Anne Yaşam Alanı|Köpek yaşam alanı (Ankara Patili Canları Yaşatma ve Koruma Derneği)||@incianne06|doğrulanmadı
+Ankara||HAYKOD (Melekler Bahçesi / Mor Salkımlı Ev)|Kedi, köpek, at ve eşek bakım alanları||@haykod1955|doğrulanmadı
+Adana|Çukurova|Melekler Yaşam Köyü Derneği|Barınma ve tedavi alanı|||doğrulanmadı
+Hatay|İskenderun|İskenderun Engelli Patiler Derneği|Engelli ve bakıma muhtaç canlar için yaşam alanı|||doğrulanmadı
+Antalya|Merkez|Candost Derneği|Yaralı ve bakıma muhtaç kedi ve köpekler; geçici korunaklı alanlar||@candost_canoduman|doğrulanmadı
