@@ -77,3 +77,16 @@ Denizli|Merkez|Patilerin Sesi Derneği Yaşam Alanı|Köpekler için yaşam alan
 Kocaeli||Kocaeli Doğa ve Hayvan Dostları Derneği|Ormanlık alanlara ve dağlara bırakılan köpeklere gece gündüz besleme|Mama|https://www.ozgurkocaeli.com.tr/video/5760593/terk-edilen-kopekler-icin-gece-gunduz-mucadele-ediyorlar|doğrulanmadı|besleme
 Antalya|Finike|Finike gönüllü orman beslemesi grubu|Finike-Elmalı karayolunun yüksek kesimlerinde orman ve yol kenarına terk edilen köpeklere besleme; hasta olanları kliniğe götürme|Su, mama, barınak|http://petgazete.com/ormanlik-alanlara-terk-edilen-kopeklerin-gonul-dostu-oldular/|doğrulanmadı|besleme
 Balıkesir||Orman Beslemesi Derneği|Ormanlara ve sokaklara terk edilen kedi ve köpeklere besleme, su ve sağlık; Hayvanlar için Yaşam Merkezi projesi||https://siviltoplumdestek.org/sokak-hayvanlarina-hayat-icin-destek-cemberi/|doğrulanmadı|besleme
+Ankara||Kurtarılmış Patiler Derneği (KUPADER)|Kedi evi ve bakımevi; kurtarılan canlar, koruyucu aile||@patiizi06|doğrulanmadı
+Ankara||Yaşam Çapası|Kırsalda 17 kurtarılmış köpekle yaşam alanı; kalıcı yuvalandırma||@yasamcapasi|doğrulanmadı
+Gaziantep||Çiçeğin Patileri|Barınak ve sokak canları; besleme, tedavi, kısırlaştırma||@cicegin_patileri|doğrulanmadı
+Isparta|Şarkikaraağaç|Paticikler Çiftliği Derneği|Yaşam alanı; tedavi, besleme, kısırlaştırma||@pati.ciklerplatformu|doğrulanmadı
+Ankara||Pativista Derneği|1000+ cana ev sahipliği yapan yaşam alanı; kurtarma, tedavi, yuvalandırma||@pativista|doğrulanmadı
+Ankara||Pativista Sahada|Kırsal canları besleme||@pativistasahada|doğrulanmadı|besleme
+Ankara|Etimesgut|Patiko (Patileri Koruma Derneği)|6 dönümlük yaşam alanı||@patikorg|doğrulanmadı
+Hatay|Samandağ|Hatay EmPATİkur – Kıtmir'in Dostları|Deprem bölgesinde canlara bakım||@hatayempati_kur|doğrulanmadı
+İstanbul|Arnavutköy|Little Friends Animal Shelter|Terk edilmiş, hasta ve yaşlı 600 can||@littlefriendsanimal_shelter|doğrulanmadı
+Bursa|Orhangazi|Orhangazi Hayvanlarla Yaşam Derneği (ORHAYDER)|Pati bahçesi, misafir canlar, beslemeler, tedavi||@hayvanlarla.yasam.dernegi|doğrulanmadı
+Ankara||Lorin'in Çiftliği|Köpek yaşam alanı; yuvalar ve geniş koşu alanları||@lorininciftligi|doğrulanmadı
+Balıkesir|Sındırgı|Sındırgı Pati Dostu|Sokak canları; kısırlaştırma, tedavi (Balıkesir ve Tekirdağ)||@sindirgipatidostu|doğrulanmadı
+Ankara||Ankara Pati Gönüllüleri Grubu|Gönüllü grubu||@ankarapatigonullulerigrubu|doğrulanmadı
