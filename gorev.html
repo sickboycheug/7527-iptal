@@ -161,6 +161,7 @@ html:not(.sohbet-modu) #sohbet-kart .sohbet-ust,html:not(.sohbet-modu) #sohbet-k
   .bv-d button i { font-style:normal; font-size:1.5rem; line-height:1; }
   .bv-d button b { font-size:.8rem; line-height:1.25; }
   .bv-d button.on { border-color:#10b981; background:#022c22; }
+  .bv-d button.bv-tam { grid-column:1/-1; flex-direction:row; align-items:center; gap:.6rem; }
   .bv-g { display:grid; grid-template-columns:minmax(0,1fr); gap:.5rem; }
   @media (min-width:640px) { .bv-g { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   .bv-g label, .bv-l { display:grid; gap:.25rem; font-size:.7rem; font-weight:700; color:#a1a1aa; text-transform:uppercase; letter-spacing:.03em; }
@@ -4369,7 +4370,8 @@ var BV_DURUM = [
   { k: 'toplama', ik: '🚐', ad: 'Belediye topladı, hayvan kayıp' },
   { k: 'barinak', ik: '🏚️', ad: 'Barınakta ihmal, ölüm' },
   { k: 'ticaret', ik: '💰', ad: 'Üretim, satış, dövüştürme' },
-  { k: 'iptal', ik: '✉️', ad: '7527’nin iptalini istiyorum' }
+  { k: 'iptal', ik: '✉️', ad: '7527’nin iptalini istiyorum' },
+  { k: 'aym', ik: '⚖️', ad: 'Anayasa Mahkemesine bireysel başvuru', tam: true }
 ];
 var BV_DELIL = ['Fotoğraf', 'Video', 'Tanık', 'Veteriner raporu', 'Kamera kaydı', 'Haber / sosyal medya linki'];
 var BV_LINK = {
@@ -4377,27 +4379,30 @@ var BV_LINK = {
   uyap: ['⚖️ UYAP Vatandaş (e-imza ile)', 'https://vatandas.uyap.gov.tr/'],
   tarim: ['📍 Tarım ve Orman il müdürlükleri', 'https://www.tarimorman.gov.tr/Iletisim/Il_Mudurlukleri/'],
   vaka: ['🐾 Vakayı sitede bildir', '/?vaka=bildir'],
-  dilekce: ['✉️ Vekillere dilekçe gönder', '/?dilekce=1']
+  dilekce: ['✉️ Vekillere dilekçe gönder', '/?dilekce=1'],
+  aymForm: ['📄 Resmî başvuru formu', 'https://www.anayasa.gov.tr/tr/bireysel-basvuru/bireysel-basvuru-elektronik-formu/'],
+  aymKlavuz: ['📘 AYM form kılavuzu', 'https://www.anayasa.gov.tr/media/5687/basvuru_kilavuzu.pdf'],
+  aymKarar: ['🔎 AYM emsal kararlar', 'https://kararlarbilgibankasi.anayasa.gov.tr/']
 };
 var _bvDurum = '';
 function bvDurumSec(k) {
   _bvDurum = k;
   Array.prototype.forEach.call(document.querySelectorAll('#bv-d button'), function (b) { b.classList.toggle('on', b.getAttribute('data-k') === k); });
   $('bv-s').classList.add('hidden'); $('bv-s').textContent = '';
-  if (k === 'simdi' || k === 'iptal') { $('bv-f').classList.add('hidden'); bvHazirla(); return; }
+  if (k === 'simdi' || k === 'iptal' || k === 'aym') { $('bv-f').classList.add('hidden'); bvHazirla(); return; }
   $('bv-f').classList.remove('hidden');
 }
 function bvV(id) { var e = $(id); return e ? String(e.value || '').trim() : ''; }
 function bvTarih(v) { if (!v) return '[olay tarihi]'; var p = v.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
 function bvBugun() { return new Date().toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul' }); }
-function bvKart(no, baslik, aciklama, metin, linkler, acil) {
+function bvKart(no, baslik, aciklama, metin, linkler, acil, kopyaAd) {
   var d = h('div', 'bv-a' + (acil ? ' bv-acil' : ''));
   var t = h('h5'); if (no) t.appendChild(h('em', '', no + '.')); t.appendChild(document.createTextNode(baslik)); d.appendChild(t);
   if (aciklama) d.appendChild(h('p', '', aciklama));
   var b = h('div', 'bv-b'), st = h('p', 'text-[11px] text-emerald-300');
   if (metin) {
     d.appendChild(h('pre', '', metin));
-    b.appendChild(actBtn('📋 Dilekçeyi kopyala', 'bg-emerald-600 hover:bg-emerald-500 text-white', function () { metniKopyala(metin).then(function (ok) { st.textContent = ok ? '✓ Kopyalandı. Başvuru sayfasına yapıştır.' : 'Kopyalanamadı, metni seçip kopyala.'; }); }));
+    b.appendChild(actBtn(kopyaAd || '📋 Dilekçeyi kopyala', 'bg-emerald-600 hover:bg-emerald-500 text-white', function () { metniKopyala(metin).then(function (ok) { st.textContent = ok ? '✓ Kopyalandı. Başvuru sayfasına yapıştır.' : 'Kopyalanamadı, metni seçip kopyala.'; }); }));
   }
   (linkler || []).forEach(function (l) { var a = h('a', 'btn bg-zinc-800 hover:bg-zinc-700 text-white', l[0]); a.href = l[1]; if (/^https?:/.test(l[1]) || /^tel:/.test(l[1])) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } b.appendChild(a); });
   d.appendChild(b); d.appendChild(st);
@@ -4452,13 +4457,21 @@ function bvHazirla() {
     s.appendChild(bvKart(2, 'CİMER’den görüş ve öneri', 'Ek olarak CİMER’den “Görüş/Öneri” türüyle Tarım ve Orman Bakanlığına ve Cumhurbaşkanlığına yazabilirsin.',
       'İlgili Makama,\n\nKonu: 7527 sayılı Kanun’un iptali talebi.\n\n30 Temmuz 2024’te kabul edilen 7527 sayılı Kanun ile sokakta yaşayan hayvanların toplanması, kapatılması ve öldürülmesinin yolu açılmıştır. Uygulamada zehirleme, şiddet ve barınaklarda ölümler artmış, failler çoğu zaman cezasız kalmıştır.\n\nAnayasa’nın 74. maddesindeki dilekçe hakkıma dayanarak 7527 sayılı Kanun’un yaşam hakkını zedeleyen hükümlerinin iptal edilmesini, hayvanların yaşadıkları yerde kısırlaştırma, aşılama ve bakım ile korunmasını esas alan bir düzenleme yapılmasını arz ederim.\n\n' + bvBugun() + '\n' + ad,
       [BV_LINK.cimer]));
+  } else if (k === 'aym') {
+    s.appendChild(bvKart(1, 'Önce şartlara bak', 'Başvuruyu ancak hakkı ihlal edilen kişi kendi adına yapabilir; hayvan adına ya da 7527’nin kendisine karşı başvuru yapılamaz. Örnek: bakımını üstlendiğin ya da sahibi olduğun hayvanın elinden alınması, şikâyetinin etkili soruşturulmaması, davanın yıllarca sürmesi, eylemde polis müdahalesi. Savcılık, itiraz, istinaf, temyiz gibi bütün yollar bitmiş olmalı. Süre: son kararın sana tebliğinden ya da öğrendiğin günden itibaren 30 gün; adli tatil süreyi durdurmaz.', '', [BV_LINK.aymKarar]));
+    s.appendChild(bvKart(2, 'Resmî formu indir', 'Başvuru yalnızca Anayasa Mahkemesinin formuyla yapılır, ayrı dilekçe kabul edilmez. Formu bilgisayarda Adobe Acrobat Reader ile doldur ya da çıktısını silinmez mürekkeple el yazısıyla doldur. Ekler hariç en fazla 10 sayfa.', '', [BV_LINK.aymForm, BV_LINK.aymKlavuz]));
+    s.appendChild(bvKart(3, 'Formun “Açıklamalar” bölümüne yaz', 'Köşeli parantezleri kendi bilgilerinle doldur, sana uymayan hakları sil.',
+      'A. OLAY VE OLGULAR\n[Tarih sırasıyla: olay ne zaman, nerede oldu; kim ne yaptı; bu olayla senin bağın: hayvanın bakımını üstlendiğin, sahibi olduğun ya da müdahaleye uğradığın.]\n\nB. TÜKETİLEN BAŞVURU YOLLARI\n[Hangi kuruma, savcılığa, mahkemeye ne zaman başvurdun; kovuşturmaya yer olmadığı kararına sulh ceza hâkimliğine itiraz, istinaf, temyiz; her birinin tarihi ve numarası.]\n\nC. SON KARAR\nKararı veren: [mahkeme / hâkimlik]\nEsas ve karar no: [ ]\nKarar tarihi: [ ]\nTebliğ ya da öğrenme tarihi: [ ]\n\nD. İHLAL EDİLDİĞİNİ DÜŞÜNDÜĞÜM HAKLAR VE GEREKÇELERİ\n- Hak arama özgürlüğü ve adil yargılanma hakkı (Anayasa m.36): [şikâyetin neden etkili incelenmedi]\n- Makul sürede yargılanma hakkı (Anayasa m.36, 141): [dava ne zamandır sürüyor]\n- Mülkiyet hakkı (Anayasa m.35): [hayvanın sana ait olduğu ve elinden alındığı]\n- Özel hayata saygı hakkı (Anayasa m.20): [hayvanla bağın ve bu bağa müdahale]\n- İfade ve toplantı özgürlüğü (Anayasa m.26, 34): [eylemde ne yaşandı]\nHer birinde neden ihlal olduğunu ve hangi delile dayandığını yaz.\n\nE. TALEPLER\nAnayasa’da güvence altına alınan haklarımın ihlal edildiğinin tespit edilmesini, ihlalin ve sonuçlarının ortadan kaldırılması için yeniden yargılama veya soruşturma yapılmasına karar verilmesini [ve ... TL manevi tazminata hükmedilmesini] talep ederim.\n\n' + bvBugun() + '\n' + ad, [], false, '📋 Metni kopyala'));
+    s.appendChild(bvKart(4, 'Ekler ve harç', 'Kimliğinin fotokopisi; son kararın ve tebliğ belgesinin, başvurduğun bütün itiraz, istinaf ve temyiz dilekçelerinin onaylı örnekleri; delillerin. Belgeleri zımbalama, yapıştırma. Başvuru harcını vergi dairesine ya da mahkemeye yatır, makbuzu ekle; güncel tutarı formun kılavuzunda bulursun. Ödeyemiyorsan formda adli yardım iste ve gelir durumunu gösteren belgeleri ekle.', '', []));
+    s.appendChild(bvKart(5, 'Nereye vereceksin', 'Formu ve eklerini elden ver: adliyedeki herhangi bir mahkemeye, Ankara’da Anayasa Mahkemesine ya da yurt dışındaysan Türkiye’nin konsolosluğuna. Avukatın varsa UYAP Avukat Portal’dan gönderebilir. Posta ya da e-postayla yapılan başvuru kabul edilmez. Teslim ettiğin yerden başvuru numaranı ve alındı belgesini al.', '', []));
+    s.appendChild(bvKart(6, 'Sonra', 'Başvuru numaranı vakanın adli takibine ekle, süreci birlikte izleyelim. Anayasa Mahkemesi başvurunu reddederse kararın tebliğinden itibaren 4 ay içinde Avrupa İnsan Hakları Mahkemesine başvurabilirsin. İlinin barosunun hayvan hakları komisyonundan avukat desteği isteyebilirsin.', '', [BV_LINK.vaka]));
   }
   s.classList.remove('hidden');
   s.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 (function () {
   var d = document.getElementById('bv-d'); if (!d) return;
-  BV_DURUM.forEach(function (x) { var b = h('button'); b.type = 'button'; b.setAttribute('data-k', x.k); b.appendChild(h('i', '', x.ik)); b.appendChild(h('b', '', x.ad)); b.onclick = function () { bvDurumSec(x.k); }; d.appendChild(b); });
+  BV_DURUM.forEach(function (x) { var b = h('button'); b.type = 'button'; if (x.tam) b.className = 'bv-tam'; b.setAttribute('data-k', x.k); b.appendChild(h('i', '', x.ik)); b.appendChild(h('b', '', x.ad)); b.onclick = function () { bvDurumSec(x.k); }; d.appendChild(b); });
   var c = document.getElementById('bv-delil');
   BV_DELIL.forEach(function (x) { var l = h('label'), i = h('input'); i.type = 'checkbox'; i.value = x; l.appendChild(i); l.appendChild(document.createTextNode(x)); c.appendChild(l); });
   var se = document.getElementById('bv-il'); try { CITIES.forEach(function (x) { var o = h('option', '', x); o.value = x; se.appendChild(o); }); } catch (e) {}
