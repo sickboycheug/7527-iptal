@@ -891,6 +891,15 @@ function siraBoya(pre, cok) {
           <label>Hayvan<input id="bv-hayvan" class="inp" placeholder="Örn. 2 köpek, adı Garip"></label>
         </div>
         <label class="bv-l">Ne oldu?<textarea id="bv-olay" class="inp" rows="3" placeholder="Gördüğünü kısa ve açık yaz: kim, ne yaptı, hayvanın şu anki durumu."></textarea></label>
+        <div id="bv-aym-w" class="hidden space-y-2">
+          <label class="bv-l">Ne yaşadın?<select id="bv-aym" class="inp">
+            <option value="toplama">Bakımını üstlendiğim / sahibi olduğum hayvan toplandı</option>
+            <option value="cezasiz">Şikâyet ettiğim şiddet, öldürme, zehirleme cezasız kaldı</option>
+            <option value="eylem">Eylemde, nöbette polis müdahalesine uğradım</option>
+          </select></label>
+          <label class="bv-l">Son karar<input id="bv-karar" class="inp" placeholder="Kararı veren yer, tarih, esas ve karar no"></label>
+          <label class="bv-l">Kararı öğrendiğin tarih<input id="bv-teblig" type="date" class="inp"></label>
+        </div>
         <label class="bv-l">Fail ya da kurum biliniyorsa<input id="bv-fail" class="inp" placeholder="Kişi, plaka, belediye ekibi, barınak adı…"></label>
         <div class="bv-l">Elindeki deliller<div class="bv-c" id="bv-delil"></div></div>
         <button type="button" class="btn w-full bg-emerald-600 hover:bg-emerald-500 text-white text-sm py-3" onclick="bvHazirla()">Yol haritamı ve dilekçelerimi hazırla</button>
@@ -4371,7 +4380,7 @@ var BV_DURUM = [
   { k: 'barinak', ik: '🏚️', ad: 'Barınakta ihmal, ölüm' },
   { k: 'ticaret', ik: '💰', ad: 'Üretim, satış, dövüştürme' },
   { k: 'iptal', ik: '✉️', ad: '7527’nin iptalini istiyorum' },
-  { k: 'aym', ik: '⚖️', ad: 'Anayasa Mahkemesine bireysel başvuru', tam: true }
+  { k: 'aym', ik: '⚖️', ad: 'Anayasa Mahkemesi ve AİHM’e bireysel başvuru', tam: true }
 ];
 var BV_DELIL = ['Fotoğraf', 'Video', 'Tanık', 'Veteriner raporu', 'Kamera kaydı', 'Haber / sosyal medya linki'];
 var BV_LINK = {
@@ -4382,14 +4391,17 @@ var BV_LINK = {
   dilekce: ['✉️ Vekillere dilekçe gönder', '/?dilekce=1'],
   aymForm: ['📄 Resmî başvuru formu', 'https://www.anayasa.gov.tr/tr/bireysel-basvuru/bireysel-basvuru-elektronik-formu/'],
   aymKlavuz: ['📘 AYM form kılavuzu', 'https://www.anayasa.gov.tr/media/5687/basvuru_kilavuzu.pdf'],
-  aymKarar: ['🔎 AYM emsal kararlar', 'https://kararlarbilgibankasi.anayasa.gov.tr/']
+  aymKarar: ['🔎 AYM emsal kararlar', 'https://kararlarbilgibankasi.anayasa.gov.tr/'],
+  aihmForm: ['🇪🇺 AİHM başvuru formu', 'https://www.echr.coe.int/apply-to-the-court'],
+  aym7527: ['📑 AYM’nin 7527 kararı ve karşı oylar', 'https://normkararlarbilgibankasi.anayasa.gov.tr/Dosyalar/Kararlar/KararPDF/K.2025-107-nrm.pdf']
 };
 var _bvDurum = '';
 function bvDurumSec(k) {
   _bvDurum = k;
   Array.prototype.forEach.call(document.querySelectorAll('#bv-d button'), function (b) { b.classList.toggle('on', b.getAttribute('data-k') === k); });
   $('bv-s').classList.add('hidden'); $('bv-s').textContent = '';
-  if (k === 'simdi' || k === 'iptal' || k === 'aym') { $('bv-f').classList.add('hidden'); bvHazirla(); return; }
+  $('bv-aym-w').classList.toggle('hidden', k !== 'aym');
+  if (k === 'simdi' || k === 'iptal') { $('bv-f').classList.add('hidden'); bvHazirla(); return; }
   $('bv-f').classList.remove('hidden');
 }
 function bvV(id) { var e = $(id); return e ? String(e.value || '').trim() : ''; }
@@ -4458,13 +4470,35 @@ function bvHazirla() {
       'İlgili Makama,\n\nKonu: 7527 sayılı Kanun’un iptali talebi.\n\n30 Temmuz 2024’te kabul edilen 7527 sayılı Kanun ile sokakta yaşayan hayvanların toplanması, kapatılması ve öldürülmesinin yolu açılmıştır. Uygulamada zehirleme, şiddet ve barınaklarda ölümler artmış, failler çoğu zaman cezasız kalmıştır.\n\nAnayasa’nın 74. maddesindeki dilekçe hakkıma dayanarak 7527 sayılı Kanun’un yaşam hakkını zedeleyen hükümlerinin iptal edilmesini, hayvanların yaşadıkları yerde kısırlaştırma, aşılama ve bakım ile korunmasını esas alan bir düzenleme yapılmasını arz ederim.\n\n' + bvBugun() + '\n' + ad,
       [BV_LINK.cimer]));
   } else if (k === 'aym') {
-    s.appendChild(bvKart(1, 'Önce şartlara bak', 'Başvuruyu ancak hakkı ihlal edilen kişi kendi adına yapabilir; hayvan adına ya da 7527’nin kendisine karşı başvuru yapılamaz. Örnek: bakımını üstlendiğin ya da sahibi olduğun hayvanın elinden alınması, şikâyetinin etkili soruşturulmaması, davanın yıllarca sürmesi, eylemde polis müdahalesi. Savcılık, itiraz, istinaf, temyiz gibi bütün yollar bitmiş olmalı. Süre: son kararın sana tebliğinden ya da öğrendiğin günden itibaren 30 gün; adli tatil süreyi durdurmaz.', '', [BV_LINK.aymKarar]));
-    s.appendChild(bvKart(2, 'Resmî formu indir', 'Başvuru yalnızca Anayasa Mahkemesinin formuyla yapılır, ayrı dilekçe kabul edilmez. Formu bilgisayarda Adobe Acrobat Reader ile doldur ya da çıktısını silinmez mürekkeple el yazısıyla doldur. Ekler hariç en fazla 10 sayfa.', '', [BV_LINK.aymForm, BV_LINK.aymKlavuz]));
-    s.appendChild(bvKart(3, 'Formun “Açıklamalar” bölümüne yaz', 'Köşeli parantezleri kendi bilgilerinle doldur, sana uymayan hakları sil.',
-      'A. OLAY VE OLGULAR\n[Tarih sırasıyla: olay ne zaman, nerede oldu; kim ne yaptı; bu olayla senin bağın: hayvanın bakımını üstlendiğin, sahibi olduğun ya da müdahaleye uğradığın.]\n\nB. TÜKETİLEN BAŞVURU YOLLARI\n[Hangi kuruma, savcılığa, mahkemeye ne zaman başvurdun; kovuşturmaya yer olmadığı kararına sulh ceza hâkimliğine itiraz, istinaf, temyiz; her birinin tarihi ve numarası.]\n\nC. SON KARAR\nKararı veren: [mahkeme / hâkimlik]\nEsas ve karar no: [ ]\nKarar tarihi: [ ]\nTebliğ ya da öğrenme tarihi: [ ]\n\nD. İHLAL EDİLDİĞİNİ DÜŞÜNDÜĞÜM HAKLAR VE GEREKÇELERİ\n- Hak arama özgürlüğü ve adil yargılanma hakkı (Anayasa m.36): [şikâyetin neden etkili incelenmedi]\n- Makul sürede yargılanma hakkı (Anayasa m.36, 141): [dava ne zamandır sürüyor]\n- Mülkiyet hakkı (Anayasa m.35): [hayvanın sana ait olduğu ve elinden alındığı]\n- Özel hayata saygı hakkı (Anayasa m.20): [hayvanla bağın ve bu bağa müdahale]\n- İfade ve toplantı özgürlüğü (Anayasa m.26, 34): [eylemde ne yaşandı]\nHer birinde neden ihlal olduğunu ve hangi delile dayandığını yaz.\n\nE. TALEPLER\nAnayasa’da güvence altına alınan haklarımın ihlal edildiğinin tespit edilmesini, ihlalin ve sonuçlarının ortadan kaldırılması için yeniden yargılama veya soruşturma yapılmasına karar verilmesini [ve ... TL manevi tazminata hükmedilmesini] talep ederim.\n\n' + bvBugun() + '\n' + ad, [], false, '📋 Metni kopyala'));
-    s.appendChild(bvKart(4, 'Ekler ve harç', 'Kimliğinin fotokopisi; son kararın ve tebliğ belgesinin, başvurduğun bütün itiraz, istinaf ve temyiz dilekçelerinin onaylı örnekleri; delillerin. Belgeleri zımbalama, yapıştırma. Başvuru harcını vergi dairesine ya da mahkemeye yatır, makbuzu ekle; güncel tutarı formun kılavuzunda bulursun. Ödeyemiyorsan formda adli yardım iste ve gelir durumunu gösteren belgeleri ekle.', '', []));
-    s.appendChild(bvKart(5, 'Nereye vereceksin', 'Formu ve eklerini elden ver: adliyedeki herhangi bir mahkemeye, Ankara’da Anayasa Mahkemesine ya da yurt dışındaysan Türkiye’nin konsolosluğuna. Avukatın varsa UYAP Avukat Portal’dan gönderebilir. Posta ya da e-postayla yapılan başvuru kabul edilmez. Teslim ettiğin yerden başvuru numaranı ve alındı belgesini al.', '', []));
-    s.appendChild(bvKart(6, 'Sonra', 'Başvuru numaranı vakanın adli takibine ekle, süreci birlikte izleyelim. Anayasa Mahkemesi başvurunu reddederse kararın tebliğinden itibaren 4 ay içinde Avrupa İnsan Hakları Mahkemesine başvurabilirsin. İlinin barosunun hayvan hakları komisyonundan avukat desteği isteyebilirsin.', '', [BV_LINK.vaka]));
+    var tur = bvV('bv-aym') || 'toplama', karar = bvV('bv-karar') || '[kararı veren yer, tarih, esas ve karar no]', teblig = bvTarih(bvV('bv-teblig')).replace('[olay tarihi]', '[öğrenme tarihi]');
+    var T = {
+      toplama: {
+        olay: olayMetni + '\nHayvanla bağım: [bakımını kaç yıldır üstlendiğim / sahibi olduğum; aşı, kısırlaştırma, beslenme kayıtları].\nHayvan, 7527 sayılı Kanun’la değişen 5199 sayılı Kanun hükümlerine dayanılarak ' + (fail || '[belediye]') + ' tarafından toplanmış; akıbeti hakkında bilgi verilmemiş, iade talebim karşılıksız kalmıştır.',
+        aym: '- Mülkiyet hakkı (Anayasa m.35): Bakımını üstlendiğim / sahibi olduğum hayvan, hukuki güvence ve bildirim olmaksızın elimden alınmıştır.\n- Özel hayata saygı hakkı (Anayasa m.20): Hayvanla aramdaki yıllara dayanan bağa keyfî biçimde müdahale edilmiştir.\n- Etkili başvuru hakkı (Anayasa m.40): Akıbet ve iade taleplerim etkili biçimde incelenmemiştir.',
+        aihm: '- Ek 1 No.lu Protokol m.1 (mülkiyetin korunması)\n- Sözleşme m.8 (özel hayata saygı)\n- Sözleşme m.13 (etkili başvuru)'
+      },
+      cezasiz: {
+        olay: olayMetni + '\nOlayı ' + '[tarih]' + ' tarihinde [savcılık / Tarım ve Orman müdürlüğü]na bildirdim. Soruşturma [kovuşturmaya yer olmadığı kararı / beraat / hükmün açıklanmasının geri bırakılması] ile sonuçlanmış; delillerim toplanmamış, tanıklar dinlenmemiştir.',
+        aym: '- Hak arama özgürlüğü ve adil yargılanma hakkı (Anayasa m.36): Şikâyetim delil toplanmadan, gerekçesiz sonuçlandırılmıştır.\n- Etkili başvuru hakkı (Anayasa m.40): Hayvana karşı işlenen suçlarda etkili bir soruşturma yolu işletilmemiştir.\n- Maddi ve manevi varlığın korunması ve özel hayata saygı (Anayasa m.17, m.20): Bakımını üstlendiğim canlıya yönelik şiddet karşısında devlet koruma yükümlülüğünü yerine getirmemiştir.',
+        aihm: '- Sözleşme m.6 (adil yargılanma)\n- Sözleşme m.8 (özel hayata saygı)\n- Sözleşme m.13 (etkili başvuru)'
+      },
+      eylem: {
+        olay: tarih + ' tarihinde ' + il + ' ili ' + ilce + ' ilçesi, ' + yer + ' adresinde 7527 sayılı Kanun’a karşı barışçıl [eylem / basın açıklaması / nöbet] sırasında yaşananlar: ' + olay + (fail ? '\nMüdahale eden: ' + fail + '.' : ''),
+        aym: '- Toplantı ve gösteri yürüyüşü düzenleme hakkı (Anayasa m.34): Barışçıl toplantıma orantısız biçimde müdahale edilmiştir.\n- İfade özgürlüğü (Anayasa m.26): 7527’ye karşı görüşlerimi açıklamam engellenmiştir.\n- Kişi dokunulmazlığı ve kişi özgürlüğü (Anayasa m.17, m.19): [darp, gözaltı varsa yaz].',
+        aihm: '- Sözleşme m.11 (toplantı özgürlüğü)\n- Sözleşme m.10 (ifade özgürlüğü)\n- Sözleşme m.3 ve m.5 (kötü muamele yasağı, özgürlük hakkı) [darp, gözaltı varsa]'
+      }
+    }[tur];
+    var yollar = 'B. TÜKETİLEN BAŞVURU YOLLARI\n[Başvurduğun her kurum ve mahkeme: tarih ve numarasıyla. Örnek: savcılık şikâyeti, kovuşturmaya yer olmadığı kararına sulh ceza hâkimliğine itiraz, idari yargı, istinaf, temyiz.]\n\nC. SON KARAR\n' + karar + '\nÖğrenme / tebliğ tarihi: ' + teblig;
+    var kaynak = '\nİhlal, 7527 sayılı Kanun’la değişen 5199 sayılı Kanun hükümlerinin bana uygulanmasından kaynaklanmaktadır. Anayasa Mahkemesinin 7/5/2025 tarihli E.2024/151, K.2025/107 sayılı kararı oy çokluğuyla verilmiş olup karşı oy gerekçeleri bu ihlali doğrulamaktadır: [ilgili karşı oy gerekçesi].';
+    s.appendChild(bvKart(1, 'Kimler, ne zaman', '7527’nin uygulanmasıyla hakkı ihlal edilen herkes kendi adına başvurur. Önce savcılık, itiraz, istinaf, temyiz gibi yollar bitmiş olmalı. Süre: son kararı öğrendiğin günden itibaren 30 gün; adli tatil süreyi durdurmaz. Anayasa Mahkemesinin yolu, Avrupa İnsan Hakları Mahkemesinin kapısıdır.', '', [BV_LINK.aym7527]));
+    s.appendChild(bvKart(2, 'Anayasa Mahkemesi: formu indir', 'Başvuru yalnızca resmî formla yapılır. Aşağıdaki metni formun “Açıklamalar” bölümüne yapıştır. Ekler hariç en fazla 10 sayfa.', '', [BV_LINK.aymForm, BV_LINK.aymKlavuz]));
+    s.appendChild(bvKart(3, 'Anayasa Mahkemesi: Açıklamalar metnin', 'Köşeli parantezleri kendi bilgilerinle doldur.',
+      'A. OLAY VE OLGULAR\n' + T.olay + '\n\n' + yollar + '\n\nD. İHLAL EDİLEN HAKLAR VE GEREKÇELERİ\n' + T.aym + kaynak + '\n\nE. TALEPLER\nAnayasa’da güvence altına alınan haklarımın ihlal edildiğinin tespit edilmesini, ihlalin ve sonuçlarının ortadan kaldırılması için yeniden yargılama veya soruşturma yapılmasına karar verilmesini [ve ... TL manevi tazminata hükmedilmesini] talep ederim.\n\n' + bvBugun() + '\n' + ad, [], false, '📋 Metni kopyala'));
+    s.appendChild(bvKart(4, 'Anayasa Mahkemesi: ekler, harç, teslim', 'Kimlik fotokopisi; son kararın ve tebliğ belgesinin, bütün itiraz, istinaf ve temyiz dilekçelerinin onaylı örnekleri; delillerin. Harç makbuzu ya da adli yardım talebi ve gelir belgeleri. Elden ver: adliyedeki herhangi bir mahkemeye, Ankara’da Anayasa Mahkemesine ya da yurt dışında konsolosluğa; avukatın varsa UYAP Avukat Portal’dan. Posta ve e-postayla olmaz. Başvuru numaranı ve alındı belgeni al.', '', []));
+    s.appendChild(bvKart(5, 'Avrupa İnsan Hakları Mahkemesi: başvuru metnin', 'Anayasa Mahkemesinin kararını öğrendiğin günden itibaren 4 ay içinde. AİHM’nin resmî formunu doldur; Türkçe yazabilirsin. Formun olaylar ve ihlaller bölümlerine bu metni yaz, uzun gelirse ek olarak koy.',
+      'OLAYLAR\n' + T.olay + '\n\nİÇ HUKUK YOLLARI\n[Başvurduğun bütün kurum ve mahkemeler, tarih ve numarasıyla]\nAnayasa Mahkemesi bireysel başvurusu: No. [ ], karar tarihi [ ], öğrenme tarihi [ ].\n\nİHLAL EDİLEN SÖZLEŞME HAKLARI\n' + T.aihm + '\nİhlal, 7527 sayılı Kanun’la değişen 5199 sayılı Kanun’un uygulanmasından kaynaklanmaktadır; Anayasa Mahkemesinin 7/5/2025 tarihli E.2024/151, K.2025/107 sayılı kararı oy çokluğuyla verilmiştir ve iç hukukta etkili bir yol kalmamıştır.\n\n' + bvBugun() + '\n' + ad, [BV_LINK.aihmForm], false, '📋 Metni kopyala'));
+    s.appendChild(bvKart(6, 'Avrupa İnsan Hakları Mahkemesi: gönderim', 'Formu yazdır, imzala; Anayasa Mahkemesi kararı dahil bütün belgelerin kopyalarıyla postayla gönder: The Registrar, European Court of Human Rights, Council of Europe, 1 avenue de l’Europe, 67075 Strasbourg Cedex, France. Formdaki her alan dolu olmalı, yoksa başvuru incelenmez. Gönderim belgesini sakla.', '', []));
+    s.appendChild(bvKart(7, 'Sürece kat', 'Başvuru numaralarını vakanın adli takibine ekle; süreci birlikte izleyelim. İlinin barosunun hayvan hakları komisyonundan avukat desteği isteyebilirsin.', '', [BV_LINK.vaka]));
   }
   s.classList.remove('hidden');
   s.scrollIntoView({ behavior: 'smooth', block: 'start' });
