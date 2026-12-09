@@ -463,7 +463,7 @@
   function vekilHazirla() {
     if (!VKY) VKY = fetch('/veri/vekil-hesaplari.txt').then(function (r) { return r.text(); }).then(function (t) {
       VK = {};
-      t.split('\n').forEach(function (l) { if (!l || l[0] === '#') return; var p = l.split('|'); if (p.length < 4) return; (VK[p[2]] = VK[p[2]] || []).push({ ad: p[1], x: p[3], ig: p[4] }); });
+      t.split('\n').forEach(function (l) { if (!l || l[0] === '#') return; var p = l.split('|'); if (p.length < 4 || (p[6] || '').trim() === 'pasif') return; (VK[p[2]] = VK[p[2]] || []).push({ ad: p[1], x: p[3], ig: p[4] }); });
     }).catch(function () { VKY = null; });
     return VKY;
   }

@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://7527iptal.org/gorsel/halk-iradesi.png?v=2">
 <!-- Tailwind: hazır CSS dosyası -->
 <link rel="stylesheet" href="/kaynak/tailwind.css?v=1">
-<script src="/kaynak/og.js?v=35" defer></script>
+<script src="/kaynak/og.js?v=36" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=3" defer></script>
 <script src="/kaynak/canli.js?v=2" defer></script>
@@ -235,7 +235,7 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
           var m = (typeof MP_DATABASE !== 'undefined' ? MP_DATABASE : []).filter(function (x) { return x.id === Number(goVekil[1]); })[0];
           if (m) {
             try { thGonder(m, true); } catch (e) {}
-            // Liste 592 vekili göstermesin: yalnız seçilen vekil kalsın, sonraki adım hemen altta
+            // Liste 591 vekili göstermesin: yalnız seçilen vekil kalsın, sonraki adım hemen altta
             try { var si = document.getElementById('mp-search-input'); if (si) { si.value = m.name; filterMps(); } } catch (e) {}
             var k = document.getElementById('dil-karsi');
             var gitti = false; try { gitti = getSentMpIds().indexOf(m.id) !== -1; } catch (e) {}
@@ -334,7 +334,7 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
         </div>
         <div class="sy-k sy-g">
           <div class="sy-l">🏛️ Meclis iptal imzası</div>
-          <div id="mp-counter" class="sy-n">0 / 592</div>
+          <div id="mp-counter" class="sy-n">0 / 591</div>
           <div class="sy-bar"><div id="mp-progress" style="width:0%"></div></div>
         </div>
       </div>
@@ -343,7 +343,7 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
         <div><b id="mb-counter">0</b><span>TBMM Başkanlığı</span></div>
         <div><b id="mp-sent-counter">0</b><span>Vekiller</span></div>
       </div>
-<script>try{var k7=JSON.parse(localStorage.getItem('7527_sayac')||'null');if(k7&&k7.citizen){document.getElementById('citizen-counter').textContent=Number(k7.citizen).toLocaleString('tr-TR')+' / 3.000.000';document.getElementById('citizen-progress').style.width=Math.min(k7.citizen/3000000*100,100)+'%';document.getElementById('mp-counter').textContent=(k7.mpSigned||0)+' / 592';document.getElementById('mp-progress').style.width=((k7.mpSigned||0)/592*100)+'%';document.getElementById('cb-counter').textContent=Number(k7.cb||0).toLocaleString('tr-TR');document.getElementById('mb-counter').textContent=Number(k7.mb||0).toLocaleString('tr-TR');document.getElementById('mp-sent-counter').textContent=Number(k7.mpSent||0).toLocaleString('tr-TR');}}catch(e){}</script>
+<script>try{var k7=JSON.parse(localStorage.getItem('7527_sayac')||'null');if(k7&&k7.citizen){document.getElementById('citizen-counter').textContent=Number(k7.citizen).toLocaleString('tr-TR')+' / 3.000.000';document.getElementById('citizen-progress').style.width=Math.min(k7.citizen/3000000*100,100)+'%';document.getElementById('mp-counter').textContent=(k7.mpSigned||0)+' / 591';document.getElementById('mp-progress').style.width=((k7.mpSigned||0)/591*100)+'%';document.getElementById('cb-counter').textContent=Number(k7.cb||0).toLocaleString('tr-TR');document.getElementById('mb-counter').textContent=Number(k7.mb||0).toLocaleString('tr-TR');document.getElementById('mp-sent-counter').textContent=Number(k7.mpSent||0).toLocaleString('tr-TR');}}catch(e){}</script>
     </div>
   </div>
 
@@ -398,7 +398,7 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
             <h3 class="text-xs font-bold text-emerald-400 uppercase tracking-wide">
               ALICIYI SEÇ
             </h3>
-            <span id="mp-match-count" class="text-[11px] text-zinc-400 font-mono">592 vekil</span>
+            <span id="mp-match-count" class="text-[11px] text-zinc-400 font-mono">591 vekil</span>
           </div>
           
           <input type="text" id="mp-search-input" oninput="filterMps()" placeholder="Vekil adı veya şehir ara..." class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-xs text-zinc-100 focus:border-emerald-500 focus:outline-none">
@@ -574,8 +574,8 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
       <div class="bg-zinc-900 rounded-2xl border border-amber-700/70 shadow-xl overflow-hidden">
         <div class="p-5 bg-gradient-to-br from-amber-950/70 via-zinc-900 to-zinc-900 border-b border-amber-900/50 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h2 class="text-xs font-bold text-amber-300 uppercase tracking-wider">🏅 Onur Köşesi · 594 / 594</h2>
-            <span class="text-[10px] font-bold text-amber-400/80">CB + TBMM + 592 vekil</span>
+            <h2 class="text-xs font-bold text-amber-300 uppercase tracking-wider">🏅 Onur Köşesi · 593 / 593</h2>
+            <span class="text-[10px] font-bold text-amber-400/80">CB + TBMM + 591 vekil</span>
           </div>
           <div id="rk-honor" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
           <p id="rk-note" class="text-[13px] text-zinc-200 leading-relaxed"></p>
@@ -940,7 +940,7 @@ window.addEventListener('load', function () {
         <div class="space-y-2">
           <input type="text" id="mp-sign-search" oninput="filterMpSignDropdown()" placeholder="🔍 Adınızı, soyadınızı veya ilinizi yazarak arayın (Örn: Ali, Özkaya, Ankara...)" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-zinc-100 text-xs focus:border-emerald-500 focus:outline-none">
           <select id="mp-sign-select" onchange="onMpSignSelectChange()" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-zinc-100 text-xs focus:border-emerald-500 focus:outline-none">
-            <option value="">Lütfen listeden isminizi seçin (592 Vekil - A'dan Z'ye Sıralı)...</option>
+            <option value="">Lütfen listeden isminizi seçin (591 Vekil - A'dan Z'ye Sıralı)...</option>
           </select>
           <div id="mp-sign-selected-badge" class="hidden p-2.5 bg-emerald-950/80 border border-emerald-700 rounded-lg text-xs text-emerald-200 flex items-center justify-between">
             <div>
@@ -1868,9 +1868,9 @@ function vkaKopya() { var t = vkaMetin() + '\n\n' + vkaLink(), b = document.getE
 <h3 class="biz-h">Site nasıl işler?</h3>
 <p class="biz-why" style="margin:0 0 14px;color:#d4e0d9;max-width:46rem">Site dört sayfadan oluşur. Hepsi aynı hedefe çalışır: yasanın iptali için halk iradesini Meclis’e taşımak.</p>
 <div class="pn-k">
-<a href="https://7527iptal.org/?dilekce=1"><i>✉️</i><b>Dilekçe</b><span>Vatandaş: Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve 592 milletvekiline kendi e-postandan dilekçe gönderirsin; dilekçe metni e-postanın içindedir, ek gerekmez. Vekil: TBMM e-postasıyla iptal teklifine imzacı olur.</span></a>
+<a href="https://7527iptal.org/?dilekce=1"><i>✉️</i><b>Dilekçe</b><span>Vatandaş: Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve 591 milletvekiline kendi e-postandan dilekçe gönderirsin; dilekçe metni e-postanın içindedir, ek gerekmez. Vekil: TBMM e-postasıyla iptal teklifine imzacı olur.</span></a>
 <a href="/hakikat?s=vakalar#vakalar"><i>🐾</i><b>Vaka</b><span>Vaka Almanağı: her ihlal kaynağıyla, tarihiyle ve yargı aşamasıyla; imza kampanyası ve dava takibi vakanın kendi kartında. Barınak: toplananlar, kapatılanlar, kaybolanlar. Harita: dilekçe, vekil, vaka ve gönüllüler tek haritada.</span></a>
-<a href="/sahadan"><i>📣</i><b>Sahadan</b><span>Eylem / Etkinlik: eylemler, etkinlikler ve duruşmalar. Hedef: hangi vekile kaç dilekçe gittiği. Onur: 594 dilekçenin tamamını gönderenler. Gönüllü: yaşadığın yerde sahada birlikte çalışmak için.</span></a>
+<a href="/sahadan"><i>📣</i><b>Sahadan</b><span>Eylem / Etkinlik: eylemler, etkinlikler ve duruşmalar. Hedef: hangi vekile kaç dilekçe gittiği. Onur: 593 dilekçenin tamamını gönderenler. Gönüllü: yaşadığın yerde sahada birlikte çalışmak için.</span></a>
 <a href="/hakikat?s=bulten#bulten"><i>📰</i><b>Bülten</b><span>Kampanyadan son haberler, bildiriler, basında biz ve paylaşım slaytları. Canlı yayın ve sohbet her sayfada sağ altta; sorular 24 saat içinde yanıtlanır.</span></a>
 </div>
 
@@ -1902,7 +1902,7 @@ function vkaKopya() { var t = vkaMetin() + '\n\n' + vkaLink(), b = document.getE
 
 <!-- 12. TÜM DİNAMİK VERİLER VE FONKSİYONLAR -->
 <script>
-// --- VERİTABANI: 592 VEKİL LİSTESİ ---
+// --- VERİTABANI: 591 VEKİL LİSTESİ ---
 var presSite = null;
 function setOnlineSite(n) {
   var el = document.getElementById('online-count');
@@ -2633,7 +2633,7 @@ Sivas|Rukiye TOY|AK Parti|rukiye.toy@tbmm.gov.tr
 Sivas|Ulaş KARASU|Yeni Parti|ulas.karasu@tbmm.gov.tr
 Şanlıurfa|Abdulkadir Emin ÖNEN|AK Parti|emin.onen@tbmm.gov.tr
 Şanlıurfa|Abdürrahim DUSAK|AK Parti|abdurrahim.dusak@tbmm.gov.tr
-Şanlıurfa|Bekir BOZDAĞ|AK Parti|bekir.bozdag@tbmm.gov.tr
+Şanlıurfa|Bekir BOZDAĞ|AK Parti|bekir.bozdag@tbmm.gov.tr|pasif
 Şanlıurfa|Cevahir Asuman YAZMACI|AK Parti|cevahirasuman.yazmaci@tbmm.gov.tr
 Şanlıurfa|Dilan KUNT AYAN|DEM PARTİ|dilan.kuntayan@tbmm.gov.tr
 Şanlıurfa|Ferit ŞENYAŞAR|DEM PARTİ|ferit.senyasar@tbmm.gov.tr
@@ -2936,7 +2936,7 @@ function generateTbmmEmail(name) {
   return parts.slice(0, -1).join('.') + '.' + parts[parts.length - 1] + '@tbmm.gov.tr';
 }
 
-// 592 Vekil Veritabanını Parse Et ve A'dan Z'ye Sırala
+// 591 Vekil Veritabanını Parse Et ve A'dan Z'ye Sırala
 function initMpDatabase() {
   var lines = RAW_MP_STRING.trim().split('\n');
   var parties = new Set();
@@ -2944,6 +2944,8 @@ function initMpDatabase() {
 
   for (var i = 0; i < lines.length; i++) {
     var cols = lines[i].split('|');
+    // pasif: görevi sona eren vekil (vefat vb.). Satır sırası numarayı belirlediği için silinmez, listeye alınmaz.
+    if ((cols[4] || '').trim() === 'pasif') continue;
     if (cols.length >= 3) {
       var city = cols[0].trim();
       var name = cols[1].trim();
@@ -2961,7 +2963,7 @@ function initMpDatabase() {
     }
   }
 
-  // 592 Vekili A'dan Z'ye Türkçe Alfabetik Sırala
+  // 591 Vekili A'dan Z'ye Türkçe Alfabetik Sırala
   MP_DATABASE.sort(function(a, b) {
     return a.name.localeCompare(b.name, 'tr', { sensitivity: 'base' });
   });
@@ -3746,7 +3748,7 @@ var ADIM_SLAYT = 8, adimSet = 'dil';
 var adimIdx = 1;
 function adimUrl(i) {
   if (adimSet === 'vekil') return '/gorsel/vekil-adim/slayt-0' + i + '.jpg';
-  return '/slaytlar/dilekce/dilekce-' + (i < 10 ? '0' : '') + i + '.png?v=5';
+  return '/slaytlar/dilekce/dilekce-' + (i < 10 ? '0' : '') + i + '.png?v=6';
 }
 function adimGoster(i) {
   if (i < 1) i = 1;
@@ -4280,10 +4282,10 @@ async function kisiKarsila(eskiNo) {
   function dugme(yazi, renk, f) { var b = lkEl('button', 'w-full py-3 ' + renk + ' text-white rounded-xl font-bold text-xs uppercase', yazi); b.type = 'button'; b.onclick = f; eylem.appendChild(b); }
   function devam() { box.style.display = 'none'; try { switchTab('vatandas'); } catch (e) {} try { siradakineGec(siradakiHedef()); } catch (e) {} try { adim1eGit(); } catch (e) {} }
   if (k.n >= RK_TOPLAM) {
-    bas.textContent = 'SESİN 594 KAPIYA ULAŞTI';
-    bilgi.appendChild(lkEl('p', 'text-white font-bold', selam + '594 dilekçenin hepsini gönderdin: Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve 592 vekilin her birine.'));
+    bas.textContent = 'SESİN 593 KAPIYA ULAŞTI';
+    bilgi.appendChild(lkEl('p', 'text-white font-bold', selam + '593 dilekçenin hepsini gönderdin: Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve 591 vekilin her birine.'));
     bilgi.appendChild(lkEl('p', '', 'Binlerce canın sesi oldun. Bu vahşetin durması için yükselttiğin çığlık Meclis’in kapısından dünyanın her yanına ulaştı. Teşekkür ederiz.'));
-    bilgi.appendChild(lkEl('p', 'text-amber-300', 'Şimdi bu sesi çoğaltma zamanı: Onur Köşesi’ndeki görselini paylaş, tanıdıklarını da 594’e çağır.'));
+    bilgi.appendChild(lkEl('p', 'text-amber-300', 'Şimdi bu sesi çoğaltma zamanı: Onur Köşesi’ndeki görselini paylaş, tanıdıklarını da 593’e çağır.'));
     if (k.satir && typeof rkOnurPaylas === 'function') dugme('🏅 Onur görselimi paylaş', 'bg-amber-600 hover:bg-amber-500', function () { box.style.display = 'none'; rkOnurPaylas(k.satir); });
     dugme('📨 Dilekçe sayfasına git', 'bg-emerald-600 hover:bg-emerald-500', devam);
   } else if (k.n > 0) {
@@ -5331,7 +5333,7 @@ function updateMpDocument() {
 function renderMpSignDropdown(filterQuery) {
   var mpSignSelect = document.getElementById('mp-sign-select');
   if (!mpSignSelect) return;
-  mpSignSelect.innerHTML = '<option value="">Lütfen listeden isminizi seçin (592 Vekil - A-Z Alfabetik Sıralı)...</option>';
+  mpSignSelect.innerHTML = '<option value="">Lütfen listeden isminizi seçin (591 Vekil - A-Z Alfabetik Sıralı)...</option>';
 
   var q = (filterQuery || '').toLowerCase().trim();
   var filtered = MP_DATABASE.filter(function(m) {
@@ -5903,8 +5905,8 @@ function updateCountersUI() {
   document.getElementById('citizen-counter').textContent = counters.citizen.toLocaleString('tr-TR') + ' / 3.000.000';
   document.getElementById('citizen-progress').style.width = Math.min((counters.citizen / 3000000) * 100, 100) + '%';
 
-  document.getElementById('mp-counter').textContent = counters.mpSigned + ' / 592';
-  document.getElementById('mp-progress').style.width = ((counters.mpSigned / 592) * 100) + '%';
+  document.getElementById('mp-counter').textContent = counters.mpSigned + ' / 591';
+  document.getElementById('mp-progress').style.width = ((counters.mpSigned / 591) * 100) + '%';
 
   document.getElementById('cb-counter').textContent = Number(counters.cb || 0).toLocaleString('tr-TR');
   document.getElementById('mb-counter').textContent = Number(counters.mb || 0).toLocaleString('tr-TR');
@@ -6056,7 +6058,8 @@ function thanksSiradaki() {
 // Gönderilen vekiller listeden düşer, CB / TBMM gönderildiyse sıradaki hedefe geçilir, kalan dilekçe sayısı gösterilir.
 function toplamHedef() { return 2 + MP_DATABASE.length; }
 function gonderilenSayisi() {
-  return (hedefGonderildi('cb') ? 1 : 0) + (hedefGonderildi('mb') ? 1 : 0) + getSentMpIds().length;
+  // Yalnız listedeki (aktif) vekillere gidenler sayılır; pasif vekile gidenler geçmiş kayıtta kalır
+  return (hedefGonderildi('cb') ? 1 : 0) + (hedefGonderildi('mb') ? 1 : 0) + getSentMpIds().filter(function (id) { return MP_DATABASE.some(function (m) { return m.id === id; }); }).length;
 }
 function kalanMetni() {
   var top = toplamHedef(), n = Math.min(gonderilenSayisi(), top);
@@ -7724,7 +7727,7 @@ async function backfillPetitionPlaces() {
 // Kişi kodu: ad-soyaddan üretilen tek yönlü SHA-256 (büyük/küçük harf ve ş/s, ı/i farkı gözetilmez).
 // Aynı kişi telefon ya da e-posta, farklı il seçse de tek kişi sayılır.
 // Kod herkese açık listede hiç gösterilmez.
-var RK_TOPLAM = 594, _rkRows = [], _rkOpen = false, _rkCok = true;
+var RK_TOPLAM = 593, _rkRows = [], _rkOpen = false, _rkCok = true;
 function rkSira(cok) { _rkCok = cok; siraBoya('rk-s', cok); rkRender(); }
 function rkNorm(x) {
   var m = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u' };
@@ -7774,8 +7777,8 @@ function rkRender() {
   });
   var tek = honor.length === 1;
   note.textContent = honor.length
-    ? 'Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve 592 milletvekilinin her birine: 594 dilekçe, tek tek yazıldı, tek tek gönderildi. Hayattan koparılan canlarımızın sesi ' + (tek ? 'oldun' : 'oldunuz') + '. Bir daha yaşanmasın; barınaklarda bekleyenler kurtulsun. Teşekkür ederiz. Şimdi sıra bizde: dilekçeni gönder, adını bu köşeye sen de yaz.'
-    : 'Cumhurbaşkanlığı, TBMM Başkanlığı ve 592 milletvekili: 594 dilekçe. Hayattan koparılan canlarımızın sesi ol. Bir daha yaşanmasın; barınaklarda bekleyenler kurtulsun. Bu köşeye ilk adını yazan sen ol.';
+    ? 'Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve 591 milletvekilinin her birine: 593 dilekçe, tek tek yazıldı, tek tek gönderildi. Hayattan koparılan canlarımızın sesi ' + (tek ? 'oldun' : 'oldunuz') + '. Bir daha yaşanmasın; barınaklarda bekleyenler kurtulsun. Teşekkür ederiz. Şimdi sıra bizde: dilekçeni gönder, adını bu köşeye sen de yaz.'
+    : 'Cumhurbaşkanlığı, TBMM Başkanlığı ve 591 milletvekili: 593 dilekçe. Hayattan koparılan canlarımızın sesi ol. Bir daha yaşanmasın; barınaklarda bekleyenler kurtulsun. Bu köşeye ilk adını yazan sen ol.';
   var ol = document.getElementById('rk-list'); ol.textContent = '';
   rest = rest.slice().sort(function (a, b) { return Number(b.toplam) - Number(a.toplam); });
   var sirali = _rkCok ? rest : rest.slice().reverse();
@@ -7791,7 +7794,7 @@ function rkRender() {
     var y = rkYer(r); if (y) sol.appendChild(rkEl('span', 'text-zinc-400', ' · ' + y));
     top.appendChild(sol);
     var sag = rkEl('span', 'flex items-center gap-2 shrink-0');
-    sag.appendChild(rkEl('span', 'font-mono font-bold text-emerald-400', r.toplam + ' / ' + RK_TOPLAM));
+    sag.appendChild(rkEl('span', 'font-mono font-bold text-emerald-400', Math.min(Number(r.toplam), RK_TOPLAM) + ' / ' + RK_TOPLAM));
     var pb = rkEl('button', 'px-2 py-0.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-white', '📤');
     pb.type = 'button'; pb.title = 'Paylaş'; pb.setAttribute('aria-label', r.etiket + ' paylaş');
     pb.onclick = function () { rkSiraPaylas(r); };
@@ -7833,20 +7836,20 @@ async function rkOnurGorsel(r) {
   x.fillStyle = '#b91c1c'; x.beginPath(); x.moveTo(cx + 80, cy - 160); x.lineTo(cx + 24, cy - 160); x.lineTo(cx, cy - 98); x.lineTo(cx + 46, cy - 88); x.fill();
   x.beginPath(); x.arc(cx, cy, 105, 0, Math.PI * 2); x.fillStyle = '#f59e0b'; x.fill(); x.lineWidth = 7; x.strokeStyle = '#fde68a'; x.stroke();
   x.beginPath(); x.arc(cx, cy, 80, 0, Math.PI * 2); x.lineWidth = 3; x.strokeStyle = '#92400e'; x.stroke();
-  t('594', cy - 50, '700 64px ' + O, '#3b2304');
-  t('/ 594', cy + 28, '600 22px ' + O, '#3b2304');
+  t('593', cy - 50, '700 64px ' + O, '#3b2304');
+  t('/ 593', cy + 28, '600 22px ' + O, '#3b2304');
   // madalyanın altında isim ve il
   var ad = String(r.etiket || '').toLocaleUpperCase('tr'), sz = 88;
   x.font = '700 ' + sz + 'px ' + O; while (x.measureText(ad).width > 900 && sz > 40) { sz -= 2; x.font = '700 ' + sz + 'px ' + O; }
   t(ad, 404, '700 ' + sz + 'px ' + O, '#ffffff');
   var yer = rkYer(r); if (yer) t(yer, 404 + sz * 1.18, '500 30px ' + O, '#fbbf24');
-  t('594 DİLEKÇE. TEK TEK.', 576, '700 56px ' + O, '#f59e0b');
+  t('593 DİLEKÇE. TEK TEK.', 576, '700 56px ' + O, '#f59e0b');
   var y = 652;
-  [['Cumhurbaşkanlığı’na, TBMM Başkanlığı’na', '#d8e4dd'], ['ve 592 milletvekilinin her birine.', '#d8e4dd'], ['594 dilekçeyle tarihe not düştü.', '#fcd34d'], ['Sıradaki isim seninki olsun.', '#fcd34d']]
+  [['Cumhurbaşkanlığı’na, TBMM Başkanlığı’na', '#d8e4dd'], ['ve 591 milletvekilinin her birine.', '#d8e4dd'], ['593 dilekçeyle tarihe not düştü.', '#fcd34d'], ['Sıradaki isim seninki olsun.', '#fcd34d']]
     .forEach(function (l) { t(l[0], y, '600 30px Inter', l[1]); y += 44; });
   t('Milyonlarca canın geleceği senin ellerinde.', y + 14, '700 31px Inter', '#f1f5f2');
   // alt şerit
-  x.font = '600 32px ' + O; var cag = '594 DİLEKÇE GÖNDER, GELECEĞE HAYAT VER.', w = x.measureText(cag).width + 60, x0 = (W - w) / 2;
+  x.font = '600 32px ' + O; var cag = '593 DİLEKÇE GÖNDER, GELECEĞE HAYAT VER.', w = x.measureText(cag).width + 60, x0 = (W - w) / 2;
   x.fillStyle = '#f59e0b'; x.beginPath(); if (x.roundRect) x.roundRect(x0, 948, w, 64, 32); else x.rect(x0, 948, w, 64); x.fill();
   t(cag, 959, '600 32px ' + O, '#1c1203');
   t('7527iptal.org', 1030, '700 24px Inter', '#9db3a8');
@@ -7857,8 +7860,8 @@ function rkOnurMetin(r) {
   // Yer etiketi: Türkiye'de #İl, yurtdışında #Ülke #Şehir (il paylaşımındaki kuralla aynı)
   function et(x) { x = String(x || '').replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü]/g, ''); return x ? ' #' + x : ''; }
   var yerEt = r.ulke && r.ulke !== 'Türkiye' ? et(r.ulke) + et(r.il) : et(r.il);
-  return '🏅 ' + r.etiket + (yer ? ' (' + yer + ')' : '') + ', 594 dilekçenin tamamını gönderdi: Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve 592 milletvekilinin her birine, tek tek.\n\n' +
-    'Milyonlarca canın geleceği senin ellerinde. 594 dilekçe gönder, geleceğe hayat ver. #7527İptal' + yerEt + '\n\n' +
+  return '🏅 ' + r.etiket + (yer ? ' (' + yer + ')' : '') + ', 593 dilekçenin tamamını gönderdi: Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve 591 milletvekilinin her birine, tek tek.\n\n' +
+    'Milyonlarca canın geleceği senin ellerinde. 593 dilekçe gönder, geleceğe hayat ver. #7527İptal' + yerEt + '\n\n' +
     (window.OG ? OG.onurLink(r) : SITE_URL + '/?siralama=1');
 }
 // İsme dokununca: telefonda cihazın paylaşım menüsü (görsel + metin),
@@ -7978,21 +7981,21 @@ function rkCan() {
 function rkSiraMetin(r, can) {
   var yurt = r.ulke && r.ulke !== 'Türkiye', isimsiz = r.etiket === 'Yurttaş';
   var adTam = isimsiz ? 'Bir yurttaş' : r.etiket, ad = isimsiz ? 'Bu yurttaş' : String(r.etiket).split(' ')[0];
-  var adNin = isimsiz ? 'Bu yurttaşın' : rkNin(ad, true), n = Number(r.toplam), kalan = Math.max(0, RK_TOPLAM - n);
+  var adNin = isimsiz ? 'Bu yurttaşın' : rkNin(ad, true), n = Math.min(Number(r.toplam), RK_TOPLAM), kalan = Math.max(0, RK_TOPLAM - n);
   var yer = yurt ? 'binlerce kilometre öteden, ' + (r.il ? r.il + '/' : '') + rkDen(r.ulke) : (r.il ? rkDen(r.il) : '');
   // Türkiye: il etiketleri paylaşımda OG.vakaEtiket ile ayrı satır olarak eklenir (tekrar olmasın)
   var etk = yurt ? '#7527İptal ' + OG.et(r.ulke) + (r.il ? ' ' + OG.et(r.il) : '') : (r.il ? '' : '#7527İptal');
   return '🕯 ' + adTam + (yer ? ', ' + yer : '') + ' ' + n.toLocaleString('tr-TR') + ' dilekçe gönderdi.\n\n' +
     '7527 sayılı yasayla sokaklarda doğup büyüyen canlar yaşadıkları yerden koparılıyor. Barınaklara kapatılıp açlığa, hastalığa ve ölüme terk ediliyorlar. ' + can + ' gibi nicelerini kaybettik ve çoğunun hesabı hiç sorulmadı.\n\n' +
     ad + ' gönderdiği her dilekçeyle bir milletvekilinin kapısını, Anayasa\'nın verdiği dilekçe hakkıyla, tek tek, adıyla çaldı: "Bu yasa kaldırılsın. İptal teklifine imzanızı koyun."\n\n' +
-    'Hedef 594 dilekçe: Cumhurbaşkanlığı, TBMM Başkanlığı ve 592 vekilin her biri. ' + adNin + ' 594\'e ulaşmasına ' + kalan + ' dilekçe kaldı.\n\n' +
+    'Hedef 593 dilekçe: Cumhurbaşkanlığı, TBMM Başkanlığı ve 591 vekilin her biri. ' + adNin + ' 593\'e ulaşmasına ' + kalan + ' dilekçe kaldı.\n\n' +
     'Bir beğeni bir canı kurtarmıyor, bir dilekçe kurtarır. Sen de ' + (yurt ? 'vekillere' : (r.il ? r.il : 'kendi ilinin') + ' vekillerinden başla,') + ' dilekçeni gönder. Bu mesajı sevdiğin üç kişiye ilet.\n\n' +
     'Yaşam hakkı için · Hayvanlarımız için · Geleceğimiz için' + (etk ? '\n\n' + etk : '');
 }
 async function rkSiraGorsel(r, can) {
   try { await Promise.all([document.fonts.load('700 80px Oswald'), document.fonts.load('600 30px Inter')]); } catch (e) {}
   var W = 1080, c = document.createElement('canvas'); c.width = W; c.height = W; var x = c.getContext('2d');
-  var O = 'Oswald, "Arial Narrow", sans-serif', I = 'Inter, system-ui, sans-serif', L = 80, n = Number(r.toplam);
+  var O = 'Oswald, "Arial Narrow", sans-serif', I = 'Inter, system-ui, sans-serif', L = 80, n = Math.min(Number(r.toplam), RK_TOPLAM);
   x.fillStyle = '#0b0f0d'; x.fillRect(0, 0, W, W);
   var g = x.createRadialGradient(900, 120, 20, 900, 120, 800); g.addColorStop(0, 'rgba(16,185,129,.22)'); g.addColorStop(1, 'rgba(11,15,13,0)');
   x.fillStyle = g; x.fillRect(0, 0, W, W);
@@ -8001,7 +8004,7 @@ async function rkSiraGorsel(r, can) {
   x.fillText(r.etiket.toLocaleUpperCase('tr'), L, 250);
   var y = rkYer(r); if (y) { x.fillStyle = '#9db3a8'; x.font = '600 40px ' + I; x.fillText('📍 ' + y, L, 315); }
   x.fillStyle = '#34d399'; x.font = '700 200px ' + O; var ns = n.toLocaleString('tr-TR'); x.fillText(ns, L, 540);
-  var nw = x.measureText(ns).width; x.fillStyle = '#d8e4dd'; x.font = '700 64px ' + O; x.fillText('/ 594 DİLEKÇE', L + nw + 24, 540);
+  var nw = x.measureText(ns).width; x.fillStyle = '#d8e4dd'; x.font = '700 64px ' + O; x.fillText('/ 593 DİLEKÇE', L + nw + 24, 540);
   x.fillStyle = '#27272a'; x.fillRect(L, 585, W - 2 * L, 28);
   var gr = x.createLinearGradient(L, 0, W - L, 0); gr.addColorStop(0, '#047857'); gr.addColorStop(1, '#34d399');
   x.fillStyle = gr; x.fillRect(L, 585, Math.max(14, (W - 2 * L) * Math.min(1, n / RK_TOPLAM)), 28);
@@ -8265,7 +8268,7 @@ function rkAdminSatirlar(liste) {
   if (!rows.length) { liste.appendChild(rkEl('p', 'text-[11px] text-zinc-400', 'Eşleşen kişi yok.')); return; }
   rows.slice(0, RK_ADM.n).forEach(function (r) {
       var row = rkEl('div', 'flex items-center justify-between gap-2 text-[11px] bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1.5' + (r.gizli ? ' opacity-60' : ''));
-      row.appendChild(rkEl('span', 'min-w-0 truncate text-zinc-200', (r.etiket || 'İsimsiz') + (r.il ? ' · ' + r.il : '') + ' — ' + r.toplam + ' / ' + RK_TOPLAM));
+      row.appendChild(rkEl('span', 'min-w-0 truncate text-zinc-200', (r.etiket || 'İsimsiz') + (r.il ? ' · ' + r.il : '') + ' — ' + Math.min(Number(r.toplam), RK_TOPLAM) + ' / ' + RK_TOPLAM));
       var b = rkEl('button', 'shrink-0 px-2 py-1 rounded font-bold ' + (r.gizli ? 'bg-emerald-700 text-white' : 'bg-zinc-700 text-zinc-100'), r.gizli ? 'Göster' : 'Gizle');
       b.type = 'button';
       b.onclick = async function () {

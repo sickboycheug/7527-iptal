@@ -48,7 +48,7 @@ html.sohbet-modu #sohbet-liste{flex:1 1 auto;min-height:0;overflow-y:auto;oversc
 /* Sayfanın kendisinde sohbet yok (sağ alttaki pencerede); burada yalnız giriş/hesap ve çevrimiçi listesi kalır */
 html:not(.sohbet-modu) #sohbet-kart .sohbet-ust,html:not(.sohbet-modu) #sohbet-kart .sohbet-not,html:not(.sohbet-modu) #chat-pins,html:not(.sohbet-modu) #chat-list,html:not(.sohbet-modu) #chat-compose,html:not(.sohbet-modu) #chat-msg,html.sohbet-modu .sohbet-yonlendir{display:none!important}
 .utan{transform-box:fill-box;transform-origin:center;animation:utan 1.6s ease-out infinite}@keyframes utan{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.4);opacity:0}}@media(prefers-reduced-motion:reduce){.utan{animation:none;opacity:.35}}</style>
-<script src="/kaynak/og.js?v=35" defer></script>
+<script src="/kaynak/og.js?v=36" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=3" defer></script>
 <script src="/kaynak/canli.js?v=2" defer></script>
@@ -295,7 +295,7 @@ html:not(.sohbet-modu) #sohbet-kart .sohbet-ust,html:not(.sohbet-modu) #sohbet-k
         <div><b class="g-vaka">…</b><span>vaka belgelendi</span></div>
       </div>
       <div class="gy-a">
-        <div class="gy-s gy-1"><em>1</em><b>Dilekçelerini tamamla</b><p>Cumhurbaşkanlığı → TBMM Başkanlığı → ilinin vekilleri. Site sıradaki hedefi kendisi getirir. 594'ü tamamlayan <span class="g-onur">…</span> kişi Onur Köşesi'nde.</p><a class="btn bg-red-600 hover:bg-red-500 text-white" href="/?dilekce=1">Dilekçe gönder</a></div>
+        <div class="gy-s gy-1"><em>1</em><b>Dilekçelerini tamamla</b><p>Cumhurbaşkanlığı → TBMM Başkanlığı → ilinin vekilleri. Site sıradaki hedefi kendisi getirir. 593'ü tamamlayan <span class="g-onur">…</span> kişi Onur Köşesi'nde.</p><a class="btn bg-red-600 hover:bg-red-500 text-white" href="/?dilekce=1">Dilekçe gönder</a></div>
         <div class="gy-s gy-2"><em>2</em><b>Üç kişiye gönderttir</b><p>Çevrendeki üç kişiye dilekçe gönderttir, sayfayı paylaş. Özellikle dilekçe gelmeyen illerde tanıdığın varsa.</p><button type="button" class="btn bg-emerald-600 hover:bg-emerald-500 text-white" data-up-share>📤 Bu sayfayı paylaş</button></div>
         <div class="gy-s gy-3"><em>3</em><b>Vaka bildir, sahaya çık</b><p>Şehrindeki eski ya da yeni vakayı bildir; eylemini, davanı Sahadan Paylaş'a ekle.</p><a class="btn bg-amber-600 hover:bg-amber-500 text-white" href="/?vaka=bildir">🐾 Vakayı bildir</a></div>
       </div>
@@ -540,6 +540,7 @@ function siraBoya(pre, cok) {
     var out = {}, lines = m[1].trim().split('\n');
     for (var i = 0; i < lines.length; i++) {
       var c = lines[i].split('|');
+      if ((c[4] || '').trim() === 'pasif') continue; // görevi sona eren vekil: numara korunur, listede gösterilmez
       if (c.length >= 3) out[i + 1] = { city: c[0].trim(), name: c[1].trim(), party: c[2].trim() };
     }
     return out;
@@ -1887,7 +1888,7 @@ async function guncellemeDoldur() {
   var vk = await al('list_almanac_cases');
   if (vk) { var kil = {}; vk.forEach(function (x) { if (x.city) kil[x.city] = 1; }); yaz('vaka', fmtN(vk.length)); yaz('vakail', String(Object.keys(kil).length)); }
   var rk = await al('public_petition_ranking');
-  if (rk) { yaz('kisi', fmtN(rk.length)); yaz('onur', String(rk.filter(function (x) { return Number(x.toplam) >= 594; }).length)); }
+  if (rk) { yaz('kisi', fmtN(rk.length)); yaz('onur', String(rk.filter(function (x) { return Number(x.toplam) >= 593; }).length)); }
 }
 async function loadCounters() {
   // Kampanya gunu (Istanbul saatine gore, 25 Eylul = 1. gun)
@@ -1933,9 +1934,9 @@ async function statsLoad() {
   if (rk) {
     $('st-kisi').textContent = fmtN(rk.length);
     var ob = $('st-onur'); ob.textContent = '';
-    var t594 = rk.filter(function (x) { return Number(x.toplam) >= 594; }).length;
+    var t594 = rk.filter(function (x) { return Number(x.toplam) >= 593; }).length;
     var t100 = rk.filter(function (x) { return Number(x.toplam) >= 100; }).length;
-    bar(ob, '594 tamamlayan', t594, Math.max(t100, 1)); bar(ob, '100 barajını aşan', t100, Math.max(t100, 1));
+    bar(ob, '593 tamamlayan', t594, Math.max(t100, 1)); bar(ob, '100 barajını aşan', t100, Math.max(t100, 1));
   }
   if (pm) {
     var low = function (s) { return String(s || '').trim().toLocaleLowerCase('tr'); };
@@ -4447,7 +4448,7 @@ function bvHazirla() {
       [BV_LINK.cimer, ['📞 155 Polis', 'tel:155'], ['📞 156 Jandarma', 'tel:156']]));
     s.appendChild(bvKart(2, 'Ekler', ekListe + ' İlanın ekran görüntüsünü ve linkini, yayınlayan hesabın adını kaydet.', '', [BV_LINK.vaka]));
   } else if (k === 'iptal') {
-    s.appendChild(bvKart(1, 'Asıl dilekçen: Cumhurbaşkanlığı, TBMM ve vekiller', 'Kampanyanın ana yolu bu: kendi e-postandan 594 dilekçe. Site sıradaki hedefi kendisi getirir.', '', [BV_LINK.dilekce]));
+    s.appendChild(bvKart(1, 'Asıl dilekçen: Cumhurbaşkanlığı, TBMM ve vekiller', 'Kampanyanın ana yolu bu: kendi e-postandan 593 dilekçe. Site sıradaki hedefi kendisi getirir.', '', [BV_LINK.dilekce]));
     s.appendChild(bvKart(2, 'CİMER’den görüş ve öneri', 'Ek olarak CİMER’den “Görüş/Öneri” türüyle Tarım ve Orman Bakanlığına ve Cumhurbaşkanlığına yazabilirsin.',
       'İlgili Makama,\n\nKonu: 7527 sayılı Kanun’un iptali talebi.\n\n30 Temmuz 2024’te kabul edilen 7527 sayılı Kanun ile sokakta yaşayan hayvanların toplanması, kapatılması ve öldürülmesinin yolu açılmıştır. Uygulamada zehirleme, şiddet ve barınaklarda ölümler artmış, failler çoğu zaman cezasız kalmıştır.\n\nAnayasa’nın 74. maddesindeki dilekçe hakkıma dayanarak 7527 sayılı Kanun’un yaşam hakkını zedeleyen hükümlerinin iptal edilmesini, hayvanların yaşadıkları yerde kısırlaştırma, aşılama ve bakım ile korunmasını esas alan bir düzenleme yapılmasını arz ederim.\n\n' + bvBugun() + '\n' + ad,
       [BV_LINK.cimer]));

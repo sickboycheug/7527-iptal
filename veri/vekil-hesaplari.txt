@@ -532,7 +532,7 @@
 531|Ulaş KARASU|Sivas|ulasskarasu||
 532|Abdulkadir Emin ÖNEN|Şanlıurfa|||
 533|Abdürrahim DUSAK|Şanlıurfa|||
-534|Bekir BOZDAĞ|Şanlıurfa|bybekirbozdag|bekirbozdag|
+534|Bekir BOZDAĞ|Şanlıurfa|bybekirbozdag|bekirbozdag||pasif
 535|Cevahir Asuman YAZMACI|Şanlıurfa|||
 536|Dilan KUNT AYAN|Şanlıurfa|dilankuntayan||
 537|Ferit ŞENYAŞAR|Şanlıurfa|||

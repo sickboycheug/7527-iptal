@@ -531,7 +531,7 @@ Sivas|Rukiye TOY|AK Parti|rukiye.toy@tbmm.gov.tr
 Sivas|Ulaş KARASU|Yeni Parti|ulas.karasu@tbmm.gov.tr
 Şanlıurfa|Abdulkadir Emin ÖNEN|AK Parti|emin.onen@tbmm.gov.tr
 Şanlıurfa|Abdürrahim DUSAK|AK Parti|abdurrahim.dusak@tbmm.gov.tr
-Şanlıurfa|Bekir BOZDAĞ|AK Parti|bekir.bozdag@tbmm.gov.tr
+Şanlıurfa|Bekir BOZDAĞ|AK Parti|bekir.bozdag@tbmm.gov.tr|pasif
 Şanlıurfa|Cevahir Asuman YAZMACI|AK Parti|cevahirasuman.yazmaci@tbmm.gov.tr
 Şanlıurfa|Dilan KUNT AYAN|DEM PARTİ|dilan.kuntayan@tbmm.gov.tr
 Şanlıurfa|Ferit ŞENYAŞAR|DEM PARTİ|ferit.senyasar@tbmm.gov.tr

@@ -296,7 +296,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <h3>Sitemiz yenilendi</h3>
 <img src="/gorsel/og-guncelleme.jpg?v=2" width="1200" height="630" loading="lazy" decoding="async" alt="Sitemiz yenilendi" style="display:block;width:100%;height:auto;border-radius:14px;margin:4px 0 16px">
 <p>Daha hızlı ve daha kolay dilekçe için siteyi baştan düzenledik.</p>
-<p>✉️ <b>Dilekçe:</b> PDF indirmek ya da eklemek yok. Dilekçenin tam metni e-postanın içinde gider; sadece Gönder’e bas, siteye dönüp “Gönderdim” de. Sıra kendiliğinden gelir: önce Cumhurbaşkanlığı, sonra TBMM Başkanlığı, sonra 592 vekil.</p>
+<p>✉️ <b>Dilekçe:</b> PDF indirmek ya da eklemek yok. Dilekçenin tam metni e-postanın içinde gider; sadece Gönder’e bas, siteye dönüp “Gönderdim” de. Sıra kendiliğinden gelir: önce Cumhurbaşkanlığı, sonra TBMM Başkanlığı, sonra 591 vekil.</p>
 <p>🐾 <b>Vaka:</b> Vaka Almanağı, Barınak ve tek bir Harita. İmza kampanyası ve dava takibi vakanın kendi kartında.</p>
 <p>📣 <b>Sahadan:</b> Eylem ve etkinlikler, Bugünün Hedefi, Onur Köşesi ve Gönüllü.</p>
 <p>📰 <b>Bülten:</b> Haberler, bildiriler, basında biz ve slaytlar. Canlı yayın ve sohbet her sayfada sağ altta; sorular 24 saat içinde yanıtlanır.</p>
@@ -610,7 +610,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="/kaynak/sbkopru.js?v=3"></script>
-<script src="/kaynak/og.js?v=35" defer></script>
+<script src="/kaynak/og.js?v=36" defer></script>
 <script src="/kaynak/yasam.js?v=5" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=3" defer></script>
@@ -1025,7 +1025,7 @@ async function ilSinirlari(svg, sonra) {
         var vm=res[1].match(/var MP_VOTES = \{([\s\S]*?)\};/);if(vm)vm[1].replace(/(\d+):"([KRYC])"/g,function(_,i,v){oy[i]=v;return ''});
         (res[0]||[]).forEach(function(r){sayi[r.mp_id]=Number(r.total)});
         (res[2]||[]).forEach(function(r){imz[Number(r.mp_id)]=1});
-        HD.all=m[1].trim().split('\n').map(function(l,i){var c=l.split('|'),id=i+1;return{id:id,city:(c[0]||'').trim(),name:(c[1]||'').trim(),party:(c[2]||'').trim(),total:sayi[id]||0,vote:oy[id]||'',imza:!!imz[id]}}).filter(function(x){return x.name});
+        HD.all=m[1].trim().split('\n').map(function(l,i){var c=l.split('|'),id=i+1;return{id:id,city:(c[0]||'').trim(),name:(c[1]||'').trim(),party:(c[2]||'').trim(),pasif:(c[4]||'').trim()==='pasif',total:sayi[id]||0,vote:oy[id]||'',imza:!!imz[id]}}).filter(function(x){return x.name&&!x.pasif});
         if(!HD.hazir){HD.hazir=true;var o={};HD.all.forEach(function(x){o[x.city]=1});
           Object.keys(o).sort(function(p,s){return p.localeCompare(s,'tr')}).forEach(function(v){var op=el('option',null,v);op.value=v;$('hd-il').appendChild(op)});
           $('hd-q').addEventListener('input',function(){HD.n=6;hdCiz()});$('hd-il').addEventListener('change',function(){HD.n=6;hdCiz()});
