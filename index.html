@@ -7156,6 +7156,25 @@ function tekilDilekce(rows) {
   return rows.filter(function (r) { var k = r.petition_number || ''; if (!k) return true; if (gor[k]) return false; gor[k] = 1; return true; })
     .sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });   // en yeni üstte, eskisi gibi
 }
+// Kişi = telefon, e-posta VEYA aynı ildeki aynı ad-soyad (ilk + son kelime, Türkçe harf farksız); eşleşmeler zincirleme birleşir (kural 10)
+// Yalnız adı aynı olup telefonu/e-postası ve ili farklı olanlar AYRI kişidir (11.12.2026 kararı). İli boş kayıt, aynı adlı ilk kayda bağlanır.
+// "Tekrarları bul" ve "TÜM KİŞİLER" listesi (durum süzgeçleri) aynı kuralı buradan kullanır. Dönen işlev: kayıt sırası → kişi anahtarı.
+function tkKisiBagla(items) {
+  var ebeveyn = {}, adIlk = {}, ilsiz = [];
+  function kok(a) { while (ebeveyn[a] !== a) { ebeveyn[a] = ebeveyn[ebeveyn[a]]; a = ebeveyn[a]; } return a; }
+  function birlestir(a, b) { if (!(a in ebeveyn)) ebeveyn[a] = a; if (!(b in ebeveyn)) ebeveyn[b] = b; var ra = kok(a), rb = kok(b); if (ra !== rb) ebeveyn[rb] = ra; }
+  items.forEach(function (it, ix) {
+    var id = '#' + ix; ebeveyn[id] = id;
+    if (it.n && it.n.key) birlestir(id, 'C:' + it.n.key);
+    var w = rkNorm(it.name).split(' ').filter(Boolean);
+    if (w.length < 2) return;
+    var raw = it.raw || {}, ad = w[0] + ' ' + w[w.length - 1], il = rkNorm(raw.city || raw.country);
+    if (il) { birlestir(id, 'N:' + ad + '|' + il); if (!adIlk[ad]) adIlk[ad] = id; }
+    else ilsiz.push([id, ad]);
+  });
+  ilsiz.forEach(function (x) { if (adIlk[x[1]]) birlestir(x[0], adIlk[x[1]]); else adIlk[x[1]] = x[0]; });
+  return function (ix) { return kok('#' + ix); };
+}
 async function tekrarAnaliz() {
   if (tekrarBusy) return;
   if (admKutuKapat('tekrar-sonuc')) return;
@@ -7193,25 +7212,11 @@ async function tekrarAnaliz() {
         name: c.name || '', contact: c.contact || '', target: c.targetName || '', n: n, raw: c });
       if (btn && i % 25 === 0) btn.textContent = 'Çözülüyor (' + i + '/' + rows.length + ')...';
     }
-    // Kişi = telefon, e-posta VEYA aynı ildeki aynı ad-soyad (ilk + son kelime, Türkçe harf farksız); eşleşmeler zincirleme birleşir (kural 10)
-    // Yalnız adı aynı olup telefonu/e-postası ve ili farklı olanlar AYRI kişidir (11.12.2026 kararı). İli boş kayıt, aynı adlı ilk kayda bağlanır.
-    var ebeveyn = {}, adIlk = {}, ilsiz = [];
-    function kok(a) { while (ebeveyn[a] !== a) { ebeveyn[a] = ebeveyn[ebeveyn[a]]; a = ebeveyn[a]; } return a; }
-    function birlestir(a, b) { if (!(a in ebeveyn)) ebeveyn[a] = a; if (!(b in ebeveyn)) ebeveyn[b] = b; var ra = kok(a), rb = kok(b); if (ra !== rb) ebeveyn[rb] = ra; }
-    items.forEach(function (it, ix) {
-      var id = '#' + ix; ebeveyn[id] = id;
-      if (it.n.key) birlestir(id, 'C:' + it.n.key);
-      var w = rkNorm(it.name).split(' ').filter(Boolean);
-      if (w.length < 2) return;
-      var ad = w[0] + ' ' + w[w.length - 1], il = rkNorm(it.raw.city || it.raw.country);
-      if (il) { birlestir(id, 'N:' + ad + '|' + il); if (!adIlk[ad]) adIlk[ad] = id; }
-      else ilsiz.push([id, ad]);
-    });
-    ilsiz.forEach(function (x) { if (adIlk[x[1]]) birlestir(x[0], adIlk[x[1]]); else adIlk[x[1]] = x[0]; });
+    var kok = tkKisiBagla(items);
     var groups = {};
     items.forEach(function (it, ix) {
       if (it.type === 'mp' && mpAdAyni(it.target)) return;
-      var k = kok('#' + ix) + '|' + it.type + '|' + it.target;
+      var k = kok(ix) + '|' + it.type + '|' + it.target;
       (groups[k] = groups[k] || []).push(it);
     });
     var sayim = { sil: 0 }, grupSayisi = 0, grupListe = [], onayliGrup = {};
@@ -7305,15 +7310,22 @@ function tkDuzenleEkle(x, r) {
   r.appendChild(db);
 }
 function tkKisiGrupla(tum) {
-  var map = {}, out = [];
-  tum.forEach(function (x) {
-    var k = (x.n && x.n.key) ? x.n.key : 'no:' + x.no;
+  var map = {}, out = [], kok = tkKisiBagla(tum);
+  tum.forEach(function (x, ix) {
+    var k = kok(ix);
     if (!map[k]) { map[k] = { key: k, recs: [] }; out.push(map[k]); }
     map[k].recs.push(x);
   });
   out.forEach(function (p) {
     p.recs.sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
-    p.rep = p.recs.filter(function (x) { return x.confirmed; })[0] || p.recs[0];
+    // Temsilci kayıt: önce iletişimi geçerli olanlar, onların içinde onaylı olan
+    var gecerli = p.recs.filter(function (x) { return x.n && x.n.kind; }), aday = gecerli.length ? gecerli : p.recs;
+    p.rep = aday.filter(function (x) { return x.confirmed; })[0] || aday[0];
+    // Kişinin farklı yazılmış ad ve iletişimleri (silme/düzenleme hepsini etkiler, önceden gösterilir)
+    var fa = {}, fi = {};
+    p.recs.forEach(function (x) { var t = rkNorm(x.name); if (t && !fa[t]) fa[t] = x.name.trim(); if (x.n && x.n.key && !fi[x.n.key]) fi[x.n.key] = String(x.contact).trim(); });
+    p.adlar = Object.keys(fa).map(function (t) { return fa[t]; }); p.iletisimler = Object.keys(fi).map(function (t) { return fi[t]; });
+    p.farkli = (p.adlar.length > 1 || p.iletisimler.length > 1) ? p.adlar.join(', ') + ' · ' + p.iletisimler.join(', ') : '';
     var nm = p.recs.filter(function (x) { return (x.name || '').trim(); })[0];
     p.name = nm ? nm.name : '';
     p.country = ((p.rep.raw || {}).country || '').trim();
@@ -7352,7 +7364,7 @@ function tkKisiDuzenle(p, r) {
     if (a[0] === 'name' || a[0] === 'contact') l.className += ' col-span-2';
     gr.appendChild(l);
   });
-  var msg = tkEl('p', 'text-[10px] text-zinc-400', 'Bu kişinin ' + p.toplam + ' dilekçesinin hepsinde değişir. Telefon ve e-posta ikisi birden yazılabilir.');
+  var msg = tkEl('p', 'text-[10px] text-zinc-400', 'Bu kişinin ' + p.toplam + ' dilekçesinin hepsinde değişir.' + (p.farkli ? ' Şu bilgilerin yerine de bu yazılır: ' + p.farkli + '.' : '') + ' Telefon ve e-posta ikisi birden yazılabilir.');
   var kb = tkEl('button', 'px-3 py-1 bg-emerald-700 hover:bg-emerald-600 rounded text-[11px] text-white font-bold', 'Kaydet');
   kb.type = 'button';
   var ib = tkEl('button', 'px-3 py-1 bg-zinc-700 hover:bg-zinc-600 rounded text-[11px] text-white font-bold ml-2', 'Vazgeç');
@@ -7439,6 +7451,7 @@ function tkKisiler(tum) {
       r.appendChild(tkEl('span', 'text-[11px] text-white font-semibold', p.name || '(ad yok)'));
       r.appendChild(tkEl('span', 'text-zinc-400', (p.rep.contact || '(iletişim yok)') + ' · ' + (p.country ? p.country + (p.city ? ', ' + p.city : '') : (p.city || 'şehir yok'))));
       r.appendChild(tkEl('span', p.onayli ? 'text-emerald-400 font-bold' : 'text-amber-400 font-bold', p.toplam + ' dilekçe · ' + p.onayli + ' onaylı'));
+      if (p.farkli) r.appendChild(tkEl('span', 'basis-full text-zinc-500 break-all', 'Tek kişi sayılan bilgiler: ' + p.farkli));
       var bt = tkEl('div', 'basis-full flex flex-wrap items-center gap-1.5'); r.appendChild(bt);
       tkIletisimEkle(p.rep, bt);
       tkKisiDuzenle2(p, r, bt);
@@ -7465,7 +7478,7 @@ function tkKisiler(tum) {
       bt.appendChild(dl);
       var hs = tkEl('button', 'px-2 py-1 bg-red-900 hover:bg-red-800 rounded text-[10px] text-white font-bold', '🗑 Kişiyi sil (' + p.toplam + ' dilekçe)'); hs.type = 'button';
       hs.onclick = async function () {
-        if (!confirm((p.name || 'Bu kişi') + ' — ' + p.toplam + ' dilekçenin HEPSİ SİLİNECEK. (Silinenler kutusuna gider, oradan geri getirilebilir.) Devam edilsin mi?')) return;
+        if (!confirm((p.name || 'Bu kişi') + ' — ' + p.toplam + ' dilekçenin HEPSİ SİLİNECEK.' + (p.farkli ? '\nBu kişide birleşen bilgiler: ' + p.farkli + '\n' : ' ') + '(Silinenler kutusuna gider, oradan geri getirilebilir.) Devam edilsin mi?')) return;
         hs.disabled = true; hs.textContent = '...';
         try {
           var nums = p.recs.map(function (x) { return x.no; }), sil = 0;
