@@ -877,7 +877,7 @@ function siraBoya(pre, cok) {
          Hiçbir bilgi kaydedilmez ve sunucuya gitmez; dilekçe yalnızca bu cihazda hazırlanır. -->
     <section id="bv-box" class="hidden bv">
       <div class="flex items-start justify-between gap-2">
-        <div><h4 class="font-impact text-lg text-white uppercase tracking-wide">📝 Başvuru Rehberi</h4>
+        <div><h4 class="font-impact text-lg text-white uppercase tracking-wide">⚖️ Hukuki Başvuru: CİMER · Savcılık · AYM · AİHM</h4>
         <p class="text-[12px] text-zinc-400">Durumu seç, bilgileri gir: nereye, nasıl başvuracağın ve hazır dilekçen çıksın. Yazdıkların kaydedilmez.</p></div>
       </div>
       <div class="bv-d" id="bv-d"></div>
@@ -3956,7 +3956,7 @@ function tekBasvuru() {
     var ust = document.getElementById('ust-alt') || document.getElementById('ust-nav');
     if (ust && ust.parentNode === document.body) document.body.insertBefore(w, ust.nextSibling); else document.body.insertBefore(w, document.body.firstChild);
     w.appendChild(box); box.classList.remove('hidden'); box.style.display = '';
-    document.title = 'CİMER / resmî başvuru rehberi | 7527iptal.org';
+    document.title = 'Hukuki Başvuru: CİMER, Savcılık, AYM, AİHM | 7527iptal.org';
     document.documentElement.classList.add('tek-hazir');
   } catch (e) {}
 }
@@ -4251,7 +4251,7 @@ if (window.SOHBET_MODU) (function () {
     var sh = parseInt(new URLSearchParams(location.search).get('saha') || '', 10);
     if (sh > 0) { fpAcilacak = sh; panoAc('saha', false); }
     // Hakikat sayfasındaki "+ Sen de ekle": Sahadan Paylaş formu açık gelir
-    else if (new URLSearchParams(location.search).get('saha') === 'ekle') { panoAc('saha', false); tekForm(); fpFormAc(); }
+    else if (new URLSearchParams(location.search).get('saha') === 'ekle') { var _ft = new URLSearchParams(location.search).get('tur'); if (_ft && FP_TUR[_ft]) fpFormTur = _ft; panoAc('saha', false); tekForm(); fpFormAc(); }
     else if (new URLSearchParams(location.search).get('basvuru') === '1') { tekBasvuru(); }
   } catch (e) {}
   if (window.SOHBET_MODU) { smListeCiz(); refreshChat(true); refreshOnline(); }
