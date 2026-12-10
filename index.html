@@ -7193,16 +7193,21 @@ async function tekrarAnaliz() {
         name: c.name || '', contact: c.contact || '', target: c.targetName || '', n: n, raw: c });
       if (btn && i % 25 === 0) btn.textContent = 'Çözülüyor (' + i + '/' + rows.length + ')...';
     }
-    // Kişi = telefon, e-posta VEYA ad-soyad (ilk + son kelime, Türkçe harf farksız); eşleşmeler zincirleme birleşir (kural 10)
-    var ebeveyn = {};
+    // Kişi = telefon, e-posta VEYA aynı ildeki aynı ad-soyad (ilk + son kelime, Türkçe harf farksız); eşleşmeler zincirleme birleşir (kural 10)
+    // Yalnız adı aynı olup telefonu/e-postası ve ili farklı olanlar AYRI kişidir (11.12.2026 kararı). İli boş kayıt, aynı adlı ilk kayda bağlanır.
+    var ebeveyn = {}, adIlk = {}, ilsiz = [];
     function kok(a) { while (ebeveyn[a] !== a) { ebeveyn[a] = ebeveyn[ebeveyn[a]]; a = ebeveyn[a]; } return a; }
     function birlestir(a, b) { if (!(a in ebeveyn)) ebeveyn[a] = a; if (!(b in ebeveyn)) ebeveyn[b] = b; var ra = kok(a), rb = kok(b); if (ra !== rb) ebeveyn[rb] = ra; }
     items.forEach(function (it, ix) {
       var id = '#' + ix; ebeveyn[id] = id;
       if (it.n.key) birlestir(id, 'C:' + it.n.key);
       var w = rkNorm(it.name).split(' ').filter(Boolean);
-      if (w.length >= 2) birlestir(id, 'N:' + w[0] + ' ' + w[w.length - 1]);
+      if (w.length < 2) return;
+      var ad = w[0] + ' ' + w[w.length - 1], il = rkNorm(it.raw.city || it.raw.country);
+      if (il) { birlestir(id, 'N:' + ad + '|' + il); if (!adIlk[ad]) adIlk[ad] = id; }
+      else ilsiz.push([id, ad]);
     });
+    ilsiz.forEach(function (x) { if (adIlk[x[1]]) birlestir(x[0], adIlk[x[1]]); else adIlk[x[1]] = x[0]; });
     var groups = {};
     items.forEach(function (it, ix) {
       if (it.type === 'mp' && mpAdAyni(it.target)) return;
@@ -7571,7 +7576,7 @@ function tekrarCiz(toplam, grupSayisi, sayim, onaysiz, hatali, grupListe, tum) {
   }
   if (grupListe && grupListe.length) {
     box.appendChild(tkEl('p', 'text-[11px] font-bold text-fuchsia-300 pt-1', 'Tekrar edenler — tek tek kontrol et:'));
-    box.appendChild(tkEl('p', 'text-[10px] text-zinc-500', 'Önce "Dilekçeler (Excel)" ile yedek indir. Her kişi/hedef için KALACAK bir kayıt var (en güncel kayıt). Kişi telefon, e-posta veya ad-soyaddan biriyle eşleşir; satırlardaki iletişime ve ile bakıp karar ver. Diğerlerinin hepsinde Sil var.'));
+    box.appendChild(tkEl('p', 'text-[10px] text-zinc-500', 'Önce "Dilekçeler (Excel)" ile yedek indir. Her kişi/hedef için KALACAK bir kayıt var (en güncel kayıt). Kişi telefon, e-posta veya aynı ildeki aynı ad-soyadla eşleşir; adı aynı ama iletişimi ve ili farklı olanlar ayrı kişi sayılır. Satırlardaki iletişime ve ile bakıp karar ver. Diğerlerinin hepsinde Sil var.'));
     var gl = tkEl('div', 'space-y-2 max-h-96 overflow-y-auto');
     grupListe.forEach(function (g) {
       var k = g.rows[0];
@@ -7585,15 +7590,15 @@ function tekrarCiz(toplam, grupSayisi, sayim, onaysiz, hatali, grupListe, tum) {
         r.appendChild(tkEl('span', 'basis-full text-zinc-400', (x.name || '(adsız)') + ' · ' + (x.contact || 'iletişim yok') + ' · ' + [(x.raw || {}).city, (x.raw || {}).district].filter(Boolean).join(' / ')));
         tkIletisimEkle(x, r);
         tkDuzenleEkle(x, r);
+        if (!x.confirmed) {
+          var gob = tkEl('button', 'px-2 py-1 bg-emerald-700 hover:bg-emerald-600 rounded text-white font-bold', '✓ Onaylandı');
+          gob.type = 'button'; gob.onclick = function () { tekrarOnayla(x, r, gob); }; r.appendChild(gob);
+        }
         if (x.act === 'keep') {
           r.appendChild(tkEl('span', 'text-sky-400 font-bold', 'KALACAK'));
           var kb = tkEl('button', 'px-2 py-1 bg-red-800 hover:bg-red-700 rounded text-white font-bold', '🗑 Sil');
           kb.type = 'button'; kb.onclick = function () { tekrarTekSil(x, r, kb); }; r.appendChild(kb);
         } else {
-          if (!x.confirmed) {
-            var gob = tkEl('button', 'px-2 py-1 bg-emerald-700 hover:bg-emerald-600 rounded text-white font-bold', '✓ Onaylandı');
-            gob.type = 'button'; gob.onclick = function () { tekrarOnayla(x, r, gob); }; r.appendChild(gob);
-          }
           var sb = tkEl('button', 'px-2 py-1 bg-red-800 hover:bg-red-700 rounded text-white font-bold', '🗑 Sil');
           sb.type = 'button'; sb.onclick = function () { tekrarTekSil(x, r, sb); }; r.appendChild(sb);
         }
