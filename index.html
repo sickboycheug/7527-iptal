@@ -3263,7 +3263,7 @@ function renderMpList(mps, fallback) {
     var tb = document.createElement('label');
     tb.className = 'flex items-center justify-between p-2.5 rounded-lg text-xs border-2 transition ' + (selectedTarget === 'mb' ? 'bg-amber-900/60 border-amber-500 text-white' : 'border-amber-700 bg-amber-950/40 text-amber-200') + (mbGitti ? ' opacity-60' : ' cursor-pointer');
     tb.innerHTML = '<div class="flex items-center gap-2 min-w-0"><input type="radio" name="mp_choice" value="mb" ' + (selectedTarget === 'mb' ? 'checked' : '') + (mbGitti ? ' disabled' : '') + ' class="accent-amber-500 shrink-0"><span class="truncate"><strong>TBMM BAŞKANLIĞI</strong> <span class="text-amber-300/80">(Meclis Başkanı)</span></span></div>' +
-      '<span class="text-[10px] px-2 py-0.5 rounded-full border shrink-0 ml-2 border-amber-600 text-amber-300">' + (mbGitti ? '✓ Gönderildi' : '2.') + '</span>';
+      (mbGitti ? '<span class="text-[10px] px-2 py-0.5 rounded-full border shrink-0 ml-2 border-amber-600 text-amber-300">✓ Gönderildi</span>' : '') + '<span class="text-[10px] px-2 py-0.5 rounded-full border shrink-0 ml-2 text-zinc-300 bg-zinc-800 border-zinc-600" title="Gönderilen dilekçe">✉ ' + ((typeof counters !== 'undefined' && counters.mb) || 0).toLocaleString('tr-TR') + '</span>';
     if (!mbGitti) tb.querySelector('input').addEventListener('change', function () { selectTarget('mb'); });
     container.insertBefore(tb, container.firstChild);
     // Cumhurbaşkanlığı listenin en başında (8 Aralık 2026: alıcılar tek listede)
@@ -3271,7 +3271,7 @@ function renderMpList(mps, fallback) {
     var cb = document.createElement('label');
     cb.className = 'flex items-center justify-between p-2.5 rounded-lg text-xs border-2 transition ' + (selectedTarget === 'cb' ? 'bg-amber-900/60 border-amber-500 text-white' : 'border-amber-700 bg-amber-950/40 text-amber-200') + (cbGitti ? ' opacity-60' : ' cursor-pointer');
     cb.innerHTML = '<div class="flex items-center gap-2 min-w-0"><input type="radio" name="mp_choice" value="cb" ' + (selectedTarget === 'cb' ? 'checked' : '') + (cbGitti ? ' disabled' : '') + ' class="accent-amber-500 shrink-0"><span class="truncate"><strong>CUMHURBAŞKANLIĞI</strong></span></div>' +
-      '<span class="text-[10px] px-2 py-0.5 rounded-full border shrink-0 ml-2 border-amber-600 text-amber-300">' + (cbGitti ? '✓ Gönderildi' : '1.') + '</span>';
+      (cbGitti ? '<span class="text-[10px] px-2 py-0.5 rounded-full border shrink-0 ml-2 border-amber-600 text-amber-300">✓ Gönderildi</span>' : '') + '<span class="text-[10px] px-2 py-0.5 rounded-full border shrink-0 ml-2 text-zinc-300 bg-zinc-800 border-zinc-600" title="Gönderilen dilekçe">✉ ' + ((typeof counters !== 'undefined' && counters.cb) || 0).toLocaleString('tr-TR') + '</span>';
     if (!cbGitti) cb.querySelector('input').addEventListener('change', function () { selectTarget('cb'); });
     container.insertBefore(cb, container.firstChild);
   } catch (e) {}
@@ -3349,6 +3349,11 @@ function selectMP(m) {
 // Hedef Seçimi
 function selectTarget(target) {
   selectedTarget = target;
+  // CB / TBMM seçilince önceki vekil seçimi kalkar (aksi halde listede vekil işaretli kalıyordu)
+  if (target === 'cb' || target === 'mb') {
+    selectedMP = null;
+    try { var smb = document.getElementById('selected-mp-badge'); if (smb) smb.classList.add('hidden'); } catch (e) {}
+  }
   var btnCb = document.getElementById('btn-target-cb');
   var btnMb = document.getElementById('btn-target-mb');
   var btnMp = document.getElementById('btn-target-mp');
@@ -5926,6 +5931,7 @@ async function refreshCounters() {
     counters.mpSigned = c.mp_signed     || 0;
     counters.volunteers = c.volunteers  || 0;
     updateCountersUI();
+    try { if (document.getElementById('mp-list-container')) filterMps(); } catch (eL) {}
     try { localStorage.setItem('7527_sayac', JSON.stringify(counters)); } catch (e) {}
     updateVolunteerBadge();
   } catch (e) {
