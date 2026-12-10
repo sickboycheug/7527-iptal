@@ -4086,13 +4086,42 @@ async function _dilekceGonder() {
   // Onaylıysa ikinci dilekçe oluşturulmaz. Onaysızsa yenisi açılmaz, o dilekçe kullanılır.
   if (!oncekiNo) {
     var mevcut = null;
+    // Mükerrer kontrolü tamamlanamazsa (zaman aşımı ya da hata) dilekçe OLUŞTURULMAZ.
+    // Kural: aynı kişi aynı hedefe ikinci dilekçe gönderemez; kontrol edilemeyen gönderim kabul edilmez.
+    var KONTROL_ZA = { zamanAsimi: true };
     try {
       var kh = await rkHash(name);
-      if (kh) mevcut = await _sureli(callRpc('petition_existing', {
-        p_hash: kh, p_type: selectedTarget,
-        p_id: selectedTarget === 'mp' && selectedMP ? String(selectedMP.id) : null
-      }), 5000);
-    } catch (e) { mevcut = null; }  // kontrol çalışmazsa dilekçe akışı aynen sürer
+      if (kh) mevcut = await Promise.race([
+        callRpc('petition_existing', {
+          p_hash: kh, p_type: selectedTarget,
+          p_id: selectedTarget === 'mp' && selectedMP ? String(selectedMP.id) : null
+        }),
+        new Promise(function (ok) { setTimeout(function () { ok(KONTROL_ZA); }, 10000); })
+      ]);
+    } catch (e) { mevcut = KONTROL_ZA; }
+    // Kişinin bütün bilgileriyle kontrol (ad-soyad, telefon, e-posta; zincirleme): kurulum-19.
+    if (!(mevcut && mevcut.no)) {
+      try {
+        var dk = await dkAnahtarlar(name, (document.getElementById('citizen-contact').value || ''));
+        if (dk.length) {
+          var dkNo = await Promise.race([
+            callRpc('petition_dupkey_find', { p_keys: dk, p_type: selectedTarget, p_id: selectedTarget === 'mp' && selectedMP ? String(selectedMP.id) : null }),
+            new Promise(function (ok) { setTimeout(function () { ok(KONTROL_ZA); }, 10000); })
+          ]);
+          if (dkNo === KONTROL_ZA) { mevcut = KONTROL_ZA; }
+          else if (dkNo) {
+            var dkSt = null;
+            try { dkSt = await _sureli(callRpc('petition_status', { p_petition_number: dkNo }), 10000); } catch (e) { dkSt = null; }
+            if (!dkSt) mevcut = KONTROL_ZA;
+            else mevcut = { no: dkNo, onay: !!dkSt.confirmed, tarih: dkSt.created_at || dkSt.tarih || Date.now() };
+          }
+        }
+      } catch (e) { mevcut = KONTROL_ZA; }
+    }
+    if (mevcut === KONTROL_ZA) {
+      alert('Dilekçe kontrolü şu an tamamlanamadı. Lütfen internet bağlantını kontrol edip birkaç saniye sonra tekrar dene. Dilekçen oluşturulmadı.');
+      return;
+    }
     if (mevcut && mevcut.no) {
       if (mevcut.onay) {
         if (selectedTarget === 'mp' && selectedMP) { try { markMpAsSent(selectedMP.id); filterMps(); updateSentMpNotice(); } catch (e) {} }
@@ -4156,6 +4185,15 @@ async function _dilekceGonder() {
       p_hash: (await rkHash(name)) || null
     });
     try { localStorage.setItem(tekrarAnahtar, lastPetitionNumber); } catch (e) {}
+    // Kişinin anahtarlarını bu dilekçeyle kaydet (sonraki gönderimlerde her cihazda engel). İki deneme.
+    try {
+      var dkK = await dkAnahtarlar(name, (document.getElementById('citizen-contact').value || ''));
+      if (dkK.length) {
+        var dkArg = { p_keys: dkK, p_type: selectedTarget, p_id: selectedTarget === 'mp' && selectedMP ? String(selectedMP.id) : null, p_no: lastPetitionNumber };
+        try { await callRpc('petition_dupkey_save', dkArg); }
+        catch (e1) { try { await callRpc('petition_dupkey_save', dkArg); } catch (e2) {} }
+      }
+    } catch (e) {}
     // Sunucu bu kişinin bu hedefteki eski numarasını döndürdüyse ve o dilekçe onaylıysa: yeni gönderim yok, bilgilendir ve yönlendir
     var sDurum = null;
     try { sDurum = await callRpc('petition_status', { p_petition_number: lastPetitionNumber }); } catch (e) { sDurum = null; }
@@ -6067,44 +6105,51 @@ function kalanMetni() {
   return top + ' dilekçeden ' + n + ' tanesini gönderdin, ' + (top - n) + ' dilekçen kaldı.';
 }
 var _senkAd = '';
+function _gonderimAnahtarlariniTemizle() {
+  var sil = [];
+  for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('7527_gonderim_') === 0) sil.push(k); }
+  sil.forEach(function (k) { localStorage.removeItem(k); });
+  localStorage.removeItem(SENT_MPS_KEY);
+}
 async function gonderilenSenkron(name) {
+  // "Gönderildi" durumu KİŞİYE bağlıdır, cihaza değil (kural 10). Kişi ad, telefon ya da e-postasından
+  // herhangi biriyle sunucuda tanınır; cihazdaki eski işaretler bu kişinin sunucu kaydıyla değiştirilir.
   name = (name || '').trim();
-  if (name.split(/\s+/).filter(function (p) { return p.length >= 2; }).length < 2) return false;
-  var anahtar = rkNorm ? rkNorm(name) : name.toLocaleLowerCase('tr');
+  var iletisim = ((document.getElementById('citizen-contact') || {}).value || '').trim();
+  var anahtar = (rkNorm ? rkNorm(name) : name.toLocaleLowerCase('tr')) + '|' + iletisim.toLowerCase();
   if (_senkAd === anahtar) return true;
-  var kh = null;
-  try { kh = await rkHash(name); } catch (e) { return false; }
-  if (!kh) return false;
-  var rows = null;
-  try { rows = await callRpc('petition_sent_targets', { p_hash: kh }); } catch (e) { rows = null; }
-  if (Array.isArray(rows)) {
-    // Sunucu esas alınır: cihazda "gönderildi" görünüp sunucuda onaylı dilekçesi olmayan vekil listeye geri döner
-    try {
-      var sunucu = rows.filter(function (r) { return r.recipient_type === 'mp'; }).map(function (r) { return parseInt(r.recipient_id, 10); }).filter(Boolean);
-      localStorage.setItem(SENT_MPS_KEY, JSON.stringify(sunucu));
-    } catch (eS) {}
-    rows.forEach(function (r) {
-      if (r.recipient_type === 'mp') { var id = parseInt(r.recipient_id, 10); if (id) markMpAsSent(id); }
-      else if (r.recipient_type === 'cb' || r.recipient_type === 'mb') {
-        try { localStorage.setItem('7527_gonderim_' + r.recipient_type + '_onay', '1'); } catch (e) {}
-      }
+  var dk = [];
+  try { dk = await dkAnahtarlar(name, iletisim); } catch (e) { return false; }
+  if (!dk.length) return false;
+  var hedefler = null, adKayit = null;
+  try { hedefler = await callRpc('petition_dupkey_targets', { p_keys: dk }); } catch (e) { hedefler = null; }
+  if (!Array.isArray(hedefler)) return false; // sunucuya ulaşılamadı: ekrandaki durum değiştirilmez
+  // Eski kayıtlar (yalnızca ad özetiyle tutulanlar) da eklenir.
+  try { var kh = await rkHash(name); if (kh) adKayit = await callRpc('petition_sent_targets', { p_hash: kh }); } catch (e) { adKayit = null; }
+  (Array.isArray(adKayit) ? adKayit : []).forEach(function (r) {
+    var t = r.recipient_type, id = t === 'mp' ? String(parseInt(r.recipient_id, 10) || '') : '';
+    if ((t === 'cb' || t === 'mb' || (t === 'mp' && id)) && !hedefler.some(function (h) { return h.p_type === t && String(h.mp_id || '') === id; }))
+      hedefler.push({ p_type: t, mp_id: id, petition_no: r.petition_number || r.no || '1' });
+  });
+  var mps = [];
+  hedefler.forEach(function (r) {
+    if (r.p_type === 'mp') { var id = parseInt(r.mp_id, 10); if (id && mps.indexOf(id) === -1) mps.push(id); }
+  });
+  try {
+    _gonderimAnahtarlariniTemizle();
+    localStorage.setItem(SENT_MPS_KEY, JSON.stringify(mps));
+    hedefler.forEach(function (r) {
+      var k = '7527_gonderim_' + r.p_type + (r.p_type === 'mp' ? '_' + r.mp_id : '');
+      localStorage.setItem(k, r.petition_no); localStorage.setItem(k + '_onay', '1');
     });
-  } else {
-    // Sunucu fonksiyonu yoksa: yalnızca CB / TBMM tek tek sorulur
-    var hedefler = ['cb', 'mb'];
-    for (var i = 0; i < hedefler.length; i++) {
-      try {
-        var r = await callRpc('petition_existing', { p_hash: kh, p_type: hedefler[i], p_id: null });
-        if (r && r.no && r.onay) {
-          localStorage.setItem('7527_gonderim_' + hedefler[i], r.no);
-          localStorage.setItem('7527_gonderim_' + hedefler[i] + '_onay', '1');
-        }
-      } catch (e) {}
-    }
-  }
+  } catch (e) {}
   _senkAd = anahtar;
   try { filterMps(); updateSentMpNotice(); } catch (e) {}
   return true;
+}
+function gonderimIsaretleriniSifirla() {
+  try { _gonderimAnahtarlariniTemizle(); } catch (e) {}
+  _senkAd = '';
 }
 async function hedefSunucuKontrol() {
   var name = (document.getElementById('citizen-name').value || '').trim();
@@ -7738,6 +7783,28 @@ function rkKey(name) {
   var n = rkNorm(name);
   return n.split(' ').length < 2 ? '' : n;   // ad ve soyad birlikte olmalı
 }
+// Mükerrer anahtarları: ad-soyad (ilk + son kelime), telefon (son 10 hane), e-posta. Sunucuya yalnızca SHA-256 özeti gider.
+// Aynı normalleştirme yerel geçmiş-veri aktarımında da kullanılır (works7527iptal/dupkeys-aktarim.py): değiştirirsen ikisini birlikte değiştir.
+async function dkAnahtarlar(name, contact) {
+  var ks = [];
+  var w = rkNorm(name).split(' ').filter(Boolean);
+  if (w.length >= 2) ks.push('N:' + w[0] + ' ' + w[w.length - 1]);
+  var c = String(contact || '').trim().toLowerCase();
+  if (c.indexOf('@') >= 0) {
+    var e = c.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/);
+    if (e) ks.push('E:' + e[0]);
+  } else {
+    var d = c.replace(/\D/g, '');
+    if (d.length >= 10) ks.push('P:' + d.slice(-10));
+  }
+  if (!window.crypto || !crypto.subtle) throw new Error('kripto_yok');
+  var out = [];
+  for (var i = 0; i < ks.length; i++) {
+    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('7527iptal|dk|' + ks[i]));
+    out.push(Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''));
+  }
+  return out;
+}
 async function rkHash(name) {
   var k = rkKey(name);
   if (!k || !window.crypto || !crypto.subtle) return '';
@@ -8328,12 +8395,16 @@ function rkAdminSatirlar(liste) {
         guvenli('hedef seçimi', function() { siradakineGec(siradakiHedef()); });
         guvenli('sıradaki hedef kontrolü', function() {
           var nm = document.getElementById('citizen-name');
-          if (nm) {
-            var zam = null;
-            nm.addEventListener('change', hedefSunucuKontrol);
-            nm.addEventListener('input', function () { clearTimeout(zam); zam = setTimeout(hedefSunucuKontrol, 900); });
-            setTimeout(function () { if (nm.value) hedefSunucuKontrol(); }, 1500);
-          }
+          var ilt = document.getElementById('citizen-contact');
+          // Kişi tanınmadan cihazdaki eski "gönderildi" işaretleri gösterilmez (başka biri aynı cihazı kullanabilir).
+          if ((!nm || !nm.value.trim()) && (!ilt || !ilt.value.trim())) gonderimIsaretleriniSifirla();
+          var zam = null;
+          [nm, ilt].forEach(function (el) {
+            if (!el) return;
+            el.addEventListener('change', hedefSunucuKontrol);
+            el.addEventListener('input', function () { clearTimeout(zam); zam = setTimeout(hedefSunucuKontrol, 900); });
+          });
+          setTimeout(function () { if ((nm && nm.value) || (ilt && ilt.value)) hedefSunucuKontrol(); }, 1500);
         });
 
         guvenli('video dinleyicileri', function() {
