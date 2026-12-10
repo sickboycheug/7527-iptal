@@ -7177,10 +7177,13 @@ async function tekrarAnaliz() {
     }
     rows = tekilDilekce(rows);
     if (!rows.length) { alert('Henüz kayıt yok.'); return; }
-    var marked = {};
-    try { (await callRpc('admin_tekrar_numbers', { p_pin: adminPinCache }) || []).forEach(function (no) { marked[no] = 1; }); } catch (e) {}
+    var marked = {}, isaretEksik = [];
+    if (btn) btn.textContent = 'Tekrar işaretleri alınıyor...';
+    try { var tkN = await _sureli(callRpc('admin_tekrar_numbers', { p_pin: adminPinCache }), 20000); if (tkN === null) isaretEksik.push('tekrar'); (tkN || []).forEach(function (no) { marked[no] = 1; }); } catch (e) { isaretEksik.push('tekrar'); }
     var gec = {};
-    try { (await callRpc('admin_gecici_numbers', { p_pin: adminPinCache }) || []).forEach(function (no) { gec[no] = 1; }); } catch (e) {}
+    if (btn) btn.textContent = 'Geçici işaretleri alınıyor...';
+    try { var gcN = await _sureli(callRpc('admin_gecici_numbers', { p_pin: adminPinCache }), 20000); if (gcN === null) isaretEksik.push('geçici'); (gcN || []).forEach(function (no) { gec[no] = 1; }); } catch (e) { isaretEksik.push('geçici'); }
+    if (isaretEksik.length) alert('Sunucudan "' + isaretEksik.join('" ve "') + '" işaretleri 20 saniyede alınamadı. Analiz bu işaretler olmadan sürüyor.');
     var items = [], hatali = 0;
     for (var i = 0; i < rows.length; i++) {
       var c = {};
@@ -7190,11 +7193,20 @@ async function tekrarAnaliz() {
         name: c.name || '', contact: c.contact || '', target: c.targetName || '', n: n, raw: c });
       if (btn && i % 25 === 0) btn.textContent = 'Çözülüyor (' + i + '/' + rows.length + ')...';
     }
+    // Kişi = telefon, e-posta VEYA ad-soyad (ilk + son kelime, Türkçe harf farksız); eşleşmeler zincirleme birleşir (kural 10)
+    var ebeveyn = {};
+    function kok(a) { while (ebeveyn[a] !== a) { ebeveyn[a] = ebeveyn[ebeveyn[a]]; a = ebeveyn[a]; } return a; }
+    function birlestir(a, b) { if (!(a in ebeveyn)) ebeveyn[a] = a; if (!(b in ebeveyn)) ebeveyn[b] = b; var ra = kok(a), rb = kok(b); if (ra !== rb) ebeveyn[rb] = ra; }
+    items.forEach(function (it, ix) {
+      var id = '#' + ix; ebeveyn[id] = id;
+      if (it.n.key) birlestir(id, 'C:' + it.n.key);
+      var w = rkNorm(it.name).split(' ').filter(Boolean);
+      if (w.length >= 2) birlestir(id, 'N:' + w[0] + ' ' + w[w.length - 1]);
+    });
     var groups = {};
-    items.forEach(function (it) {
-      if (!it.n.key) return;
+    items.forEach(function (it, ix) {
       if (it.type === 'mp' && mpAdAyni(it.target)) return;
-      var k = it.n.key + '|' + it.type + '|' + it.target;
+      var k = kok('#' + ix) + '|' + it.type + '|' + it.target;
       (groups[k] = groups[k] || []).push(it);
     });
     var sayim = { sil: 0 }, grupSayisi = 0, grupListe = [], onayliGrup = {};
@@ -7202,10 +7214,7 @@ async function tekrarAnaliz() {
       var g = groups[k]; if (g.length < 2) return;
       grupSayisi++;
       g.sort(function (a, b) { return new Date(a.at) - new Date(b.at); });
-      var aktif = g;
-      var conf = aktif.filter(function (x) { return x.confirmed; });
-      var pool = conf.length ? conf : (aktif.length ? aktif : g);
-      var keep = pool[pool.length - 1];
+      var keep = g[g.length - 1]; // kural 11: KALACAK = en güncel kayıt
             g.forEach(function (x) {
         if (x === keep) { x.act = 'keep'; return; }
         x.act = 'sil'; sayim.sil++;
@@ -7562,7 +7571,7 @@ function tekrarCiz(toplam, grupSayisi, sayim, onaysiz, hatali, grupListe, tum) {
   }
   if (grupListe && grupListe.length) {
     box.appendChild(tkEl('p', 'text-[11px] font-bold text-fuchsia-300 pt-1', 'Tekrar edenler — tek tek kontrol et:'));
-    box.appendChild(tkEl('p', 'text-[10px] text-zinc-500', 'Önce "Dilekçeler (Excel)" ile yedek indir. Her kişi/hedef için KALACAK bir kayıt var (en yeni onaylı, yoksa en yeni). Diğerlerinin hepsinde Sil var.'));
+    box.appendChild(tkEl('p', 'text-[10px] text-zinc-500', 'Önce "Dilekçeler (Excel)" ile yedek indir. Her kişi/hedef için KALACAK bir kayıt var (en güncel kayıt). Kişi telefon, e-posta veya ad-soyaddan biriyle eşleşir; satırlardaki iletişime ve ile bakıp karar ver. Diğerlerinin hepsinde Sil var.'));
     var gl = tkEl('div', 'space-y-2 max-h-96 overflow-y-auto');
     grupListe.forEach(function (g) {
       var k = g.rows[0];
@@ -7573,6 +7582,7 @@ function tekrarCiz(toplam, grupSayisi, sayim, onaysiz, hatali, grupListe, tum) {
         var du = tkDurum(x); r.appendChild(tkEl('span', du[1], du[0]));
         r.appendChild(tkEl('span', 'text-zinc-400', x.at ? new Date(x.at).toLocaleString('tr-TR') : ''));
         r.appendChild(tkEl('span', 'font-mono text-zinc-500 break-all flex-1 min-w-[16rem]', x.no));
+        r.appendChild(tkEl('span', 'basis-full text-zinc-400', (x.name || '(adsız)') + ' · ' + (x.contact || 'iletişim yok') + ' · ' + [(x.raw || {}).city, (x.raw || {}).district].filter(Boolean).join(' / ')));
         tkIletisimEkle(x, r);
         tkDuzenleEkle(x, r);
         if (x.act === 'keep') {
