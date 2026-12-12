@@ -5991,6 +5991,18 @@ function updateCountersUI() {
 }
 
 // --- MODALLAR VE SEKME DEĞİŞİMİ ---
+// Adımlar arası geçiş: sıra ilerleyince bir sonraki adıma iner; yazarken/imza atarken beklemeye alır (13.12.2026)
+function gecisKaydir(anahtar, sira, hedef) {
+  window.__gecis = window.__gecis || {};
+  var onceki = window.__gecis[anahtar]; window.__gecis[anahtar] = sira;
+  if (onceki == null || sira <= onceki || !hedef) return;
+  setTimeout(function dene() {
+    if (window.__gecis[anahtar] !== sira) return;
+    if (Date.now() - (window.__sonYazma || 0) < 1200) { setTimeout(dene, 500); return; }
+    var r = hedef.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > window.innerHeight - 20) { try { hedef.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+  }, 900);
+}
 function adimDurum() {
   var tamam = [false, false, false];
   try { tamam[0] = !!window.__aliciSecildi && !!selectedTarget && (selectedTarget !== 'mp' || !!selectedMP); } catch (e) {}
@@ -6010,26 +6022,32 @@ function adimDurum() {
   var b = document.getElementById('petition-send-btn'); if (b) b.classList.toggle('sira', sira === 3);
   // Alıcı listeden seçilince sayfa kendiliğinden sıradaki adıma iner (12.12.2026)
   if (window.__aliciYeni) {
-    window.__aliciYeni = false;
+    window.__aliciYeni = false; window.__aliciKaydi = sira > 0;
     if (sira > 0) {
       var hedef = sira === 3 ? b : document.getElementById('adim-' + (sira + 1));
       if (hedef) setTimeout(function () { try { hedef.scrollIntoView({ behavior: 'smooth', block: sira === 1 ? 'start' : 'center' }); } catch (e) {} }, 250);
     }
   }
+  // Alıcı seçimi kendi kaydırmasını yaptıysa ikinci kez kaydırılmaz
+  gecisKaydir('v', sira, window.__aliciKaydi ? null : (sira === 3 ? b : sira === 2 ? document.getElementById('adim-3') : null));
+  window.__aliciKaydi = false;
   document.querySelectorAll('#adim-cubuk li').forEach(function (li, i) { li.className = i < sira ? 'bitti' : i === sira ? 'sira' : ''; });
 }
 document.addEventListener('DOMContentLoaded', function () {
   var p = document.getElementById('dilekce-panel'); if (!p) return;
   p.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#mp-list-container')) { window.__aliciSecildi = true; window.__aliciYeni = true; } }, true);
+  p.addEventListener('input', function (e) { if (e.target && e.target.matches && e.target.matches('input:not([type=checkbox]):not([type=radio]), textarea')) window.__sonYazma = Date.now(); }, true);
   ['input', 'change', 'click'].forEach(function (t) { p.addEventListener(t, function () { setTimeout(adimDurum, 30); }); });
-  document.querySelectorAll('.adim-cubuk li').forEach(function (li) { li.addEventListener('click', function () { var h = document.getElementById((li.parentNode.id === 'vk-adim-cubuk' ? (li.getAttribute('data-a') === '3' ? 'mp-pad-wrap' : 'vk-adim-' + li.getAttribute('data-a')) : 'adim-' + li.getAttribute('data-a'))); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
+  document.querySelectorAll('.adim-cubuk li').forEach(function (li) { li.addEventListener('click', function () { var a = li.getAttribute('data-a'), h = document.getElementById((li.parentNode.id === 'vk-adim-cubuk' ? (a === '3' ? 'mp-pad-wrap' : 'vk-adim-' + a) : (a === '4' ? 'petition-send-btn' : 'adim-' + a))); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
   window.addEventListener('hashchange', function () { if (location.hash === '#dilekce') { try { switchTab('vatandas'); } catch (e) {} adim1eGit(); } });
   ['selectTarget', 'selectMP', 'setAbroad'].forEach(function (f) { var o = window[f]; if (typeof o === 'function') window[f] = function () { var r = o.apply(this, arguments); setTimeout(adimDurum, 30); return r; }; });
   setTimeout(adimDurum, 300); setTimeout(adimDurum, 2500);
 });
 function vkAdimDurum() {
   var sel = document.getElementById('mp-sign-select'), em = document.getElementById('mp-sign-email'), c = document.getElementById('mp-consent');
-  var t = [!!(sel && sel.value), !!(em && /@tbmm\.gov\.tr\s*$/i.test(em.value)), false, !!(c && c.checked)];
+  var pw = document.getElementById('mp-pad-wrap');
+  // E-posta adımı, imza alanının kilidiyle aynı koşulda tamamlanır: seçilen vekilin kayıtlı adresi birebir (13.12.2026)
+  var t = [!!(sel && sel.value), !!(em && /@tbmm\.gov\.tr\s*$/i.test(em.value) && pw && !pw.classList.contains('kilit')), false, !!(c && c.checked)];
   try { t[2] = !!currentMpSigDataUrl; } catch (e) {}
   var sira = t.indexOf(false); if (sira === -1) sira = 4;
   for (var i = 0; i < 5; i++) {
@@ -6037,10 +6055,13 @@ function vkAdimDurum() {
     el.classList.toggle('sira', i === sira); el.classList.toggle('soluk', i > sira);
   }
   document.querySelectorAll('#vk-adim-cubuk li').forEach(function (li, i) { li.className = i < sira ? 'bitti' : i === sira ? 'sira' : ''; });
+  if (sira > 0) gecisKaydir('vk', sira, document.getElementById(sira === 2 ? 'mp-pad-wrap' : 'vk-adim-' + (sira + 1)));
 }
 document.addEventListener('DOMContentLoaded', function () {
   var p = document.getElementById('panel-vekil'); if (!p) return;
   ['input', 'change', 'click', 'pointerup', 'touchend'].forEach(function (t) { p.addEventListener(t, function () { setTimeout(vkAdimDurum, 60); }); });
+  p.addEventListener('input', function (e) { if (e.target && e.target.matches && e.target.matches('input:not([type=checkbox]):not([type=radio]), textarea')) window.__sonYazma = Date.now(); }, true);
+  ['pointerdown', 'pointermove', 'touchmove'].forEach(function (t) { p.addEventListener(t, function (e) { if (e.target && e.target.closest && e.target.closest('#mp-pad-wrap') && (t !== 'pointermove' || e.buttons)) window.__sonYazma = Date.now(); }, true); });
   setTimeout(vkAdimDurum, 300);
 });
 function adim1eGit() {
