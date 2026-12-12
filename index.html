@@ -1424,7 +1424,7 @@ window.addEventListener('load', function () {
     </button>
     </div>
 
-    <button onclick="closeThanksModal()" class="w-full py-2 text-zinc-500 hover:text-zinc-300 text-xs">
+    <button onclick="closeThanksModal(); adim1eGit()" class="w-full py-2 text-zinc-500 hover:text-zinc-300 text-xs">
       Pencereyi Kapat
     </button>
   </div>
@@ -3728,8 +3728,8 @@ function mailAcildiIsaretle() {
   var n = document.getElementById('mail-onay-not'); if (n) n.textContent = 'E-postayı gönderdiysen yeşil düğmeye bas.';
 }
 function onayiDonunceGoster() {
-  var acildi = false;
-  function ac() { if (acildi) return; acildi = true; document.removeEventListener('visibilitychange', gor); window.removeEventListener('focus', ac); var m = document.getElementById('confirm-modal'); if (m) m.style.display = 'flex'; }
+  var acildi = false; window.__onayBekliyor = true;
+  function ac() { if (acildi) return; acildi = true; if (!window.__onayBekliyor) return; document.removeEventListener('visibilitychange', gor); window.removeEventListener('focus', ac); var m = document.getElementById('confirm-modal'); if (m) m.style.display = 'flex'; }
   function gor() { if (document.visibilityState === 'visible') setTimeout(ac, 400); }
   setTimeout(function () { document.addEventListener('visibilitychange', gor); window.addEventListener('focus', ac); }, 600);
   setTimeout(ac, 5000); // masaüstünde sayfa görünür kalırsa
@@ -4270,6 +4270,7 @@ async function _dilekceGonder() {
 
 async function confirmPetitionSent(didSend) {
   if (!didSend) return;
+  window.__onayBekliyor = false; // onay verildi: geri dönüşte pencere yeniden açılmasın
   if (mailMod === 'vekil') {
     try { if (window.__mpMail && __mpMail.id) await callRpc('confirm_mp_sent', { p_mp_id: __mpMail.id }); } catch (e) { console.error('[vekil gönderdi]', e); }
     document.getElementById('confirm-modal').style.display = 'none';
@@ -4314,7 +4315,9 @@ async function confirmPetitionSent(didSend) {
       updatePetitionPreview();
     } catch (e) {}
   }
+  window.__aliciSecildi = false; // süreklilik: sıradaki dilekçe için kişi alıcıyı yeniden seçer, 1. adım yeniden yanar
   try { siradakineGec(siradakiHedef()); } catch (e) {}
+  try { adimDurum(); } catch (e) {}
   openThanksModal();
 }
 
@@ -6143,8 +6146,8 @@ function sonrakineYonlendir(neden) {
   try { siradakineGec(t); } catch (e) {}
   var ad = t === 'cb' ? 'Cumhurbaşkanlığı' : t === 'mb' ? 'TBMM Başkanlığı' : 'milletvekilleri';
   alert(neden + '\n\n' + kalanMetni() + '\n\nSıradaki hedef seçildi: ' + ad + '.' + (t === 'mp' ? ' Listeden bir vekil seç, dilekçen hazırlansın.' : ' "E-posta ile dilekçeyi gönder" düğmesine tekrar bas.'));
-  var hedef = t === 'mp' ? document.getElementById('mp-selector-panel') : document.getElementById('petition-send-btn');
-  if (hedef) setTimeout(function () { try { hedef.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 150);
+  window.__aliciSecildi = false;
+  setTimeout(function () { try { adim1eGit(); } catch (e) {} }, 150);
 }
 function ildeKalanVekil() {
   var il = getPlace().city;
@@ -6168,10 +6171,7 @@ function thanksSiradakiDoldur() {
 }
 function thanksSiradaki() {
   closeThanksModal();
-  var hedef = selectedTarget === 'mp'
-    ? document.getElementById('mp-selector-panel')
-    : document.getElementById('petition-send-btn');
-  if (hedef) hedef.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  adim1eGit();
 }
 // Ad-soyad yazılınca: bu adla onaylı dilekçe giden hedefler sunucudan alınır (her cihazda doğru liste).
 // Gönderilen vekiller listeden düşer, CB / TBMM gönderildiyse sıradaki hedefe geçilir, kalan dilekçe sayısı gösterilir.
