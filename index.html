@@ -168,6 +168,21 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
 .ba-r{margin-right:3px;color:#f87171;border-color:#b91c1c!important}.ba-r:hover{background:rgba(220,38,38,.15)}
 .ba-g{margin-left:3px;color:#34d399;border-color:#047857!important}.ba-g:hover{background:rgba(16,185,129,.15)}
 </style>
+<style>
+/* Işıklı dilekçe yönlendirmesi (12.12.2026): sıradaki adım nabız atar, sonrakiler soluk */
+.adim-cubuk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;list-style:none;padding:0}
+.adim-cubuk li{display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 2px;border-radius:9px;border:1px solid #3f3f46;color:#71717a;cursor:pointer;transition:all .3s}
+.adim-cubuk li span{width:18px;height:18px;border-radius:50%;background:#27272a;display:inline-flex;align-items:center;justify-content:center}
+.adim-cubuk li.bitti{border-color:#047857;color:#6ee7b7}.adim-cubuk li.bitti span{background:#059669;color:#fff}
+.adim-cubuk li.sira{border-color:#f59e0b;color:#fff;animation:adimNabiz 1.6s ease-in-out infinite}.adim-cubuk li.sira span{background:#f59e0b;color:#000}
+.adim-k{transition:opacity .35s,box-shadow .35s,background-color .35s;border-radius:14px}
+.adim-k.soluk,#vk-adim-5.soluk{opacity:.35}
+.adim-k.sira{animation:adimNabiz 1.6s ease-in-out infinite;background-color:rgba(245,158,11,.05)}
+#petition-send-btn.sira,#vk-adim-5.sira{animation:adimNabizY 1.4s ease-in-out infinite}
+@keyframes adimNabiz{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0),inset 0 0 0 2px rgba(245,158,11,.55)}50%{box-shadow:0 0 22px 2px rgba(245,158,11,.45),inset 0 0 0 2px rgba(245,158,11,1)}}
+@keyframes adimNabizY{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.0)}50%{box-shadow:0 0 26px 6px rgba(16,185,129,.7)}}
+@media (prefers-reduced-motion:reduce){.adim-cubuk li.sira,.adim-k.sira,#petition-send-btn.sira{animation:none;box-shadow:inset 0 0 0 2px #f59e0b}}
+</style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen flex flex-col">
 
@@ -180,7 +195,7 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
   // Vaka paylaşım linki (/vaka/N → /?vaka=N): o vaka, Vakalar sekmesinde açılır
   var mVaka = /[?&]vaka=(\d+)/.exec(qs);
   if (mVaka) { window.location.replace('hakikat.html?vaka=' + mVaka[1] + '#vakalar'); return; }
-  var mHarita = /[?&]harita=(vol|pet|mp|case)/.exec(qs), goRep = /[?&]vaka=bildir/.test(qs), goRank = /[?&](siralama|onur)=1/.test(qs), goHedef = /[?&]hedef=1/.test(qs), goVekil = /[?&]vekil=(\d+)/.exec(qs), goAdim = /[?&]adim=1/.test(qs), goDil = /[?&]dilekce=1/.test(qs), goMeclis = /[?&]meclis=1/.test(qs), goMeclisVk = /[?&]vk=(\d+)/.exec(qs);
+  var mHarita = /[?&]harita=(vol|pet|mp|case)/.exec(qs), goRep = /[?&]vaka=bildir/.test(qs), goRank = /[?&](siralama|onur)=1/.test(qs), goHedef = /[?&]hedef=1/.test(qs), goVekil = /[?&]vekil=(\d+)/.exec(qs), goAdim = /[?&]adim=1/.test(qs), goDil = /[?&]dilekce=1/.test(qs) || /^#dilekce$/.test(location.hash), goMeclis = /[?&]meclis=1/.test(qs), goMeclisVk = /[?&]vk=(\d+)/.exec(qs);
   var goIl = /[?&]il=([^&#]+)/.exec(qs), goIlce = /[?&]ilce=([^&#]+)/.exec(qs), goUlke = /[?&]ulke=([^&#]+)/.exec(qs), goSehir = /[?&]sehir=([^&#]+)/.exec(qs);
   // Tek harita Vaka > Harita sekmesinde: eski ?harita= paylaşım bağlantıları oraya, aynı katmanla gider
   if (mHarita && !goIl && !goUlke) { window.location.replace('/hakikat?s=harita&k=' + mHarita[1] + '#harita'); return; }
@@ -365,14 +380,17 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
     <div class="p-4 sm:p-6 border-b border-zinc-800">
       <div class="text-center mb-4">
         <h2 class="font-impact text-2xl sm:text-3xl text-white uppercase tracking-wide">✉️ Dilekçeni gönder</h2>
-        <p class="text-xs text-zinc-400 mt-1">3 adım: kime gönderilecek · bilgilerin · gönder</p>
+        <p class="text-xs text-zinc-400 mt-1">4 adım: alıcı · bilgilerin · aydınlatma onayı · gönder</p>
+        <ol id="adim-cubuk" class="adim-cubuk mt-3 grid grid-cols-4 gap-1.5 text-[10px] sm:text-[11px] font-bold uppercase">
+          <li data-a="1"><span>1</span>Alıcı</li><li data-a="2"><span>2</span>Bilgilerin</li><li data-a="3"><span>3</span>Onay</li><li data-a="4"><span>4</span>Gönder</li>
+        </ol>
       </div>
       <button type="button" onclick="openAdimModal()" class="w-full flex items-center justify-center gap-2 bg-emerald-950/50 hover:bg-emerald-900/60 border-2 border-emerald-700 text-emerald-300 font-bold text-sm uppercase py-3 rounded-2xl transition cursor-pointer">
         📲 Dilekçe nasıl gönderilir? Adım adım gör
       </button>
     </div>
     <!-- ADIM 1: Hedef Seçimi -->
-      <div class="p-4 sm:p-6 space-y-4">
+      <div id="adim-1" class="adim-k p-4 sm:p-6 space-y-4">
         <h2 class="text-sm font-bold text-white border-b border-zinc-800 pb-2.5 flex items-center justify-between">
           <span class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0">1</span> KİME GÖNDERECEKSİN?</span>
           <span class="text-xs text-red-400 font-normal">* Zorunlu</span>
@@ -432,7 +450,7 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
 
 
       <!-- ADIM 2: Vatandaş Bilgileri -->
-      <div class="p-4 sm:p-6 space-y-4 border-t border-zinc-800">
+      <div id="adim-2" class="adim-k p-4 sm:p-6 space-y-4 border-t border-zinc-800">
         <h2 class="text-sm font-bold text-white border-b border-zinc-800 pb-2.5 flex items-center justify-between">
           <span class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0">2</span> BİLGİLERİNİ EKLE</span>
         </h2>
@@ -488,7 +506,7 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
           
         
           <div class="pt-2">     
-            <label class="flex items-start gap-2 text-[11px] text-zinc-400 leading-relaxed cursor-pointer bg-zinc-950/60 border border-zinc-800 rounded-xl p-3 mt-3">
+            <label id="adim-3" class="adim-k flex items-start gap-2 text-[11px] text-zinc-400 leading-relaxed cursor-pointer bg-zinc-950/60 border border-zinc-800 rounded-xl p-3 mt-3">
             <input type="checkbox" id="petition-consent" class="mt-0.5 shrink-0 accent-emerald-600">
             <span>
               Ad-soyad, il/ilçe (veya ülke/şehir) ile iletişim bilgilerimin, kampanya kapsamında ve yalnızca kampanya amacıyla kaydedilmesini kabul ediyorum.
@@ -502,7 +520,7 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
 
 
       <!-- ADIM 3: Resmi Dilekçe Belgesi -->
-      <div class="p-4 sm:p-6 space-y-4 border-t border-zinc-800">
+      <div id="adim-4" class="adim-k p-4 sm:p-6 space-y-4 border-t border-zinc-800">
         <div class="border-b border-emerald-800/60 pb-2.5 flex justify-between items-center">
           <h2 class="text-sm font-bold text-white flex items-center gap-2.5">
             <span class="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0">3</span> DİLEKÇE ÖNİZLEMESİ VE GÖNDER
@@ -931,11 +949,14 @@ window.addEventListener('load', function () {
         Sayın Milletvekili, 7527 sayılı Kanun'un iptali ve 5199 sayılı Kanun'a dönülmesi için TBMM iradesini göstererek bu tarihi çağrıya imzanızla destek verin.
       </p>
       <button type="button" onclick="openVekilAdim()" class="w-full max-w-xl mx-auto block py-3 rounded-xl font-extrabold text-sm uppercase tracking-wide text-emerald-300 bg-emerald-950/60 border-2 border-emerald-600 hover:bg-emerald-900/60 cursor-pointer">📲 İmza nasıl atılır? Adım adım gör</button>
+      <ol id="vk-adim-cubuk" class="adim-cubuk max-w-xl mx-auto text-[10px] sm:text-[11px] font-bold uppercase" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+        <li data-a="1"><span>1</span>Adınız</li><li data-a="2"><span>2</span>E-posta</li><li data-a="3"><span>3</span>İmza</li><li data-a="4"><span>4</span>Onay</li><li data-a="5"><span>5</span>Gönder</li>
+      </ol>
       <p id="mp-karsi" class="hidden mx-auto max-w-2xl text-sm text-emerald-200 bg-emerald-950/60 border border-emerald-700 rounded-xl px-4 py-2.5">Sayın Milletvekili, yurttaşların dilekçeleri size ulaştı. Listeden adınızı seçin, Meclis e-postanızı yazın, beyanı okuyup imzalayın; beyanınız adınızla TBMM Başkanlığına gitsin.</p>
     </div>
 
     <div class="space-y-4 text-xs">
-      <div>
+      <div id="vk-adim-1" class="adim-k p-1">
         <label class="block text-zinc-300 font-semibold mb-1">MİLLETVEKİLİ ADINIZ VE ŞEHRİNİZ (A'DAN Z'YE SIRALI) *</label>
         <div class="space-y-2">
           <input type="text" id="mp-sign-search" oninput="filterMpSignDropdown()" placeholder="🔍 Adınızı, soyadınızı veya ilinizi yazarak arayın (Örn: Ali, Özkaya, Ankara...)" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-zinc-100 text-xs focus:border-emerald-500 focus:outline-none">
@@ -952,7 +973,7 @@ window.addEventListener('load', function () {
         </div>
       </div>
 
-      <div>
+      <div id="vk-adim-2" class="adim-k p-1">
         <label class="block text-zinc-300 font-semibold mb-1">TBMM KURUMSAL E-POSTA ADRESİNİZ *</label>
         <input type="email" id="mp-sign-email" placeholder="ad.soyad@tbmm.gov.tr" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-zinc-100 font-mono">
       </div>
@@ -986,7 +1007,7 @@ window.addEventListener('load', function () {
         </div>
 
         <label class="block text-zinc-300 font-semibold mb-1">VEKİL EKRAN İMZASI *</label>
-        <div id="mp-pad-wrap" class="kilit border-2 border-zinc-700 bg-white rounded-xl overflow-hidden touch-none relative shadow-inner">
+        <div id="mp-pad-wrap" class="adim-k kilit border-2 border-zinc-700 bg-white rounded-xl overflow-hidden touch-none relative shadow-inner">
           <canvas id="mp-canvas" class="w-full cursor-crosshair block bg-white" style="height:15rem"></canvas>
           <div id="mp-pad-kilit" class="absolute inset-0 flex items-center justify-center p-4 text-center text-sm font-semibold" style="background:rgba(24,24,27,.88);color:#e4e4e7">🔒 İmza alanı, seçtiğiniz vekilin TBMM e-posta adresini doğru yazdığınızda açılır.</div>
         </div>
@@ -995,7 +1016,7 @@ window.addEventListener('load', function () {
           <button type="button" onclick="clearMpPad()" class="text-xs text-zinc-400 hover:text-white underline">Temizle</button>
         </div>
 
-        <label class="flex items-start gap-2 text-[11px] text-zinc-400 leading-relaxed cursor-pointer bg-zinc-950/60 border border-zinc-800 rounded-xl p-3 mt-3">
+        <label id="vk-adim-4" class="adim-k flex items-start gap-2 text-[11px] text-zinc-400 leading-relaxed cursor-pointer bg-zinc-950/60 border border-zinc-800 rounded-xl p-3 mt-3">
           <input type="checkbox" id="mp-consent" class="mt-0.5 shrink-0 accent-emerald-600">
           <span>
             Ad-soyadım, TBMM e-posta adresim ve imzamın kampanya kapsamında
@@ -1005,7 +1026,8 @@ window.addEventListener('load', function () {
         </label>
       </div>
 
-      <button type="button" onclick="submitMpSignature()" class="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold uppercase tracking-wider text-sm transition shadow-xl">
+      <p class="text-[11px] text-zinc-400 text-center">İmzalı beyanınız PDF olarak iner ve e-postanız TBMM Başkanlığı adresiyle açılır. <strong class="text-zinc-200">PDF'i e-postaya ekleyip Gönder'e basın.</strong></p>
+      <button type="button" id="vk-adim-5" onclick="submitMpSignature()" class="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold uppercase tracking-wider text-sm transition shadow-xl">
         Milletvekili Olarak İmzala ve İlan Et
       </button>
     </div>
@@ -1098,7 +1120,7 @@ window.addEventListener('load', function () {
     <p class="text-xs text-amber-300 font-bold">Son adımı yapmazsan dilekçen sayılmaz.</p>
     <div class="text-left space-y-4">
       <div class="space-y-2">
-        <p class="text-sm text-white font-bold"><span class="inline-block w-6 h-6 rounded-full bg-sky-600 text-center leading-6 mr-2">1</span>E-postan kendiliğinden açılıyor</p>
+        <p class="text-sm text-white font-bold"><span class="inline-block w-6 h-6 rounded-full bg-sky-600 text-center leading-6 mr-2">1</span>E-postan açıldı</p>
         <button id="mail-ac-btn" type="button" onclick="epostaAc()" class="w-full py-3 bg-sky-600 hover:bg-sky-500 text-white rounded-xl font-bold text-sm transition shadow">✉️ Açılmadıysa buraya bas</button>
         <p class="text-[11px] text-zinc-400">Kime, konu ve metin kendiliğinden dolar.</p>
       </div>
@@ -3705,6 +3727,13 @@ function mailAcildiIsaretle() {
   var b = document.getElementById('mail-onay-btn'); if (b) b.disabled = false;
   var n = document.getElementById('mail-onay-not'); if (n) n.textContent = 'E-postayı gönderdiysen yeşil düğmeye bas.';
 }
+function onayiDonunceGoster() {
+  var acildi = false;
+  function ac() { if (acildi) return; acildi = true; document.removeEventListener('visibilitychange', gor); window.removeEventListener('focus', ac); var m = document.getElementById('confirm-modal'); if (m) m.style.display = 'flex'; }
+  function gor() { if (document.visibilityState === 'visible') setTimeout(ac, 400); }
+  setTimeout(function () { document.addEventListener('visibilitychange', gor); window.addEventListener('focus', ac); }, 600);
+  setTimeout(ac, 5000); // masaüstünde sayfa görünür kalırsa
+}
 function epostaAc() {
   mailAcildiIsaretle();
   window.location.href = generateMailtoUrl();
@@ -4224,8 +4253,9 @@ async function _dilekceGonder() {
 
     try { alanDoldur(); } catch (x) {}
     try { var ob = document.getElementById('mail-onay-btn'); if (ob) ob.disabled = true; var on = document.getElementById('mail-onay-not'); if (on) on.textContent = 'E-postayı gönderdikten sonra bu düğmeye bas.'; } catch (x) {}
-    document.getElementById('confirm-modal').style.display = 'flex';
-    setTimeout(function () { try { epostaAc(); } catch (x) {} }, 800);
+    // 12.12.2026: araya pencere girmez; e-posta doğrudan açılır. "Gönderdim" onayı kişi sayfaya dönünce gelir.
+    epostaAc();
+    onayiDonunceGoster();
   } catch (e) {
         if (e && (e.message === 'pdf_lib' || e.message === 'pdf_timeout' || e.message === 'pdf_font')) {
       alert('PDF hazırlanamadı. Büyük ihtimalle uygulamanın içindeki tarayıcı sorun çıkarıyor.\n\nÇözüm: Bu sayfanın adresini kopyalayıp Safari veya Chrome\'da açın ve dilekçeyi oradan tekrar oluşturun.');
@@ -5561,8 +5591,8 @@ async function mpBeyanGonder(mp) {
   adim2Yaz(true);
   try { alanDoldur(); } catch (x) {}
   try { var ob = document.getElementById('mail-onay-btn'); if (ob) { ob.disabled = true; ob.setAttribute('data-eski', ob.textContent); ob.textContent = '✓ Gönderdim'; } } catch (x) {}
-  mo.style.display = 'flex';
-  setTimeout(function () { try { epostaAc(); } catch (x) {} }, 800);
+  // 12.12.2026: araya pencere girmez; PDF iner, e-posta hemen açılır, "Gönderdim" onayı dönünce gelir
+  setTimeout(function () { try { epostaAc(); } catch (x) {} onayiDonunceGoster(); }, 300);
 }
 function mailModKapat() {
   mailMod = '';
@@ -5958,7 +5988,51 @@ function updateCountersUI() {
 }
 
 // --- MODALLAR VE SEKME DEĞİŞİMİ ---
+function adimDurum() {
+  var tamam = [false, false, false];
+  try { tamam[0] = !!selectedTarget && (selectedTarget !== 'mp' || !!selectedMP); } catch (e) {}
+  try {
+    var ad = (document.getElementById('citizen-name').value || '').trim();
+    var k = ad.split(/\s+/).map(function (p) { return p.replace(/[^\p{L}]/gu, ''); }).filter(function (p) { return p.length >= 2; });
+    var a = getAbroad(), y = getPlace();
+    var yer = a.on ? !!(a.country && a.city) : !!(y.city && y.district);
+    tamam[1] = k.length >= 2 && k[0].length >= 3 && yer && validateContact((document.getElementById('citizen-contact').value || '').trim());
+  } catch (e) {}
+  var c = document.getElementById('petition-consent'); tamam[2] = !!(c && c.checked);
+  var sira = tamam.indexOf(false); if (sira === -1) sira = 3;
+  for (var i = 0; i < 4; i++) {
+    var el = document.getElementById('adim-' + (i + 1)); if (!el) continue;
+    el.classList.toggle('sira', i === sira); el.classList.toggle('soluk', i > sira);
+  }
+  var b = document.getElementById('petition-send-btn'); if (b) b.classList.toggle('sira', sira === 3);
+  document.querySelectorAll('#adim-cubuk li').forEach(function (li, i) { li.className = i < sira ? 'bitti' : i === sira ? 'sira' : ''; });
+}
+document.addEventListener('DOMContentLoaded', function () {
+  var p = document.getElementById('dilekce-panel'); if (!p) return;
+  ['input', 'change', 'click'].forEach(function (t) { p.addEventListener(t, function () { setTimeout(adimDurum, 30); }); });
+  document.querySelectorAll('.adim-cubuk li').forEach(function (li) { li.addEventListener('click', function () { var h = document.getElementById((li.parentNode.id === 'vk-adim-cubuk' ? (li.getAttribute('data-a') === '3' ? 'mp-pad-wrap' : 'vk-adim-' + li.getAttribute('data-a')) : 'adim-' + li.getAttribute('data-a'))); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
+  window.addEventListener('hashchange', function () { if (location.hash === '#dilekce') { try { switchTab('vatandas'); } catch (e) {} adim1eGit(); } });
+  ['selectTarget', 'selectMP', 'setAbroad'].forEach(function (f) { var o = window[f]; if (typeof o === 'function') window[f] = function () { var r = o.apply(this, arguments); setTimeout(adimDurum, 30); return r; }; });
+  setTimeout(adimDurum, 300); setTimeout(adimDurum, 2500);
+});
+function vkAdimDurum() {
+  var sel = document.getElementById('mp-sign-select'), em = document.getElementById('mp-sign-email'), c = document.getElementById('mp-consent');
+  var t = [!!(sel && sel.value), !!(em && /@tbmm\.gov\.tr\s*$/i.test(em.value)), false, !!(c && c.checked)];
+  try { t[2] = !!currentMpSigDataUrl; } catch (e) {}
+  var sira = t.indexOf(false); if (sira === -1) sira = 4;
+  for (var i = 0; i < 5; i++) {
+    var el = document.getElementById(i === 2 ? 'mp-pad-wrap' : 'vk-adim-' + (i + 1)); if (!el) continue;
+    el.classList.toggle('sira', i === sira); el.classList.toggle('soluk', i > sira);
+  }
+  document.querySelectorAll('#vk-adim-cubuk li').forEach(function (li, i) { li.className = i < sira ? 'bitti' : i === sira ? 'sira' : ''; });
+}
+document.addEventListener('DOMContentLoaded', function () {
+  var p = document.getElementById('panel-vekil'); if (!p) return;
+  ['input', 'change', 'click', 'pointerup', 'touchend'].forEach(function (t) { p.addEventListener(t, function () { setTimeout(vkAdimDurum, 60); }); });
+  setTimeout(vkAdimDurum, 300);
+});
 function adim1eGit() {
+  setTimeout(adimDurum, 50);
   var h = document.getElementById('dilekce-basla');
   if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }

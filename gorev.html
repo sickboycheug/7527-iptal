@@ -4389,6 +4389,7 @@ var BV_LINK = {
   tarim: ['📍 Tarım ve Orman il müdürlükleri', 'https://www.tarimorman.gov.tr/Iletisim/Il_Mudurlukleri/'],
   vaka: ['🐾 Vakayı sitede bildir', '/?vaka=bildir'],
   dilekce: ['✉️ Vekillere dilekçe gönder', '/?dilekce=1'],
+  postaBildir: ['📨 Postaladım, bildir', 'mailto:iletisim@7527iptal.org?subject=' + encodeURIComponent('Postayla dilekçe gönderdim') + '&body=' + encodeURIComponent('Ad soyad:\nİl:\nAlıcı (Cumhurbaşkanlığı / TBMM Başkanlığı / vekil adı):\nPostalama tarihi:\nPTT barkod no:')],
   aymForm: ['📄 Resmî başvuru formu', 'https://www.anayasa.gov.tr/tr/bireysel-basvuru/bireysel-basvuru-elektronik-formu/'],
   aymKlavuz: ['📘 AYM form kılavuzu', 'https://www.anayasa.gov.tr/media/5687/basvuru_kilavuzu.pdf'],
   aymKarar: ['🔎 AYM emsal kararlar', 'https://kararlarbilgibankasi.anayasa.gov.tr/'],
@@ -4469,6 +4470,11 @@ function bvHazirla() {
     s.appendChild(bvKart(2, 'CİMER’den görüş ve öneri', 'Ek olarak CİMER’den “Görüş/Öneri” türüyle Tarım ve Orman Bakanlığına ve Cumhurbaşkanlığına yazabilirsin.',
       'İlgili Makama,\n\nKonu: 7527 sayılı Kanun’un iptali talebi.\n\n30 Temmuz 2024’te kabul edilen 7527 sayılı Kanun ile sokakta yaşayan hayvanların toplanması, kapatılması ve öldürülmesinin yolu açılmıştır. Uygulamada zehirleme, şiddet ve barınaklarda ölümler artmış, failler çoğu zaman cezasız kalmıştır.\n\nAnayasa’nın 74. maddesindeki dilekçe hakkıma dayanarak 7527 sayılı Kanun’un yaşam hakkını zedeleyen hükümlerinin iptal edilmesini, hayvanların yaşadıkları yerde kısırlaştırma, aşılama ve bakım ile korunmasını esas alan bir düzenleme yapılmasını arz ederim.\n\n' + bvBugun() + '\n' + ad,
       [BV_LINK.cimer]));
+    // Posta yolu (12.12.2026, isteğe bağlı). Adresler: tccb.gov.tr/iletisim, tbmm.gov.tr/Sayfa/Iletisim
+    s.appendChild(bvKart(3, 'Posta ile (isteğe bağlı): iadeli taahhütlü',
+      'Aynı dilekçeyi kâğıtla da gönderebilirsin. Yazdır; T.C. kimlik numaranı, açık adresini ve imzanı elle yaz; PTT’den iadeli taahhütlü gönder. Adresler: Cumhurbaşkanlığı Külliyesi 06560 Beştepe - Ankara · TBMM 06543 Bakanlıklar - Ankara (vekillere de bu adres). Postaladıktan sonra bize bildir; kaydını biz açarız.',
+      'T.C. CUMHURBAŞKANLIĞI MAKAMINA\n(ya da: TÜRKİYE BÜYÜK MİLLET MECLİSİ BAŞKANLIĞINA)\n\nKonu: 7527 sayılı Kanun’un iptali talebi.\n\n30 Temmuz 2024’te kabul edilen 7527 sayılı Kanun ile sokakta yaşayan hayvanların toplanması, kapatılması ve öldürülmesinin yolu açılmıştır. Uygulamada zehirleme, şiddet ve barınaklarda ölümler artmış, failler çoğu zaman cezasız kalmıştır.\n\nAnayasa’nın 74. maddesindeki dilekçe hakkıma dayanarak 7527 sayılı Kanun’un yaşam hakkını zedeleyen hükümlerinin iptal edilmesini, hayvanların yaşadıkları yerde kısırlaştırma, aşılama ve bakım ile korunmasını esas alan bir düzenleme yapılmasını arz ederim.\n\nTarih: ' + bvBugun() + '\nAdı Soyadı: ' + ad + '\nT.C. Kimlik No: ..............................\nAçık Adres: ....................................................\n....................................................................\nİmza: ..............................',
+      [BV_LINK.postaBildir]));
   } else if (k === 'aym') {
     var tur = bvV('bv-aym') || 'toplama', karar = bvV('bv-karar') || '[kararı veren yer, tarih, esas ve karar no]', teblig = bvTarih(bvV('bv-teblig')).replace('[olay tarihi]', '[öğrenme tarihi]');
     var T = {
