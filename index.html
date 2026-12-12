@@ -175,7 +175,7 @@ html.onur-modu #rk-sag{grid-column:1/-1;width:100%;max-width:48rem;margin:0 auto
 .adim-cubuk li span{width:18px;height:18px;border-radius:50%;background:#27272a;display:inline-flex;align-items:center;justify-content:center}
 .adim-cubuk li.bitti{border-color:#047857;color:#6ee7b7}.adim-cubuk li.bitti span{background:#059669;color:#fff}
 .adim-cubuk li.sira{border-color:#f59e0b;color:#fff;animation:adimNabiz 1.6s ease-in-out infinite}.adim-cubuk li.sira span{background:#f59e0b;color:#000}
-.adim-k{transition:opacity .35s,box-shadow .35s,background-color .35s;border-radius:14px}
+.adim-k{transition:opacity .35s,box-shadow .35s,background-color .35s;border-radius:14px;scroll-margin-top:84px}
 .adim-k.soluk,#vk-adim-5.soluk{opacity:.35}
 .adim-k.sira{animation:adimNabiz 1.6s ease-in-out infinite;background-color:rgba(245,158,11,.05)}
 #petition-send-btn.sira,#vk-adim-5.sira{animation:adimNabizY 1.4s ease-in-out infinite}
@@ -6008,11 +6008,19 @@ function adimDurum() {
     el.classList.toggle('sira', i === sira); el.classList.toggle('soluk', i > sira);
   }
   var b = document.getElementById('petition-send-btn'); if (b) b.classList.toggle('sira', sira === 3);
+  // Alıcı listeden seçilince sayfa kendiliğinden sıradaki adıma iner (12.12.2026)
+  if (window.__aliciYeni) {
+    window.__aliciYeni = false;
+    if (sira > 0) {
+      var hedef = sira === 3 ? b : document.getElementById('adim-' + (sira + 1));
+      if (hedef) setTimeout(function () { try { hedef.scrollIntoView({ behavior: 'smooth', block: sira === 1 ? 'start' : 'center' }); } catch (e) {} }, 250);
+    }
+  }
   document.querySelectorAll('#adim-cubuk li').forEach(function (li, i) { li.className = i < sira ? 'bitti' : i === sira ? 'sira' : ''; });
 }
 document.addEventListener('DOMContentLoaded', function () {
   var p = document.getElementById('dilekce-panel'); if (!p) return;
-  p.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#mp-list-container')) window.__aliciSecildi = true; }, true);
+  p.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#mp-list-container')) { window.__aliciSecildi = true; window.__aliciYeni = true; } }, true);
   ['input', 'change', 'click'].forEach(function (t) { p.addEventListener(t, function () { setTimeout(adimDurum, 30); }); });
   document.querySelectorAll('.adim-cubuk li').forEach(function (li) { li.addEventListener('click', function () { var h = document.getElementById((li.parentNode.id === 'vk-adim-cubuk' ? (li.getAttribute('data-a') === '3' ? 'mp-pad-wrap' : 'vk-adim-' + li.getAttribute('data-a')) : 'adim-' + li.getAttribute('data-a'))); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
   window.addEventListener('hashchange', function () { if (location.hash === '#dilekce') { try { switchTab('vatandas'); } catch (e) {} adim1eGit(); } });
