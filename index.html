@@ -3732,7 +3732,7 @@ function onayiDonunceGoster() {
   function ac() { if (acildi) return; acildi = true; if (!window.__onayBekliyor) return; document.removeEventListener('visibilitychange', gor); window.removeEventListener('focus', ac); var m = document.getElementById('confirm-modal'); if (m) m.style.display = 'flex'; }
   function gor() { if (document.visibilityState === 'visible') setTimeout(ac, 400); }
   setTimeout(function () { document.addEventListener('visibilitychange', gor); window.addEventListener('focus', ac); }, 600);
-  setTimeout(ac, 5000); // masaüstünde sayfa görünür kalırsa
+  setTimeout(ac, 1200); // e-posta açılır açılmaz onay penceresi sayfada açık durur; onay gelene kadar kapanmaz (13.12.2026)
 }
 function epostaAc() {
   mailAcildiIsaretle();
@@ -4281,6 +4281,8 @@ async function confirmPetitionSent(didSend) {
   }
   if (!lastPetitionNumber) {
     document.getElementById('confirm-modal').style.display = 'none';
+    window.__aliciSecildi = false;
+    try { adim1eGit(); } catch (e) {}
     openThanksModal();
     return;
   }
@@ -4318,6 +4320,7 @@ async function confirmPetitionSent(didSend) {
   window.__aliciSecildi = false; // süreklilik: sıradaki dilekçe için kişi alıcıyı yeniden seçer, 1. adım yeniden yanar
   try { siradakineGec(siradakiHedef()); } catch (e) {}
   try { adimDurum(); } catch (e) {}
+  try { adim1eGit(); } catch (e) {} // onaydan hemen sonra sayfa 1. adıma döner; teşekkür penceresi kapanınca kişi oradadır (13.12.2026)
   openThanksModal();
 }
 
