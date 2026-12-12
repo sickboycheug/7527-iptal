@@ -5990,7 +5990,7 @@ function updateCountersUI() {
 // --- MODALLAR VE SEKME DEĞİŞİMİ ---
 function adimDurum() {
   var tamam = [false, false, false];
-  try { tamam[0] = !!selectedTarget && (selectedTarget !== 'mp' || !!selectedMP); } catch (e) {}
+  try { tamam[0] = !!window.__aliciSecildi && !!selectedTarget && (selectedTarget !== 'mp' || !!selectedMP); } catch (e) {}
   try {
     var ad = (document.getElementById('citizen-name').value || '').trim();
     var k = ad.split(/\s+/).map(function (p) { return p.replace(/[^\p{L}]/gu, ''); }).filter(function (p) { return p.length >= 2; });
@@ -6009,6 +6009,7 @@ function adimDurum() {
 }
 document.addEventListener('DOMContentLoaded', function () {
   var p = document.getElementById('dilekce-panel'); if (!p) return;
+  p.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#mp-list-container')) window.__aliciSecildi = true; }, true);
   ['input', 'change', 'click'].forEach(function (t) { p.addEventListener(t, function () { setTimeout(adimDurum, 30); }); });
   document.querySelectorAll('.adim-cubuk li').forEach(function (li) { li.addEventListener('click', function () { var h = document.getElementById((li.parentNode.id === 'vk-adim-cubuk' ? (li.getAttribute('data-a') === '3' ? 'mp-pad-wrap' : 'vk-adim-' + li.getAttribute('data-a')) : 'adim-' + li.getAttribute('data-a'))); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
   window.addEventListener('hashchange', function () { if (location.hash === '#dilekce') { try { switchTab('vatandas'); } catch (e) {} adim1eGit(); } });
