@@ -7709,7 +7709,7 @@ function tekrarCiz(toplam, grupSayisi, sayim, onaysiz, hatali, grupListe, tum) {
   }
   if (grupListe && grupListe.length) {
     box.appendChild(tkEl('p', 'text-[11px] font-bold text-fuchsia-300 pt-1', 'Tekrar edenler — tek tek kontrol et:'));
-    box.appendChild(tkEl('p', 'text-[10px] text-zinc-500', 'Önce "Dilekçeler (Excel)" ile yedek indir. Her kişi/hedef için KALACAK bir kayıt var (en güncel kayıt). Kişi, aynı telefon ya da e-posta ile aynı ad-soyad, veya aynı ildeki aynı ad-soyadla eşleşir; adı farklı olan ayrı kişidir; adı aynı ama iletişimi ve ili farklı olanlar ayrı kişi sayılır. Satırlardaki iletişime ve ile bakıp karar ver. Diğerlerinin hepsinde Sil var.'));
+    box.appendChild(tkEl('p', 'text-[10px] text-zinc-500', 'Önce "Dilekçeler (Excel)" ile yedek indir. Her kişi/hedef için KALACAK bir kayıt var (en güncel kayıt). Kişi, aynı telefon ya da e-posta ile aynı ad-soyad, veya aynı il ve ilçedeki aynı ad-soyadla eşleşir; adı farklı olan ayrı kişidir; adı aynı ama ilçesi ve iletişimi farklı olanlar ayrı kişi sayılır. Satırlardaki iletişime ve ile bakıp karar ver. Diğerlerinin hepsinde Sil var.'));
     var gl = tkEl('div', 'space-y-2 max-h-96 overflow-y-auto');
     grupListe.forEach(function (g) {
       var k = g.rows[0];
