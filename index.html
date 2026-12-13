@@ -7268,7 +7268,7 @@ function tekilDilekce(rows) {
 // Yalnız adı aynı olup telefonu/e-postası ve ili farklı olanlar AYRI kişidir (11.12.2026 kararı). İli boş kayıt, aynı adlı ilk kayda bağlanır.
 // "Tekrarları bul" ve "TÜM KİŞİLER" listesi (durum süzgeçleri) aynı kuralı buradan kullanır. Dönen işlev: kayıt sırası → kişi anahtarı.
 function tkKisiBagla(items) {
-  var ebeveyn = {}, adIlk = {}, ilsiz = [], adsiz = [], iletIlk = {};
+  var ebeveyn = {}, adIlk = {}, ilsiz = [], adsiz = [], iletIlk = {}, ilceSiz = [], adIlIlk = {};
   function kok(a) { while (ebeveyn[a] !== a) { ebeveyn[a] = ebeveyn[ebeveyn[a]]; a = ebeveyn[a]; } return a; }
   function birlestir(a, b) { if (!(a in ebeveyn)) ebeveyn[a] = a; if (!(b in ebeveyn)) ebeveyn[b] = b; var ra = kok(a), rb = kok(b); if (ra !== rb) ebeveyn[rb] = ra; }
   items.forEach(function (it, ix) {
@@ -7280,9 +7280,17 @@ function tkKisiBagla(items) {
     if (it.n && it.n.key) { if (ad) birlestir(id, 'C:' + it.n.key + '|N:' + ad); else adsiz.push([id, it.n.key]); }
     if (ad && it.n && it.n.key && !iletIlk[it.n.key]) iletIlk[it.n.key] = id;
     if (!ad) return;
-    if (il) { birlestir(id, 'N:' + ad + '|' + il); if (!adIlk[ad]) adIlk[ad] = id; }
+    // Aynı ad-soyad ve aynı il: ilçe de aynıysa tek kişi. İlçesi farklı (ve iletişimi farklı) olan ayrı kişidir.
+    // İlçesi yazılmamış kayıt, o ildeki aynı adlı ilk kayda bağlanır.
+    var ilce = rkNorm(raw.district || '');
+    if (il) {
+      if (ilce) { birlestir(id, 'N:' + ad + '|' + il + '|' + ilce); if (!adIlIlk[ad + '|' + il]) adIlIlk[ad + '|' + il] = id; }
+      else ilceSiz.push([id, ad + '|' + il]);
+      if (!adIlk[ad]) adIlk[ad] = id;
+    }
     else ilsiz.push([id, ad]);
   });
+  ilceSiz.forEach(function (x) { if (adIlIlk[x[1]]) birlestir(x[0], adIlIlk[x[1]]); else { adIlIlk[x[1]] = x[0]; birlestir(x[0], 'N:' + x[1]); } });
   ilsiz.forEach(function (x) { if (adIlk[x[1]]) birlestir(x[0], adIlk[x[1]]); else adIlk[x[1]] = x[0]; });
   adsiz.forEach(function (x) { if (iletIlk[x[1]]) birlestir(x[0], iletIlk[x[1]]); else iletIlk[x[1]] = x[0]; });
   return function (ix) { return kok('#' + ix); };
