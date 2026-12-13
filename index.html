@@ -4361,8 +4361,9 @@ async function kisiKarsila(eskiNo) {
   function dugme(yazi, renk, f) { var b = lkEl('button', 'w-full py-3 ' + renk + ' text-white rounded-xl font-bold text-xs uppercase', yazi); b.type = 'button'; b.onclick = f; eylem.appendChild(b); }
   function devam() { box.style.display = 'none'; try { switchTab('vatandas'); } catch (e) {} try { siradakineGec(siradakiHedef()); } catch (e) {} try { adim1eGit(); } catch (e) {} }
   if (k.n >= RK_TOPLAM) {
-    bas.textContent = 'SESİN 593 KAPIYA ULAŞTI';
-    bilgi.appendChild(lkEl('p', 'text-white font-bold', selam + '593 dilekçenin hepsini gönderdin: Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve 591 vekilin her birine.'));
+    var HK = k.satir ? rkKisiHedef(k.satir) : RK_TOPLAM;
+    bas.textContent = 'SESİN ' + HK + ' KAPIYA ULAŞTI';
+    bilgi.appendChild(lkEl('p', 'text-white font-bold', selam + HK + ' dilekçenin hepsini gönderdin: Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve ' + (HK - 2) + ' vekilin her birine.'));
     bilgi.appendChild(lkEl('p', '', 'Binlerce canın sesi oldun. Bu vahşetin durması için yükselttiğin çığlık Meclis’in kapısından dünyanın her yanına ulaştı. Teşekkür ederiz.'));
     bilgi.appendChild(lkEl('p', 'text-amber-300', 'Şimdi bu sesi çoğaltma zamanı: Onur Köşesi’ndeki görselini paylaş, tanıdıklarını da 593’e çağır.'));
     if (k.satir && typeof rkOnurPaylas === 'function') dugme('🏅 Onur görselimi paylaş', 'bg-amber-600 hover:bg-amber-500', function () { box.style.display = 'none'; rkOnurPaylas(k.satir); });
@@ -7917,6 +7918,8 @@ async function backfillPetitionPlaces() {
 // Kişi kodu: ad-soyaddan üretilen tek yönlü SHA-256 (büyük/küçük harf ve ş/s, ı/i farkı gözetilmez).
 // Aynı kişi telefon ya da e-posta, farklı il seçse de tek kişi sayılır.
 // Kod herkese açık listede hiç gösterilmez.
+// Kişinin kendi hedefi: 9 Aralık 2026'dan (Bekir Bozdağ hedeften çıkmadan) önce bitirenler 594 gönderdi, sonrakiler 593.
+function rkKisiHedef(r) { return Number(r && r.toplam) >= 594 ? 594 : RK_TOPLAM; }
 var RK_TOPLAM = 593, _rkRows = [], _rkOpen = false, _rkCok = true;
 function rkSira(cok) { _rkCok = cok; siraBoya('rk-s', cok); rkRender(); }
 function rkNorm(x) {
@@ -8048,16 +8051,17 @@ async function rkOnurGorsel(r) {
   x.fillStyle = '#b91c1c'; x.beginPath(); x.moveTo(cx + 80, cy - 160); x.lineTo(cx + 24, cy - 160); x.lineTo(cx, cy - 98); x.lineTo(cx + 46, cy - 88); x.fill();
   x.beginPath(); x.arc(cx, cy, 105, 0, Math.PI * 2); x.fillStyle = '#f59e0b'; x.fill(); x.lineWidth = 7; x.strokeStyle = '#fde68a'; x.stroke();
   x.beginPath(); x.arc(cx, cy, 80, 0, Math.PI * 2); x.lineWidth = 3; x.strokeStyle = '#92400e'; x.stroke();
-  t('593', cy - 50, '700 64px ' + O, '#3b2304');
-  t('/ 593', cy + 28, '600 22px ' + O, '#3b2304');
+  var HD = rkKisiHedef(r);
+  t(String(HD), cy - 50, '700 64px ' + O, '#3b2304');
+  t('/ ' + HD, cy + 28, '600 22px ' + O, '#3b2304');
   // madalyanın altında isim ve il
   var ad = String(r.etiket || '').toLocaleUpperCase('tr'), sz = 88;
   x.font = '700 ' + sz + 'px ' + O; while (x.measureText(ad).width > 900 && sz > 40) { sz -= 2; x.font = '700 ' + sz + 'px ' + O; }
   t(ad, 404, '700 ' + sz + 'px ' + O, '#ffffff');
   var yer = rkYer(r); if (yer) t(yer, 404 + sz * 1.18, '500 30px ' + O, '#fbbf24');
-  t('593 DİLEKÇE. TEK TEK.', 576, '700 56px ' + O, '#f59e0b');
+  t(HD + ' DİLEKÇE. TEK TEK.', 576, '700 56px ' + O, '#f59e0b');
   var y = 652;
-  [['Cumhurbaşkanlığı’na, TBMM Başkanlığı’na', '#d8e4dd'], ['ve 591 milletvekilinin her birine.', '#d8e4dd'], ['593 dilekçeyle tarihe not düştü.', '#fcd34d'], ['Sıradaki isim seninki olsun.', '#fcd34d']]
+  [['Cumhurbaşkanlığı’na, TBMM Başkanlığı’na', '#d8e4dd'], ['ve ' + (HD - 2) + ' milletvekilinin her birine.', '#d8e4dd'], [HD + ' dilekçeyle tarihe not düştü.', '#fcd34d'], ['Sıradaki isim seninki olsun.', '#fcd34d']]
     .forEach(function (l) { t(l[0], y, '600 30px Inter', l[1]); y += 44; });
   t('Milyonlarca canın geleceği senin ellerinde.', y + 14, '700 31px Inter', '#f1f5f2');
   // alt şerit
@@ -8072,7 +8076,7 @@ function rkOnurMetin(r) {
   // Yer etiketi: Türkiye'de #İl, yurtdışında #Ülke #Şehir (il paylaşımındaki kuralla aynı)
   function et(x) { x = String(x || '').replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü]/g, ''); return x ? ' #' + x : ''; }
   var yerEt = r.ulke && r.ulke !== 'Türkiye' ? et(r.ulke) + et(r.il) : et(r.il);
-  return '🏅 ' + r.etiket + (yer ? ' (' + yer + ')' : '') + ', 593 dilekçenin tamamını gönderdi: Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve 591 milletvekilinin her birine, tek tek.\n\n' +
+  return '🏅 ' + r.etiket + (yer ? ' (' + yer + ')' : '') + ', ' + rkKisiHedef(r) + ' dilekçenin tamamını gönderdi: Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve ' + (rkKisiHedef(r) - 2) + ' milletvekilinin her birine, tek tek.\n\n' +
     'Milyonlarca canın geleceği senin ellerinde. 593 dilekçe gönder, geleceğe hayat ver. #7527İptal' + yerEt + '\n\n' +
     (window.OG ? OG.onurLink(r) : SITE_URL + '/?siralama=1');
 }
