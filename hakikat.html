@@ -193,14 +193,18 @@ footer a.mail{font-size:clamp(20px,3.4vw,28px);font-weight:700;text-decoration:n
 .fd-by{font-size:13px;color:var(--mut)}
 .fd-c.odak{outline:3px solid #f87171;outline-offset:2px}
 /* Bugünün Hedefi */
-.hd-list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
-.hd-r{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+/* Satır listesi: sıra no · vekil · oy · dilekçe sayısı · düğmeler (dar ekranda düğmeler alt satıra iner) */
+.hd-list{display:flex;flex-direction:column;gap:6px}
+.hd-r{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-width:0}
+.hd-no{flex:none;width:2.4em;text-align:right;font-family:'Oswald',sans-serif;font-size:18px;color:var(--mut)}
+.hd-r .hd-u{flex:1 1 16rem;align-items:center}
+.hd-r .hd-a{flex:0 1 auto;justify-content:flex-end;margin-left:auto}
 .hd-u{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .hd-u div{min-width:0}
 .hd-u h4{margin:0;font-size:17px;line-height:1.25}
 .hd-u p{margin:2px 0 0;font-size:14px;color:var(--mut)}
 .hd-s{text-align:right;flex:none}
-.hd-s b{display:block;font-family:'Oswald',sans-serif;font-size:26px;line-height:1;color:var(--amb)}
+.hd-s b{display:block;font-family:'Oswald',sans-serif;font-size:22px;line-height:1;color:var(--amb)}
 .hd-s small{font-size:12px;color:var(--mut)}
 .hd-v{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--line)}
 .hd-v.K{color:#fca5a5;border-color:#7f1d1d;background:#2a1010}.hd-v.R{color:#6ee7b7;border-color:#065f46;background:#052e1f}.hd-v.Y,.hd-v.C{color:#fde68a;border-color:#78350f;background:#1d1807}.hd-v.I{color:#052e1f;background:var(--em2);border-color:var(--em2)}
@@ -581,7 +585,7 @@ button.btn.dy-ghost{border:1px solid var(--em)}
 <section id="hedef" data-tab="hedef">
 <p class="eyebrow">Halkın iradesi vekillerin önünde</p>
 <h2>Bugünün Hedefi</h2>
-<p class="vk-sub">Bu sayılar halk iradesidir. Bu haklar bize verilmedi, kazanıldı. Egemenlik kayıtsız şartsız milletindir; biz de kayıtsız şartsız 7527'nin iptalini istiyoruz.</p>
+<p class="vk-sub">Bu sayılar halk iradesidir. Bu haklar bize verilmedi, kazanıldı. Egemenlik kayıtsız şartsız milletindir; biz de pazarlıksız, şartsız 7527'nin iptalini istiyoruz.</p>
 <div class="fd-f"><input type="search" id="hd-q" autocomplete="off" placeholder="Vekil, parti veya il ara" aria-label="Vekil, parti veya il ara"><select id="hd-il" data-cevir autocomplete="off" aria-label="İl"><option value="">Tüm iller</option></select><div class="fd-so" role="group" aria-label="Sıralama"><button type="button" class="on" data-so="hd" data-y="1">En çoktan aza</button><button type="button" data-so="hd" data-y="-1">En azdan çoğa</button></div></div>
 <p class="vk-n" id="hd-n"></p>
 <div class="hd-list" id="hd-list"><p class="vk-n">Yükleniyor…</p></div>
@@ -1008,8 +1012,8 @@ async function ilSinirlari(svg, sonra) {
       .sort(function(p,s){return HD.y*(s.total-p.total)||p.name.localeCompare(s.name,'tr')});
     g.textContent='';$('hd-n').textContent=r.length+' vekil';
     if(!r.length){g.appendChild(el('p','vk-n','Eşleşen vekil yok.'));$('hd-more').hidden=true;return}
-    r.slice(0,HD.n).forEach(function(x){
-      var d=el('div','hd-r'),u=el('div','hd-u'),sol=el('div'),sag=el('div','hd-s');
+    r.slice(0,HD.n).forEach(function(x,i){
+      var d=el('div','hd-r'),u=el('div','hd-u'),sol=el('div'),sag=el('div','hd-s');d.appendChild(el('span','hd-no',String(i+1)));
       sol.appendChild(el('h4',null,x.name));sol.appendChild(el('p',null,x.party+' · '+x.city));
       sag.appendChild(el('b',null,Number(x.total).toLocaleString('tr-TR')));sag.appendChild(el('small',null,'dilekçe'));
       u.appendChild(sol);u.appendChild(sag);d.appendChild(u);
