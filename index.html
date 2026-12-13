@@ -7263,23 +7263,27 @@ function tekilDilekce(rows) {
   return rows.filter(function (r) { var k = r.petition_number || ''; if (!k) return true; if (gor[k]) return false; gor[k] = 1; return true; })
     .sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });   // en yeni üstte, eskisi gibi
 }
-// Kişi = telefon, e-posta VEYA aynı ildeki aynı ad-soyad (ilk + son kelime, Türkçe harf farksız); eşleşmeler zincirleme birleşir (kural 10)
+// Kişi = aynı telefon/e-posta + aynı ad-soyad, VEYA aynı ildeki aynı ad-soyad (ilk + son kelime, Türkçe harf farksız); eşleşmeler zincirleme birleşir (kural 10)
 // Yalnız adı aynı olup telefonu/e-postası ve ili farklı olanlar AYRI kişidir (11.12.2026 kararı). İli boş kayıt, aynı adlı ilk kayda bağlanır.
 // "Tekrarları bul" ve "TÜM KİŞİLER" listesi (durum süzgeçleri) aynı kuralı buradan kullanır. Dönen işlev: kayıt sırası → kişi anahtarı.
 function tkKisiBagla(items) {
-  var ebeveyn = {}, adIlk = {}, ilsiz = [];
+  var ebeveyn = {}, adIlk = {}, ilsiz = [], adsiz = [], iletIlk = {};
   function kok(a) { while (ebeveyn[a] !== a) { ebeveyn[a] = ebeveyn[ebeveyn[a]]; a = ebeveyn[a]; } return a; }
   function birlestir(a, b) { if (!(a in ebeveyn)) ebeveyn[a] = a; if (!(b in ebeveyn)) ebeveyn[b] = b; var ra = kok(a), rb = kok(b); if (ra !== rb) ebeveyn[rb] = ra; }
   items.forEach(function (it, ix) {
     var id = '#' + ix; ebeveyn[id] = id;
-    if (it.n && it.n.key) birlestir(id, 'C:' + it.n.key);
     var w = rkNorm(it.name).split(' ').filter(Boolean);
-    if (w.length < 2) return;
-    var raw = it.raw || {}, ad = w[0] + ' ' + w[w.length - 1], il = rkNorm(raw.city || raw.country);
+    var raw = it.raw || {}, ad = w.length < 2 ? '' : w[0] + ' ' + w[w.length - 1], il = rkNorm(raw.city || raw.country);
+    // 13.12.2026: aynı telefon/e-posta ancak AD-SOYAD da aynıysa tek kişi. Adı farklıysa ayrı kişi (aynı numarayla yakını adına gönderen).
+    // Adı eksik kayıt, o iletişimin ilk adlı kaydına bağlanır.
+    if (it.n && it.n.key) { if (ad) birlestir(id, 'C:' + it.n.key + '|N:' + ad); else adsiz.push([id, it.n.key]); }
+    if (ad && it.n && it.n.key && !iletIlk[it.n.key]) iletIlk[it.n.key] = id;
+    if (!ad) return;
     if (il) { birlestir(id, 'N:' + ad + '|' + il); if (!adIlk[ad]) adIlk[ad] = id; }
     else ilsiz.push([id, ad]);
   });
   ilsiz.forEach(function (x) { if (adIlk[x[1]]) birlestir(x[0], adIlk[x[1]]); else adIlk[x[1]] = x[0]; });
+  adsiz.forEach(function (x) { if (iletIlk[x[1]]) birlestir(x[0], iletIlk[x[1]]); else iletIlk[x[1]] = x[0]; });
   return function (ix) { return kok('#' + ix); };
 }
 async function tekrarAnaliz() {
@@ -7696,7 +7700,7 @@ function tekrarCiz(toplam, grupSayisi, sayim, onaysiz, hatali, grupListe, tum) {
   }
   if (grupListe && grupListe.length) {
     box.appendChild(tkEl('p', 'text-[11px] font-bold text-fuchsia-300 pt-1', 'Tekrar edenler — tek tek kontrol et:'));
-    box.appendChild(tkEl('p', 'text-[10px] text-zinc-500', 'Önce "Dilekçeler (Excel)" ile yedek indir. Her kişi/hedef için KALACAK bir kayıt var (en güncel kayıt). Kişi telefon, e-posta veya aynı ildeki aynı ad-soyadla eşleşir; adı aynı ama iletişimi ve ili farklı olanlar ayrı kişi sayılır. Satırlardaki iletişime ve ile bakıp karar ver. Diğerlerinin hepsinde Sil var.'));
+    box.appendChild(tkEl('p', 'text-[10px] text-zinc-500', 'Önce "Dilekçeler (Excel)" ile yedek indir. Her kişi/hedef için KALACAK bir kayıt var (en güncel kayıt). Kişi, aynı telefon ya da e-posta ile aynı ad-soyad, veya aynı ildeki aynı ad-soyadla eşleşir; adı farklı olan ayrı kişidir; adı aynı ama iletişimi ve ili farklı olanlar ayrı kişi sayılır. Satırlardaki iletişime ve ile bakıp karar ver. Diğerlerinin hepsinde Sil var.'));
     var gl = tkEl('div', 'space-y-2 max-h-96 overflow-y-auto');
     grupListe.forEach(function (g) {
       var k = g.rows[0];
