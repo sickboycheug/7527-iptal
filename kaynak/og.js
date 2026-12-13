@@ -115,7 +115,9 @@
   }
   // r: Onur Köşesi satırı { etiket, il, ulke, toplam }, gorsel: madalya görseli (Blob)
   function onurYer(r) { return r.ulke && r.ulke !== 'Türkiye' ? (r.il ? r.il + ', ' : '') + r.ulke : (r.il || ''); }
-  function onurLink(r) { return 'https://7527iptal.org/p/onur-' + slug(r.etiket + ' ' + onurYer(r)); }
+  function onurLink(r) { return 'https://7527iptal.org/onur/' + slug(r.etiket + ' ' + onurYer(r)); }
+  // 9 Aralık 2026'dan önce 594'ü bitirenlerin kartı 594 ile kayıtlı: sıralama şimdi 593 gösterse de onlar 594'tür
+  function onur594(r) { var y = onurYer(r); return rpc('gv_og_has', { p_key: anahtar('onur', slug(r.etiket + ' ' + y), [r.etiket, y, 594]) }).then(function (v) { return v === true; }).catch(function () { return false; }); }
   function onur(r, gorsel) {
     var ad = slug(r.etiket + ' ' + onurYer(r));
     return hazirla(anahtar('onur', ad, [r.etiket, onurYer(r), r.toplam]), function () { return gorsel; });
@@ -670,7 +672,7 @@
   };
 
   window.OG = { ozet: ozet, takip: takip, slug: slug, anahtar: anahtar, kart: kart, kucult: kucult, hazirla: hazirla,
-    vaka: vaka, onur: onur, onurLink: onurLink, sinirla: sinirla, saha: saha,
+    vaka: vaka, onur: onur, onurLink: onurLink, onur594: onur594, sinirla: sinirla, saha: saha,
     sayfa: sayfa, hazir: hazir, vakaEtiket: vakaEtiket, hesapSira: hesapSira, vekilHazirla: vekilHazirla, ek: ek, kopya: kopya, paylas: paylas, menu: menu, gorselPaylas: gorselPaylas, sadeceGorsel: sadeceGorsel, sadeceMetin: sadeceMetin, BILGI: BILGI, ETIKET: ETIKET, waKisalt: waKisalt, sahaUrl: sahaUrl, sahaGorsel: sahaGorsel, vekiller: function (il) { return (VK && VK[il]) || []; }, xKisa: xKisa, igMetin: igMetin,
     haritaVeri: haritaVeri, haritaLink: haritaLink, haritaPaylas: haritaPaylas, haritaGorsel: haritaGorsel, et: et, enVaka: enVaka, enSaha: enSaha, BILGI_EN: BILGI_EN };
 })();

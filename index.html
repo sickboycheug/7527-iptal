@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://7527iptal.org/gorsel/halk-iradesi.png?v=2">
 <!-- Tailwind: hazır CSS dosyası -->
 <link rel="stylesheet" href="/kaynak/tailwind.css?v=1">
-<script src="/kaynak/og.js?v=36" defer></script>
+<script src="/kaynak/og.js?v=37" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=3" defer></script>
 <script src="/kaynak/canli.js?v=2" defer></script>
@@ -8086,6 +8086,8 @@ var _rkOnurMeşgul = false;
 async function rkOnurPaylas(r) {
   if (_rkOnurMeşgul) return; _rkOnurMeşgul = true;
   try {
+    // Onur Köşesine giren tamamlamış sayılır: 594'ü bitirdiyse kartı ve metni 594 kalır
+    try { if (Number(r.toplam) < 594 && window.OG && OG.onur594 && await OG.onur594(r)) r = Object.assign({}, r, { toplam: 594 }); } catch (e) {}
     var blob = await rkOnurGorsel(r), metin = rkOnurMetin(r);
     var dosyaAdi = '7527-onur-' + rkNorm(r.etiket).replace(/\s+/g, '-') + '.png';
     // Linkin önizlemesinde bu kişinin madalya görseli çıksın (bir kez saklanır)
