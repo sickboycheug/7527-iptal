@@ -8071,13 +8071,14 @@ async function rkOnurGorsel(r) {
   t('7527iptal.org', 1030, '700 24px Inter', '#9db3a8');
   return await new Promise(function (ok) { c.toBlob(ok, 'image/png'); });
 }
-function rkOnurMetin(r) {
+function rkOnurMetin(r, yerel) {
   var yer = rkYer(r);
   // Yer etiketi: Türkiye'de #İl, yurtdışında #Ülke #Şehir (il paylaşımındaki kuralla aynı)
   function et(x) { x = String(x || '').replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü]/g, ''); return x ? ' #' + x : ''; }
   var yerEt = r.ulke && r.ulke !== 'Türkiye' ? et(r.ulke) + et(r.il) : et(r.il);
   return '🏅 ' + r.etiket + (yer ? ' (' + yer + ')' : '') + ', ' + rkKisiHedef(r) + ' dilekçenin tamamını gönderdi: Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve ' + (rkKisiHedef(r) - 2) + ' milletvekilinin her birine, tek tek.\n\n' +
-    'Milyonlarca canın geleceği senin ellerinde. 593 dilekçe gönder, geleceğe hayat ver. #7527İptal' + yerEt + '\n\n' +
+    // Yerin etiket ve hesap satırı varsa (vaka ve sıralama paylaşımlarıyla aynı kural) etiketler orada, tekrar yazılmaz
+    'Milyonlarca canın geleceği senin ellerinde. 593 dilekçe gönder, geleceğe hayat ver.' + (yerel ? '\n\n' + yerel : ' #7527İptal' + yerEt) + '\n\n' +
     (window.OG ? OG.onurLink(r) : SITE_URL + '/?siralama=1');
 }
 // İsme dokununca: telefonda cihazın paylaşım menüsü (görsel + metin),
@@ -8088,7 +8089,14 @@ async function rkOnurPaylas(r) {
   try {
     // Onur Köşesine giren tamamlamış sayılır: 594'ü bitirdiyse kartı ve metni 594 kalır
     try { if (Number(r.toplam) < 594 && window.OG && OG.onur594 && await OG.onur594(r)) r = Object.assign({}, r, { toplam: 594 }); } catch (e) {}
-    var blob = await rkOnurGorsel(r), metin = rkOnurMetin(r);
+    // O ilin etiketleri, yerel hesapları ve vekillerinin X hesapları (yurtdışında ülkenin hesapları)
+    var yerel = '';
+    try {
+      var d = await rkEtiketler(), yurt = r.ulke && r.ulke !== 'Türkiye', yerAd = String((yurt ? r.ulke : r.il) || '').trim();
+      yerel = yurt ? ['#7527İptal ' + OG.et(r.ulke) + (r.il ? ' ' + OG.et(r.il) : ''), ((d.ulke || {})[yerAd] || []).slice(0, 10).map(function (h) { return '@' + h; }).join(' ')].filter(Boolean).join('\n\n')
+        : (yerAd && window.OG && OG.vakaEtiket ? OG.vakaEtiket(yerAd, '') : '');
+    } catch (e) {}
+    var blob = await rkOnurGorsel(r), metin = rkOnurMetin(r, yerel);
     var dosyaAdi = '7527-onur-' + rkNorm(r.etiket).replace(/\s+/g, '-') + '.png';
     // Linkin önizlemesinde bu kişinin madalya görseli çıksın (bir kez saklanır)
     try { if (window.OG) OG.onur(r, blob); } catch (e) {}
@@ -8103,7 +8111,8 @@ function rkOnurPencere(r, blob, dosyaAdi, metin) {
   var url = URL.createObjectURL(blob);
   // Telefonda cihazın paylaş menüsü; bilgisayarda sitenin paylaş penceresi (WhatsApp Web, X, Facebook, Telegram, kopyala)
   var mobil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
-  var paylasir = mobil && !!navigator.share, pcMenu = !mobil && window.OG && OG.menu;
+  // Telefonda da sitenin paylaş penceresi (içinde telefonun paylaş menüsü var): her platformun etiket/hesap sınırı uygulanır
+  var paylasir = mobil && !!navigator.share, pcMenu = !!(window.OG && OG.menu);
   var m = document.createElement('div'); m.id = 'rk-onur-pencere';
   m.className = 'fixed inset-0 z-[100000] bg-black/85 flex items-center justify-center p-4';
   m.innerHTML = '<div class="bg-zinc-900 border border-amber-700 rounded-2xl max-w-lg w-full p-4 space-y-3 shadow-2xl max-h-full overflow-y-auto">' +
