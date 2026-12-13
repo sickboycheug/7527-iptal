@@ -5,7 +5,7 @@
   'use strict';
   if (window.top !== window.self || /[?&]sohbet=1/.test(location.search)) return;
   var SB = 'https://mednnlpprdgupdajmrin.supabase.co', SBK = 'sb_publishable_4xahmL7yt4C53MAJuorucg_qhImIEwn';
-  var TV = ['pdl2lqZh7dE', 'DcvVTvRz46o', 'zQMSV1BFUGA'];
+  var TV = ['KOygN88p5aY', 'pdl2lqZh7dE', 'DcvVTvRz46o', 'zQMSV1BFUGA'];
   var KANAL = 'https://www.youtube.com/@ARA-AnimalRightsActivists?sub_confirmation=1';
   var dugme, pencere, bilgi = null;
   function el(t, css, x) { var e = document.createElement(t); if (css) e.style.cssText = css; if (x != null) e.textContent = x; return e; }

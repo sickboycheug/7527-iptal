@@ -51,7 +51,7 @@ html:not(.sohbet-modu) #sohbet-kart .sohbet-ust,html:not(.sohbet-modu) #sohbet-k
 <script src="/kaynak/og.js?v=37" defer></script>
 <script src="/kaynak/kt.js?v=2" defer></script>
 <script src="/kaynak/sohbet.js?v=3" defer></script>
-<script src="/kaynak/canli.js?v=2" defer></script>
+<script src="/kaynak/canli.js?v=3" defer></script>
 <script src="/kaynak/tarayici.js?v=2" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="/kaynak/sbkopru.js?v=3"></script>
@@ -3640,7 +3640,7 @@ function liveBirles() {
 }
 function tvOynat(oto) {
   var fr = $('live-frame'), f = document.createElement('iframe');
-  var TV_VIDEO = ['pdl2lqZh7dE', 'DcvVTvRz46o', 'zQMSV1BFUGA'];   // Ekranda sırayla dönen videolar: listeye kimlik ekle/çıkar
+  var TV_VIDEO = ['KOygN88p5aY', 'pdl2lqZh7dE', 'DcvVTvRz46o', 'zQMSV1BFUGA'];   // Ekranda sırayla dönen videolar: listeye kimlik ekle/çıkar
   f.src = 'https://www.youtube-nocookie.com/embed/' + TV_VIDEO[0] + '?playlist=' + TV_VIDEO.join(',') + '&loop=1&autoplay=1&rel=0&playsinline=1' + (oto ? '&mute=1' : '');
   f.title = 'ARA ACTIVISTS'; f.allowFullscreen = true;
   f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');

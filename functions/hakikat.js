@@ -11,6 +11,7 @@ const SEKME = {
   imzalar:  ['İmza kampanyaları', 'İmzala ve yay. Her imza bir can için.', G + 'og-imzalar.jpg'],
   eylemler: ['Etkinlik ve eylemler', 'Sen de gel, sesimizi birlikte yükseltelim.', G + 'og-eylemler.jpg'],
   davalar:  ['Dava ve imza takibi', 'Cezasızlığa izin yok. Salon ne kadar doluysa cezasızlığa göz yummak o kadar zorlaşır.', G + 'og-davalar.jpg'],
+  'irk-video': ['Tehlikeli ırk yoktur! Bilim, veteriner, Meclis ne diyor?', 'Anayasa Mahkemesi kararının 68. paragrafı: ırkı yüzünden sahiplenilmesi yasak köpekler ötanazi kapsamında. Talebimiz: ırk listesi kaldırılsın, 7527 iptal edilsin.', 'https://i.ytimg.com/vi/KOygN88p5aY/maxresdefault.jpg'],
   guncelleme: ['7527 İPTAL! Sitemiz yenilendi', 'Dilekçede artık PDF yok: metin e-postanın içinde, sadece Gönder’e bas. Önce Cumhurbaşkanlığı, sonra TBMM Başkanlığı, sonra 591 vekil.', G + 'og-guncelleme.jpg?v=2'],
   canli:    ['Canlı yayın', 'Sahadan, mahkemeden, meclisten: olanları canlı izle, sohbete katıl.', G + 'og-canli.jpg']
 };
