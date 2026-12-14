@@ -989,8 +989,11 @@ async function ilSinirlari(svg, sonra) {
     var r=a.rows.filter(function(x){return(!il||(x.country||x.city)===il)&&(!q||[x.title,x.body,x.city,x.district,x.place,x.country].join(' ').toLocaleLowerCase('tr').indexOf(q)!==-1)});
     function an(x){return String(x.at||'')}
     r.sort(function(p,s){
-      if(!!p.pinned!==!!s.pinned)return p.pinned?-1:1;
-      if(a.kind!=='imza'&&a.y===1){var yp=yakin(p),ys=yakin(s);if(yp!==ys)return yp?-1:1;if(yp&&ys)return String(p.event_at).localeCompare(String(s.event_at))}
+      // 15.12.2026: tarihi geçmiş sabitlenmiş kayıt öne çıkmaz; yaklaşan eylem, son 24 saatte bitenden önce gelir
+      function sab(x){return !!x.pinned&&(!x.event_at||yakin(x))}
+      function gel(x){return !!x.event_at&&new Date(x.event_at).getTime()>Date.now()}
+      if(sab(p)!==sab(s))return sab(p)?-1:1;
+      if(a.kind!=='imza'&&a.y===1){var yp=yakin(p),ys=yakin(s);if(yp!==ys)return yp?-1:1;if(yp&&ys){if(gel(p)!==gel(s))return gel(p)?-1:1;return String(p.event_at).localeCompare(String(s.event_at))}}
       return a.y*an(s).localeCompare(an(p));
     });
     if(a.odak){var i=r.findIndex(function(x){return String(x.id)===String(a.odak)});if(i>0)r.unshift(r.splice(i,1)[0])}
