@@ -7927,7 +7927,19 @@ async function backfillPetitionPlaces() {
 // Aynı kişi telefon ya da e-posta, farklı il seçse de tek kişi sayılır.
 // Kod herkese açık listede hiç gösterilmez.
 // Kişinin kendi hedefi: 9 Aralık 2026'dan (Bekir Bozdağ hedeften çıkmadan) önce bitirenler 594 gönderdi, sonrakiler 593.
-function rkKisiHedef(r) { return Number(r && r.toplam) >= 594 ? 594 : RK_TOPLAM; }
+// Bekir Bozdağ'a (9 Aralık 2026'da listeden çıktı) dilekçe gönderen 20 kişi: o dilekçe yok sayılmaz, hedefleri 594.
+// Sıralama (public_petition_ranking) yalnız listedeki vekilleri sayar; bu kişilerin gerçek toplamı sıralamadakinin 1 fazlası.
+var RK_BEKIR = {}; ['Sevinç G.|İstanbul','Tolgahan S.|İstanbul','Deniz Y.|İstanbul','Seher Ş.|Kocaeli','Durdane A.|İstanbul','Sedef T.|Ankara','Nebiye B.|Sakarya','Ekrem Ç.|İstanbul','Sinem Ç.|İstanbul','Nurcan K.|İstanbul','Merve D.|İstanbul','Mine Y.|Antalya','Ümüt G.|İstanbul','Elçin K.|İstanbul','Aylin S.|İzmir','Serpil K.|Antalya','Nuray T.|Dortmund','Sezen E.|İstanbul','Betül G.|Ankara','Bilgesu D.|İstanbul'].forEach(function (k) { RK_BEKIR[k] = 1; });
+// Aynı etiketle birden çok kişi olabilir (ör. iki "Sevinç G. · İstanbul"): kural yalnız o etiketin en çok gönderenine uygulanır
+function rkBekir(r) {
+  if (!r) return false;
+  var k = r.etiket + '|' + (r.il || ''); if (!RK_BEKIR[k]) return false;
+  var t = Number(r.toplam) || 0;
+  return !(_rkRows || []).some(function (x) { return x !== r && x.etiket + '|' + (x.il || '') === k && Number(x.toplam) > t; });
+}
+function rkKisiHedef(r) { return (rkBekir(r) || Number(r && r.toplam) >= 594) ? 594 : RK_TOPLAM; }
+// Kişinin gerçek toplamı (Bekir Bozdağ'a giden dahil), hedefini aşmaz
+function rkGercek(r) { var t = Number(r && r.toplam) || 0; if (rkBekir(r) && t < 594) t += 1; return Math.min(t, rkKisiHedef(r)); }
 var RK_TOPLAM = 593, _rkRows = [], _rkOpen = false, _rkCok = true;
 function rkSira(cok) { _rkCok = cok; siraBoya('rk-s', cok); rkRender(); }
 function rkNorm(x) {
@@ -8017,14 +8029,14 @@ function rkRender() {
     var y = rkYer(r); if (y) sol.appendChild(rkEl('span', 'text-zinc-400', ' · ' + y));
     top.appendChild(sol);
     var sag = rkEl('span', 'flex items-center gap-2 shrink-0');
-    sag.appendChild(rkEl('span', 'font-mono font-bold text-emerald-400', Math.min(Number(r.toplam), RK_TOPLAM) + ' / ' + RK_TOPLAM));
+    sag.appendChild(rkEl('span', 'font-mono font-bold text-emerald-400', rkGercek(r) + ' / ' + rkKisiHedef(r)));
     var pb = rkEl('button', 'px-2 py-0.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-white', '📤');
     pb.type = 'button'; pb.title = 'Paylaş'; pb.setAttribute('aria-label', r.etiket + ' paylaş');
     pb.onclick = function () { rkSiraPaylas(r); };
     sag.appendChild(pb); top.appendChild(sag);
     var bar = rkEl('div', 'mt-1.5 h-1.5 bg-zinc-800 rounded-full overflow-hidden');
     var fill = rkEl('div', 'h-full bg-gradient-to-r from-emerald-700 to-emerald-400 rounded-full');
-    fill.style.width = Math.max(1.5, Math.min(100, Number(r.toplam) / RK_TOPLAM * 100)) + '%';
+    fill.style.width = Math.max(1.5, Math.min(100, rkGercek(r) / rkKisiHedef(r) * 100)) + '%';
     bar.appendChild(fill); li.appendChild(top); li.appendChild(bar); ol.appendChild(li);
   });
   // Liste açıkken sayfayı aşağı uzatmaz: kendi kutusunda kayar, "Daralt" düğmesi hemen altında kalır
@@ -8096,7 +8108,7 @@ async function rkOnurPaylas(r) {
   if (_rkOnurMeşgul) return; _rkOnurMeşgul = true;
   try {
     // Onur Köşesine giren tamamlamış sayılır: 594'ü bitirdiyse kartı ve metni 594 kalır
-    try { if (Number(r.toplam) < 594 && window.OG && OG.onur594 && await OG.onur594(r)) r = Object.assign({}, r, { toplam: 594 }); } catch (e) {}
+    try { if (Number(r.toplam) < 594 && (rkBekir(r) || (window.OG && OG.onur594 && await OG.onur594(r)))) r = Object.assign({}, r, { toplam: 594 }); } catch (e) {}
     // O ilin etiketleri, yerel hesapları ve vekillerinin X hesapları (yurtdışında ülkenin hesapları)
     var yerel = '';
     try {
@@ -8204,21 +8216,21 @@ function rkCan() {
 function rkSiraMetin(r, can) {
   var yurt = r.ulke && r.ulke !== 'Türkiye', isimsiz = r.etiket === 'Yurttaş';
   var adTam = isimsiz ? 'Bir yurttaş' : r.etiket, ad = isimsiz ? 'Bu yurttaş' : String(r.etiket).split(' ')[0];
-  var adNin = isimsiz ? 'Bu yurttaşın' : rkNin(ad, true), n = Math.min(Number(r.toplam), RK_TOPLAM), kalan = Math.max(0, RK_TOPLAM - n);
+  var adNin = isimsiz ? 'Bu yurttaşın' : rkNin(ad, true), n = rkGercek(r), kalan = Math.max(0, rkKisiHedef(r) - n);
   var yer = yurt ? 'binlerce kilometre öteden, ' + (r.il ? r.il + '/' : '') + rkDen(r.ulke) : (r.il ? rkDen(r.il) : '');
   // Türkiye: il etiketleri paylaşımda OG.vakaEtiket ile ayrı satır olarak eklenir (tekrar olmasın)
   var etk = yurt ? '#7527İptal ' + OG.et(r.ulke) + (r.il ? ' ' + OG.et(r.il) : '') : (r.il ? '' : '#7527İptal');
   return '🕯 ' + adTam + (yer ? ', ' + yer : '') + ' ' + n.toLocaleString('tr-TR') + ' dilekçe gönderdi.\n\n' +
     '7527 sayılı yasayla sokaklarda doğup büyüyen canlar yaşadıkları yerden koparılıyor. Barınaklara kapatılıp açlığa, hastalığa ve ölüme terk ediliyorlar. ' + can + ' gibi nicelerini kaybettik ve çoğunun hesabı hiç sorulmadı.\n\n' +
     ad + ' gönderdiği her dilekçeyle bir milletvekilinin kapısını, Anayasa\'nın verdiği dilekçe hakkıyla, tek tek, adıyla çaldı: "Bu yasa kaldırılsın. İptal teklifine imzanızı koyun."\n\n' +
-    'Hedef 593 dilekçe: Cumhurbaşkanlığı, TBMM Başkanlığı ve 591 vekilin her biri. ' + adNin + ' 593\'e ulaşmasına ' + kalan + ' dilekçe kaldı.\n\n' +
+    'Hedef ' + rkKisiHedef(r) + ' dilekçe: Cumhurbaşkanlığı, TBMM Başkanlığı ve ' + (rkKisiHedef(r) - 2) + ' vekilin her biri. ' + adNin + ' ' + rkKisiHedef(r) + '\'e ulaşmasına ' + kalan + ' dilekçe kaldı.\n\n' +
     'Bir beğeni bir canı kurtarmıyor, bir dilekçe kurtarır. Sen de ' + (yurt ? 'vekillere' : (r.il ? r.il : 'kendi ilinin') + ' vekillerinden başla,') + ' dilekçeni gönder. Bu mesajı sevdiğin üç kişiye ilet.\n\n' +
     'Yaşam hakkı için · Hayvanlarımız için · Geleceğimiz için' + (etk ? '\n\n' + etk : '');
 }
 async function rkSiraGorsel(r, can) {
   try { await Promise.all([document.fonts.load('700 80px Oswald'), document.fonts.load('600 30px Inter')]); } catch (e) {}
   var W = 1080, c = document.createElement('canvas'); c.width = W; c.height = W; var x = c.getContext('2d');
-  var O = 'Oswald, "Arial Narrow", sans-serif', I = 'Inter, system-ui, sans-serif', L = 80, n = Math.min(Number(r.toplam), RK_TOPLAM);
+  var O = 'Oswald, "Arial Narrow", sans-serif', I = 'Inter, system-ui, sans-serif', L = 80, n = rkGercek(r), HD = rkKisiHedef(r);
   x.fillStyle = '#0b0f0d'; x.fillRect(0, 0, W, W);
   var g = x.createRadialGradient(900, 120, 20, 900, 120, 800); g.addColorStop(0, 'rgba(16,185,129,.22)'); g.addColorStop(1, 'rgba(11,15,13,0)');
   x.fillStyle = g; x.fillRect(0, 0, W, W);
@@ -8227,10 +8239,10 @@ async function rkSiraGorsel(r, can) {
   x.fillText(r.etiket.toLocaleUpperCase('tr'), L, 250);
   var y = rkYer(r); if (y) { x.fillStyle = '#9db3a8'; x.font = '600 40px ' + I; x.fillText('📍 ' + y, L, 315); }
   x.fillStyle = '#34d399'; x.font = '700 200px ' + O; var ns = n.toLocaleString('tr-TR'); x.fillText(ns, L, 540);
-  var nw = x.measureText(ns).width; x.fillStyle = '#d8e4dd'; x.font = '700 64px ' + O; x.fillText('/ 593 DİLEKÇE', L + nw + 24, 540);
+  var nw = x.measureText(ns).width; x.fillStyle = '#d8e4dd'; x.font = '700 64px ' + O; x.fillText('/ ' + HD + ' DİLEKÇE', L + nw + 24, 540);
   x.fillStyle = '#27272a'; x.fillRect(L, 585, W - 2 * L, 28);
   var gr = x.createLinearGradient(L, 0, W - L, 0); gr.addColorStop(0, '#047857'); gr.addColorStop(1, '#34d399');
-  x.fillStyle = gr; x.fillRect(L, 585, Math.max(14, (W - 2 * L) * Math.min(1, n / RK_TOPLAM)), 28);
+  x.fillStyle = gr; x.fillRect(L, 585, Math.max(14, (W - 2 * L) * Math.min(1, n / HD)), 28);
   x.fillStyle = '#f1f5f2'; x.font = '600 38px ' + I;
   vkSar(x, '🕯 ' + can + ' gibi nicelerini kaybettik. Her dilekçe bir vekilin kapısını çalıyor: bu yasa kaldırılsın.', L, 690, W - 2 * L, 52);
   x.fillStyle = '#dc2626'; x.fillRect(L, 900, W - 2 * L, 100);
@@ -8491,7 +8503,7 @@ function rkAdminSatirlar(liste) {
   if (!rows.length) { liste.appendChild(rkEl('p', 'text-[11px] text-zinc-400', 'Eşleşen kişi yok.')); return; }
   rows.slice(0, RK_ADM.n).forEach(function (r) {
       var row = rkEl('div', 'flex items-center justify-between gap-2 text-[11px] bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1.5' + (r.gizli ? ' opacity-60' : ''));
-      row.appendChild(rkEl('span', 'min-w-0 truncate text-zinc-200', (r.etiket || 'İsimsiz') + (r.il ? ' · ' + r.il : '') + ' — ' + Math.min(Number(r.toplam), RK_TOPLAM) + ' / ' + RK_TOPLAM));
+      row.appendChild(rkEl('span', 'min-w-0 truncate text-zinc-200', (r.etiket || 'İsimsiz') + (r.il ? ' · ' + r.il : '') + ' — ' + rkGercek(r) + ' / ' + rkKisiHedef(r)));
       var b = rkEl('button', 'shrink-0 px-2 py-1 rounded font-bold ' + (r.gizli ? 'bg-emerald-700 text-white' : 'bg-zinc-700 text-zinc-100'), r.gizli ? 'Göster' : 'Gizle');
       b.type = 'button';
       b.onclick = async function () {

@@ -1,5 +1,6 @@
 // 7527iptal.org · Onur Köşesi paylaşım önizlemesi: /onur/<ad-il>
 // Kişinin kendi madalya kartını ve kendi sayısını gösterir (594 ile bitiren 594, 593 ile bitiren 593).
+const BEKIR = ['Sevinç G.|İstanbul','Tolgahan S.|İstanbul','Deniz Y.|İstanbul','Seher Ş.|Kocaeli','Durdane A.|İstanbul','Sedef T.|Ankara','Nebiye B.|Sakarya','Ekrem Ç.|İstanbul','Sinem Ç.|İstanbul','Nurcan K.|İstanbul','Merve D.|İstanbul','Mine Y.|Antalya','Ümüt G.|İstanbul','Elçin K.|İstanbul','Aylin S.|İzmir','Serpil K.|Antalya','Nuray T.|Dortmund','Sezen E.|İstanbul','Betül G.|Ankara','Bilgesu D.|İstanbul'];
 // Görsel, sitenin hazırladığı kişi kartıdır (/p/img/<anahtar>.jpg). İnsanlar Onur Köşesi'ne yönlenir.
 const SB = 'https://mednnlpprdgupdajmrin.supabase.co';
 const KEY = 'sb_publishable_4xahmL7yt4C53MAJuorucg_qhImIEwn';
@@ -39,8 +40,10 @@ export async function onRequest({ params }) {
       const yer = onurYer(r), has = async k => { try { return (await rpc('gv_og_has', { p_key: k })) === true; } catch (e) { return false; } };
       const k594 = 'onur-' + ad + '-' + ozet([r.etiket, yer, 594].join('|'));
       const kSimdi = 'onur-' + ad + '-' + ozet([r.etiket, yer, r.toplam].join('|'));
-      let n = Number(r.toplam) >= 594 ? 594 : HEDEF, key = kSimdi, var_ = false;
-      if (await has(k594)) { n = 594; key = k594; var_ = true; } else var_ = await has(kSimdi);
+      // Bekir Bozdağ'a gönderen 20 kişi: o dilekçe yok sayılmaz, toplamları 594 (index.html RK_BEKIR ile aynı liste)
+      const bekir = BEKIR.includes(r.etiket + '|' + (r.il || ''));
+      let n = (bekir || Number(r.toplam) >= 594) ? 594 : HEDEF, key = n === 594 ? k594 : kSimdi, var_ = false;
+      if (await has(k594)) { n = 594; key = k594; var_ = true; } else if (!bekir) var_ = await has(kSimdi);
       d = {
         baslik: '🏅 ' + r.etiket + (yer ? ' (' + yer + ')' : '') + ' · ' + n + ' dilekçe, tek tek',
         aciklama: r.etiket + ', ' + n + ' dilekçenin tamamını gönderdi: Cumhurbaşkanlığı’na, TBMM Başkanlığı’na ve ' + (n - 2) + ' milletvekilinin her birine. Sıradaki isim seninki olsun.',
