@@ -4,7 +4,7 @@
 <script>(function(){var m=/[?&](vpaylas|mektup)=(\d+)/.exec(location.search);if(m)location.replace('/hakikat?s=hedef&'+m[1]+'='+m[2]+'#hedef')})();</script>
 <script>if(/[?&](saha=ekle|basvuru=1)/.test(location.search)){document.documentElement.classList.add('tek-form');setTimeout(function(){document.documentElement.classList.add('tek-hazir')},3000)}</script>
 <style>html.tek-form body{opacity:0}html.tek-form.tek-hazir body{opacity:1}</style>
-<script>(function(){try{if(window.top!==window.self||location.search)return;if(localStorage.getItem('gv_admin_pin'))return;location.replace('/hakikat?s=eylemler#eylemler')}catch(e){}})();</script>
+<script>/* Kampanya Panosu kapalı: herkes Sahadan'a gider. Yönetim: /gorev?yonetim=1, sohbet: ?sohbet=1 */(function(){try{if(window.top!==window.self||location.search)return;location.replace('/hakikat?s=eylemler#eylemler')}catch(e){}})();</script>
 <meta charset="UTF-8">
 <script>if(location.hostname==='7527-iptal.pages.dev')location.replace('https://7527iptal.org'+location.pathname+location.search+location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -233,7 +233,7 @@ html:not(.sohbet-modu) #sohbet-kart .sohbet-ust,html:not(.sohbet-modu) #sohbet-k
 </style>
 <script src="/kaynak/dil.js?v=7" defer></script>
 <script src="/kaynak/canlar.js?v=7" defer></script>
-<script src="/kaynak/ust.js?v=11" defer></script>
+<script src="/kaynak/ust.js?v=12" defer></script>
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen flex flex-col">
 
@@ -715,8 +715,12 @@ function siraBoya(pre, cok) {
           <p id="pf-email" class="text-[11px] text-zinc-500 break-all"></p>
         </div>
         <div class="space-y-1">
-          <input type="text" id="pf-nick" maxlength="30" placeholder="Görünen adın (örn. Ayşe K.)" class="inp" autocomplete="off">
-          <p class="text-[10px] text-zinc-500">Herkese görünür. Ad ve soyadının baş harfi yeterli.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="pf-ad" maxlength="24" placeholder="Adın" class="inp" autocomplete="given-name">
+            <input type="text" id="pf-soyad" maxlength="30" placeholder="Soyadın" class="inp" autocomplete="family-name">
+          </div>
+          <input type="hidden" id="pf-nick">
+          <p class="text-[10px] text-zinc-500">Sohbette ve gönüllü haritasında adın ve soyadının baş harfi görünür (örn. Ayşe K.). Soyadının tamamı kaydedilmez.</p>
         </div>
         <div class="space-y-2">
           <p class="text-[11px] font-semibold text-zinc-300">Nerede yaşıyorsun?</p>
@@ -1812,6 +1816,7 @@ function profDoldur() {
   if ($('pf-av').getAttribute('data-for') !== String(m.id || 'yeni')) {
     $('pf-av').setAttribute('data-for', String(m.id || 'yeni'));
     $('pf-nick').value = m.nick || '';
+    var nm = /^(.+?)\s+(\S)\.?$/.exec(m.nick || ''); $('pf-ad').value = nm ? nm[1] : (m.nick || ''); $('pf-soyad').value = nm ? nm[2] : '';
     pfAv = m.avatar || 'p:' + Math.floor(Math.random() * AVATARS.length);
     var ab = !!m.country;
     $('vol-abroad').checked = ab; onVolAbroad();
@@ -1840,7 +1845,13 @@ async function profKaydet() {
   if (profBusy) return;
   var msg = $('pf-msg'); msg.textContent = '';
   var m = meInfo || {};
-  var nick = ($('pf-nick').value || '').trim().replace(/\s+/g, ' ');
+  // Görünen ad: "Ad S." (ad ve soyadın baş harfi)
+  var pfAd = ($('pf-ad').value || '').trim().replace(/\s+/g, ' '), pfSoy = ($('pf-soyad').value || '').trim();
+  if (pfAd.length < 2) { msg.textContent = 'Adını yaz (en az 2 harf).'; $('pf-ad').focus(); return; }
+  if (!pfSoy) { msg.textContent = 'Soyadını yaz; yalnız baş harfi görünür.'; $('pf-soyad').focus(); return; }
+  pfAd = pfAd.split(' ').map(function (w) { return w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1); }).join(' ');
+  var nick = (pfAd + ' ' + pfSoy.charAt(0).toLocaleUpperCase('tr-TR') + '.').slice(0, 30);
+  $('pf-nick').value = nick;
   var place = getVolPlace();
   if (nick.length < 2) { msg.textContent = 'Görünen adını yaz (en az 2 harf).'; $('pf-nick').focus(); return; }
   if (/https?:|www\.|@/i.test(nick)) { msg.textContent = 'Görünen ad bağlantı veya @ içeremez.'; return; }

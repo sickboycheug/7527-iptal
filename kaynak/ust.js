@@ -100,6 +100,8 @@
     k.hidden = false;
   }
   window.__gonulluAc = gonulluAc;
+  // Gönüllülere gönderilen bağlantı: /?gonullu=1 sayfa açılınca gönüllü penceresini açar
+  if (/[?&]gonullu=1(&|$)/.test(location.search)) setTimeout(function () { try { gonulluAc(); } catch (e) {} }, 600);
   function kur() {
     if (document.getElementById('ust-nav')) return;
     nav = document.createElement('nav'); nav.id = 'ust-nav'; nav.setAttribute('aria-label', 'Ana menü');
