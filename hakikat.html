@@ -953,7 +953,11 @@ async function ilSinirlari(svg, sonra) {
       else window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(s.join('\n')+'\n\n'+url),'_blank');
     }
     if(!hz){ac();return}
-    Promise.race([Promise.resolve(hz).catch(function(){}),new Promise(function(ok){setTimeout(ok,12000)})]).then(ac);
+    // Görsel sunucuda doğrulanmadan paylaşım açılmaz: X ilk baktığı görseli kalıcı tutar
+    Promise.race([Promise.resolve(hz).catch(function(){return false}),new Promise(function(ok){setTimeout(function(){ok(false)},25000)})]).then(function(v){
+      if(v===false){alert('Paylaşım görseli hazırlanamadı. Bağlantı görselsiz gider; birkaç saniye sonra Paylaş\'a yeniden bas.');return}
+      ac();
+    });
   }
 
   // ---- Sahadan akışlar ----
@@ -1020,6 +1024,9 @@ async function ilSinirlari(svg, sonra) {
     if(window.__hkSekme)window.__hkSekme(sec,true);
     setTimeout(function(){var k=$('fd-'+id);if(k)k.scrollIntoView({behavior:'smooth',block:'center'})},500);
   };
+  // Paylaşılan kayıt bağlantısı (/p/saha-ID → /hakikat?saha=ID): kaydın kendi kartı açılır
+  (function(){var m=/[?&]saha=(\d+)/.exec(location.search);if(!m)return;
+    fpAl().then(function(t){var r=t.filter(function(x){return String(x.id)===m[1]})[0];if(r)window.__fdOdak(r.kind,r.id)});})();
 
   // ---- Bugünün Hedefi: en çok dilekçe alan vekilden başlar, iki yönlü sıralanır ----
   var HD={all:[],y:1,n:6,hazir:false,yuk:null};

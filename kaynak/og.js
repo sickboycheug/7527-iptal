@@ -91,14 +91,26 @@
   }
 
   // Bu içerik için görsel yoksa üretip saklar. Paylaşımı bekletmez; arka planda çalışır.
+  // Görseli üretir, kaydeder ve sunucudan geri okuyarak doğrular. Sonuç: true (görsel yerinde) / false (olmadı).
+  // Aynı anahtar için süren iş paylaşılır; başarısız olursa bir sonraki tıklamada yeniden denenir.
+  var HZP = {};
   function hazirla(key, uret) {
-    if (!key || BOS[key]) return Promise.resolve();
+    if (!key) return Promise.resolve(false);
+    if (HZP[key]) return HZP[key];
+    var dogrula = function () {
+      return fetch('https://7527iptal.org/p/img/' + key + '.jpg', { cache: 'no-store', redirect: 'manual' }).then(function (x) { return x.ok && x.type !== 'opaqueredirect'; }).catch(function () { return false; });
+    };
+    var is = function () {
+      return rpc('gv_og_has', { p_key: key }).then(function (var_) {
+        if (var_ === true) return;
+        var yazi = null; try { yazi = document.fonts && Promise.all([document.fonts.load('700 40px Oswald'), document.fonts.load('700 30px Inter')]); } catch (e) {}
+        return Promise.resolve(yazi).catch(function () {}).then(function () { return uret(); }).then(kucult).then(function (img) { return rpc('gv_og_put', { p_key: key, p_img: img }); });
+      }).then(dogrula).then(function (ok) { if (!ok) throw new Error('og_yok'); });
+    };
+    var dene = function (n) { return is().catch(function (e) { if (n <= 0) throw e; return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return dene(n - 1); }); }); };
     BOS[key] = 1;
-    return rpc('gv_og_has', { p_key: key }).then(function (var_) {
-      if (var_ === true) return;
-      var yazi = null; try { yazi = document.fonts && Promise.all([document.fonts.load('700 40px Oswald'), document.fonts.load('700 30px Inter')]); } catch (e) {}
-      return Promise.resolve(yazi).catch(function () {}).then(function () { return uret(); }).then(kucult).then(function (img) { return rpc('gv_og_put', { p_key: key, p_img: img }); });
-    }).catch(function () { delete BOS[key]; });
+    HZP[key] = dene(3).then(function () { return true; }, function () { delete BOS[key]; delete HZP[key]; return false; });
+    return HZP[key];
   }
 
   // ---- içerik türleri: anahtar + görsel (Worker'daki hesapla birebir aynı) ----

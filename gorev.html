@@ -3931,7 +3931,12 @@ function fpPaylas(r) {
   var bk = document.createElement('div'); bk.textContent = 'Paylaşım görseli hazırlanıyor…';
   bk.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483646;background:#18181b;border:1px solid #3f3f46;color:#f4f4f5;padding:10px 16px;border-radius:12px;font:600 13px Inter,system-ui,sans-serif';
   document.body.appendChild(bk);
-  Promise.race([Promise.resolve(hz).catch(function () {}), new Promise(function (ok) { setTimeout(ok, 12000); })]).then(function () { bk.remove(); ac(); });
+  // Görsel sunucuda doğrulanmadan paylaşım açılmaz: X ilk baktığı görseli kalıcı tutar
+  Promise.race([Promise.resolve(hz).catch(function () { return false; }), new Promise(function (ok) { setTimeout(function () { ok(false); }, 25000); })]).then(function (v) {
+    bk.remove();
+    if (v === false) { alert('Paylaşım görseli hazırlanamadı. Bağlantı görselsiz gider; birkaç saniye sonra Paylaş\'a yeniden bas.'); return; }
+    ac();
+  });
 }
 
 // form
