@@ -1,5 +1,5 @@
 // 7527iptal.org · /gorev: Kampanya Panosu kaldırıldı. Ziyaretçi bu sayfayı hiçbir yoldan görmez.
-// Taşınanlar: Sahadan ekleme formu ve hukuki başvuru → Sahadan içindeki pencere (sahadan-ekle.html); tek kayıt → Sahadan kartı;
+// Sahadan ekleme formu ve hukuki başvuru yalnız Sahadan'daki pencerenin içinde açılır (iframe); doğrudan gelen Sahadan'a gider. Tek kayıt → Sahadan kartı;
 // vekil mektubu → hakikat (Hedef); TV → canlı yayın penceresi.
 // Henüz taşınmayan iki iç işlev bu dosyadan sunulur: sağ alttaki sohbet penceresinin içi (?sohbet=1)
 // ve PIN'li yönetim paneli (?yonetim=1). İkisi de panoyu göstermez.
@@ -9,6 +9,8 @@ export async function onRequest(context) {
   const git = (yol) => Response.redirect(url.origin + yol, 302);
   if (q.has('sohbet') || q.has('yonetim')) return context.next();
   const saha = q.get('saha');
+  const pencere = context.request.headers.get('sec-fetch-dest') !== 'document';
+  if (pencere && (saha === 'ekle' || q.get('basvuru') === '1')) return context.next();
   const tur = q.get('tur');
   if (saha === 'ekle') return git('/hakikat?s=eylemler&ekle=' + (tur && /^(eylem|dava|imza|cimer)$/.test(tur) ? tur : 'eylem') + '#eylemler');
   if (q.get('basvuru') === '1') return git('/hakikat?s=eylemler&basvuru=1#eylemler');
