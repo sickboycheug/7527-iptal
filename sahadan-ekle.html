@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<script>if(location.hostname==='7527-iptal.pages.dev')location.replace('https://7527iptal.org'+location.pathname+location.search+location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahadan paylaş | 7527iptal.org</title>
+<meta name="description" content="Şehrindeki eylemi, davayı, CİMER başvurunu ya da imza kampanyanı Sahadan'a ekle; hukuki başvuru rehberi.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/kaynak/tailwind.css?v=1">
+<script>/* Yalnız Sahadan'daki pencerenin içi: kendi başına açılırsa Sahadan'a döner */(function(){if(window.top!==window.self)return;var q=new URLSearchParams(location.search);location.replace(q.get('basvuru')==='1'?'/hakikat?s=eylemler&basvuru=1#eylemler':'/hakikat?s=eylemler&ekle='+(q.get('tur')||'eylem')+'#eylemler')})();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="/kaynak/sbkopru.js?v=3"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-impact { font-family: 'Oswald', sans-serif; }
+  .inp { background:#09090b; border:1px solid #3f3f46; border-radius:.5rem; padding:.5rem .75rem; color:#f4f4f5; font-size:.75rem; width:100%; }
+  .inp:focus { border-color:#10b981; outline:none; }
+  .btn { border-radius:.75rem; font-weight:700; font-size:.75rem; padding:.6rem 1rem; transition:.15s; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+    /* Gönüllü panosu düzeni: mobilde tek sütun, geniş ekranda iki sütun */
+  #view-board:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
+  #view-board > * { grid-column: 1 / -1; margin-top: 0 !important; }
+  #col-l, #r-top { display: contents; }
+  #view-board > div:first-child { order: 1; }
+  #view-board > #announce-box { display:none !important; }
+  #view-board > #pano-nav { order: 2; }
+  #view-board:not([data-p="gorevler"]) #r-top > div:has(#prog-label) { display:none; }
+  #view-board > #stats-box { order: 5; }
+  #pano-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; }
+  .pn-b { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; min-width:0; padding:.6rem .25rem; background:#18181b; border:1px solid #27272a; border-radius:.75rem; color:#e4e4e7; font-size:.72rem; font-weight:700; text-align:center; cursor:pointer; }
+  .pn-b i { font-style:normal; font-size:1.15rem; line-height:1.3; }
+  .pn-b small { font-size:.62rem; font-weight:600; color:#a1a1aa; }
+  .pn-hedef { background:#450a0a; border-color:#991b1b; }
+  .pn-hedef small { color:#fca5a5; }
+  #view-board[data-p="gorevler"] .pn-b[data-p="gorevler"], #view-board[data-p="veriler"] .pn-b[data-p="veriler"], #view-board[data-p="harita"] .pn-b[data-p="harita"], #view-board[data-p="ofis"] .pn-b[data-p="ofis"], #view-board[data-p="materyal"] .pn-b[data-p="materyal"], #view-board[data-p="hedef"] .pn-b[data-p="hedef"], #view-board[data-p="saha"] .pn-b[data-p="saha"] { background:#064e3b; border-color:#10b981; color:#fff; }
+  #view-board:not([data-p="gorevler"]) > #task-list, #view-board:not([data-p="veriler"]) > #stats-box, #view-board:not([data-p="harita"]) > #map-box, #view-board:not([data-p="gorevler"]) > #mat-box, #view-board:not([data-p="ofis"]) #col-l, #view-board:not([data-p="hedef"]) > #mp-rank-card, #view-board:not([data-p="saha"]) > #fp-box { display:none !important; }
+  #view-board > #fp-box { order: 5; }
+  .pn-b.pn-saha { grid-column:1 / -1; flex-direction:row; gap:.5rem; background:#1c1917; border-color:#b45309; }
+  .pn-b.pn-saha small { color:#fcd34d; }
+  .live-dot { width:.6rem; height:.6rem; border-radius:9999px; background:#ef4444; box-shadow:0 0 0 0 rgba(239,68,68,.7); animation:livepuls 1.6s infinite; flex:none; }
+  @keyframes livepuls { 0% { box-shadow:0 0 0 0 rgba(239,68,68,.7); } 70% { box-shadow:0 0 0 8px rgba(239,68,68,0); } 100% { box-shadow:0 0 0 0 rgba(239,68,68,0); } }
+  @media (prefers-reduced-motion: reduce) { .live-dot { animation:none; } }
+  #view-board > #mp-rank-card { order: 5; }
+  #task-list, #stats-box, #map-box, #mat-box, #mp-rank-card, #fp-box, #col-l > div { scroll-margin-top: 1rem; }
+  #announce-text.kisa { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  #task-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+  #task-list > h3, #task-list > p { grid-column:1 / -1; }
+  .tk-b { display:flex; flex-direction:column; gap:.25rem; min-width:0; min-height:4.75rem; padding:.6rem .7rem; background:#18181b; border:1px solid #3f3f46; border-radius:.75rem; text-align:left; cursor:pointer; }
+  .tk-b:hover { border-color:#10b981; }
+  .tk-b b { color:#fff; font-size:.75rem; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+  .tk-b span { margin-top:auto; font-size:.64rem; color:#a1a1aa; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tk-b.mine { background:#022c22; border-color:#059669; }
+  .tk-b.mine span { color:#34d399; font-weight:700; }
+  .tk-b.done { opacity:.6; }
+  #task-modal { display:none; position:fixed; inset:0; z-index:99000; background:rgba(0,0,0,.8); align-items:center; justify-content:center; padding:16px; }
+  #task-modal.on { display:flex; }
+  @media (min-width: 640px) { #pano-nav { grid-template-columns:repeat(6,minmax(0,1fr)); } #task-list { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  #view-board > #map-box { order: 5 !important; }
+  .st-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+  .st-tile { background:#09090b; border:1px solid #27272a; border-radius:.75rem; padding:.6rem .75rem; min-width:0; }
+  .st-tile b { display:block; font-family:'Oswald',sans-serif; font-weight:700; font-size:1.5rem; line-height:1.2; color:#fbbf24; white-space:nowrap; }
+  .st-tile span { display:block; font-size:.68rem; color:#a1a1aa; }
+  .st-cols { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .st-sec { display:grid; gap:.45rem; min-width:0; align-content:start; }
+  .st-sec h4 { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:#34d399; margin:0; }
+  .st-row { display:grid; grid-template-columns:minmax(0,6.5rem) minmax(0,1fr) 2.75rem; gap:.5rem; align-items:center; font-size:.72rem; color:#e4e4e7; }
+  .st-row > span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .st-row > span:last-child { text-align:right; }
+  .st-tr { height:.6rem; background:#27272a; border-radius:.3rem; overflow:hidden; }
+  .st-fl { height:100%; background:#10b981; border-radius:.3rem; }
+  .st-chips { display:flex; flex-wrap:wrap; gap:.3rem; }
+  .st-chips span { font-size:.68rem; color:#fecaca; background:#450a0a; border:1px solid #7f1d1d; border-radius:.5rem; padding:.1rem .4rem; }
+  @media (min-width: 640px) { .st-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+  @media (min-width: 1024px) { .st-cols { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  #col-l > *, #r-top > * { grid-column: 1 / -1; }
+  #col-l > div:has(#chat-list), #col-l > #live-box { order: 5; }
+  #live-open:empty { display:none; }
+  #col-l > #live-box { margin-bottom:-1rem !important; border-bottom-left-radius:0; border-bottom-right-radius:0; }
+  #col-l > div:has(#chat-list) { border-top-left-radius:0; border-top-right-radius:0; }
+  #r-top > div:has(#prog-label) { order: 4; }
+  #r-top > #me-box { order: 4; }
+  #r-top > p:not(#board-msg) { order: 4; }
+  #r-top > #board-msg { order: 4; }
+  #r-top > #board-msg:empty { display: none; }
+  #view-board > #task-list { order: 5; }
+  #view-board > #mat-box { order: 5; }
+  @media (min-width: 1024px) {
+    #view-board:not(.hidden) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+    #task-list { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  }
+  .bv { background:#0d1914; border:1px solid #065f46; border-radius:1rem; padding:1rem; display:grid; gap:.75rem; }
+  .bv-d { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+  @media (min-width:640px) { .bv-d { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  .bv-d button { display:flex; flex-direction:column; align-items:flex-start; gap:.2rem; text-align:left; background:#18181b; border:1px solid #3f3f46; border-radius:.8rem; padding:.7rem; color:#fff; cursor:pointer; min-width:0; }
+  .bv-d button i { font-style:normal; font-size:1.5rem; line-height:1; }
+  .bv-d button b { font-size:.8rem; line-height:1.25; }
+  .bv-d button.on { border-color:#10b981; background:#022c22; }
+  .bv-d button.bv-tam { grid-column:1/-1; flex-direction:row; align-items:center; gap:.6rem; }
+  .bv-g { display:grid; grid-template-columns:minmax(0,1fr); gap:.5rem; }
+  @media (min-width:640px) { .bv-g { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .bv-g label, .bv-l { display:grid; gap:.25rem; font-size:.7rem; font-weight:700; color:#a1a1aa; text-transform:uppercase; letter-spacing:.03em; }
+  .bv-c { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem; text-transform:none; letter-spacing:0; }
+  @media (min-width:640px) { .bv-c { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  .bv-c label { display:flex; gap:.4rem; align-items:center; font-size:.78rem; font-weight:600; color:#e4e4e7; background:#18181b; border:1px solid #27272a; border-radius:.6rem; padding:.45rem .55rem; }
+  .bv-a { background:#18181b; border:1px solid #27272a; border-radius:.9rem; padding:.8rem; display:grid; gap:.45rem; }
+  .bv-a h5 { margin:0; font-size:.9rem; color:#fff; font-weight:800; }
+  .bv-a h5 em { font-style:normal; color:#34d399; font-family:'Oswald',sans-serif; margin-right:.35rem; }
+  .bv-a p { margin:0; font-size:.8rem; color:#d4d4d8; line-height:1.45; }
+  .bv-a pre { margin:0; white-space:pre-wrap; font-family:Georgia,serif; font-size:.8rem; line-height:1.5; color:#111; background:#fff; border-radius:.6rem; padding:.75rem; max-height:16rem; overflow-y:auto; }
+  .bv-b { display:flex; flex-wrap:wrap; gap:.4rem; }
+  .bv-b a, .bv-b button { font-size:.75rem; }
+  .bv-acil { background:#450a0a; border-color:#991b1b; }
+  html.bv-modu #fp-box, html:not(.bv-modu) #bv-box { display:none !important; }
+  #fp-new-btn, #fp-form button[onclick="fpFormKapat()"] { display:none !important; }
+</style>
+</head>
+<body class="bg-zinc-950 text-zinc-100">
+<main style="max-width:42rem;margin:0 auto;padding:12px" class="space-y-4">
+  <div id="fp-box" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-3">
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <h3 class="font-impact text-lg text-white uppercase tracking-wide">📣 Sahadan Paylaş</h3>
+        <p class="text-[11px] text-zinc-400 leading-relaxed">Şehrindeki eylemi, açtığın davayı, CİMER başvurunu ya da imza kampanyanı buraya ekle. Ekip onayladığında herkese görünür, herkes tek dokunuşla paylaşır.</p>
+      </div>
+      <button type="button" id="fp-new-btn" onclick="fpFormAc()" class="btn bg-emerald-600 hover:bg-emerald-500 text-white whitespace-nowrap">+ Ekle</button>
+    </div>
+
+    <div id="fp-form" class="hidden bg-zinc-950/60 border border-emerald-800/60 rounded-xl p-3 space-y-2">
+      <p class="text-[11px] font-semibold text-zinc-300">Ne paylaşıyorsun?</p>
+      <div id="fp-kind-btns" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
+      <input type="text" id="fp-title" maxlength="140" class="inp" placeholder="Başlık">
+      <textarea id="fp-body" rows="4" maxlength="8000" class="inp"></textarea>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <select id="fp-city" class="inp" onchange="fpIlDegisti()"><option value="">İl seçiniz</option></select>
+        <select id="fp-district" class="inp" disabled><option value="">Önce il seçiniz</option></select>
+      </div>
+      <input type="text" id="fp-abroad" maxlength="80" class="inp hidden" placeholder="Ülke / şehir (örn. Almanya / Berlin)">
+      <input type="text" id="fp-place" maxlength="200" class="inp">
+      <div id="fp-date-row" class="space-y-1">
+        <label for="fp-date" id="fp-date-lbl" class="block text-[11px] text-zinc-400"></label>
+        <input type="datetime-local" id="fp-date" class="inp">
+      </div>
+      <input type="url" id="fp-link" maxlength="600" class="inp" inputmode="url">
+      <input type="text" id="fp-case" maxlength="200" class="inp hidden" placeholder="Vaka Almanağı'ndaki vaka numarası ya da linki (varsa)">
+      <div class="flex items-center gap-3 flex-wrap">
+        <label class="inline-flex items-center gap-2 text-[11px] text-emerald-300 underline cursor-pointer">🖼 Afiş / görsel ekle (isteğe bağlı)<input type="file" id="fp-file" accept="image/*" class="hidden" onchange="fpGorselSec(this)"></label>
+        <span id="fp-img-box" class="hidden items-center gap-2"><img id="fp-img" alt="Seçilen görsel" class="h-12 w-12 object-cover rounded-lg"><button type="button" onclick="fpGorselSil()" class="text-zinc-400 text-lg leading-none" aria-label="Görseli kaldır">×</button></span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <input type="text" id="fp-nick" maxlength="40" class="inp" placeholder="Adın (paylaşımda görünür, isteğe bağlı)">
+        <input type="tel" id="fp-phone" maxlength="20" class="inp" autocomplete="tel" placeholder="Telefonun (zorunlu, yalnızca ekip görür)">
+      </div>
+      <label class="flex items-start gap-2 text-[11px] text-zinc-400 leading-relaxed cursor-pointer">
+        <input type="checkbox" id="fp-consent" class="mt-0.5 shrink-0 accent-emerald-600">
+        <span>Telefonumun şifrelenerek saklanmasını ve paylaşımımın ekip onayından sonra herkese açık yayınlanmasını kabul ediyorum. <button type="button" onclick="openKvkkModal()" class="text-emerald-400 underline font-semibold cursor-pointer">Aydınlatma Metni</button></span>
+      </label>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="fp-send" onclick="fpGonder()" class="btn bg-emerald-600 hover:bg-emerald-500 text-white">Onaya gönder</button>
+        <button type="button" onclick="fpFormKapat()" class="btn bg-zinc-800 hover:bg-zinc-700 text-zinc-200">Vazgeç</button>
+      </div>
+      <p id="fp-form-msg" class="text-xs text-red-400 min-h-[16px]"></p>
+    </div>
+
+    <p id="fp-thanks" class="hidden text-xs text-emerald-300 font-semibold bg-emerald-950/60 border border-emerald-800 rounded-lg p-2">✓ Teşekkürler! Paylaşımın ekibe ulaştı. Onaylanınca burada yayınlanır.</p>
+  </div>
+    <section id="bv-box" class="hidden bv">
+      <div class="flex items-start justify-between gap-2">
+        <div><h4 class="font-impact text-lg text-white uppercase tracking-wide">⚖️ Hukuki Başvuru: CİMER · Savcılık · AYM · AİHM</h4>
+        <p class="text-[12px] text-zinc-400">Durumu seç, bilgileri gir: nereye, nasıl başvuracağın ve hazır dilekçen çıksın. Yazdıkların kaydedilmez.</p></div>
+      </div>
+      <div class="bv-d" id="bv-d"></div>
+      <div id="bv-f" class="hidden space-y-2">
+        <div class="bv-g">
+          <label>Adın soyadın<input id="bv-ad" class="inp" autocomplete="name" placeholder="Dilekçede yer alır"></label>
+          <label>İl<select id="bv-il" class="inp"><option value="">İl seç</option></select></label>
+          <label>İlçe<input id="bv-ilce" class="inp" placeholder="Örn. Şişli"></label>
+          <label>Olay yeri<input id="bv-yer" class="inp" placeholder="Mahalle, sokak, kurum adı"></label>
+          <label>Olay tarihi<input id="bv-tarih" type="date" class="inp"></label>
+          <label>Hayvan<input id="bv-hayvan" class="inp" placeholder="Örn. 2 köpek, adı Garip"></label>
+        </div>
+        <label class="bv-l">Ne oldu?<textarea id="bv-olay" class="inp" rows="3" placeholder="Gördüğünü kısa ve açık yaz: kim, ne yaptı, hayvanın şu anki durumu."></textarea></label>
+        <div id="bv-aym-w" class="hidden space-y-2">
+          <label class="bv-l">Ne yaşadın?<select id="bv-aym" class="inp">
+            <option value="toplama">Bakımını üstlendiğim / sahibi olduğum hayvan toplandı</option>
+            <option value="cezasiz">Şikâyet ettiğim şiddet, öldürme, zehirleme cezasız kaldı</option>
+            <option value="eylem">Eylemde, nöbette polis müdahalesine uğradım</option>
+          </select></label>
+          <label class="bv-l">Son karar<input id="bv-karar" class="inp" placeholder="Kararı veren yer, tarih, esas ve karar no"></label>
+          <label class="bv-l">Kararı öğrendiğin tarih<input id="bv-teblig" type="date" class="inp"></label>
+        </div>
+        <label class="bv-l">Fail ya da kurum biliniyorsa<input id="bv-fail" class="inp" placeholder="Kişi, plaka, belediye ekibi, barınak adı…"></label>
+        <div class="bv-l">Elindeki deliller<div class="bv-c" id="bv-delil"></div></div>
+        <button type="button" class="btn w-full bg-emerald-600 hover:bg-emerald-500 text-white text-sm py-3" onclick="bvHazirla()">Yol haritamı ve dilekçelerimi hazırla</button>
+      </div>
+      <div id="bv-s" class="hidden space-y-2"></div>
+      <p class="text-[11px] text-zinc-500 leading-relaxed">Bu rehber bilgilendirme amaçlıdır, hukuki danışmanlık değildir. İlinin barosunun hayvan hakları komisyonundan destek isteyebilirsin.</p>
+    </section>
+</main>
+<div id="kvkk-modal" class="fixed inset-0 z-[100000] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="kvkk-title">
+  <div class="bg-zinc-900 border border-zinc-700 rounded-3xl max-w-2xl w-full shadow-2xl flex flex-col max-h-[88vh]">
+    <div class="flex justify-between items-start gap-3 border-b border-zinc-800 p-5">
+      <div>
+        <h3 id="kvkk-title" class="font-impact text-lg text-white uppercase tracking-wide">Aydınlatma Metni</h3>
+        <p class="text-[11px] text-zinc-500 mt-0.5">6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında</p>
+      </div>
+      <button type="button" onclick="closeKvkkModal()" aria-label="Kapat" class="text-zinc-500 hover:text-white text-2xl leading-none shrink-0 cursor-pointer">&times;</button>
+    </div>
+
+    <div class="overflow-y-auto p-5 space-y-4 text-xs text-zinc-300 leading-relaxed">
+
+      <div>
+        <h4 class="font-bold text-emerald-400 uppercase text-[11px] tracking-wider mb-1">1. Veri Sorumlusu</h4>
+        <p>Bu kampanya kapsamında kişisel verilerinizin veri sorumlusu
+        <strong class="text-white">Ümit Güzel</strong>'dir.
+        Verileriniz aşağıda açıklanan kapsam ve amaçlarla işlenir.</p>
+        <p class="mt-1.5">İletişim:
+          <a href="mailto:iletisim@7527iptal.org" class="text-emerald-400 hover:text-emerald-300 font-mono font-bold">iletisim@7527iptal.org</a>
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-emerald-400 uppercase text-[11px] tracking-wider mb-1">2. Dilekçe Formu Kapsamında İşlenen Kişisel Veriler</h4>
+        <p>Dilekçe formu aracılığıyla <strong class="text-white">ad-soyad, il/ilçe (yurt dışından katılım hâlinde ülke/şehir) ile telefon numarası veya e-posta adresi</strong> bilgileriniz, dilekçenizin kampanya sayımına dâhil edilmesi amacıyla şifrelenmek suretiyle kaydedilmektedir. Bu bilgilere ek olarak dilekçenin iletildiği makam ve gönderim tarihi de kaydedilmektedir.</p>
+        <p class="mt-1.5"><strong class="text-white">İşleme amacı ve hukuki sebep:</strong> Kişisel verileriniz; kampanyaya verilen desteğin sayılması ve doğrulanması ile gerektiğinde tarafınızla iletişim kurulması amacıyla, 6698 sayılı Kanun'un 5/1. maddesi uyarınca dilekçe ekranındaki onay kutusunun işaretlenmesi suretiyle verdiğiniz açık rızanıza dayanılarak işlenmektedir.</p>
+        <p class="mt-1.5"><strong class="text-white">Saklama süresi ve aktarım:</strong> Kaydedilen veriler kampanya sona erene kadar saklanır, kampanyanın sona ermesiyle birlikte silinir. Veriler üçüncü kişilere aktarılmaz, satılmaz ve reklam amacıyla kullanılmaz.</p>
+        <p class="mt-1.5 text-zinc-400">Dilekçenin kendi e-posta hesabınız üzerinden veya elden ilgili kuruma iletilmesi hâlinde, dilekçede yer alan bilgiler alıcı kurumun (Cumhurbaşkanlığı, TBMM veya milletvekili) kendi mevzuatı çerçevesinde ve kendi sorumluluğunda işlenir.</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-emerald-400 uppercase text-[11px] tracking-wider mb-1">3. Gönüllü Kaydı — Bu Veriler Saklanır</h4>
+        <p>Gönüllü formunu doldurmanız halinde <strong class="text-white">ad-soyadınız,
+        iletişim bilginiz (telefon veya e-posta), şehriniz ve varsa notunuz</strong> kayıt altına alınır.</p>
+        <ul class="mt-1.5 space-y-1 list-disc list-inside text-zinc-400">
+          <li><span class="text-zinc-300">Amaç:</span> kampanyanın gönüllü organizasyonu, saha koordinasyonu ve sizinle iletişim kurulması</li>
+          <li><span class="text-zinc-300">Hukuki sebep:</span> KVKK m.5/1 uyarınca açık rızanız</li>
+          <li><span class="text-zinc-300">Toplama yöntemi:</span> bu web sitesindeki form aracılığıyla, elektronik ortamda</li>
+          <li><span class="text-zinc-300">Saklama süresi:</span> kampanya sona erene kadar; kampanyanın sona ermesiyle birlikte silinir</li>
+          <li><span class="text-zinc-300">Aktarım:</span> verileriniz üçüncü kişilerle paylaşılmaz, satılmaz, reklam amaçlı kullanılmaz</li>
+          <li><span class="text-zinc-300">Gönüllü panosu:</span> takma adınız, il/ilçeniz (yurtdışı için ülke/şehir), seçtiğiniz alanlar ile üstlendiğiniz ve tamamladığınız görevler herkese açık panoda görünür; ad-soyadınız ve iletişim bilginiz görünmez</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-emerald-400 uppercase text-[11px] tracking-wider mb-1">4. Kampanya Sohbeti ve E-posta ile Giriş</h4>
+        <p>Sohbete yazmak ya da görev almak için e-posta adresinizle giriş yapmanız halinde <strong class="text-white">e-posta adresiniz, görünen adınız, il/ilçeniz (yurtdışı için ülke/şehir), seçtiğiniz ya da yüklediğiniz avatar, mesajlarınız ve görev hareketleriniz</strong> kaydedilir.</p>
+        <ul class="mt-1.5 space-y-1 list-disc list-inside text-zinc-400">
+          <li><span class="text-zinc-300">Amaç:</span> giriş kodunun gönderilmesi, sohbetin ve görev panosunun işletilmesi, kampanya duyurularının iletilmesi</li>
+          <li><span class="text-zinc-300">Hukuki sebep:</span> KVKK m.5/1 uyarınca giriş sırasında verdiğiniz açık rıza</li>
+          <li><span class="text-zinc-300">Herkese görünenler:</span> görünen adınız, iliniz (ilçeniz görünmez), avatarınız, mesajlarınız ve üstlendiğiniz görevler. E-posta adresiniz yalnızca kampanya yöneticisine görünür.</li>
+          <li><span class="text-zinc-300">Saklama:</span> e-posta adresiniz giriş altyapısı (Supabase) tarafından, giriş yapabilmeniz için <strong class="text-white">şifrelenmeden</strong> saklanır. Sohbet mesajları en geç 24 saat sonra silinir; yönetimin sabitlediği duyuru mesajları kalır.</li>
+          <li><span class="text-zinc-300">Aktif gönüllü:</span> stand ve toplantı için bıraktığınız telefon numarası tarayıcınızda şifrelenir, yalnızca kampanya yöneticisi görür.</li>
+          <li><span class="text-zinc-300">Sahadan Paylaş:</span> eylem, dava, CİMER veya imza kampanyası paylaşırken bıraktığınız telefon numarası tarayıcınızda şifrelenir, yalnızca kampanya yöneticisi görür. Paylaşımın kendisi (başlık, metin, yer, tarih, görsel ve isterseniz adınız) yönetici onayından sonra herkese açık yayınlanır.</li>
+          <li><span class="text-zinc-300">Aktarım:</span> giriş kodu e-postası Resend altyapısıyla gönderilir; verileriniz başka üçüncü kişilerle paylaşılmaz, satılmaz, reklam amaçlı kullanılmaz</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-emerald-400 uppercase text-[11px] tracking-wider mb-1">5. Haklarınız (KVKK m.11)</h4>
+        <p>Kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme,
+        düzeltilmesini veya <strong class="text-white">silinmesini</strong> isteme ve işleme itiraz etme
+        haklarına sahipsiniz.</p>
+        <p class="mt-1.5">Başvurularınız için:
+          <a href="mailto:iletisim@7527iptal.org" class="text-emerald-400 hover:text-emerald-300 font-mono font-bold">iletisim@7527iptal.org</a>
+        </p>
+        <p class="mt-1.5 text-zinc-400">Silme talebiniz en geç 30 gün içinde sonuçlandırılır.</p>
+      </div>
+      
+      <div>
+        <h4 class="font-bold text-emerald-400 uppercase text-[11px] tracking-wider mb-1">6. Veri Güvenliği</h4>
+        <ul class="space-y-1 list-disc list-inside text-zinc-400">
+          <li><span class="text-zinc-300">Uçtan uca şifreleme:</span> dilekçe ve gönüllü formundaki bilgileriniz ile aktif gönüllü telefonunuz, siz "gönder" dediğiniz anda kendi tarayıcınızda şifrelenir ve sunucuya yalnızca şifreli hâliyle ulaşır. Güçlü ve güncel şifreleme yöntemleri (AES-256, RSA-4096) kullanılır.</li>
+          <li><span class="text-zinc-300">Okunamaz kayıt:</span> kayıtlar sunucuda şifreli tutulur; sunucuya ya da veritabanına erişen biri bile bilgilerinizi okuyamaz.</li>
+          <li><span class="text-zinc-300">Yetkisiz erişime karşı koruma:</span> kayıtlara erişim yalnızca yetkili kişiyle sınırlıdır.</li>
+          <li><span class="text-zinc-300">Güvenli bağlantı:</span> tarayıcınızla site arasındaki tüm iletişim HTTPS ile korunur.</li>
+        </ul>
+        <p class="mt-1.5 text-zinc-400">Hiçbir sistem için mutlak güvenlik garanti edilemez; ancak verileriniz yukarıdaki önlemlerle korunur. Bir güvenlik sorunu fark ederseniz
+          <a href="mailto:iletisim@7527iptal.org" class="text-emerald-400 hover:text-emerald-300 font-mono font-bold">iletisim@7527iptal.org</a>
+          adresine bildirebilirsiniz.</p>
+      </div>
+      <div>
+        
+      </div>
+
+    </div>
+
+    <div class="border-t border-zinc-800 p-4">
+      <button type="button" onclick="closeKvkkModal()" class="w-full py-2.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-100 rounded-xl text-xs font-bold uppercase tracking-wide transition cursor-pointer">
+        Okudum, Kapat
+      </button>
+    </div>
+  </div>
+</div>
+<script>
+// Publishable (anon) anahtar tarayicida bulunmak uzere tasarlanmistir, gizli degildir.
+var SUPABASE_URL = 'https://mednnlpprdgupdajmrin.supabase.co';
+var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_4xahmL7yt4C53MAJuorucg_qhImIEwn';
+var supabaseClient = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, window.SB_SECENEK || {})
+  : null;
+var CAMPAIGN_PUBLIC_KEY =
+  'MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAnShdubUXBMgm+bhP3sVUUaKZwSlnhKxf' +
+  'MlqDtvXA6Sb7vxWjkUplx2WSHFOZK6Ew24VLyNKnhJwAYlPp8JOsFHbEP1LsLB+L4nbEmYORRpFe' +
+  'lsbcFJK9YxDaQrY5NhsdpDXidb0E6LBVJQqnSgWai5yCRvYhKmAZt11iJsoDmNOdmWJsFYRrnm+A' +
+  '30HAtcUWCp1LX7NDa0UAl2i3mCtux878DJ6aUzEWqPchW3tI+horndhGA03PUFUh6MDebZdy9fhc' +
+  '+KcIXyNQ6p5110QZHXAbyi5NG09uxbnsKJb78YcEYyypAMAm9aTqs4ptL3yDhbnaJptr7jSG94K7' +
+  'KFOeS05HmFa5B5/YKmlCLpBNSLkr0NuyVuNLwfZDriAljO4/XqQQyXF14oVHd0WrxdlMMjSxU8kD' +
+  'VmLDelcw8VivKQsrZYulGk+wchujayEbxsucNzd6ohm0hvvqUL7AZ1USVQFgRYpfLiwzSp+7F/6V' +
+  '7H6Ah7cUKVzz+Ipvt0gwkcr4o7hmggjGsKebyDiFfvT4tqT3fIlCd9pVMveTyUPm/DAvt3HiSVgJ' +
+  'C5MbvqPgDOoZvwV2dEKTNWjl3xGNFgFgh8sljxoFygvrarmtn09gDzUb8UxRypTU3QGOwTV2NhI9' +
+  'bWs3OMNU+RgAs3s41xqbwGOXoMkLbbXm7puarX1XIQ8CAwEAAQ==';
+
+function b64ToBuf(b64) {
+  var bin = atob(b64);
+  var buf = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  return buf.buffer;
+}
+
+function bufToB64(buf) {
+  var bytes = new Uint8Array(buf);
+  var bin = '';
+  // Buyuk imza gorsellerinde yigin tasmasini onlemek icin parcali
+  for (var i = 0; i < bytes.length; i += 8192) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+  }
+  return btoa(bin);
+}
+
+var _campaignKeyPromise = null;
+function getCampaignPublicKey() {
+  if (!_campaignKeyPromise) {
+    _campaignKeyPromise = crypto.subtle.importKey(
+      'spki', b64ToBuf(CAMPAIGN_PUBLIC_KEY),
+      { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']);
+  }
+  return _campaignKeyPromise;
+}
+
+// WebCrypto yalnizca guvenli baglamda calisir (https veya localhost).
+function cryptoAvailable() {
+  return !!(window.crypto && window.crypto.subtle && window.isSecureContext);
+}
+
+// Verilen nesneyi sifreleyip sunucuya gonderilecek zarfi dondurur.
+// Zarf '{"v":1' ile baslar; sunucu bu bicimi dogrular.
+async function encryptPayload(obj) {
+  if (!cryptoAvailable()) throw new Error('crypto_unavailable');
+  var pub = await getCampaignPublicKey();
+  var aesKey = await crypto.subtle.generateKey(
+    { name: 'AES-GCM', length: 256 }, true, ['encrypt']);
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  var plain = new TextEncoder().encode(JSON.stringify(obj));
+  var ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, aesKey, plain);
+  var rawAes = await crypto.subtle.exportKey('raw', aesKey);
+  var wrapped = await crypto.subtle.encrypt({ name: 'RSA-OAEP' }, pub, rawAes);
+  return JSON.stringify({
+    v: 1,
+    k: bufToB64(wrapped),
+    iv: bufToB64(iv),
+    ct: bufToB64(ct)
+  });
+}
+var CITIES = [
+  "Adana","Adıyaman","Afyonkarahisar","Ağrı","Aksaray","Amasya","Ankara","Antalya","Ardahan","Artvin",
+  "Aydın","Balıkesir","Bartın","Batman","Bayburt","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa",
+  "Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Düzce","Edirne","Elazığ","Erzincan","Erzurum",
+  "Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari","Hatay","Iğdır","Isparta","İstanbul","İzmir",
+  "Kahramanmaraş","Karabük","Karaman","Kars","Kastamonu","Kayseri","Kırıkkale","Kırklareli","Kırşehir",
+  "Kilis","Kocaeli","Konya","Kütahya","Malatya","Manisa","Mardin","Mersin","Muğla","Muş","Nevşehir",
+  "Niğde","Ordu","Osmaniye","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Şanlıurfa","Şırnak",
+  "Tekirdağ","Tokat","Trabzon","Tunceli","Uşak","Van","Yalova","Yozgat","Zonguldak"
+];
+
+var IL_ILCE = {
+  "Adana": ["Aladağ","Ceyhan","Çukurova","Feke","İmamoğlu","Karaisalı","Karataş","Kozan","Pozantı","Saimbeyli","Sarıçam","Seyhan","Tufanbeyli","Yumurtalık","Yüreğir"],
+  "Adıyaman": ["Adıyaman","Besni","Çelikhan","Gerger","Gölbaşı","Kahta","Samsat","Sincik","Tut"],
+  "Afyonkarahisar": ["Afyonkarahisar","Başmakçı","Bayat","Bolvadin","Çay","Çobanlar","Dazkırı","Dinar","Emirdağ","Evciler","Hocalar","İhsaniye","İscehisar","Kızılören","Sandıklı","Sincanlı","Sultandağı","Şuhut"],
+  "Ağrı": ["Ağrı","Diyadin","Doğubayazıt","Eleşkirt","Hamur","Patnos","Taşlıçay","Tutak"],
+  "Aksaray": ["Ağaçören","Aksaray","Eskil","Gülağaç","Güzelyurt","Ortaköy","Sarıyahşi"],
+  "Amasya": ["Amasya","Göynücek","Gümüşhacıköy","Hamamözü","Merzifon","Suluova","Taşova"],
+  "Ankara": ["Akyurt","Altındağ","Ayaş","Bala","Beypazarı","Çamlıdere","Çankaya","Çubuk","Elmadağ","Etimesgut","Evren","Gölbaşı","Güdül","Haymana","Kalecik","Kazan","Keçiören","Kızılcahamam","Mamak","Nallıhan","Polatlı","Pursaklar","Sincan","Şereflikoçhisar","Yenimahalle"],
+  "Antalya": ["Akseki","Aksu","Alanya","Demre","Döşemealtı","Elmalı","Finike","Gazipaşa","Gündoğmuş","İbradı","Kaş","Kemer","Kepez","Konyaaltı","Korkuteli","Kumluca","Manavgat","Muratpaşa","Serik"],
+  "Ardahan": ["Ardahan","Çıldır","Damal","Göle","Hanak","Posof"],
+  "Artvin": ["Ardanuç","Arhavi","Artvin","Borçka","Hopa","Murgul","Şavşat","Yusufeli"],
+  "Aydın": ["Aydın", "Bozdoğan", "Buharkent", "Çine", "Didim", "Efeler", "Germencik", "İncirliova", "Karacasu", "Karpuzlu", "Koçarlı", "Köşk", "Kuşadası", "Kuyucak", "Nazilli", "Söke", "Sultanhisar", "Yenipazar"],
+  "Balıkesir": ["Altıeylül", "Ayvalık", "Balıkesir", "Balya", "Bandırma", "Bigadiç", "Burhaniye", "Dursunbey", "Edremit", "Erdek", "Gömeç", "Gönen", "Havran", "İvrindi", "Karesi", "Kepsut", "Manyas", "Marmara", "Savaştepe", "Sındırgı", "Susurluk"],
+  "Bartın": ["Amasra","Bartın","Kurucaşile","Ulus"],
+  "Batman": ["Batman","Beşiri","Gercüş","Hasankeyf","Kozluk","Sason"],
+  "Bayburt": ["Aydıntepe","Bayburt","Demirözü"],
+  "Bilecik": ["Bilecik","Bozüyük","Gölpazarı","İnhisar","Osmaneli","Pazaryeri","Söğüt","Yenipazar"],
+  "Bingöl": ["Adaklı","Bingöl","Genç","Karlıova","Kiğı","Solhan","Yayladere","Yedisu"],
+  "Bitlis": ["Adilcevaz","Ahlat","Bitlis","Güroymak","Hizan","Mutki","Tatvan"],
+  "Bolu": ["Bolu","Dörtdivan","Gerede","Göynük","Kıbrıscık","Mengen","Mudurnu","Seben","Yeniçağa"],
+  "Burdur": ["Ağlasun","Altınyayla","Bucak","Burdur","Çavdır","Çeltikçi","Gölhisar","Karamanlı","Kemer","Tefenni","Yeşilova"],
+  "Bursa": ["Büyükorhan","Gemlik","Gürsu","Harmancık","İnegöl","İznik","Karacabey","Keles","Kestel","Mudanya","Mustafakemalpaşa","Nilüfer","Orhaneli","Orhangazi","Osmangazi","Yenişehir","Yıldırım"],
+  "Çanakkale": ["Ayvacık","Bayramiç","Biga","Bozcaada","Çan","Çanakkale","Eceabat","Ezine","Gelibolu","Gökçeada","Lapseki","Yenice"],
+  "Çankırı": ["Atkaracalar","Bayramören","Çankırı","Çerkeş","Eldivan","Ilgaz","Kızılırmak","Korgun","Kurşunlu","Orta","Şabanözü","Yapraklı"],
+  "Çorum": ["Alaca","Bayat","Boğazkale","Çorum","Dodurga","İskilip","Kargı","Laçin","Mecitözü","Oğuzlar","Ortaköy","Osmancık","Sungurlu","Uğurludağ"],
+  "Denizli": ["Acıpayam", "Akköy", "Babadağ", "Baklan", "Bekilli", "Beyağaç", "Bozkurt", "Buldan", "Çal", "Çameli", "Çardak", "Çivril", "Denizli", "Güney", "Honaz", "Kale", "Merkezefendi", "Pamukkale", "Sarayköy", "Serinhisar", "Tavas"],
+  "Diyarbakır": ["Bağlar","Bismil","Çermik","Çınar","Çüngüş","Dicle","Eğil","Ergani","Hani","Hazro","Kayapınar","Kocaköy","Kulp","Lice","Silvan","Sur","Yenişehir"],
+  "Düzce": ["Akçakoca","Cumayeri","Çilimli","Düzce","Gölyaka","Gümüşova","Kaynaşlı","Yığılca"],
+  "Edirne": ["Edirne","Enez","Havsa","İpsala","Keşan","Lalapaşa","Meriç","Süloğlu","Uzunköprü"],
+  "Elazığ": ["Ağın","Alacakaya","Arıcak","Baskil","Elazığ","Karakoçan","Keban","Kovancılar","Maden","Palu","Sivrice"],
+  "Erzincan": ["Çayırlı","Erzincan","Ilıç","Kemah","Kemaliye","Otlukbeli","Refahiye","Tercan","Üzümlü"],
+  "Erzurum": ["Aşkale","Aziziye","Çat","Hınıs","Horasan","İspir","Karaçoban","Karayazı","Köprüköy","Narman","Oltu","Olur","Palandöken","Pasinler","Pazaryolu","Şenkaya","Tekman","Tortum","Uzundere","Yakutiye"],
+  "Eskişehir": ["Alpu","Beylikova","Çifteler","Günyüzü","Han","İnönü","Mahmudiye","Mihalgazi","Mihalıççık","Odunpazarı","Sarıcakaya","Seyitgazi","Sivrihisar","Tepebaşı"],
+  "Gaziantep": ["Araban","İslahiye","Karkamış","Nizip","Nurdağı","Oğuzeli","Şahinbey","Şehitkamil","Yavuzeli"],
+  "Giresun": ["Alucra","Bulancak","Çamoluk","Çanakçı","Dereli","Doğankent","Espiye","Eynesil","Giresun","Görele","Güce","Keşap","Piraziz","Şebinkarahisar","Tirebolu","Yağlıdere"],
+  "Gümüşhane": ["Gümüşhane","Kelkit","Köse","Kürtün","Şiran","Torul"],
+  "Hakkari": ["Çukurca","Hakkari","Şemdinli","Yüksekova"],
+  "Hatay": ["Altınözü", "Antakya", "Arsuz", "Belen", "Defne", "Dörtyol", "Erzin", "Hassa", "İskenderun", "Kırıkhan", "Kumlu", "Payas", "Reyhanlı", "Samandağ", "Yayladağı"],
+  "Iğdır": ["Aralık","Iğdır","Karakoyunlu","Tuzluca"],
+  "Isparta": ["Aksu","Atabey","Eğirdir","Gelendost","Gönen","Isparta","Keçiborlu","Senirkent","Sütçüler","Şarkikaraağaç","Uluborlu","Yalvaç","Yenişarbademli"],
+  "İstanbul": ["Adalar","Arnavutköy","Ataşehir","Avcılar","Bağcılar","Bahçelievler","Bakırköy","Başakşehir","Bayrampaşa","Beşiktaş","Beykoz","Beylikdüzü","Beyoğlu","Büyükçekmece","Çatalca","Çekmeköy","Esenler","Esenyurt","Eyüp","Fatih","Gaziosmanpaşa","Güngören","Kadıköy","Kağıthane","Kartal","Küçükçekmece","Maltepe","Pendik","Sancaktepe","Sarıyer","Silivri","Sultanbeyli","Sultangazi","Şile","Şişli","Tuzla","Ümraniye","Üsküdar","Zeytinburnu"],
+  "İzmir": ["Aliağa","Balçova","Bayındır","Bayraklı","Bergama","Beydağ","Bornova","Buca","Çeşme","Çiğli","Dikili","Foça","Gaziemir","Güzelbahçe","Karabağlar","Karaburun","Karşıyaka","Kemalpaşa","Kınık","Kiraz","Konak","Menderes","Menemen","Narlıdere","Ödemiş","Seferihisar","Selçuk","Tire","Torbalı","Urla"],
+  "Kahramanmaraş": ["Afşin", "Andırın", "Çağlıyancerit", "Dulkadiroğlu", "Ekinözü", "Elbistan", "Göksun", "Kahramanmaraş", "Nurhak", "Onikişubat", "Pazarcık", "Türkoğlu"],
+  "Karabük": ["Eflani","Eskipazar","Karabük","Ovacık","Safranbolu","Yenice"],
+  "Karaman": ["Ayrancı","Başyayla","Ermenek","Karaman","Kazımkarabekir","Sarıveliler"],
+  "Kars": ["Akyaka","Arpaçay","Digor","Kağızman","Kars","Sarıkamış","Selim","Susuz"],
+  "Kastamonu": ["Abana","Ağlı","Araç","Azdavay","Bozkurt","Cide","Çatalzeytin","Daday","Devrekani","Doğanyurt","Hanönü","İhsangazi","İnebolu","Kastamonu","Küre","Pınarbaşı","Seydiler","Şenpazar","Taşköprü","Tosya"],
+  "Kayseri": ["Akkışla","Bünyan","Develi","Felahiye","Hacılar","İncesu","Kocasinan","Melikgazi","Özvatan","Pınarbaşı","Sarıoğlan","Sarız","Talas","Tomarza","Yahyalı","Yeşilhisar"],
+  "Kırıkkale": ["Bahşili","Balışeyh","Çelebi","Delice","Karakeçili","Keskin","Kırıkkale","Sulakyurt","Yahşihan"],
+  "Kırklareli": ["Babaeski","Demirköy","Kırklareli","Kofçaz","Lüleburgaz","Pehlivanköy","Pınarhisar","Vize"],
+  "Kırşehir": ["Akçakent","Akpınar","Boztepe","Çiçekdağı","Kaman","Kırşehir","Mucur"],
+  "Kilis": ["Elbeyli","Kilis","Musabeyli","Polateli"],
+  "Kocaeli": ["Başiskele","Çayırova","Darıca","Derince","Dilovası","Gebze","Gölcük","İzmit","Kandıra","Karamürsel","Kartepe","Körfez"],
+  "Konya": ["Ahırlı","Akören","Akşehir","Altınekin","Beyşehir","Bozkır","Cihanbeyli","Çeltik","Çumra","Derbent","Derebucak","Doğanhisar","Emirgazi","Ereğli","Güneysınır","Hadim","Halkapınar","Hüyük","Ilgın","Kadınhanı","Karapınar","Karatay","Kulu","Meram","Sarayönü","Selçuklu","Seydişehir","Taşkent","Tuzlukçu","Yalıhüyük","Yunak"],
+  "Kütahya": ["Altıntaş","Aslanapa","Çavdarhisar","Domaniç","Dumlupınar","Emet","Gediz","Hisarcık","Kütahya","Pazarlar","Simav","Şaphane","Tavşanlı"],
+  "Malatya": ["Akçadağ","Arapkir","Arguvan","Battalgazi","Darende","Doğanşehir","Doğanyol","Hekimhan","Kale","Kuluncak","Malatya","Pütürge","Yazıhan","Yeşilyurt"],
+  "Manisa": ["Ahmetli", "Akhisar", "Alaşehir", "Demirci", "Gölmarmara", "Gördes", "Kırkağaç", "Köprübaşı", "Kula", "Manisa", "Salihli", "Sarıgöl", "Saruhanlı", "Selendi", "Soma", "Şehzadeler", "Turgutlu", "Yunusemre"],
+  "Mardin": ["Artuklu", "Dargeçit", "Derik", "Kızıltepe", "Mardin", "Mazıdağı", "Midyat", "Nusaybin", "Ömerli", "Savur", "Yeşilli"],
+  "Mersin": ["Akdeniz","Anamur","Aydıncık","Bozyazı","Çamlıyayla","Erdemli","Gülnar","Mezitli","Mut","Silifke","Tarsus","Toroslar","Yenişehir"],
+  "Muğla": ["Bodrum", "Dalaman", "Datça", "Fethiye", "Kavaklıdere", "Köyceğiz", "Marmaris", "Menteşe", "Milas", "Muğla", "Ortaca", "Ula", "Yatağan"],
+  "Muş": ["Bulanık","Hasköy","Korkut","Malazgirt","Muş","Varto"],
+  "Nevşehir": ["Acıgöl","Avanos","Derinkuyu","Gülşehir","Hacıbektaş","Kozaklı","Nevşehir","Ürgüp"],
+  "Niğde": ["Altunhisar","Bor","Çamardı","Çiftlik","Niğde","Ulukışla"],
+  "Ordu": ["Akkuş", "Altınordu", "Aybastı", "Çamaş", "Çatalpınar", "Çaybaşı", "Fatsa", "Gölköy", "Gülyalı", "Gürgentepe", "İkizce", "Kabadüz", "Kabataş", "Korgan", "Kumru", "Mesudiye", "Ordu", "Perşembe", "Ulubey", "Ünye"],
+  "Osmaniye": ["Bahçe","Düziçi","Hasanbeyli","Kadirli","Osmaniye","Sumbas","Toprakkale"],
+  "Rize": ["Ardeşen","Çamlıhemşin","Çayeli","Derepazarı","Fındıklı","Güneysu","Hemşin","İkizdere","İyidere","Kalkandere","Pazar","Rize"],
+  "Sakarya": ["Adapazarı","Akyazı","Arifiye","Erenler","Ferizli","Geyve","Hendek","Karapürçek","Karasu","Kaynarca","Kocaali","Pamukova","Sapanca","Serdivan","Söğütlü","Taraklı"],
+  "Samsun": ["Alaçam","Asarcık","Atakum","Ayvacık","Bafra","Canik","Çarşamba","Havza","İlkadım","Kavak","Ladik","Ondokuzmayıs","Salıpazarı","Tekkeköy","Terme","Vezirköprü","Yakakent"],
+  "Siirt": ["Aydınlar","Baykan","Eruh","Kurtalan","Pervari","Siirt","Şirvan"],
+  "Sinop": ["Ayancık","Boyabat","Dikmen","Durağan","Erfelek","Gerze","Saraydüzü","Sinop","Türkeli"],
+  "Sivas": ["Akıncılar","Altınyayla","Divriği","Doğanşar","Gemerek","Gölova","Gürün","Hafik","İmranlı","Kangal","Koyulhisar","Sivas","Suşehri","Şarkışla","Ulaş","Yıldızeli","Zara"],
+  "Şanlıurfa": ["Akçakale", "Birecik", "Bozova", "Ceylanpınar", "Eyyübiye", "Halfeti", "Haliliye", "Harran", "Hilvan", "Karaköprü", "Siverek", "Suruç", "Şanlıurfa", "Viranşehir"],
+  "Şırnak": ["Beytüşşebap","Cizre","Güçlükonak","İdil","Silopi","Şırnak","Uludere"],
+  "Tekirdağ": ["Çerkezköy", "Çorlu", "Hayrabolu", "Malkara", "Marmaraereğlisi", "Muratlı", "Saray", "Süleymanpaşa", "Şarköy", "Tekirdağ"],
+  "Tokat": ["Almus","Artova","Başçiftlik","Erbaa","Niksar","Pazar","Reşadiye","Sulusaray","Tokat","Turhal","Yeşilyurt","Zile"],
+  "Trabzon": ["Akçaabat", "Araklı", "Arsin", "Beşikdüzü", "Çarşıbaşı", "Çaykara", "Dernekpazarı", "Düzköy", "Hayrat", "Köprübaşı", "Maçka", "Of", "Ortahisar", "Sürmene", "Şalpazarı", "Tonya", "Trabzon", "Vakfıkebir", "Yomra"],
+  "Tunceli": ["Çemişgezek","Hozat","Mazgirt","Nazımiye","Ovacık","Pertek","Pülümür","Tunceli"],
+  "Uşak": ["Banaz","Eşme","Karahallı","Sivaslı","Ulubey","Uşak"],
+  "Van": ["Bahçesaray", "Başkale", "Çaldıran", "Çatak", "Edremit", "Erciş", "Gevaş", "Gürpınar", "İpekyolu", "Muradiye", "Özalp", "Saray", "Tuşba", "Van"],
+  "Yalova": ["Altınova","Armutlu","Çınarcık","Çiftlikköy","Termal","Yalova"],
+  "Yozgat": ["Akdağmadeni","Aydıncık","Boğazlıyan","Çandır","Çayıralan","Çekerek","Kadışehri","Saraykent","Sarıkaya","Sorgun","Şefaatli","Yenifakılı","Yerköy","Yozgat"],
+  "Zonguldak": ["Alaplı","Çaycuma","Devrek","Gökçebey","Karadenizereğli","Zonguldak"]
+};
+// ---------- yardimcilar ----------
+function $(id) { return document.getElementById(id); }
+
+function errText(e) {
+  var m = (e && e.message) || '';
+  if (m.indexOf('saha_only') !== -1)        return 'Bu görevi ilindeki aktif gönüllüler alabilir. Profilinden aktif gönüllü olmak için istek gönderebilirsin.';
+  if (m.indexOf('no_profile') !== -1)       return 'Önce sohbet bölümünden profilini tamamla.';
+  if (m.indexOf('not_allowed') !== -1)      return 'Bu işlem için yetkin yok.';
+  if (m.indexOf('invalid_avatar') !== -1)   return 'Avatar kaydedilemedi, başka bir fotoğraf ya da hazır avatar seç.';
+  if (m.indexOf('invalid_payload') !== -1)  return 'Telefon bilgisi şifrelenemedi, tekrar dene.';
+  if (m.indexOf('unauthorized') !== -1)     return 'Oturumun ya da PIN geçersiz. Gerekirse tekrar giriş yap.';
+  if (m.indexOf('task_unavailable') !== -1) return 'Bu görev artık müsait değil, pano yenilendi.';
+  if (m.indexOf('already_has_code') !== -1) return 'Bu başvuruya zaten kod verilmiş.';
+  if (m.indexOf('rate_limited') !== -1)     return 'Kısa sürede çok fazla deneme yapıldı. Lütfen bir süre sonra tekrar deneyin.';
+  if (m.indexOf('observer') !== -1)         return 'İzleyici modundasın, yeni görev alamazsın. Tekrar aktif olmak için bize yaz.';
+  if (m.indexOf('invalid_nickname') !== -1) return 'Takma ad 2-30 karakter olmalı; bağlantı veya @ içeremez.';
+  if (m.indexOf('invalid_place') !== -1)    return 'İl, ilçe ya da şehir bilgisi geçersiz.';
+  if (m.indexOf('too_many_claims') !== -1)  return 'Aynı anda en fazla 3 görev üstlenebilirsin. Önce birini tamamla ya da bırak.';
+  if (m === 'crypto_unavailable')           return 'Güvenli bağlantı gerekiyor. Lütfen sayfayı https:// ile açın.';
+  if (m === 'not_installed')                return 'Sunucu servisi kurulu değil.';
+  if (window.INAPP) { window.INAPP.uyar(); return 'Bu sayfayı tarayıcıda aç (Safari / Chrome), oradan devam et.'; }
+  return 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.';
+}
+
+// Sunucu tek seferde en çok 1000 satır döndürür: listeyi 1000'erli sayfalarla sonuna kadar çek
+async function callRpcTum(fn, args) {
+  if (!supabaseClient) throw new Error('no_client');
+  var hepsi = [];
+  for (var bas = 0; bas < 100000; bas += 1000) {
+    var res = await supabaseClient.rpc(fn, args || {}).range(bas, bas + 999);
+    if (res.error) { console.error('[rpc:' + fn + ']', res.error); throw new Error(res.error.message || 'rpc_error'); }
+    var d = Array.isArray(res.data) ? res.data : (res.data ? [res.data] : []);
+    hepsi = hepsi.concat(d);
+    if (d.length < 1000) break;
+  }
+  return hepsi;
+}
+async function callRpc(fn, args) {
+  if (!supabaseClient) throw new Error('no_client');
+  var res = await supabaseClient.rpc(fn, args);
+  if (res.error) {
+    console.error('[rpc:' + fn + ']', res.error);
+    if (res.error.code === 'PGRST202') throw new Error('not_installed');
+    throw new Error(res.error.message || 'rpc_error');
+  }
+  return res.data;
+}
+
+// Guvenli DOM uretimi: kullanici metni her zaman textContent ile yazilir
+function h(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function safeUrl(u) { return (typeof u === 'string' && /^https:\/\//i.test(u)) ? u : ''; }
+function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+function openKvkkModal()  { var m = $('kvkk-modal'); if (m) m.style.display = 'flex'; }
+function closeKvkkModal() { var m = $('kvkk-modal'); if (m) m.style.display = 'none'; }
+function actBtn(label, cls, fn) {
+  var b = h('button', 'btn ' + cls, label);
+  b.type = 'button';
+  b.onclick = fn;
+  return b;
+}
+function contactKind(contact) {
+  var c = (contact || '').trim();
+  var parts = c.split(/[\/,;\n]+/), email = '', phone = '';
+  for (var i = 0; i < parts.length; i++) {
+    var p = parts[i].trim();
+    if (p.indexOf('@') > 0) {
+      if (/\s/.test(p.slice(0, p.indexOf('@')))) return { type: 'badmail', value: '' };
+      var em = p.match(/[^\s@]+@[^\s@]+\.[^\s@]+/);
+      if (em && !email) email = em[0];
+    } else if (!phone) {
+      var digits = p.replace(/[^0-9]/g, '');
+      if (digits.indexOf('00') === 0) digits = digits.slice(2);
+      if (digits.length >= 10 && digits.length <= 15) {
+        if (digits.length === 11 && digits.charAt(0) === '0') phone = '90' + digits.slice(1);
+        else if (digits.length === 10 && digits.charAt(0) === '5') phone = '90' + digits;
+        else phone = digits;
+      }
+    }
+  }
+  if (email) return { type: 'email', value: email, phone: phone };
+  if (phone) return { type: 'phone', value: phone };
+  return { type: 'none', value: '' };
+}
+async function metniKopyala(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  try {
+    var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select(); var ok = document.execCommand('copy'); a.remove(); return ok;
+  } catch (e) { return false; }
+}
+var FP_TUR = {
+  eylem: { ad: 'Eylem', ik: '📣', renk: 'bg-red-700', baslik: 'Başlık (örn. Kadıköy iskelede stand)', govde: 'Ne yapılacak, kimler çağrılı? Kısaca anlat.', yer: 'Yer / adres', tarih: 'Tarih ve saat (zorunlu)', link: 'Etkinlik linki (varsa)' },
+  dava: { ad: 'Dava', ik: '⚖️', renk: 'bg-amber-700', baslik: 'Başlık (örn. Barınakta ölen köpekler için suç duyurusu)', govde: 'Dava neyle ilgili, şu an hangi aşamada?', yer: 'Mahkeme / savcılık (varsa)', tarih: 'Duruşma tarihi (varsa)', link: 'İlgili haber ya da belge linki (varsa)' },
+  cimer: { ad: 'CİMER', ik: '📝', renk: 'bg-sky-700', baslik: 'Başlık (örn. Belediye barınağı denetlensin)', govde: 'CİMER başvuru metni: başkaları da kopyalayıp aynı başvuruyu yapabilsin.', yer: '', tarih: '', link: '' },
+  imza: { ad: 'İmza', ik: '✍️', renk: 'bg-emerald-700', baslik: 'Kampanyanın adı', govde: 'Kampanya ne istiyor? Kısaca anlat.', yer: '', tarih: '', link: 'İmza kampanyasının linki (zorunlu, https://...)' }
+};
+var fpFormTur = 'eylem', fpGorsel = null, fpBusy = false, meInfo = null;
+function fpFormAc() {
+  $('fp-thanks').classList.add('hidden');
+  $('fp-form').classList.remove('hidden');
+  $('fp-new-btn').classList.add('hidden');
+  if (!$('fp-city').options[1]) {
+    CITIES.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = c; $('fp-city').appendChild(o); });
+    var y = document.createElement('option'); y.value = '__yd'; y.textContent = 'Yurtdışı'; $('fp-city').appendChild(y);
+  }
+  if (meInfo && meInfo.profile) {
+    if (!$('fp-nick').value) $('fp-nick').value = meInfo.nick || '';
+    if (!$('fp-city').value && meInfo.city && !meInfo.country) { $('fp-city').value = meInfo.city; fpIlDegisti(); if (meInfo.district) $('fp-district').value = meInfo.district; }
+  }
+  fpTurAyarla(fpFormTur);
+  setTimeout(function () { try { $('fp-form').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 50);
+}
+function fpFormKapat() { $('fp-form').classList.add('hidden'); $('fp-new-btn').classList.remove('hidden'); $('fp-form-msg').textContent = ''; }
+function fpTurAyarla(t) {
+  fpFormTur = t; var T = FP_TUR[t];
+  var kb = $('fp-kind-btns'); kb.textContent = '';
+  Object.keys(FP_TUR).forEach(function (k) {
+    var b = actBtn(FP_TUR[k].ik + ' ' + FP_TUR[k].ad, 'px-2 text-xs ' + (k === t ? 'bg-emerald-600 text-white' : 'bg-zinc-800 text-zinc-300'), function () { fpTurAyarla(k); });
+    b.setAttribute('aria-pressed', String(k === t)); kb.appendChild(b);
+  });
+  $('fp-title').placeholder = T.baslik;
+  $('fp-body').placeholder = T.govde;
+  $('fp-body').rows = t === 'cimer' ? 8 : 4;
+  $('fp-place').classList.toggle('hidden', !T.yer); $('fp-place').placeholder = T.yer;
+  $('fp-date-row').classList.toggle('hidden', !T.tarih); $('fp-date-lbl').textContent = T.tarih;
+  $('fp-link').classList.toggle('hidden', !T.link); $('fp-link').placeholder = T.link;
+  $('fp-case').classList.toggle('hidden', t !== 'dava');
+}
+function fpIlDegisti() {
+  var il = $('fp-city').value, d = $('fp-district');
+  $('fp-abroad').classList.toggle('hidden', il !== '__yd');
+  d.textContent = '';
+  var o0 = document.createElement('option'); o0.value = ''; o0.textContent = il && il !== '__yd' ? 'İlçe (isteğe bağlı)' : 'Önce il seçiniz'; d.appendChild(o0);
+  (IL_ILCE[il] || []).forEach(function (x) { var o = document.createElement('option'); o.value = x; o.textContent = x; d.appendChild(o); });
+  d.disabled = !(IL_ILCE[il] || []).length;
+}
+function fpGorselSil() { fpGorsel = null; $('fp-file').value = ''; $('fp-img-box').classList.add('hidden'); $('fp-img-box').classList.remove('flex'); }
+// Seçilen fotoğrafı sıkıştırır (en çok ~550 KB JPEG); olmazsa null döner. Form ve yönetici "Görsel ekle" ortak kullanır.
+async function fpSikistir(f) {
+  var url = URL.createObjectURL(f), im = new Image();
+  try {
+    await new Promise(function (ok, no) { im.onload = ok; im.onerror = no; im.src = url; });
+    var s = null;
+    [[1600, .75], [1280, .7], [1024, .6], [800, .55]].some(function (d) {
+      var k = Math.min(1, d[0] / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      s = c.toDataURL('image/jpeg', d[1]); return s.length <= 560000;
+    });
+    return s && s.length <= 560000 ? s : null;
+  } finally { URL.revokeObjectURL(url); }
+}
+async function fpGorselSec(inp) {
+  var f = inp.files && inp.files[0], msg = $('fp-form-msg');
+  if (!f) return;
+  try {
+    var s = await fpSikistir(f);
+    if (!s || s.length > 560000) { msg.textContent = 'Görsel çok büyük, başka bir görsel dene.'; fpGorselSil(); return; }
+    fpGorsel = s; $('fp-img').src = s; $('fp-img-box').classList.remove('hidden'); $('fp-img-box').classList.add('flex'); msg.textContent = '';
+  } catch (e) { msg.textContent = 'Bu görsel açılamadı.'; fpGorselSil(); }
+}
+async function fpGonder() {
+  if (fpBusy) return;
+  var msg = $('fp-form-msg'), t = fpFormTur, T = FP_TUR[t];
+  msg.textContent = '';
+  var title = ($('fp-title').value || '').trim(), body = ($('fp-body').value || '').trim();
+  var il = $('fp-city').value, yurtdisi = il === '__yd';
+  var link = T.link ? ($('fp-link').value || '').trim() : '';
+  var tarihV = T.tarih ? $('fp-date').value : '';
+  var tel = ($('fp-phone').value || '').trim();
+  if (title.length < 3) { msg.textContent = 'Başlık yaz (en az 3 harf).'; $('fp-title').focus(); return; }
+  if (t === 'eylem' && (!il || (yurtdisi && !$('fp-abroad').value.trim()))) { msg.textContent = 'Eylemin yapılacağı ili seç.'; return; }
+  if (t === 'eylem' && !tarihV) { msg.textContent = 'Eylemin tarihini ve saatini seç.'; $('fp-date').focus(); return; }
+  if (t === 'cimer' && body.length < 20) { msg.textContent = 'CİMER başvuru metnini yaz (en az 20 harf).'; $('fp-body').focus(); return; }
+  if (t === 'imza' && !/^https?:\/\/\S+\.\S+/i.test(link)) { msg.textContent = 'İmza kampanyasının linkini yapıştır (https:// ile başlar).'; $('fp-link').focus(); return; }
+  if (link && !/^https?:\/\/\S+\.\S+/i.test(link)) { msg.textContent = 'Link https:// ile başlamalı.'; $('fp-link').focus(); return; }
+  if (contactKind(tel).type !== 'phone') { msg.textContent = 'Geçerli bir telefon numarası yaz. Ekip gerektiğinde seninle iletişime geçer, kimse görmez.'; $('fp-phone').focus(); return; }
+  if (!$('fp-consent').checked) { msg.textContent = 'Göndermek için onay kutusunu işaretle.'; return; }
+  if (!cryptoAvailable()) { msg.textContent = errText(new Error('crypto_unavailable')); return; }
+  var ulke = '', sehir = '', ilce = '';
+  if (yurtdisi) { var p = $('fp-abroad').value.split('/'); ulke = (p[0] || '').trim(); sehir = (p.slice(1).join('/') || '').trim(); }
+  else { sehir = il; ilce = $('fp-district').value || ''; }
+  fpBusy = true;
+  var b = $('fp-send'); b.disabled = true; b.textContent = 'Gönderiliyor...';
+  try {
+    var nick = ($('fp-nick').value || '').trim();
+    var env = await encryptPayload({ phone: tel, nick: nick, email: (meInfo && meInfo.email) || '', at: new Date().toISOString() });
+    await callRpc('gv_fp_submit', {
+      p_kind: t, p_title: title, p_body: body, p_country: ulke, p_city: sehir, p_district: ilce,
+      p_place: T.yer ? ($('fp-place').value || '').trim() : '', p_event_at: tarihV ? new Date(tarihV).toISOString() : null,
+      p_link: link, p_case_ref: t === 'dava' ? ($('fp-case').value || '').trim() : '', p_image: fpGorsel,
+      p_sender_nick: nick, p_phone_enc: env
+    });
+    ['fp-title', 'fp-body', 'fp-place', 'fp-date', 'fp-link', 'fp-case', 'fp-phone'].forEach(function (id) { $(id).value = ''; });
+    $('fp-consent').checked = false; fpGorselSil();
+    fpFormKapat();
+    $('fp-thanks').classList.remove('hidden');
+    try { $('fp-thanks').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  } catch (e) {
+    var m = (e && e.message) || '';
+    msg.textContent = m.indexOf('rate_limited') !== -1 ? 'Kısa sürede çok fazla paylaşım gönderildi. Bir saat sonra tekrar dene.'
+      : m.indexOf('link_required') !== -1 || m.indexOf('invalid_url') !== -1 ? 'Link geçersiz. https:// ile başlayan tam linki yapıştır.'
+      : m.indexOf('eylem_fields') !== -1 ? 'Eylemin ilini ve tarihini seç.'
+      : m.indexOf('invalid_image') !== -1 ? 'Görsel kaydedilemedi, başka bir görsel dene.'
+      : errText(e);
+  } finally { fpBusy = false; b.disabled = false; b.textContent = 'Onaya gönder'; }
+}
+</script>
+<script>
+// ===== Başvuru Rehberi =====
+// Seçilen duruma ve girilen bilgilere göre: hangi kuruma, hangi yoldan, hangi dilekçe ve eklerle başvurulacağını hazırlar.
+// Hiçbir şey kaydedilmez, sunucuya gönderilmez. Dayanaklar: 3071 (dilekçe hakkı), 4982 (bilgi edinme),
+// 5199 m.28/A (hayvana karşı suçlarda soruşturma için Tarım ve Orman il/ilçe müdürlüğünün savcılığa yazılı başvurusu; suçüstünde genel hükümler).
+var BV_DURUM = [
+  { k: 'simdi', ik: '🚨', ad: 'Şu an şiddet oluyor' },
+  { k: 'siddet', ik: '🐾', ad: 'Şiddet, öldürme, zehirleme oldu' },
+  { k: 'toplama', ik: '🚐', ad: 'Belediye topladı, hayvan kayıp' },
+  { k: 'barinak', ik: '🏚️', ad: 'Barınakta ihmal, ölüm' },
+  { k: 'ticaret', ik: '💰', ad: 'Üretim, satış, dövüştürme' },
+  { k: 'iptal', ik: '✉️', ad: '7527’nin iptalini istiyorum' },
+  { k: 'aym', ik: '⚖️', ad: 'Anayasa Mahkemesi ve AİHM’e bireysel başvuru', tam: true }
+];
+var BV_DELIL = ['Fotoğraf', 'Video', 'Tanık', 'Veteriner raporu', 'Kamera kaydı', 'Haber / sosyal medya linki'];
+var BV_LINK = {
+  cimer: ['🏛 CİMER’e başvur', 'https://www.cimer.gov.tr/'],
+  uyap: ['⚖️ UYAP Vatandaş (e-imza ile)', 'https://vatandas.uyap.gov.tr/'],
+  tarim: ['📍 Tarım ve Orman il müdürlükleri', 'https://www.tarimorman.gov.tr/Iletisim/Il_Mudurlukleri/'],
+  vaka: ['🐾 Vakayı sitede bildir', '/?vaka=bildir'],
+  dilekce: ['✉️ Vekillere dilekçe gönder', '/?dilekce=1'],
+  postaBildir: ['📨 Postaladım, bildir', 'mailto:iletisim@7527iptal.org?subject=' + encodeURIComponent('Postayla dilekçe gönderdim') + '&body=' + encodeURIComponent('Ad soyad:\nİl:\nAlıcı (Cumhurbaşkanlığı / TBMM Başkanlığı / vekil adı):\nPostalama tarihi:\nPTT barkod no:')],
+  aymForm: ['📄 Resmî başvuru formu', 'https://www.anayasa.gov.tr/tr/bireysel-basvuru/bireysel-basvuru-elektronik-formu/'],
+  aymKlavuz: ['📘 AYM form kılavuzu', 'https://www.anayasa.gov.tr/media/5687/basvuru_kilavuzu.pdf'],
+  aymKarar: ['🔎 AYM emsal kararlar', 'https://kararlarbilgibankasi.anayasa.gov.tr/'],
+  aihmForm: ['🇪🇺 AİHM başvuru formu', 'https://www.echr.coe.int/apply-to-the-court'],
+  aym7527: ['📑 AYM’nin 7527 kararı ve karşı oylar', 'https://normkararlarbilgibankasi.anayasa.gov.tr/Dosyalar/Kararlar/KararPDF/K.2025-107-nrm.pdf']
+};
+var _bvDurum = '';
+function bvDurumSec(k) {
+  _bvDurum = k;
+  Array.prototype.forEach.call(document.querySelectorAll('#bv-d button'), function (b) { b.classList.toggle('on', b.getAttribute('data-k') === k); });
+  $('bv-s').classList.add('hidden'); $('bv-s').textContent = '';
+  $('bv-aym-w').classList.toggle('hidden', k !== 'aym');
+  if (k === 'simdi' || k === 'iptal') { $('bv-f').classList.add('hidden'); bvHazirla(); return; }
+  $('bv-f').classList.remove('hidden');
+}
+function bvV(id) { var e = $(id); return e ? String(e.value || '').trim() : ''; }
+function bvTarih(v) { if (!v) return '[olay tarihi]'; var p = v.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+function bvBugun() { return new Date().toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul' }); }
+function bvKart(no, baslik, aciklama, metin, linkler, acil, kopyaAd) {
+  var d = h('div', 'bv-a' + (acil ? ' bv-acil' : ''));
+  var t = h('h5'); if (no) t.appendChild(h('em', '', no + '.')); t.appendChild(document.createTextNode(baslik)); d.appendChild(t);
+  if (aciklama) d.appendChild(h('p', '', aciklama));
+  var b = h('div', 'bv-b'), st = h('p', 'text-[11px] text-emerald-300');
+  if (metin) {
+    d.appendChild(h('pre', '', metin));
+    b.appendChild(actBtn(kopyaAd || '📋 Dilekçeyi kopyala', 'bg-emerald-600 hover:bg-emerald-500 text-white', function () { metniKopyala(metin).then(function (ok) { st.textContent = ok ? '✓ Kopyalandı. Başvuru sayfasına yapıştır.' : 'Kopyalanamadı, metni seçip kopyala.'; }); }));
+  }
+  (linkler || []).forEach(function (l) { var a = h('a', 'btn bg-zinc-800 hover:bg-zinc-700 text-white', l[0]); a.href = l[1]; if (/^https?:/.test(l[1]) || /^tel:/.test(l[1])) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } b.appendChild(a); });
+  d.appendChild(b); d.appendChild(st);
+  return d;
+}
+function bvHazirla() {
+  var k = _bvDurum, s = $('bv-s'); if (!k) return;
+  var ad = bvV('bv-ad') || '[Adınız Soyadınız]', IL = (bvV('bv-il') || '[il]').toLocaleUpperCase('tr'), ILCE = (bvV('bv-ilce') || '[ilçe]').toLocaleUpperCase('tr'), il = bvV('bv-il') || '[il]', ilce = bvV('bv-ilce') || '[ilçe]',
+      yer = bvV('bv-yer') || '[olay yeri]', tarih = bvTarih(bvV('bv-tarih')), hayvan = bvV('bv-hayvan') || '[hayvanın türü, sayısı, varsa adı]',
+      olay = bvV('bv-olay') || '[olayın kısa anlatımı]', fail = bvV('bv-fail');
+  var delil = Array.prototype.filter.call(document.querySelectorAll('#bv-delil input'), function (c) { return c.checked; }).map(function (c) { return c.value; });
+  var ekler = delil.length ? delil.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') : '1. [Varsa fotoğraf, video, tanık bilgisi, veteriner raporu]';
+  var imza = '\n\n' + bvBugun() + '\n' + ad + '\nİletişim: [telefon veya e-posta]\n\nEKLER:\n' + ekler;
+  var olayMetni = tarih + ' tarihinde ' + il + ' ili ' + ilce + ' ilçesi, ' + yer + ' adresinde ' + hayvan + ' ile ilgili şu olay yaşanmıştır: ' + olay + (fail ? '\nFail / sorumlu olduğu düşünülen: ' + fail + '.' : '');
+  s.textContent = '';
+  var ekListe = 'Hazırla: ' + (delil.length ? delil.join(', ') : 'fotoğraf, video, tanık adı ve iletişimi, varsa veteriner raporu') + '. Görüntülerin orijinallerini sakla, silme.';
+  if (k === 'simdi') {
+    s.appendChild(bvKart('', 'Hemen ara', 'Şiddet şu an sürüyorsa suçüstüdür: polis ya da jandarma doğrudan müdahale eder. Kendini tehlikeye atmadan, uzaktan görüntü al.', '', [['📞 155 Polis', 'tel:155'], ['📞 156 Jandarma', 'tel:156'], ['📞 112 Acil', 'tel:112']], true));
+    s.appendChild(bvKart('', 'Sonra kayda geçir', 'Olay bitince bu rehberde “Şiddet, öldürme, zehirleme oldu”yu seç; savcılığa ve Tarım ve Orman müdürlüğüne yazılı başvurunu hazırla.', '', [BV_LINK.vaka]));
+  } else if (k === 'siddet') {
+    s.appendChild(bvKart(1, 'İl/İlçe Tarım ve Orman Müdürlüğü', '5199 sayılı Kanun’un 28/A maddesindeki suçlarda soruşturma, Tarım ve Orman il/ilçe müdürlüğünün Cumhuriyet Başsavcılığına yazılı başvurusuna bağlıdır. Bu yüzden önce müdürlüğe yaz: dilekçeyi elden ver ya da CİMER’den “Tarım ve Orman Bakanlığı”nı seçerek gönder.',
+      IL + ' İL / ' + ILCE + ' İLÇE TARIM VE ORMAN MÜDÜRLÜĞÜNE\n\nKonu: 5199 sayılı Hayvanları Koruma Kanunu’na aykırı fiil hakkında Cumhuriyet Başsavcılığına başvuruda bulunulması talebi.\n\n' + olayMetni + '\n\nBu fiil 5199 sayılı Kanun’un 28/A maddesi kapsamında suç teşkil etmektedir. Anılan madde uyarınca Müdürlüğünüzce Cumhuriyet Başsavcılığına yazılı başvuruda bulunulmasını, gerekiyorsa hayvanın veteriner muayenesinin ve ölüm hâlinde nekropsisinin yaptırılmasını, sonuç hakkında tarafıma 3071 ve 4982 sayılı Kanunlar uyarınca bilgi verilmesini arz ederim.' + imza,
+      [BV_LINK.tarim, BV_LINK.cimer]));
+    s.appendChild(bvKart(2, 'Cumhuriyet Başsavcılığı', 'Aynı olayı savcılığa da bildir: adliyedeki savcılık büroya elden verebilir ya da e-imzan varsa UYAP Vatandaş’tan gönderebilirsin. Başvuru numarasını sakla.',
+      IL + ' CUMHURİYET BAŞSAVCILIĞINA\n\nŞİKÂYET / İHBAR EDEN: ' + ad + '\nŞÜPHELİ: ' + (fail || 'Tespit edilecek kişi veya kişiler') + '\nSUÇ: 5199 sayılı Hayvanları Koruma Kanunu’na muhalefet (m.28/A)\nSUÇ TARİHİ: ' + tarih + '\nSUÇ YERİ: ' + yer + ', ' + ilce + ' / ' + il + '\n\nAÇIKLAMALAR:\n' + olayMetni + '\n\nDelillerin kaybolmaması için olay yerindeki kamera kayıtlarının ivedilikle istenmesini, tanıkların dinlenmesini, hayvanın veteriner raporunun ve ölüm hâlinde nekropsi raporunun alınmasını talep ederim.\n\nSONUÇ VE İSTEM: Şüpheli veya şüpheliler hakkında soruşturma başlatılmasını ve kamu davası açılmasını saygıyla arz ederim.' + imza,
+      [BV_LINK.uyap]));
+    s.appendChild(bvKart(3, 'Ekler ve takip', ekListe + ' Başvurularının tarih ve numaralarını not et; yanıt gelmezse aynı yoldan hatırlat.', '', []));
+    s.appendChild(bvKart(4, 'Vaka Almanağı’na ekle', 'Olayı sitede bildir: vaka kayda geçer, ilinin haritasında görünür ve dava sürecini birlikte takip ederiz.', '', [BV_LINK.vaka]));
+  } else if (k === 'toplama') {
+    var bel = fail || (ilce + ' Belediyesi');
+    s.appendChild(bvKart(1, 'Belediyeye bilgi edinme ve şikâyet', 'CİMER’den “Bilgi Edinme” türünü seçip ilgili belediyeyi işaretle. 4982 sayılı Kanun’a göre kurum en geç 15 iş günü içinde yanıt vermek zorunda.',
+      bel.toLocaleUpperCase('tr') + ' BAŞKANLIĞINA\n\nKonu: Toplanan hayvanın akıbeti hakkında bilgi edinme ve şikâyet.\n\n' + olayMetni + '\n\n4982 sayılı Bilgi Edinme Hakkı Kanunu uyarınca:\n1. Hayvanın hangi tarihte, hangi ekip tarafından, hangi gerekçeyle alındığının,\n2. Şu an nerede bulunduğunun ve sağlık durumunun,\n3. Varsa kısırlaştırma, aşı ve kayıt işlemlerinin ve alındığı yere ne zaman bırakılacağının\ntarafıma yazılı olarak bildirilmesini; hayvanın yaşam hakkına aykırı bir işlem yapılmamasını 3071 sayılı Kanun uyarınca arz ederim.' + imza,
+      [BV_LINK.cimer]));
+    s.appendChild(bvKart(2, 'Tarım ve Orman il müdürlüğüne bildir', 'Yanıt gelmezse ya da hayvan bulunamazsa aynı bilgilerle Tarım ve Orman il müdürlüğüne denetim talebi gönder.', '', [BV_LINK.tarim]));
+    s.appendChild(bvKart(3, 'Ekler', ekListe + ' Hayvanın alındığı anın görüntüsü ve mahalleden tanık en güçlü delildir.', '', [BV_LINK.vaka]));
+  } else if (k === 'barinak') {
+    var bk = fail || (ilce + ' Belediyesi hayvan bakımevi');
+    s.appendChild(bvKart(1, 'Tarım ve Orman il müdürlüğünden denetim', 'Bakımevlerinin denetimi Tarım ve Orman Bakanlığının il müdürlüklerindedir. Dilekçeyi CİMER’den “Tarım ve Orman Bakanlığı”nı seçerek ya da elden ver.',
+      IL + ' İL TARIM VE ORMAN MÜDÜRLÜĞÜNE\n\nKonu: ' + bk + ' hakkında denetim talebi.\n\n' + olayMetni + '\n\nBakımevinin 5199 sayılı Kanun ve Hayvanların Korunmasına Dair Uygulama Yönetmeliği’ne uygunluğunun yerinde ve habersiz denetlenmesini, tespit edilen eksikliklerin ve sorumluların belirlenmesini, suç teşkil eden durumlar için Cumhuriyet Başsavcılığına başvurulmasını ve sonuç hakkında tarafıma bilgi verilmesini arz ederim.' + imza,
+      [BV_LINK.cimer, BV_LINK.tarim]));
+    s.appendChild(bvKart(2, 'Belediyeye bilgi edinme', 'Aynı anda belediyeden kayıtları iste: kurum 15 iş günü içinde yanıt vermek zorunda.',
+      (ilce + ' Belediye Başkanlığına').toLocaleUpperCase('tr') + '\n\nKonu: Hayvan bakımevi kayıtları hakkında bilgi edinme.\n\n4982 sayılı Bilgi Edinme Hakkı Kanunu uyarınca ' + bk + ' için:\n1. Toplam kapasitenin ve şu an barındırılan hayvan sayısının,\n2. Son bir yılda bakımevine alınan, sahiplendirilen, yerine bırakılan ve ölen hayvan sayılarının,\n3. Ölüm ve ötanazi gerekçelerinin ve kararı veren veteriner hekim bilgisinin,\n4. Görevli veteriner hekim ve personel sayısının\ntarafıma yazılı olarak bildirilmesini arz ederim.' + imza,
+      [BV_LINK.cimer]));
+    s.appendChild(bvKart(3, 'Ekler', ekListe, '', [BV_LINK.vaka]));
+  } else if (k === 'ticaret') {
+    s.appendChild(bvKart(1, 'İhbar: Tarım ve Orman il müdürlüğü', 'İzinsiz üretim, satış ilanı ve hayvan dövüştürme için CİMER’den “İhbar” türüyle Tarım ve Orman Bakanlığını seç. Dövüştürme şu an oluyorsa 155 ya da 156’yı ara.',
+      IL + ' İL TARIM VE ORMAN MÜDÜRLÜĞÜNE\n\nKonu: 5199 sayılı Kanun’a aykırı üretim, satış veya dövüştürme ihbarı.\n\n' + olayMetni + '\n\nYerinde inceleme yapılmasını, hayvanların koruma altına alınmasını, idari yaptırım uygulanmasını ve suç teşkil eden fiiller için Cumhuriyet Başsavcılığına başvurulmasını; sonuç hakkında tarafıma bilgi verilmesini arz ederim.' + imza,
+      [BV_LINK.cimer, ['📞 155 Polis', 'tel:155'], ['📞 156 Jandarma', 'tel:156']]));
+    s.appendChild(bvKart(2, 'Ekler', ekListe + ' İlanın ekran görüntüsünü ve linkini, yayınlayan hesabın adını kaydet.', '', [BV_LINK.vaka]));
+  } else if (k === 'iptal') {
+    s.appendChild(bvKart(1, 'Asıl dilekçen: Cumhurbaşkanlığı, TBMM ve vekiller', 'Kampanyanın ana yolu bu: kendi e-postandan 593 dilekçe. Site sıradaki hedefi kendisi getirir.', '', [BV_LINK.dilekce]));
+    s.appendChild(bvKart(2, 'CİMER’den görüş ve öneri', 'Ek olarak CİMER’den “Görüş/Öneri” türüyle Tarım ve Orman Bakanlığına ve Cumhurbaşkanlığına yazabilirsin.',
+      'İlgili Makama,\n\nKonu: 7527 sayılı Kanun’un iptali talebi.\n\n30 Temmuz 2024’te kabul edilen 7527 sayılı Kanun ile sokakta yaşayan hayvanların toplanması, kapatılması ve öldürülmesinin yolu açılmıştır. Uygulamada zehirleme, şiddet ve barınaklarda ölümler artmış, failler çoğu zaman cezasız kalmıştır.\n\nAnayasa’nın 74. maddesindeki dilekçe hakkıma dayanarak 7527 sayılı Kanun’un yaşam hakkını zedeleyen hükümlerinin iptal edilmesini, hayvanların yaşadıkları yerde kısırlaştırma, aşılama ve bakım ile korunmasını esas alan bir düzenleme yapılmasını arz ederim.\n\n' + bvBugun() + '\n' + ad,
+      [BV_LINK.cimer]));
+    // Posta yolu (12.12.2026, isteğe bağlı). Adresler: tccb.gov.tr/iletisim, tbmm.gov.tr/Sayfa/Iletisim
+    s.appendChild(bvKart(3, 'Posta ile (isteğe bağlı): iadeli taahhütlü',
+      'Aynı dilekçeyi kâğıtla da gönderebilirsin. Yazdır; T.C. kimlik numaranı, açık adresini ve imzanı elle yaz; PTT’den iadeli taahhütlü gönder. Adresler: Cumhurbaşkanlığı Külliyesi 06560 Beştepe - Ankara · TBMM 06543 Bakanlıklar - Ankara (vekillere de bu adres). Postaladıktan sonra bize bildir; kaydını biz açarız.',
+      'T.C. CUMHURBAŞKANLIĞI MAKAMINA\n(ya da: TÜRKİYE BÜYÜK MİLLET MECLİSİ BAŞKANLIĞINA)\n\nKonu: 7527 sayılı Kanun’un iptali talebi.\n\n30 Temmuz 2024’te kabul edilen 7527 sayılı Kanun ile sokakta yaşayan hayvanların toplanması, kapatılması ve öldürülmesinin yolu açılmıştır. Uygulamada zehirleme, şiddet ve barınaklarda ölümler artmış, failler çoğu zaman cezasız kalmıştır.\n\nAnayasa’nın 74. maddesindeki dilekçe hakkıma dayanarak 7527 sayılı Kanun’un yaşam hakkını zedeleyen hükümlerinin iptal edilmesini, hayvanların yaşadıkları yerde kısırlaştırma, aşılama ve bakım ile korunmasını esas alan bir düzenleme yapılmasını arz ederim.\n\nTarih: ' + bvBugun() + '\nAdı Soyadı: ' + ad + '\nT.C. Kimlik No: ..............................\nAçık Adres: ....................................................\n....................................................................\nİmza: ..............................',
+      [BV_LINK.postaBildir]));
+  } else if (k === 'aym') {
+    var tur = bvV('bv-aym') || 'toplama', karar = bvV('bv-karar') || '[kararı veren yer, tarih, esas ve karar no]', teblig = bvTarih(bvV('bv-teblig')).replace('[olay tarihi]', '[öğrenme tarihi]');
+    var T = {
+      toplama: {
+        olay: olayMetni + '\nHayvanla bağım: [bakımını kaç yıldır üstlendiğim / sahibi olduğum; aşı, kısırlaştırma, beslenme kayıtları].\nHayvan, 7527 sayılı Kanun’la değişen 5199 sayılı Kanun hükümlerine dayanılarak ' + (fail || '[belediye]') + ' tarafından toplanmış; akıbeti hakkında bilgi verilmemiş, iade talebim karşılıksız kalmıştır.',
+        aym: '- Mülkiyet hakkı (Anayasa m.35): Bakımını üstlendiğim / sahibi olduğum hayvan, hukuki güvence ve bildirim olmaksızın elimden alınmıştır.\n- Özel hayata saygı hakkı (Anayasa m.20): Hayvanla aramdaki yıllara dayanan bağa keyfî biçimde müdahale edilmiştir.\n- Etkili başvuru hakkı (Anayasa m.40): Akıbet ve iade taleplerim etkili biçimde incelenmemiştir.',
+        aihm: '- Ek 1 No.lu Protokol m.1 (mülkiyetin korunması)\n- Sözleşme m.8 (özel hayata saygı)\n- Sözleşme m.13 (etkili başvuru)'
+      },
+      cezasiz: {
+        olay: olayMetni + '\nOlayı ' + '[tarih]' + ' tarihinde [savcılık / Tarım ve Orman müdürlüğü]na bildirdim. Soruşturma [kovuşturmaya yer olmadığı kararı / beraat / hükmün açıklanmasının geri bırakılması] ile sonuçlanmış; delillerim toplanmamış, tanıklar dinlenmemiştir.',
+        aym: '- Hak arama özgürlüğü ve adil yargılanma hakkı (Anayasa m.36): Şikâyetim delil toplanmadan, gerekçesiz sonuçlandırılmıştır.\n- Etkili başvuru hakkı (Anayasa m.40): Hayvana karşı işlenen suçlarda etkili bir soruşturma yolu işletilmemiştir.\n- Maddi ve manevi varlığın korunması ve özel hayata saygı (Anayasa m.17, m.20): Bakımını üstlendiğim canlıya yönelik şiddet karşısında devlet koruma yükümlülüğünü yerine getirmemiştir.',
+        aihm: '- Sözleşme m.6 (adil yargılanma)\n- Sözleşme m.8 (özel hayata saygı)\n- Sözleşme m.13 (etkili başvuru)'
+      },
+      eylem: {
+        olay: tarih + ' tarihinde ' + il + ' ili ' + ilce + ' ilçesi, ' + yer + ' adresinde 7527 sayılı Kanun’a karşı barışçıl [eylem / basın açıklaması / nöbet] sırasında yaşananlar: ' + olay + (fail ? '\nMüdahale eden: ' + fail + '.' : ''),
+        aym: '- Toplantı ve gösteri yürüyüşü düzenleme hakkı (Anayasa m.34): Barışçıl toplantıma orantısız biçimde müdahale edilmiştir.\n- İfade özgürlüğü (Anayasa m.26): 7527’ye karşı görüşlerimi açıklamam engellenmiştir.\n- Kişi dokunulmazlığı ve kişi özgürlüğü (Anayasa m.17, m.19): [darp, gözaltı varsa yaz].',
+        aihm: '- Sözleşme m.11 (toplantı özgürlüğü)\n- Sözleşme m.10 (ifade özgürlüğü)\n- Sözleşme m.3 ve m.5 (kötü muamele yasağı, özgürlük hakkı) [darp, gözaltı varsa]'
+      }
+    }[tur];
+    var yollar = 'B. TÜKETİLEN BAŞVURU YOLLARI\n[Başvurduğun her kurum ve mahkeme: tarih ve numarasıyla. Örnek: savcılık şikâyeti, kovuşturmaya yer olmadığı kararına sulh ceza hâkimliğine itiraz, idari yargı, istinaf, temyiz.]\n\nC. SON KARAR\n' + karar + '\nÖğrenme / tebliğ tarihi: ' + teblig;
+    var kaynak = '\nİhlal, 7527 sayılı Kanun’la değişen 5199 sayılı Kanun hükümlerinin bana uygulanmasından kaynaklanmaktadır. Anayasa Mahkemesinin 7/5/2025 tarihli E.2024/151, K.2025/107 sayılı kararı oy çokluğuyla verilmiş olup karşı oy gerekçeleri bu ihlali doğrulamaktadır: [ilgili karşı oy gerekçesi].';
+    s.appendChild(bvKart(1, 'Kimler, ne zaman', '7527’nin uygulanmasıyla hakkı ihlal edilen herkes kendi adına başvurur. Önce savcılık, itiraz, istinaf, temyiz gibi yollar bitmiş olmalı. Süre: son kararı öğrendiğin günden itibaren 30 gün; adli tatil süreyi durdurmaz. Anayasa Mahkemesinin yolu, Avrupa İnsan Hakları Mahkemesinin kapısıdır.', '', [BV_LINK.aym7527]));
+    s.appendChild(bvKart(2, 'Anayasa Mahkemesi: formu indir', 'Başvuru yalnızca resmî formla yapılır. Aşağıdaki metni formun “Açıklamalar” bölümüne yapıştır. Ekler hariç en fazla 10 sayfa.', '', [BV_LINK.aymForm, BV_LINK.aymKlavuz]));
+    s.appendChild(bvKart(3, 'Anayasa Mahkemesi: Açıklamalar metnin', 'Köşeli parantezleri kendi bilgilerinle doldur.',
+      'A. OLAY VE OLGULAR\n' + T.olay + '\n\n' + yollar + '\n\nD. İHLAL EDİLEN HAKLAR VE GEREKÇELERİ\n' + T.aym + kaynak + '\n\nE. TALEPLER\nAnayasa’da güvence altına alınan haklarımın ihlal edildiğinin tespit edilmesini, ihlalin ve sonuçlarının ortadan kaldırılması için yeniden yargılama veya soruşturma yapılmasına karar verilmesini [ve ... TL manevi tazminata hükmedilmesini] talep ederim.\n\n' + bvBugun() + '\n' + ad, [], false, '📋 Metni kopyala'));
+    s.appendChild(bvKart(4, 'Anayasa Mahkemesi: ekler, harç, teslim', 'Kimlik fotokopisi; son kararın ve tebliğ belgesinin, bütün itiraz, istinaf ve temyiz dilekçelerinin onaylı örnekleri; delillerin. Harç makbuzu ya da adli yardım talebi ve gelir belgeleri. Elden ver: adliyedeki herhangi bir mahkemeye, Ankara’da Anayasa Mahkemesine ya da yurt dışında konsolosluğa; avukatın varsa UYAP Avukat Portal’dan. Posta ve e-postayla olmaz. Başvuru numaranı ve alındı belgeni al.', '', []));
+    s.appendChild(bvKart(5, 'Avrupa İnsan Hakları Mahkemesi: başvuru metnin', 'Anayasa Mahkemesinin kararını öğrendiğin günden itibaren 4 ay içinde. AİHM’nin resmî formunu doldur; Türkçe yazabilirsin. Formun olaylar ve ihlaller bölümlerine bu metni yaz, uzun gelirse ek olarak koy.',
+      'OLAYLAR\n' + T.olay + '\n\nİÇ HUKUK YOLLARI\n[Başvurduğun bütün kurum ve mahkemeler, tarih ve numarasıyla]\nAnayasa Mahkemesi bireysel başvurusu: No. [ ], karar tarihi [ ], öğrenme tarihi [ ].\n\nİHLAL EDİLEN SÖZLEŞME HAKLARI\n' + T.aihm + '\nİhlal, 7527 sayılı Kanun’la değişen 5199 sayılı Kanun’un uygulanmasından kaynaklanmaktadır; Anayasa Mahkemesinin 7/5/2025 tarihli E.2024/151, K.2025/107 sayılı kararı oy çokluğuyla verilmiştir ve iç hukukta etkili bir yol kalmamıştır.\n\n' + bvBugun() + '\n' + ad, [BV_LINK.aihmForm], false, '📋 Metni kopyala'));
+    s.appendChild(bvKart(6, 'Avrupa İnsan Hakları Mahkemesi: gönderim', 'Formu yazdır, imzala; Anayasa Mahkemesi kararı dahil bütün belgelerin kopyalarıyla postayla gönder: The Registrar, European Court of Human Rights, Council of Europe, 1 avenue de l’Europe, 67075 Strasbourg Cedex, France. Formdaki her alan dolu olmalı, yoksa başvuru incelenmez. Gönderim belgesini sakla.', '', []));
+    s.appendChild(bvKart(7, 'Sürece kat', 'Başvuru numaralarını vakanın adli takibine ekle; süreci birlikte izleyelim. İlinin barosunun hayvan hakları komisyonundan avukat desteği isteyebilirsin.', '', [BV_LINK.vaka]));
+  }
+  s.classList.remove('hidden');
+  s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+(function () {
+  var d = document.getElementById('bv-d'); if (!d) return;
+  BV_DURUM.forEach(function (x) { var b = h('button'); b.type = 'button'; if (x.tam) b.className = 'bv-tam'; b.setAttribute('data-k', x.k); b.appendChild(h('i', '', x.ik)); b.appendChild(h('b', '', x.ad)); b.onclick = function () { bvDurumSec(x.k); }; d.appendChild(b); });
+  var c = document.getElementById('bv-delil');
+  BV_DELIL.forEach(function (x) { var l = h('label'), i = h('input'); i.type = 'checkbox'; i.value = x; l.appendChild(i); l.appendChild(document.createTextNode(x)); c.appendChild(l); });
+  var se = document.getElementById('bv-il'); try { CITIES.forEach(function (x) { var o = h('option', '', x); o.value = x; se.appendChild(o); }); } catch (e) {}
+})();
+</script>
+<script>
+// /sahadan-ekle?tur=eylem|dava|imza|cimer → ekleme formu; /sahadan-ekle?basvuru=1 → hukuki başvuru rehberi
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('basvuru') === '1') {
+    document.documentElement.classList.add('bv-modu'); $('bv-box').classList.remove('hidden');
+    document.title = 'Hukuki Başvuru: CİMER, Savcılık, AYM, AİHM | 7527iptal.org';
+  } else {
+    var t = q.get('tur'); if (t && FP_TUR[t]) fpFormTur = t;
+    fpFormAc();
+  }
+})();
+</script>
+</body>
+</html>

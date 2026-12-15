@@ -4,7 +4,7 @@
 <script>(function(){var m=/[?&](vpaylas|mektup)=(\d+)/.exec(location.search);if(m)location.replace('/hakikat?s=hedef&'+m[1]+'='+m[2]+'#hedef')})();</script>
 <script>if(/[?&](saha=ekle|basvuru=1)/.test(location.search)){document.documentElement.classList.add('tek-form');setTimeout(function(){document.documentElement.classList.add('tek-hazir')},3000)}</script>
 <style>html.tek-form body{opacity:0}html.tek-form.tek-hazir body{opacity:1}</style>
-<script>/* Kampanya Panosu kapalı: herkes Sahadan'a gider. Yönetim: /gorev?yonetim=1, sohbet: ?sohbet=1 */(function(){try{if(window.top!==window.self)return;if(/[?&](sohbet|yonetim|saha|basvuru|tv|mektup|vpaylas)=/.test(location.search))return;/* eski paylaşılmış bağlantılar (gorev.html, ?k=wa, ?kod=...): gönüllü penceresi ve sohbet */location.replace(location.search?'/?gonullu=1':'/hakikat?s=eylemler#eylemler')}catch(e){}})();</script>
+<script>/* Kampanya Panosu kapalı: herkes Sahadan'a gider. Yönetim: /gorev?yonetim=1, sohbet: ?sohbet=1 */(function(){try{if(window.top!==window.self)return;if(/[?&](sohbet|yonetim)=/.test(location.search))return;/* eski paylaşılmış bağlantılar (gorev.html, ?k=wa, ?kod=...): gönüllü penceresi ve sohbet */location.replace(location.search?'/?gonullu=1':'/hakikat?s=eylemler#eylemler')}catch(e){}})();</script>
 <meta charset="UTF-8">
 <script>if(location.hostname==='7527-iptal.pages.dev')location.replace('https://7527iptal.org'+location.pathname+location.search+location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">

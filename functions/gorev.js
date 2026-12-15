@@ -1,16 +1,19 @@
-// 7527iptal.org · /gorev: Kampanya Panosu kaldırıldı. Sayfa sunucuda hiç gönderilmez, yönlendirilir.
-// Yalnız şu bağlantılar açılır: sohbet penceresi (?sohbet=1), yönetim paneli (?yonetim=1),
-// Sahadan ekleme formu (yalnız ?saha=ekle), hukuki başvuru (?basvuru=1), TV (?tv=1), vekil mektubu (?mektup= / ?vpaylas=).
-// Paylaşılan Sahadan kaydı (?saha=1039, /p/saha-1039'dan gelir) panoya değil, Sahadan'daki kendi kartına gider.
-// Eski paylaşılmış bağlantılar (?k=wa, ?kod=... vb.) gönüllü penceresine, eksiz /gorev Sahadan'a gider.
-const ACIK = ['sohbet', 'yonetim', 'basvuru', 'tv', 'mektup', 'vpaylas'];
-
+// 7527iptal.org · /gorev: Kampanya Panosu kaldırıldı. Ziyaretçi bu sayfayı hiçbir yoldan görmez.
+// Taşınanlar: Sahadan ekleme formu ve hukuki başvuru → Sahadan içindeki pencere (sahadan-ekle.html); tek kayıt → Sahadan kartı;
+// vekil mektubu → hakikat (Hedef); TV → canlı yayın penceresi.
+// Henüz taşınmayan iki iç işlev bu dosyadan sunulur: sağ alttaki sohbet penceresinin içi (?sohbet=1)
+// ve PIN'li yönetim paneli (?yonetim=1). İkisi de panoyu göstermez.
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   const q = url.searchParams;
+  const git = (yol) => Response.redirect(url.origin + yol, 302);
+  if (q.has('sohbet') || q.has('yonetim')) return context.next();
   const saha = q.get('saha');
-  if (saha === 'ekle' || ACIK.some(k => q.has(k))) return context.next();
-  if (saha && /^\d+$/.test(saha)) return Response.redirect(url.origin + '/hakikat?s=eylemler&saha=' + saha + '#eylemler', 302);
-  const hedef = url.search ? '/?gonullu=1' : '/hakikat?s=eylemler#eylemler';
-  return Response.redirect(url.origin + hedef, 302);
+  const tur = q.get('tur');
+  if (saha === 'ekle') return git('/hakikat?s=eylemler&ekle=' + (tur && /^(eylem|dava|imza|cimer)$/.test(tur) ? tur : 'eylem') + '#eylemler');
+  if (q.get('basvuru') === '1') return git('/hakikat?s=eylemler&basvuru=1#eylemler');
+  if (saha && /^\d+$/.test(saha)) return git('/hakikat?s=eylemler&saha=' + saha + '#eylemler');
+  for (const k of ['mektup', 'vpaylas']) { const v = q.get(k); if (v && /^\d+$/.test(v)) return git('/hakikat?s=hedef&' + k + '=' + v + '#hedef'); }
+  if (q.has('tv')) return git('/hakikat?s=bulten&canli=1#bulten');
+  return git(url.search ? '/?gonullu=1' : '/hakikat?s=eylemler#eylemler');
 }

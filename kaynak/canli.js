@@ -65,6 +65,8 @@
     dugme.appendChild(n); dugme.appendChild(document.createTextNode('CANLI'));
     dugme.onclick = ac;
     document.body.appendChild(dugme);
+    // Eski /gorev?tv=1 bağlantıları buraya ?canli=1 ile gelir: yayın penceresi kendiliğinden açılır
+    if (/[?&]canli=1(&|$)/.test(location.search)) setTimeout(ac, 300);
     window.addEventListener('resize', boyut);
     // Yayın varsa düğme yanıp söner (veri hafif: yalnızca durum bilgisi)
     setTimeout(function () {
