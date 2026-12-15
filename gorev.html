@@ -8,8 +8,8 @@
 <meta charset="UTF-8">
 <script>if(location.hostname==='7527-iptal.pages.dev')location.replace('https://7527iptal.org'+location.pathname+location.search+location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kampanya Panosu ve Sohbet - 7527 İPTAL!</title>
-<meta name="description" content="7527 iptal kampanyasının herkese açık sohbeti, görev panosu, haritası ve materyal kütüphanesi.">
+<title>Sahadan · 7527 İPTAL</title>
+<meta name="description" content="7527 iptal kampanyası: sahadan eylem, dava, CİMER ve imza paylaşımları, hukuki başvuru rehberi, kampanya sohbeti.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="7527 İPTAL">
@@ -67,33 +67,10 @@ html:not(.sohbet-modu) #sohbet-kart .sohbet-ust,html:not(.sohbet-modu) #sohbet-k
   .btn { border-radius:.75rem; font-weight:700; font-size:.75rem; padding:.6rem 1rem; transition:.15s; cursor:pointer; }
   .btn:disabled { opacity:.5; cursor:not-allowed; }
     /* Gönüllü panosu düzeni: mobilde tek sütun, geniş ekranda iki sütun */
-  #view-board:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
-  #view-board > * { grid-column: 1 / -1; margin-top: 0 !important; }
-  #col-l, #r-top { display: contents; }
-  #view-board > div:first-child { order: 1; }
-  #view-board > #announce-box { display:none !important; }
-  #view-board > #pano-nav { order: 2; }
-  #view-board:not([data-p="gorevler"]) #r-top > div:has(#prog-label) { display:none; }
-  #view-board > #stats-box { order: 5; }
-  #pano-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; }
-  .pn-b { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; min-width:0; padding:.6rem .25rem; background:#18181b; border:1px solid #27272a; border-radius:.75rem; color:#e4e4e7; font-size:.72rem; font-weight:700; text-align:center; cursor:pointer; }
-  .pn-b i { font-style:normal; font-size:1.15rem; line-height:1.3; }
-  .pn-b small { font-size:.62rem; font-weight:600; color:#a1a1aa; }
   .pn-hedef { background:#450a0a; border-color:#991b1b; }
   .pn-hedef small { color:#fca5a5; }
-  #view-board[data-p="gorevler"] .pn-b[data-p="gorevler"], #view-board[data-p="veriler"] .pn-b[data-p="veriler"], #view-board[data-p="harita"] .pn-b[data-p="harita"], #view-board[data-p="ofis"] .pn-b[data-p="ofis"], #view-board[data-p="materyal"] .pn-b[data-p="materyal"], #view-board[data-p="hedef"] .pn-b[data-p="hedef"], #view-board[data-p="saha"] .pn-b[data-p="saha"] { background:#064e3b; border-color:#10b981; color:#fff; }
-  #view-board:not([data-p="gorevler"]) > #task-list, #view-board:not([data-p="veriler"]) > #stats-box, #view-board:not([data-p="harita"]) > #map-box, #view-board:not([data-p="gorevler"]) > #mat-box, #view-board:not([data-p="ofis"]) #col-l, #view-board:not([data-p="hedef"]) > #mp-rank-card, #view-board:not([data-p="saha"]) > #fp-box { display:none !important; }
-  #view-board > #fp-box { order: 5; }
-  .pn-b.pn-saha { grid-column:1 / -1; flex-direction:row; gap:.5rem; background:#1c1917; border-color:#b45309; }
-  .pn-b.pn-saha small { color:#fcd34d; }
-  .live-dot { width:.6rem; height:.6rem; border-radius:9999px; background:#ef4444; box-shadow:0 0 0 0 rgba(239,68,68,.7); animation:livepuls 1.6s infinite; flex:none; }
   @keyframes livepuls { 0% { box-shadow:0 0 0 0 rgba(239,68,68,.7); } 70% { box-shadow:0 0 0 8px rgba(239,68,68,0); } 100% { box-shadow:0 0 0 0 rgba(239,68,68,0); } }
-  @media (prefers-reduced-motion: reduce) { .live-dot { animation:none; } }
-  #view-board > #mp-rank-card { order: 5; }
-  #task-list, #stats-box, #map-box, #mat-box, #mp-rank-card, #fp-box, #col-l > div { scroll-margin-top: 1rem; }
   #announce-text.kisa { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-  #task-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
-  #task-list > h3, #task-list > p { grid-column:1 / -1; }
   .tk-b { display:flex; flex-direction:column; gap:.25rem; min-width:0; min-height:4.75rem; padding:.6rem .7rem; background:#18181b; border:1px solid #3f3f46; border-radius:.75rem; text-align:left; cursor:pointer; }
   .tk-b:hover { border-color:#10b981; }
   .tk-b b { color:#fff; font-size:.75rem; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
@@ -103,54 +80,10 @@ html:not(.sohbet-modu) #sohbet-kart .sohbet-ust,html:not(.sohbet-modu) #sohbet-k
   .tk-b.done { opacity:.6; }
   #task-modal { display:none; position:fixed; inset:0; z-index:99000; background:rgba(0,0,0,.8); align-items:center; justify-content:center; padding:16px; }
   #task-modal.on { display:flex; }
-  @media (min-width: 640px) { #pano-nav { grid-template-columns:repeat(6,minmax(0,1fr)); } #task-list { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-  #view-board > #map-box { order: 5 !important; }
-  .st-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
-  .st-tile { background:#09090b; border:1px solid #27272a; border-radius:.75rem; padding:.6rem .75rem; min-width:0; }
-  .st-tile b { display:block; font-family:'Oswald',sans-serif; font-weight:700; font-size:1.5rem; line-height:1.2; color:#fbbf24; white-space:nowrap; }
-  .st-tile span { display:block; font-size:.68rem; color:#a1a1aa; }
-  .st-cols { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; }
-  .st-sec { display:grid; gap:.45rem; min-width:0; align-content:start; }
-  .st-sec h4 { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:#34d399; margin:0; }
-  .st-row { display:grid; grid-template-columns:minmax(0,6.5rem) minmax(0,1fr) 2.75rem; gap:.5rem; align-items:center; font-size:.72rem; color:#e4e4e7; }
-  .st-row > span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .st-row > span:last-child { text-align:right; }
-  .st-tr { height:.6rem; background:#27272a; border-radius:.3rem; overflow:hidden; }
-  .st-fl { height:100%; background:#10b981; border-radius:.3rem; }
-  .st-chips { display:flex; flex-wrap:wrap; gap:.3rem; }
-  .st-chips span { font-size:.68rem; color:#fecaca; background:#450a0a; border:1px solid #7f1d1d; border-radius:.5rem; padding:.1rem .4rem; }
-  @media (min-width: 640px) { .st-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
-  @media (min-width: 1024px) { .st-cols { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-  #col-l > *, #r-top > * { grid-column: 1 / -1; }
-  #col-l > div:has(#chat-list), #col-l > #live-box { order: 5; }
-  #live-open:empty { display:none; }
-  #col-l > #live-box { margin-bottom:-1rem !important; border-bottom-left-radius:0; border-bottom-right-radius:0; }
-  #col-l > div:has(#chat-list) { border-top-left-radius:0; border-top-right-radius:0; }
-  #r-top > div:has(#prog-label) { order: 4; }
-  #r-top > #me-box { order: 4; }
-  #r-top > p:not(#board-msg) { order: 4; }
-  #r-top > #board-msg { order: 4; }
-  #r-top > #board-msg:empty { display: none; }
-  #view-board > #task-list { order: 5; }
-  #view-board > #mat-box { order: 5; }
-  @media (min-width: 1024px) {
-    #view-board:not(.hidden) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
-    #task-list { grid-template-columns:repeat(4,minmax(0,1fr)); }
-  }
 </style>
 <style>
   /* Sahadan Paylaş: haber akışı (telefonda tek, geniş ekranda iki sütun; 6'şar açılır, yarım satır kalmaz) */
-  .fp-akis { display:grid; grid-template-columns:minmax(0,1fr); gap:.75rem; align-items:stretch; }
   .fp-c > div:nth-last-child(2) { margin-top:auto; } /* düğmeler kartın dibine: yan yana kartlar aynı boyda */
-  @media (min-width:640px) { .fp-akis { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  .fp-akis > p, .fp-akis > button { grid-column:1 / -1; }
-  .fp-c { overflow:hidden; display:flex; flex-direction:column; }
-  .fp-kp { margin:-.75rem -.75rem .35rem; aspect-ratio:16/9; overflow:hidden; background:#0d1914; }
-  .fp-kp img { width:100%; height:100%; object-fit:cover; display:block; }
-  .fp-tl { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.2rem; text-align:center; }
-  .fp-tl i { font-style:normal; font-size:2.5rem; line-height:1; }
-  .fp-tl b { font-family:'Oswald',sans-serif; letter-spacing:.14em; text-transform:uppercase; font-size:.95rem; color:#fff; }
-  .fp-tl small { font-size:.75rem; color:#d4e0d9; }
   .k-imza { background:linear-gradient(135deg,#065f46,#0b0f0d); } .k-eylem { background:linear-gradient(135deg,#7f1d1d,#0b0f0d); }
   .k-dava { background:linear-gradient(135deg,#78350f,#0b0f0d); } .k-cimer { background:linear-gradient(135deg,#075985,#0b0f0d); }
   /* Başvuru Rehberi */
@@ -178,36 +111,8 @@ html:not(.sohbet-modu) #sohbet-kart .sohbet-ust,html:not(.sohbet-modu) #sohbet-k
   .bv-acil { background:#450a0a; border-color:#991b1b; }
   /* ===== Görev panosu: görsel düzen ===== */
   #rehber, #vol-update { order: 2; }
-  #view-board > #pano-nav { order: 2; }
   /* Pano kutuları: her bölümün kendi rengi, büyük simge */
-  .pn-b { position:relative; overflow:hidden; min-height:6.25rem; padding:.85rem .4rem; border-radius:1rem; font-size:.82rem; gap:.2rem; border-width:1px; transition:transform .15s, border-color .15s; }
-  .pn-b:hover { transform:translateY(-2px); }
-  .pn-b i { font-size:2.1rem; line-height:1.1; filter:drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
-  .pn-b small { font-size:.66rem; }
-  .pn-b[data-p="ofis"] { background:linear-gradient(150deg,#065f46 0%,#0c1a14 75%); border-color:#047857; }
-  .pn-b[data-p="gorevler"] { background:linear-gradient(150deg,#0c4a6e 0%,#0c1620 75%); border-color:#0369a1; }
-  .pn-b[data-p="hedef"] { background:linear-gradient(150deg,#991b1b 0%,#1c0b0b 75%); border-color:#b91c1c; }
-  .pn-b[data-p="veriler"] { background:linear-gradient(150deg,#92400e 0%,#1c140a 75%); border-color:#b45309; }
-  .pn-b[data-p="harita"] { background:linear-gradient(150deg,#3730a3 0%,#12122a 75%); border-color:#4338ca; }
-  .pn-b[data-p="saha"] { background:linear-gradient(150deg,#9a3412 0%,#1f120b 75%); border-color:#c2410c; }
-  .pn-b small { color:#e4e4e7 !important; opacity:.85; }
   /* Nasıl gönüllü olunur? rehber şeridi */
-  .rh-k { display:flex; gap:.6rem; overflow-x:auto; scrollbar-width:none; padding:.1rem .1rem .4rem; -webkit-overflow-scrolling:touch; }
-  .rh-k::-webkit-scrollbar { display:none; }
-  .rh-c { flex:none; width:8.4rem; aspect-ratio:3/4; border-radius:1rem; border:1px solid #27272a; display:flex; flex-direction:column; justify-content:space-between; padding:.75rem; text-align:left; color:#fff; cursor:pointer; position:relative; overflow:hidden; }
-  .rh-c:hover, .rh-c:focus-visible { border-color:#34d399; }
-  .rh-c i { font-style:normal; font-size:2.4rem; line-height:1; }
-  .rh-c b { font-family:'Oswald',sans-serif; font-size:1rem; line-height:1.15; text-transform:uppercase; letter-spacing:.02em; }
-  .rh-c span { font-size:.66rem; font-weight:700; color:#fde68a; }
-  .rh-n { position:absolute; top:.55rem; right:.65rem; font-family:'Oswald',sans-serif; font-size:1.1rem; color:rgba(255,255,255,.35); }
-  #rh-modal { display:none; position:fixed; inset:0; z-index:99500; background:rgba(0,0,0,.85); align-items:center; justify-content:center; padding:14px; }
-  #rh-modal.on { display:flex; }
-  #rh-box { width:100%; max-width:26rem; max-height:92vh; overflow-y:auto; background:#18181b; border:1px solid #3f3f46; border-radius:1.25rem; padding:1.1rem; }
-  #rh-vid { aspect-ratio:9/16; max-height:60vh; width:100%; border-radius:.9rem; overflow:hidden; background:#000; margin-bottom:.8rem; }
-  #rh-vid iframe { width:100%; height:100%; border:0; display:block; }
-  #rh-steps { list-style:none; margin:.6rem 0 1rem; padding:0; display:grid; gap:.5rem; counter-reset:r; }
-  #rh-steps li { counter-increment:r; display:grid; grid-template-columns:auto 1fr; gap:.6rem; align-items:start; background:#09090b; border:1px solid #27272a; border-radius:.75rem; padding:.6rem .7rem; font-size:.82rem; color:#e4e4e7; line-height:1.35; }
-  #rh-steps li::before { content:counter(r); font-family:'Oswald',sans-serif; font-size:1.3rem; line-height:1; color:#34d399; min-width:1.1rem; text-align:center; }
   /* Gönüllü yolu */
   /* Telefonda üç adım yan yana kaydırılır (sayfa uzamasın); geniş ekranda üçü eşit sütun */
   .gy-a { display:flex; gap:.6rem; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x mandatory; padding-bottom:.2rem; }
@@ -236,432 +141,7 @@ html:not(.sohbet-modu) #sohbet-kart .sohbet-ust,html:not(.sohbet-modu) #sohbet-k
 <script src="/kaynak/ust.js?v=12" defer></script>
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen flex flex-col">
-
-<header class="border-b border-zinc-800 bg-zinc-950">
-  <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-    <span></span>
-    <span class="font-impact text-lg tracking-wide uppercase text-white">7527 İPTAL · Kampanya Panosu</span>
-    <span id="who" class="text-xs text-emerald-400 font-semibold"></span>
-  </div>
-</header>
-
-<div class="bg-zinc-900 border-b border-zinc-800">
-  <div class="max-w-4xl mx-auto px-4 py-3 grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
-    <div><div id="c-sign" class="text-xl font-extrabold text-white">–</div><div class="text-[10px] uppercase tracking-wider text-zinc-400">Dilekçe</div></div>
-    <div><div id="c-vol" class="text-xl font-extrabold text-emerald-400">–</div><div class="text-[10px] uppercase tracking-wider text-zinc-400">Gönüllü</div></div>
-    <div><div id="c-cb" class="text-xl font-extrabold text-white">–</div><div class="text-[10px] uppercase tracking-wider text-zinc-400">Cumhurbaşkanlığı</div></div>
-    <div><div id="c-mb" class="text-xl font-extrabold text-white">–</div><div class="text-[10px] uppercase tracking-wider text-zinc-400">TBMM Başkanlığı</div></div>
-    <div class="col-span-2 sm:col-span-1"><div id="c-day" class="text-xl font-extrabold text-red-400">–</div><div class="text-[10px] uppercase tracking-wider text-zinc-400">Kampanya günü</div></div>
-  </div>
-</div>
-
 <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-8 space-y-8">
-
-
-  <!-- ===== GÖNÜLLÜ PANOSU ===== -->
-  <div id="view-board" data-p="ofis" class="grid grid-cols-1 gap-6 items-start">
-    <div class="flex items-center justify-between gap-3">
-      <h2 class="font-impact text-2xl text-white uppercase tracking-wide">📋 Kampanya Panosu</h2>
-      <span id="online-count" class="text-[11px] text-emerald-400 font-semibold"></span>
-      <button type="button" id="acct-btn" onclick="hesapDugme()" class="text-xs text-emerald-400 hover:text-white underline cursor-pointer">Giriş yap</button>
-    </div>
-
-    <div id="announce-box" class="hidden bg-emerald-950/60 border border-emerald-700 rounded-2xl p-4">
-      <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-1">📢 Duyuru</p>
-      <p id="announce-text" class="kisa text-sm text-zinc-100 leading-relaxed whitespace-pre-line"></p>
-      <button type="button" id="announce-more" onclick="duyuruAc()" class="text-xs text-emerald-300 underline mt-1 cursor-pointer">Devamını oku</button>
-    </div>
-
-
-    <!-- Nasıl gönüllü olunur? Her modül için kısa rehber; video eklendiğinde kartta oynar (veri/rehber.json) -->
-    <section id="rehber" class="space-y-2">
-      <div class="flex items-end justify-between gap-2">
-        <h3 class="font-impact text-lg text-white uppercase tracking-wide">🎬 Nasıl gönüllü olunur?</h3>
-        <span class="text-[11px] text-zinc-400">Kaydır, dokun, öğren</span>
-      </div>
-      <div class="rh-k" id="rh-k"></div>
-    </section>
-
-    <section id="vol-update" class="bg-zinc-900 border border-zinc-800 p-5 sm:p-6 rounded-2xl shadow-xl space-y-4">
-      <div class="space-y-1">
-        <div class="flex items-center justify-between text-[11px] uppercase tracking-wider">
-          <span class="bg-emerald-700 text-white font-bold px-2 py-0.5 rounded">Gönüllü yolu</span>
-          <span class="text-zinc-500 g-tarih"></span>
-        </div>
-        <h2 class="font-impact text-2xl text-white uppercase tracking-wide"><span class="g-gun">…</span> günde <span class="g-top">…</span> dilekçe. Şimdi sıra sahada.</h2>
-      </div>
-      <div class="gy-r">
-        <div><b class="g-kisi">…</b><span>kişi dilekçe gönderdi</span></div>
-        <div><b class="g-vol">…</b><span>gönüllü</span></div>
-        <div><b class="g-vaka">…</b><span>vaka belgelendi</span></div>
-      </div>
-      <div class="gy-a">
-        <div class="gy-s gy-1"><em>1</em><b>Dilekçelerini tamamla</b><p>Cumhurbaşkanlığı → TBMM Başkanlığı → ilinin vekilleri. Site sıradaki hedefi kendisi getirir. 593'ü tamamlayan <span class="g-onur">…</span> kişi Onur Köşesi'nde.</p><a class="btn bg-red-600 hover:bg-red-500 text-white" href="/?dilekce=1">Dilekçe gönder</a></div>
-        <div class="gy-s gy-2"><em>2</em><b>Üç kişiye gönderttir</b><p>Çevrendeki üç kişiye dilekçe gönderttir, sayfayı paylaş. Özellikle dilekçe gelmeyen illerde tanıdığın varsa.</p><button type="button" class="btn bg-emerald-600 hover:bg-emerald-500 text-white" data-up-share>📤 Bu sayfayı paylaş</button></div>
-        <div class="gy-s gy-3"><em>3</em><b>Vaka bildir, sahaya çık</b><p>Şehrindeki eski ya da yeni vakayı bildir; eylemini, davanı Sahadan Paylaş'a ekle.</p><a class="btn bg-amber-600 hover:bg-amber-500 text-white" href="/?vaka=bildir">🐾 Vakayı bildir</a></div>
-      </div>
-      <p class="text-[11px] font-bold uppercase tracking-wider text-red-300">Nerede eksiğiz?</p>
-      <div class="gy-e">
-        <div><b class="g-volyok">…</b> ilde henüz gönüllümüz yok.</div>
-        <div><b class="g-petyok">…</b> ilden henüz tek dilekçe gelmedi.</div>
-        <div>Cumhurbaşkanlığı <b class="g-cb">…</b>, TBMM Başkanlığı yalnızca <b class="g-mb">…</b> dilekçe.</div>
-      </div>
-      <p class="text-xs text-zinc-300 leading-relaxed border-l-4 border-amber-500 bg-zinc-950 rounded-r-lg px-4 py-3"><span class="font-bold text-amber-400">Hakkımız, sınırımız:</span> Tüm çalışmalarımız Anayasa’nın 74. maddesindeki dilekçe hakkına ve ifade özgürlüğüne dayanır. Yasal sınırlar içinde, barışçıl ve açık biçimde irade gösteriyoruz. Gönüllülerimizden de bunu bekliyoruz.</p>
-<script>
-(function(){
-  var box=document.getElementById('vol-update');
-  if(!box)return;
-  var url="https://7527iptal.org/paylas/paylas-gonullu.html?v=2", text="Kendi şehrinde ses ol: 7527 İptal kampanyasına katıl. Sohbete katıl, görev al, materyal indir:";
-  var b=box.querySelector('[data-up-share]');
-  if(b)b.addEventListener('click',function(){
-    if(window.OG&&OG.paylas){OG.paylas({baslik:'7527 İptal · Kampanya Panosu',metin:text,url:url});return}
-    if(navigator.share){navigator.share({title:document.title,text:text+'\n\n'+url}).catch(function(){});return}
-    window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(text+'\n\n'+url),'_blank');
-  });
-})();
-</script>
-    </section>
-
-    <nav id="pano-nav" aria-label="Pano bölümleri">
-      <button type="button" class="pn-b" data-p="ofis" onclick="panoAc('ofis', true)"><i>💬</i>Sohbet<small id="pn-sohbet-sm">Herkese açık</small></button>
-      <button type="button" class="pn-b" data-p="gorevler" onclick="panoAc('gorevler', true)"><i>📋</i>Görevler<small id="pn-gorev">—</small></button>
-      <button type="button" class="pn-b pn-hedef" data-p="hedef" onclick="panoAc('hedef', true)"><i>🎯</i>Bugünün Hedefi<small>Vekiller</small></button>
-      <button type="button" class="pn-b" data-p="veriler" onclick="panoAc('veriler', true)"><i>📊</i>Veriler<small>Canlı</small></button>
-      <button type="button" class="pn-b" data-p="harita" onclick="panoAc('harita', true)"><i>🗺️</i>Harita<small>İller</small></button>
-      <button type="button" class="pn-b" data-p="saha" onclick="panoAc('saha', true)"><i>📣</i>Sahadan Paylaş<small id="pn-saha-sm">Vaka · imza · dava</small></button>
-    </nav>
-
-    <div id="vk-modal" style="display:none;position:fixed;inset:0;z-index:2147483500;background:rgba(0,0,0,.8);align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)this.style.display='none'">
-  <div class="bg-zinc-900 border border-zinc-700 rounded-2xl p-4 w-full max-w-sm space-y-3 max-h-full overflow-y-auto">
-    <div class="flex items-center justify-between"><h3 class="font-bold text-white text-sm">Vekili paylaş</h3><button type="button" class="text-zinc-400 text-xl leading-none" onclick="document.getElementById('vk-modal').style.display='none'">×</button></div>
-        <img id="vk-img" alt="" class="w-full rounded-xl border border-zinc-800">
-    <div class="grid grid-cols-2 gap-2">
-      <button type="button" id="vk-sh" class="col-span-2 rounded-xl font-bold text-xs py-2.5 px-3 bg-emerald-600 hover:bg-emerald-500 text-white">📲 Görseli paylaş (Instagram ve diğerleri)</button>
-      <button type="button" id="vk-x" class="rounded-xl font-bold text-xs py-2.5 px-3 bg-zinc-800 hover:bg-zinc-700 text-white">𝕏 (Twitter)</button>
-      <button type="button" id="vk-wa" class="rounded-xl font-bold text-xs py-2.5 px-3 bg-emerald-700 hover:bg-emerald-600 text-white">💬 WhatsApp</button>
-      <button type="button" id="vk-tg" class="rounded-xl font-bold text-xs py-2.5 px-3 bg-sky-700 hover:bg-sky-600 text-white">Telegram</button>
-      <button type="button" id="vk-fb" class="rounded-xl font-bold text-xs py-2.5 px-3 bg-blue-800 hover:bg-blue-700 text-white">Facebook</button>
-      <button type="button" id="vk-cp" class="rounded-xl font-bold text-xs py-2.5 px-3 bg-zinc-800 text-zinc-200">📋 Metni kopyala</button>
-      <a id="vk-dl" class="block text-center rounded-xl font-bold text-xs py-2.5 px-3 bg-zinc-800 text-zinc-200">⬇ Görseli indir</a>
-    </div>
-    <p id="vk-st" class="text-[11px] text-emerald-400 text-center min-h-[16px]"></p>
-  </div>
-</div>
-<script>
-window.__vkImza = {};
-var VK_OY = { K: '7527 sayılı yasaya kabul oyu verdi.', R: '7527 sayılı yasaya ret oyu verdi.', Y: '7527 oylamasında yoktu.', C: '7527 oylamasında çekimser kaldı.' };
-function vkMetin(r) {
-  var imza = window.__vkImza[r.id];
-  return r.name + ' (' + r.party + ' ' + r.city + ' Milletvekili)' + (VK_OY[r.vote] ? ' ' + VK_OY[r.vote] : '') +
-    ' Bugüne kadar ' + Number(r.total).toLocaleString('tr-TR') + ' yurttaş dilekçesi aldı' +
-    (imza ? ' ve iptal teklifine imza attı. Teşekkür ederiz.' : ', halk iradesini hâlâ görmezden geliyor, iptal teklifine imza atmadı.') +
-    (imza ? '' : '\n\nBu haklar bize verilmedi, kazanıldı. Egemenlik kayıtsız şartsız milletindir; biz de kayıtsız şartsız 7527\'nin iptalini istiyoruz.') +
-    '\n\nSen de vekiline dilekçeni gönder: https://7527iptal.org\n#7527İptal';
-}
-function vkSar(ctx, t, x, y, w, lh) {
-  var k = t.split(' '), sat = '', yy = y;
-  k.forEach(function (s) { var dene = sat ? sat + ' ' + s : s; if (ctx.measureText(dene).width > w && sat) { ctx.fillText(sat, x, yy); sat = s; yy += lh; } else sat = dene; });
-  if (sat) ctx.fillText(sat, x, yy); return yy + lh;
-}
-async function vkGorsel(r) {
-  try { await document.fonts.load('700 80px Oswald'); await document.fonts.load('600 30px Inter'); } catch (e) {}
-  var c = document.createElement('canvas'); c.width = 1080; c.height = 1350; var x = c.getContext('2d');
-  var g = x.createRadialGradient(1080, 0, 0, 1080, 0, 900); g.addColorStop(0, '#3a1212'); g.addColorStop(1, '#0b0f0d');
-  x.fillStyle = '#0b0f0d'; x.fillRect(0, 0, 1080, 1350); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
-  var imza = window.__vkImza[r.id], L = 80;
-  x.fillStyle = '#f87171'; x.font = '700 30px Oswald, sans-serif'; x.fillText('7527 İPTAL! · VEKİL KARNESİ', L, 130);
-  x.fillStyle = '#f1f5f2'; x.font = '700 92px Oswald, sans-serif'; var y = vkSar(x, r.name.toLocaleUpperCase('tr'), L, 260, 920, 100);
-  x.fillStyle = '#9fb3a8'; x.font = '600 38px Inter, sans-serif'; x.fillText(r.party + ' · ' + r.city + ' Milletvekili', L, y + 10);
-  x.fillStyle = '#fbbf24'; x.font = '700 230px Oswald, sans-serif'; x.fillText(Number(r.total).toLocaleString('tr-TR'), L, y + 300);
-  x.fillStyle = '#f1f5f2'; x.font = '700 52px Oswald, sans-serif'; x.fillText('YURTTAŞ DİLEKÇESİ ALDI', L, y + 380);
-  var by = y + 480;
-  if (VK_OY[r.vote]) { x.fillStyle = r.vote === 'R' ? '#34d399' : '#f87171'; x.font = '600 38px Inter, sans-serif'; by = vkSar(x, VK_OY[r.vote], L, by, 920, 50); }
-  x.fillStyle = imza ? '#34d399' : '#f87171'; x.font = '700 58px Oswald, sans-serif';
-  by = vkSar(x, imza ? 'İPTAL TEKLİFİNE İMZA ATTI.' : 'İPTAL TEKLİFİNE HÂLÂ İMZA ATMADI.', L, by + 20, 920, 66);
-  x.fillStyle = '#dc2626'; x.fillRect(L, 1150, 920, 110);
-  x.fillStyle = '#ffffff'; x.font = '700 44px Oswald, sans-serif'; x.textAlign = 'center'; x.fillText('VEKİLİNE DİLEKÇENİ GÖNDER · 7527iptal.org', 540, 1222);
-  return new Promise(function (ok) { c.toBlob(function (b) { ok(b); }, 'image/png'); });
-}
-async function vkPaylas(r) {
-  var m = document.getElementById('vk-modal'), q = encodeURIComponent, t = vkMetin(r), st = document.getElementById('vk-st');
-  m.style.display = 'flex'; st.textContent = 'Görsel hazırlanıyor…';
-  var blob = await vkGorsel(r), url = URL.createObjectURL(blob), ad = 'vekil-' + r.id + '.png';
-  document.getElementById('vk-img').src = url; st.textContent = '';
-  var dl = document.getElementById('vk-dl'); dl.href = url; dl.download = ad;
-  function kop() { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { st.textContent = '✓ Metin kopyalandı'; }); }
-  document.getElementById('vk-cp').onclick = kop;
-  document.getElementById('vk-x').onclick = function () { window.open('https://twitter.com/intent/tweet?text=' + q(t), '_blank'); };
-  document.getElementById('vk-wa').onclick = function () { window.open('https://api.whatsapp.com/send?text=' + q(t), '_blank'); };
-  document.getElementById('vk-tg').onclick = function () { window.open('https://t.me/share/url?url=' + q('https://7527iptal.org') + '&text=' + q(t), '_blank'); };
-  document.getElementById('vk-fb').onclick = function () { window.open('https://www.facebook.com/sharer/sharer.php?u=' + q('https://7527iptal.org'), '_blank'); };
-  document.getElementById('vk-sh').onclick = function () {
-    kop(); var f = new File([blob], ad, { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: t }).catch(function () {});
-    else dl.click();
-  };
-}
-</script>
-<div id="mk-modal" style="display:none;position:fixed;inset:0;z-index:2147483500;background:rgba(0,0,0,.8);align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)this.style.display='none'">
-  <div class="bg-zinc-900 border border-zinc-700 rounded-2xl p-4 w-full max-w-sm space-y-3 max-h-full overflow-y-auto">
-    <div class="flex items-center justify-between gap-2"><h3 id="mk-title" class="font-bold text-white text-sm">Mektup gönder</h3><button type="button" class="text-zinc-400 text-xl leading-none" aria-label="Kapat" onclick="document.getElementById('mk-modal').style.display='none'">×</button></div>
-    <div id="mk-galeri" class="flex gap-2 overflow-x-auto"></div>
-    <div id="mk-dl" class="grid grid-cols-2 gap-2"></div>
-    <textarea id="mk-text" rows="6" readonly aria-label="Paylaşım metni" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-2 py-2 text-xs text-zinc-200"></textarea>
-    <div class="grid grid-cols-2 gap-2">
-      <button type="button" id="mk-sh" class="col-span-2 rounded-xl font-bold text-xs py-2.5 px-3 bg-red-700 hover:bg-red-600 text-white">📲 Mektubu paylaş</button>
-      <button type="button" id="mk-cp" class="col-span-2 rounded-xl font-bold text-xs py-2.5 px-3 bg-zinc-800 text-zinc-200">📋 Metni kopyala</button>
-      <a id="mk-x" target="_blank" rel="noopener noreferrer" class="block text-center rounded-xl font-bold text-xs py-2.5 px-3 bg-zinc-800 text-white">𝕏 Vekilin hesabı</a>
-      <a id="mk-ig" target="_blank" rel="noopener noreferrer" class="block text-center rounded-xl font-bold text-xs py-2.5 px-3 bg-zinc-800 text-white">Instagram</a>
-      <a id="mk-fb" target="_blank" rel="noopener noreferrer" class="block text-center rounded-xl font-bold text-xs py-2.5 px-3 bg-zinc-800 text-white">Facebook</a>
-    </div>
-    <p class="text-[11px] text-zinc-400 leading-relaxed">Görseli indir, vekilin gönderisinin altına yorum olarak ekle.</p>
-    <p id="mk-st" class="text-[11px] text-emerald-400 text-center min-h-[16px]"></p>
-  </div>
-</div>
-<script>
-// Vekil mektuplari: 7527 oyuna gore secilir, siteden otomatik gorsel uretilir
-var VK_MEKTUP = {"R": ["Sayın Vekilim,", "7527 sayılı Kanun’a karşı ilk oylamada gösterdiğiniz tutum için teşekkür ederek size önemli bir çağrıda bulunmak istiyorum.", "Hayvanların yaşam hakkını savunmak ve bu yasanın iptalini sağlamak için başlattığımız 7527 İPTAL! İmzacısı Ol! kampanyamız kapsamında, Meclis’te sizlerin desteğine ve öncülüğüne ihtiyaç duyuyoruz.", "İlk oylamada bizimle aynı yönde kullandığınız oyun, bugün de somut bir iradeyle devam etmesini istiyoruz. Gelin, halkın yaşam hakkı talebine koşulsuz destek olun; hayvanların yaşamını savunduğunuzu yalnızca sözlerinizle değil, imzanızla da gösterin.", "İlk adım olarak **7527iptal.org** adresindeki Meclis Vekil Paneli üzerinden imzacı olmanızı; ardından bu talebin TBMM çatısı altında imzaya açılması ve gerekli yasal adımların atılması için desteğinizi rica ediyorum.", "Bu mücadelede sizlerin de hayvanların yaşam hakkını bizim gibi savunduğunu ve bu sorumluluğu üstlendiğini ivedilikle görmek istiyoruz.", "Dile getirdiğimiz her şeyin sonucu sahada en acı biçimde yaşanıyor. Bunun kayıtları Vaka Almanağı’nda: **7527iptal.org/hakikat?s=vakalar**", "Yaşam hakkı için, hayvanlarımız için, geleceğimiz için…", "Desteğinizi ve imzanızı bekliyorum.", "Saygılarımla,"], "K": ["Sayın Vekilim,", "7527 sayılı Kanun’un kabul edilmesi yönünde kullandığınız oyun sonuçlarını yeniden değerlendirmenizi ve bu büyük hatanın düzeltilmesi için sizi sorumluluk almaya davet ediyorum.", "Yasa birkaç gün içinde, hayvanların yaşamı ve toplumun geleceği üzerindeki sonuçları yeterince sorgulanmadan yürürlüğe sokuldu. Ancak sahadaki gerçeklik, alınan kararın sonuçlarını her gün daha ağır biçimde ortaya koyuyor. Hayvanların yaşam hakkı ihlal ediliyor; toplumun vicdanından öte, birlikte yaşama kültürümüz, kamu kaynakları ve insanın diğer canlılarla kurduğu ilişki ağır bir tahribata uğruyor.", "Katillere, tecavüzcülere, hırsızlara ve teröristlere dahi uygulanmayan bir ölüm cezasını masum hayvanlara uygulayamazsınız. Suç işlememiş, kendini savunma ve hukuki süreçte söz söyleme imkânı bulunmayan canlıları topluca ölüme mahkûm eden bir anlayışın sonuçlarını kabul etmek zorunda değiliz.", "Asırlardır bu topraklarda varlığını sürdüren birlikte yaşam kültürümüze verilen zarar da cabası. Bugün mesele yalnızca hayvanların başına gelenler değil; nasıl bir toplum olmak istediğimiz, hukukun ve kamusal sorumluluğun nasıl anlaşılacağıdır.", "Biz sizden karmaşık bir şey istemiyoruz. 7527 sayılı Kanun’un iptalini talep ediyoruz. Bu yasayı kabul etmiş olmanız, bugün sonuçlarını gördüğünüzde kararınızı yeniden değerlendirmenize engel değildir. Aksine, hatadan dönmek ve ortaya çıkan zararı durdurmak da siyasi sorumluluğun bir parçasıdır.", "Sizi, **7527iptal.org** adresindeki Meclis Vekil Paneli üzerinden 7527 İPTAL! kampanyamıza imzacı olmaya ve ardından bu talebin TBMM çatısı altında imzaya açılması için destek vermeye çağırıyorum.", "Bir kararın birkaç gün içinde alınabilmiş olması, onun doğurduğu sonuçların görmezden gelinebileceği anlamına gelmez. Aynı şekilde, bir yanlıştan dönmek de mümkündür.", "Bugün önünüzde açık bir tercih var: Bu yasanın sonuçlarına seyirci kalmak ya da iptali için sorumluluk üstlenmek.", "Daha fazla can kaybı yaşanmadan, daha fazla toplumsal tahribat oluşmadan bu hatadan acilen dönülmesini istiyoruz. İmzanız, bu yönde atılmış somut bir adım olacaktır.", "Dile getirdiğimiz her şeyin sonucu sahada en acı biçimde yaşanıyor. Bunun kayıtları Vaka Almanağı’nda: **7527iptal.org/hakikat?s=vakalar**", "**7527 İPTAL!**\nÖldüren değil, yaşatan olun.", "Saygılarımla,"], "Y": ["Sayın Vekilim,", "7527 sayılı Kanun’un Meclis’te görüşüldüğü oylamaya katılmadınız. Ancak oylamaya katılmamanız, bu yasanın kabul edilmesini engellemedi. Hayvanların yaşam hakkını doğrudan etkileyen böylesine önemli bir konuda Meclis’te bulunmamak ve irade ortaya koymamak, sonuçları itibarıyla yasanın karşısında durulmasını sağlayamadı.", "Bugün sahada yaşananlar, bu yasanın sonuçlarının görmezden gelinemeyeceğini gösteriyor. Hayvanlar yaşamlarını kaybediyor, toplumun birlikte yaşama kültürü ağır yara alıyor ve kamu kaynakları kalıcı çözümler yerine yıkıcı sonuçlar doğuran uygulamalara yöneliyor.", "Katillere, tecavüzcülere, hırsızlara ve teröristlere dahi uygulanmayan bir ölüm cezası, masum hayvanlara uygulanamaz. Bu ülkenin asırlardır sürdürdüğü birlikte yaşam kültürünü bu denli tahrip eden bir yasanın sonuçlarını kabullenmek zorunda değiliz.", "Bugün size çağrımız, geçmişteki tutumunuzdan bağımsız olarak, artık somut bir irade ortaya koymanızdır. Oylamaya katılmamış olmanız, bugün bu yasanın iptali için sorumluluk üstlenmenize engel değil. Aksine, şimdi atacağınız adım, eksik kalan siyasi iradenin tamamlanması için bir fırsattır.", "Sizden açık ve somut bir talebimiz var:", "**7527iptal.org** adresindeki Meclis Vekil Paneli üzerinden 7527 İPTAL! kampanyasına imzacı olun. Ardından bu talebin TBMM çatısı altında imzaya açılması ve yasanın iptali için gerekli siyasi ve hukuki girişimlerin desteklenmesi yönünde adım atın.", "Bu yasa birkaç gün içinde kabul edildi. Şimdi ise sonuçlarını yaşayan binlerce can için daha fazla zaman kaybetme lüksümüz yok.", "Meclis’te ortaya konmayan iradenin bugün ortaya konmasını; sessizliğin yerini açık bir tutuma, tutumun da somut bir eyleme bırakmasını istiyoruz.", "Henüz geç değil. Bu hatanın düzeltilmesi için bugün imzanızı verebilirsiniz.", "Dile getirdiğimiz her şeyin sonucu sahada en acı biçimde yaşanıyor. Bunun kayıtları Vaka Almanağı’nda: **7527iptal.org/hakikat?s=vakalar**", "Hayvanların yaşam hakkı, toplumun geleceği ve birlikte yaşama kültürümüz için desteğinizi bekliyorum.", "Saygılarımla,"]};
-async function vkMektupGorsel(oy, r) {
-  try { await document.fonts.load('700 60px Oswald'); await document.fonts.load('400 30px Inter'); await document.fonts.load('700 30px Inter'); } catch (e) {}
-  var W = 1080, H = 1440, L = 64, G = W - 128, UST = 214, ALT = 1312, c = document.createElement('canvas'); c.width = W; c.height = H;
-  var x = c.getContext('2d'), imza = 'Bu kampanya yaşam hakkını savunan bağımsız yurttaşlar ve hayvan hakları savunucuları tarafından koordine edilmektedir.';
-  function diz(boy) {
-    var sat = [];
-    VK_MEKTUP[oy].forEach(function (p) {
-      p.split('\n').forEach(function (q) {
-        var kalin = q.indexOf('**7527 İPTAL!**') === 0, cur = [], gen = 0;
-        q.split(' ').forEach(function (k) {
-          var b = kalin || /\*\*/.test(k), t = k.replace(/\*\*/g, '');
-          x.font = (b ? '700 ' : '400 ') + boy + 'px Inter, sans-serif';
-          var w = x.measureText(t + ' ').width;
-          if (gen + w > G && cur.length) { sat.push(cur); cur = []; gen = 0; }
-          cur.push({ t: t, b: b, w: w }); gen += w;
-        });
-        if (cur.length) sat.push(cur);
-      });
-      sat.push(null);
-    });
-    return sat;
-  }
-  var boy = 40, sat, y;
-  for (; boy >= 18; boy--) {
-    sat = diz(boy); y = UST;
-    sat.forEach(function (s) { y += s ? boy * 1.4 : boy * .5; });
-    if (y <= ALT) break;
-  }
-  x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H);
-  x.textAlign = 'left'; x.font = '700 46px Oswald, sans-serif'; x.fillStyle = '#c0392b'; x.fillText('7527 İPTAL!', L, 78);
-  var w0 = x.measureText('7527 İPTAL! ').width; x.fillStyle = '#18181b'; x.fillText('İmzacısı Ol!', L + w0, 78);
-  x.font = '600 19px Inter, sans-serif'; x.fillStyle = '#71717a'; x.fillText('YAŞAM HAKKI İÇİN  ·  HAYVANLARIMIZ İÇİN  ·  GELECEĞİMİZ İÇİN', L, 112);
-  x.fillStyle = '#c0392b'; x.fillRect(L, 128, G, 4);
-  x.font = '700 27px Inter, sans-serif'; x.fillText(r.name + ' · ' + r.party + ' · ' + r.city + ' Milletvekili', L, 172);
-  y = UST;
-  sat.forEach(function (s) {
-    if (!s) { y += boy * .5; return; }
-    var cx = L;
-    s.forEach(function (k) { x.font = (k.b ? '700 ' : '400 ') + boy + 'px Inter, sans-serif'; x.fillStyle = '#18181b'; x.fillText(k.t, cx, y); cx += k.w; });
-    y += boy * 1.4;
-  });
-  x.font = '600 22px Inter, sans-serif'; x.fillStyle = '#c0392b';
-  var s2 = '', iy = y + 6;
-  imza.split(' ').forEach(function (k) { var d = s2 ? s2 + ' ' + k : k; if (x.measureText(d).width > G && s2) { x.fillText(s2, L, iy); s2 = k; iy += 30; } else s2 = d; });
-  x.fillText(s2, L, iy);
-  x.fillStyle = '#d4d4d8'; x.fillRect(L, iy + 22, G, 2);
-  x.font = '500 21px Inter, sans-serif'; x.fillStyle = '#52525b'; x.fillText('7527iptal.org  ·  bilgi@7527iptal.org  ·  iletisim@7527iptal.org', L, iy + 58);
-  var son = document.createElement('canvas'); son.width = W; son.height = Math.min(H, Math.ceil(iy + 84)); son.getContext('2d').drawImage(c, 0, 0);
-  window.__mkBoy = boy;
-  return new Promise(function (ok) { son.toBlob(function (b) { ok(b); }, 'image/png'); });
-}
-</script>
-<script>
-// Mektup gonder: vekilin oyuna gore mektup + #ad #il @hesaplar (veri/vekil-hesaplari.txt)
-var _vkHesap = null;
-function vkHesapYukle() {
-  if (_vkHesap) return _vkHesap;
-  _vkHesap = fetch('/veri/vekil-hesaplari.txt').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
-    var o = {};
-    t.split('\n').forEach(function (l) { var c = l.split('|'); if (c.length >= 6) o[Number(c[0])] = { x: c[3].trim().replace(/^@/, ''), ig: c[4].trim().replace(/^@/, ''), fb: c[5].trim().replace(/^@/, '') }; });
-    return o;
-  }).catch(function () { return {}; });
-  return _vkHesap;
-}
-function vkEtiket(s) {
-  return '#' + String(s).split(/\s+/).map(function (k) { return k.charAt(0).toLocaleUpperCase('tr') + k.slice(1).toLocaleLowerCase('tr'); }).join('').replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü]/g, '');
-}
-function vkMektupVar(r) { return (r.vote === 'K' || r.vote === 'R' || r.vote === 'Y') && !window.__vkImza[r.id]; }
-async function vkMektupAc(r) {
-  var m = document.getElementById('mk-modal'), st = document.getElementById('mk-st'), gal = document.getElementById('mk-galeri'), dl = document.getElementById('mk-dl'), tx = document.getElementById('mk-text');
-  m.style.display = 'flex'; document.getElementById('mk-title').textContent = 'Mektup gönder: ' + r.name; gal.textContent = ''; dl.textContent = ''; tx.value = ''; st.textContent = 'Mektup hazırlanıyor…';
-  var h = (await vkHesapYukle())[r.id] || {}, et = [vkEtiket(r.name), vkEtiket(r.city), vkEtiket(r.city + ' Milletvekili'), vkEtiket(r.name + ' Milletvekili')];
-  [h.x, h.ig, h.fb].forEach(function (a) { if (a && et.indexOf('@' + a) === -1) et.push('@' + a); });
-  var t = r.name + ' (' + r.party + ' ' + r.city + ' Milletvekili), bu mektup size.\n\n' + et.join(' ') + '\n\nSen de vekiline dilekçeni gönder: https://7527iptal.org\n#7527İptal';
-  tx.value = t;
-  [['mk-x', h.x, 'https://x.com/'], ['mk-ig', h.ig, 'https://www.instagram.com/'], ['mk-fb', h.fb, 'https://www.facebook.com/']].forEach(function (b) {
-    var a = document.getElementById(b[0]); a.style.display = b[1] ? 'block' : 'none'; if (b[1]) a.href = b[2] + encodeURIComponent(b[1]);
-  });
-  var mb = await vkMektupGorsel(r.vote, r), slug = (r.name + '-' + r.city + '-milletvekili').toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]+/g, '-');
-  var ad = slug + '-acik-mektup.png', u = URL.createObjectURL(mb), dosya = [new File([mb], ad, { type: 'image/png' })];
-  var im = document.createElement('img'); im.src = u; im.alt = r.name + ' ' + r.city + ' Milletvekili açık mektup'; im.className = 'w-full rounded-xl border border-zinc-800'; gal.appendChild(im);
-  var a = document.createElement('a'); a.href = u; a.download = ad; a.textContent = '⬇ Mektubu indir'; a.className = 'col-span-2 block text-center rounded-xl font-bold text-xs py-2.5 px-3 bg-zinc-800 text-zinc-200'; dl.appendChild(a);
-  function kop() { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { st.textContent = '✓ Metin kopyalandı'; }).catch(function () {}); else { tx.select(); } }
-  document.getElementById('mk-cp').onclick = kop;
-  document.getElementById('mk-sh').onclick = function () {
-    kop();
-    if (navigator.canShare && navigator.canShare({ files: dosya })) navigator.share({ files: dosya, text: t }).catch(function () {});
-    else st.textContent = 'Görseli indir, metin kopyalandı.';
-  };
-  st.textContent = '';
-}
-</script>
-<div id="mp-rank-card" class="bg-zinc-900 border border-red-900 rounded-2xl p-4 space-y-3">
-  <div class="space-y-1">
-    <h3 class="font-impact text-lg text-white uppercase tracking-wide">🎯 Bugünün Hedefi</h3>
-    <p class="text-[12px] text-zinc-300 leading-relaxed">Bu sayılar halk iradesidir. Bu haklar bize verilmedi, kazanıldı. Egemenlik kayıtsız şartsız milletindir; biz de kayıtsız şartsız 7527'nin iptalini istiyoruz.</p>
-  </div>
-<div class="grid grid-cols-2 gap-1 bg-zinc-950 border border-zinc-800 rounded-lg p-1" role="group" aria-label="Sıralama">
-            <button type="button" id="mp-s-cok" onclick="mpSira(true)" aria-pressed="true" class="py-1.5 rounded-md text-[11px] font-bold bg-emerald-700 text-white">En çoktan aza</button>
-            <button type="button" id="mp-s-az" onclick="mpSira(false)" aria-pressed="false" class="py-1.5 rounded-md text-[11px] font-bold text-zinc-300">En azdan çoğa</button>
-          </div>
-  <input type="search" id="mp-rank-q" placeholder="Vekil, parti veya il ara" aria-label="Vekil, parti veya il ara" class="inp">
-  <div id="mp-rank-list" class="space-y-2 text-xs text-zinc-300 max-h-[32rem] overflow-y-auto">Yükleniyor...</div>
-</div>
-<script>
-function siraBoya(pre, cok) {
-  [[pre + '-cok', cok], [pre + '-az', !cok]].forEach(function (x) {
-    var b = document.getElementById(x[0]); b.setAttribute('aria-pressed', String(x[1]));
-    b.className = 'py-1.5 rounded-md text-[11px] font-bold ' + (x[1] ? 'bg-emerald-700 text-white' : 'text-zinc-300');
-  });
-}
-(function () {
-  var all = [], cok = true;
-  window.mpSira = function (v) { cok = v; siraBoya('mp-s', v); render(); };
-  function parseMps(txt) {
-    var m = txt.match(/var RAW_MP_STRING = `([\s\S]*?)`/);
-    if (!m) return null;
-    var out = {}, lines = m[1].trim().split('\n');
-    for (var i = 0; i < lines.length; i++) {
-      var c = lines[i].split('|');
-      if ((c[4] || '').trim() === 'pasif') continue; // görevi sona eren vekil: numara korunur, listede gösterilmez
-      if (c.length >= 3) out[i + 1] = { city: c[0].trim(), name: c[1].trim(), party: c[2].trim() };
-    }
-    return out;
-  }
-  var VT = { K: ['7527: Kabul etti', 'text-red-300 bg-red-950/60 border-red-800'], R: ['7527: Ret etti', 'text-emerald-300 bg-emerald-950/60 border-emerald-800'], Y: ['7527: Oylamada yoktu', 'text-amber-300 bg-amber-950/60 border-amber-800'], C: ['7527: Çekimser', 'text-zinc-300 bg-zinc-800 border-zinc-600'] };
-  function render() {
-    var box = document.getElementById('mp-rank-list'), q = (document.getElementById('mp-rank-q').value || '').toLocaleLowerCase('tr').trim();
-    if (!box || !all.length) return;
-    var top = box.scrollTop; box.textContent = '';
-    var rows = all.filter(function (r) { return !q || (r.name + ' ' + r.party + ' ' + r.city).toLocaleLowerCase('tr').indexOf(q) !== -1; })
-      .sort(function (a, b) { return (cok ? 1 : -1) * (b.total - a.total) || a.name.localeCompare(b.name, 'tr'); });
-    if (!rows.length) { box.textContent = 'Eşleşen vekil yok.'; return; }
-    rows.forEach(function (r) {
-      var d = h('div', 'bg-zinc-800/70 rounded-xl p-3 space-y-2');
-      var ust = h('div', 'flex items-start justify-between gap-3'), sol = h('div', 'min-w-0'), sag = h('div', 'shrink-0 text-right');
-      sol.appendChild(h('p', 'text-sm font-bold text-white truncate', r.name));
-      sol.appendChild(h('p', 'text-[11px] text-zinc-400 truncate', r.party + ' · ' + r.city));
-      sag.appendChild(h('p', 'text-base font-extrabold text-amber-300 leading-none', Number(r.total).toLocaleString('tr-TR')));
-      sag.appendChild(h('p', 'text-[10px] text-zinc-400', 'dilekçe'));
-      ust.appendChild(sol); ust.appendChild(sag); d.appendChild(ust);
-      var alt = h('div', 'flex flex-wrap items-center justify-between gap-2'), vt = VT[r.vote];
-      alt.appendChild(vt ? h('span', 'text-[10px] px-2 py-0.5 rounded-full border ' + vt[1], vt[0]) : h('span', ''));
-      var bt = h('div', 'flex flex-wrap justify-end gap-2 ml-auto');
-      var gn = h('a', 'px-3 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold', 'Dilekçe gönder'); gn.href = '/?vekil=' + r.id;
-      var pl = h('button', 'px-3 py-2 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-white text-xs font-bold', 'Paylaş');
-      pl.type = 'button'; pl.setAttribute('aria-label', r.name + ' için paylaş'); pl.onclick = function () { vkPaylas(r); };
-      bt.appendChild(gn);
-      if (vkMektupVar(r)) { var mk = h('button', 'px-3 py-2 rounded-lg bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold', 'Mektup gönder'); mk.type = 'button'; mk.onclick = function () { vkMektupAc(r); }; bt.appendChild(mk); }
-      bt.appendChild(pl); alt.appendChild(bt); d.appendChild(alt);
-      box.appendChild(d);
-    });
-    box.scrollTop = top;
-  }
-  async function load() {
-    var box = document.getElementById('mp-rank-list');
-    try {
-      var res = await Promise.all([
-        callRpc('mp_petition_counts', {}),
-        fetch('/veri/vekil-listesi.txt').then(function (r) { if (!r.ok) throw 0; return r.text(); }).catch(function () { return fetch('/index.html').then(function (r) { return r.text(); }); })
-      ]);
-      var mps = parseMps(res[1]);
-      if (!mps) throw new Error('liste');
-      try { ((await callRpc('list_signed_mps', {})) || []).forEach(function (x) { window.__vkImza[Number(x.mp_id)] = 1; }); } catch (e) {}
-      var votes = {}, sayi = {};
-      var vm = res[1].match(/var MP_VOTES = \{([\s\S]*?)\};/);
-      if (vm) vm[1].replace(/(\d+):"([KRYC])"/g, function (_, id, v) { votes[id] = v; return ''; });
-      (res[0] || []).forEach(function (r) { sayi[r.mp_id] = Number(r.total); });
-      all = Object.keys(mps).map(function (id) { var m = mps[id]; return { id: Number(id), name: m.name, party: m.party, city: m.city, total: sayi[id] || 0, vote: votes[id] || '' }; })
-        .sort(function (a, b) { return b.total - a.total || a.name.localeCompare(b.name, 'tr'); });
-      render();
-      // Hakikat sayfasındaki Bugünün Hedefi'nden gelen bağlantı: ?mektup=ID mektubu, ?vpaylas=ID paylaşımı açar (bir kez)
-      if (!window.__mpDerin) { window.__mpDerin = 1; try { var sp = new URLSearchParams(location.search), mk = Number(sp.get('mektup')) || 0, vp = Number(sp.get('vpaylas')) || 0, hr = (mk || vp) && all.find(function (x) { return x.id === (mk || vp); });
-        if (hr) { try { panoAc('hedef', true); } catch (e) {} if (mk && vkMektupVar(hr)) vkMektupAc(hr); else vkPaylas(hr); } } catch (e) {} }
-    } catch (e) { if (box && !all.length) box.textContent = 'Liste yüklenemedi, sayfayı yenile.'; }
-  }
-  window.mpRankLoad = load;
-  var q = document.getElementById('mp-rank-q'); if (q) q.addEventListener('input', render);
-  window.addEventListener('load', function () { if (window.SOHBET_MODU) return; load(); setInterval(load, 60000); });
-})();
-</script>
-    <div id="stats-box" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-4">
-      <div>
-        <h3 class="font-impact text-lg text-white uppercase tracking-wide">📊 Kampanya Verileri</h3>
-        <p class="text-[11px] text-zinc-400">Sayılar site verisinden canlı gelir, yalnızca onaylı dilekçeler sayılır.</p>
-      </div>
-      <div class="st-grid">
-        <div class="st-tile"><b id="st-top">—</b><span>Onaylı dilekçe</span></div>
-        <div class="st-tile"><b id="st-kisi">—</b><span>Dilekçe gönderen kişi</span></div>
-        <div class="st-tile"><b id="st-vekil">—</b><span>Dilekçe ulaşan vekil</span></div>
-        <div class="st-tile"><b id="st-il">—</b><span>Dilekçe gelen il</span></div>
-      </div>
-      <div class="st-cols">
-        <div class="st-sec"><h4>Dilekçenin gittiği yer</h4><div id="st-hedef" class="st-sec"></div>
-          <h4 class="mt-2">Onur tablosu</h4><div id="st-onur" class="st-sec"></div></div>
-        <div class="st-sec"><h4 id="st-il-t">En çok dilekçe gelen iller</h4><div class="grid grid-cols-2 gap-1 bg-zinc-950 border border-zinc-800 rounded-lg p-1" role="group" aria-label="Sıralama">
-            <button type="button" id="st-s-cok" onclick="stSira(true)" aria-pressed="true" class="py-1.5 rounded-md text-[11px] font-bold bg-emerald-700 text-white">En çoktan aza</button>
-            <button type="button" id="st-s-az" onclick="stSira(false)" aria-pressed="false" class="py-1.5 rounded-md text-[11px] font-bold text-zinc-300">En azdan çoğa</button>
-          </div><div id="st-iller" class="st-sec"></div></div>
-        <div class="st-sec"><h4 id="st-bos-t">Dilekçe bekleyen iller</h4><div id="st-bos" class="st-chips"></div></div>
-      </div>
-    </div>
-
-   <div id="map-box" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-3">
-      <h3 class="font-impact text-lg text-white uppercase tracking-wide">🗺️ Kampanya Haritası</h3>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-        <button type="button" id="map-l-vol" onclick="mapLayer('vol')" class="btn px-2 text-xs bg-emerald-600 text-white">🤝 Gönüllüler</button>
-        <button type="button" id="map-l-pet" onclick="mapLayer('pet')" class="btn px-2 text-xs bg-zinc-800 text-zinc-300">📨 Dilekçeler</button>
-        <button type="button" id="map-l-mp" onclick="mapLayer('mp')" class="btn px-2 text-xs bg-zinc-800 text-zinc-300">🏛 Vekiller</button>
-        <button type="button" id="map-l-case" onclick="mapLayer('case')" class="btn px-2 text-xs bg-zinc-800 text-zinc-300">🐾 Vakalar</button>
-      </div>
-      <p id="map-summary" class="text-[11px] text-emerald-400 font-semibold"></p>
-      <p id="map-sub" class="text-[11px] text-zinc-500 leading-relaxed">Yeşil daireler: gönüllümüz olan iller. Kırmızı yanıp sönen noktalar: henüz gönüllümüz olmayan iller.</p>
-      <div class="relative">
-        <div class="absolute bottom-2 right-2 z-10 flex gap-1 bg-zinc-900/90 border border-zinc-700 rounded-lg p-1">
-          <button type="button" id="map-tab-tr" onclick="mapTab('tr')" class="px-3 py-1 rounded-md text-[11px] font-bold bg-emerald-600 text-white">Türkiye</button>
-          <button type="button" id="map-tab-world" onclick="mapTab('world')" class="px-3 py-1 rounded-md text-[11px] font-bold bg-zinc-800 text-zinc-300">Dünya</button>
-        </div>
-        <div id="map-svg" class="w-full rounded-xl bg-zinc-950 overflow-hidden min-h-[220px] flex items-center justify-center text-xs text-zinc-500">Harita yükleniyor...</div>
-      </div>
-      <div id="map-info" class="text-xs text-zinc-300 min-h-[32px]"></div>
-      <div id="map-list" class="space-y-2"></div>
-      <div class="border-t border-zinc-800 pt-3 space-y-2">
-        <p id="map-call" class="text-xs font-bold text-amber-300 leading-relaxed"></p>
-        <a id="map-cta-case" href="/?vaka=bildir" style="display:none" class="btn block text-center bg-red-700 hover:bg-red-600 text-white">🐾 Vakayı bildir</a>
-        <a id="map-cta-pet" href="/?dilekce=1" style="display:none" class="btn block text-center bg-red-600 hover:bg-red-500 text-white">📨 Dilekçeni gönder</a>
-        <p id="map-davet" class="text-[11px] text-zinc-400 pt-1">Gönüllümüz olmayan illerden gönüllü arıyoruz.</p>
-        <button type="button" onclick="mapPaylas(this)" class="btn w-full bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white">📤 Haritayı paylaş</button>
-      </div>
-    </div>
-    <div id="col-l">
-    <div id="live-box" class="rounded-2xl overflow-hidden border border-zinc-800 bg-black">
-      <div id="live-bar" class="flex items-center gap-2 px-3 py-2 bg-red-950/80">
-        <span id="live-dot" class="live-dot" aria-hidden="true"></span>
-        <b id="live-lbl" class="text-[11px] text-red-200 uppercase tracking-wider whitespace-nowrap">Canlı yayın</b>
-        <span id="live-title" class="text-xs text-white truncate min-w-0 flex-1"></span>
-        <button type="button" onclick="tvPaylas()" class="ml-auto shrink-0 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-[11px] font-bold px-2.5 py-1">📤 Paylaş</button>
-      </div>
-      <div id="live-frame" class="aspect-video w-full bg-black"></div>
-      <div id="live-open" class="flex flex-wrap justify-center gap-x-4 gap-y-1 py-1.5"></div>
-    </div>
     <div id="sohbet-kart" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-3">
       <p class="sohbet-yonlendir text-xs font-bold text-emerald-400">💬 Kampanya sohbeti sağ alttaki balonda.</p>
       <div id="sohbet-liste"></div>
@@ -792,38 +272,6 @@ function siraBoya(pre, cok) {
 
       <div id="online-list" class="text-[11px] text-emerald-400 leading-relaxed"></div>
     </div>
-
-    </div>
-    <div id="r-top">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-3">
-      <div class="flex items-center justify-between text-xs text-zinc-300">
-        <span id="prog-label" class="font-semibold"></span>
-        <span id="prog-today" class="text-emerald-400 font-bold"></span>
-      </div>
-      <div class="w-full h-3 bg-zinc-800 rounded-full overflow-hidden"><div id="prog-bar" class="h-3 bg-emerald-500 rounded-full transition-all" style="width:0%"></div></div>
-      <div class="grid grid-cols-3 gap-2 text-center text-[11px] text-zinc-400">
-        <div><div id="st-open" class="text-lg font-extrabold text-white">0</div>açık görev</div>
-        <div><div id="st-claimed" class="text-lg font-extrabold text-white">0</div>üstlenilen</div>
-        <div><div id="st-vol" class="text-lg font-extrabold text-white">0</div>gönüllü</div>
-      </div>
-      <details class="text-[11px] text-zinc-500 leading-relaxed"><summary class="cursor-pointer text-zinc-400 font-semibold">Görev kuralları</summary>
-      Görev almak gönüllüdür. Aldığın görev bir sözdür: yapamayacaksan <strong class="text-zinc-300">Bırak</strong> de, bunun cezası yok.
-      Süresi dolup yapılmayan görev serbest kalır; üç kez böyle olursa izleyici moduna geçilir (iletişim listesinde kalırsın, yeni görev alamazsın).
-      </details>
-    </div>
-
-    <div id="me-box" class="hidden rounded-2xl p-4 text-xs leading-relaxed"></div>
-
-
-    <p id="board-msg" class="text-xs text-red-400 min-h-[16px]"></p>
-    </div>
-<div id="task-list"></div>
-  <div id="mat-box" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-3">
-      <h3 class="font-impact text-lg text-white uppercase tracking-wide">📦 Materyal Kütüphanesi</h3>
-      <p class="text-[11px] text-zinc-500 leading-relaxed">Bütün afiş, görsel, video, slayt ve paylaşım metinleri alanlara göre burada. Senin alanların üstte açık durur.</p>
-      <div id="mat-list" class="space-y-2 text-xs text-zinc-300">Yükleniyor...</div>
-    </div>
-
   <div id="fp-box" class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-3">
     <div class="flex items-start justify-between gap-3">
       <div class="min-w-0">
@@ -870,13 +318,6 @@ function siraBoya(pre, cok) {
     </div>
 
     <p id="fp-thanks" class="hidden text-xs text-emerald-300 font-semibold bg-emerald-950/60 border border-emerald-800 rounded-lg p-2">✓ Teşekkürler! Paylaşımın ekibe ulaştı. Onaylanınca burada yayınlanır.</p>
-    <div id="fp-kinds" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5"></div>
-
-    <div class="grid grid-cols-2 gap-2">
-      <select id="fp-f-city" class="inp" onchange="fpCiz()" aria-label="İle göre süz"><option value="">Tüm iller</option></select>
-      <button type="button" id="fp-sort" onclick="fpSirala()" class="btn bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs px-2">↓ Yeniden eskiye</button>
-    </div>
-    <div id="fp-list" class="fp-akis text-sm"><p class="text-[12px] text-zinc-500">Yükleniyor...</p></div>
     <!-- BAŞVURU REHBERİ: durum seçilir, bilgiler girilir; doğru kurum, hazır dilekçe ve ekler listesi çıkar.
          Hiçbir bilgi kaydedilmez ve sunucuya gitmez; dilekçe yalnızca bu cihazda hazırlanır. -->
     <section id="bv-box" class="hidden bv">
@@ -912,17 +353,6 @@ function siraBoya(pre, cok) {
       <p class="text-[11px] text-zinc-500 leading-relaxed">Bu rehber bilgilendirme amaçlıdır, hukuki danışmanlık değildir. İlinin barosunun hayvan hakları komisyonundan destek isteyebilirsin.</p>
     </section>
   </div>
-  </div>
-
-
-
-  <div id="task-modal" onclick="if(event.target===this)taskModalClose()">
-    <div class="w-full max-w-md max-h-full overflow-y-auto space-y-2">
-      <div class="flex justify-end"><button type="button" onclick="taskModalClose()" aria-label="Kapat" class="text-zinc-300 text-2xl leading-none px-2">×</button></div>
-      <div id="task-modal-body"></div>
-    </div>
-  </div>
-
   <!-- ===== YÖNETİCİ ===== -->
   <section id="admin-box" class="hidden bg-zinc-900 border border-zinc-700 rounded-2xl p-5 space-y-5">
     <div class="flex items-center justify-between">
@@ -951,8 +381,7 @@ function siraBoya(pre, cok) {
       <div id="adm-tabs" class="flex flex-wrap gap-2 border-b border-zinc-800 pb-3">
         <button type="button" data-t="kisi" onclick="showAdminTab('kisi')" class="btn bg-zinc-800 text-zinc-300">👤 Kişiler</button>
         <button type="button" data-t="apps" onclick="showAdminTab('apps')" class="btn bg-zinc-800 text-zinc-300">👥 Başvurular</button>
-        <button type="button" data-t="gorev" onclick="showAdminTab('gorev')" class="btn bg-zinc-800 text-zinc-300">📢 Duyuru ve Görev</button>
-        <button type="button" data-t="mat" onclick="showAdminTab('mat')" class="btn bg-zinc-800 text-zinc-300">📦 Materyal</button>
+        <button type="button" data-t="canli" onclick="showAdminTab('canli')" class="btn bg-zinc-800 text-zinc-300">🔴 Canlı Yayın</button>
         <button type="button" data-t="fp" onclick="showAdminTab('fp')" class="btn bg-zinc-800 text-zinc-300">📣 Sahadan</button>
       </div>
 
@@ -1023,7 +452,7 @@ Panele giriş: [LİNK]</textarea>
         <div id="adm-bc-list" class="space-y-2"></div>
       </div>
 
-      <div class="space-y-2" data-tab="gorev">
+      <div class="space-y-2" data-tab="canli">
         <h3 class="text-xs font-bold uppercase tracking-wider text-red-400">🔴 Canlı Yayın</h3>
         <p class="text-[11px] text-zinc-400 leading-relaxed">Yayının linklerini her satıra bir tane yapıştır (YouTube, X, Instagram, TikTok, Facebook), "Yayını aç"a bas. YouTube yayını sohbetin üstünde oynar; diğerleri altında "X'te izle", "Instagram'da izle" gibi düğme olur. Bitince "Kapat"a bas.</p>
         <textarea id="adm-live-url" rows="4" maxlength="300" class="inp" placeholder="Her satıra bir link: YouTube, X, Instagram, TikTok, Facebook&#10;https://youtube.com/live/...&#10;https://x.com/...&#10;https://instagram.com/..."></textarea>
@@ -1053,61 +482,16 @@ Panele giriş: [LİNK]</textarea>
         <div id="fa-list" class="space-y-2"></div>
       </div>
 
-      <div class="space-y-2" data-tab="gorev">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Duyuru</h3>
-        <textarea id="adm-announce" rows="3" maxlength="3000" class="inp" placeholder="Gönüllülerin panoda göreceği duyuru (boş bırakırsan görünmez)"></textarea>
-        <button type="button" onclick="adminSaveAnnounce()" class="btn bg-zinc-800 hover:bg-zinc-700 text-white">Duyuruyu Kaydet</button>
-      </div>
-
-      <div class="space-y-2" data-tab="gorev">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Yeni Görev</h3>
-        <input type="text" id="adm-t-title" maxlength="140" placeholder="Görev başlığı (örn. Bu vekile dilekçe gönder)" class="inp">
-        <textarea id="adm-t-desc" rows="2" maxlength="1000" placeholder="Açıklama (isteğe bağlı)" class="inp"></textarea>
-        <input type="text" id="adm-t-link" placeholder="Bağlantı (isteğe bağlı, https:// ile başlamalı)" class="inp">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <select id="adm-t-area" class="inp"><option value="">Alan: Herkes</option></select>
-          <div class="flex items-center gap-2"><input type="number" id="adm-t-hours" min="1" max="720" value="72" class="inp"><span class="text-[11px] text-zinc-400 whitespace-nowrap">saat süre</span></div>
-        </div>
-        <button type="button" onclick="adminAddTask()" class="btn bg-emerald-600 hover:bg-emerald-500 text-white">Görevi Ekle</button>
-      </div>
-
-      <div class="space-y-2" data-tab="mat">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Materyal Ekle</h3>
-        <select id="adm-m-kind" class="inp" onchange="admMatKind()">
-          <option value="print">Afiş / broşür (baskı)</option>
-          <option value="image">Görsel</option>
-          <option value="video">Video</option>
-          <option value="audio">Müzik</option>
-          <option value="text">Metin (kopyalanıp paylaşılacak yazı)</option>
-          <option value="link">Link duyurusu</option>
-        </select>
-        <select id="adm-m-area" class="inp"><option value="">Alan: Genel (herkes)</option></select>
-        <input type="text" id="adm-m-title" maxlength="140" placeholder="Başlık" class="inp">
-        <textarea id="adm-m-desc" rows="2" maxlength="1000" placeholder="Açıklama (isteğe bağlı)" class="inp"></textarea>
-        <textarea id="adm-m-body" rows="3" maxlength="4000" placeholder="Paylaşılacak metin / hashtag (yalnızca Metin türünde)" class="inp"></textarea>
-        <input type="text" id="adm-m-url" placeholder="Dosya veya link adresi (https:// ile başlamalı)" class="inp">
-        <button type="button" onclick="adminAddMaterial()" class="btn bg-emerald-600 hover:bg-emerald-500 text-white">Materyali Ekle</button>
-        <div id="adm-materials" class="space-y-2 pt-2"></div>
-      </div>
-
-      <div class="space-y-2" data-tab="gorev">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Görevler</h3>
-        <div id="adm-tasks" class="space-y-2"></div>
-      </div>
-
-      <div class="space-y-2" data-tab="gorev">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Görev Geçmişi</h3>
-        <p class="text-[11px] text-zinc-500">Kim hangi görevi üstlendi, bıraktı, tamamladı. Yönetici "Aç" dese bile kayıt silinmez. Kayıt, geçmiş kaydı kurulduktan sonraki işlemlerden başlar.</p>
-        <div id="adm-tasklog" class="space-y-1"></div>
-      </div>
     </div>
   </section>
+  <div id="task-modal" onclick="if(event.target===this)this.classList.remove('on')">
+    <div class="w-full max-w-md max-h-full overflow-y-auto space-y-2">
+      <div class="flex justify-end"><button type="button" onclick="$('task-modal').classList.remove('on')" aria-label="Kapat" class="text-zinc-300 text-2xl leading-none px-2">×</button></div>
+      <div id="task-modal-body"></div>
+    </div>
+  </div>
 </main>
-<footer class="border-t border-zinc-800 py-6 px-4 bg-zinc-950 text-center text-xs text-zinc-500">
-  <p class="font-bold text-zinc-400">7527 İPTAL! İMZACISI OL! © 2026</p>
-  <p class="text-[11px] text-zinc-500 mt-1">İletişim: <a href="mailto:iletisim@7527iptal.org" class="text-emerald-400 hover:text-emerald-300 font-mono">iletisim@7527iptal.org</a> · Bilgi: <a href="mailto:bilgi@7527iptal.org" class="text-emerald-400 hover:text-emerald-300 font-mono">bilgi@7527iptal.org</a></p>
-  <button type="button" onclick="openAdmin()" class="mt-2 text-zinc-600 hover:text-zinc-400 text-[11px]">🔒 Yönetici Girişi</button>
-</footer>
+<footer class="py-6 text-center"><button type="button" onclick="openAdmin()" class="text-zinc-600 hover:text-zinc-400 text-[11px]">🔒 Yönetici Girişi</button></footer>
 
 <!-- KVKK AYDINLATMA METNI MODALI -->
 <div id="kvkk-modal" class="fixed inset-0 z-[100000] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="kvkk-title">
@@ -1548,8 +932,6 @@ function authGoster() {
   $('chat-compose').classList.toggle('hidden', !(s === 'in' && girisli()));
   $('chat-foto-btn').classList.toggle('hidden', !isMod());
   $('chat-input').placeholder = isMod() ? 'Mesaj, link veya video linki yaz…' : 'Mesajını yaz…';
-  $('acct-btn').textContent = authUser ? 'Çıkış' : 'Giriş yap';
-  $('who').textContent = (meInfo && meInfo.profile) ? '👤 ' + meInfo.nick : '';
   if (s === 'mail') tsRender();
   if (s === 'code') $('auth-code-to').textContent = otpEmail;
   if (s === 'prof') profDoldur();
@@ -1700,19 +1082,16 @@ async function sifreKaydet() {
 function kodGeri() { otpEmail = ''; otpKaydet(null); authGoster(); }
 
 function girisAc() {
-  panoAc('ofis', true);
   setTimeout(function () {
     var k = !authUser ? (otpEmail ? 'auth-otp' : 'auth-email') : null;
     var el = k ? $(k) : $('auth-prof');
     if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (k) el.focus(); } catch (e) {} }
   }, 350);
 }
-function hesapDugme() { if (authUser) cikis(); else girisAc(); }
 function profilAc(eskiKod) {
   if (!authUser) { girisAc(); return; }
   profEdit = true; authGoster();
   if (eskiKod) $('pf-old').open = true;
-  panoAc('ofis', false);
   setTimeout(function () { try { $('auth-prof').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 100);
 }
 function profVazgec() { profEdit = false; authGoster(); }
@@ -1721,7 +1100,7 @@ async function cikis() {
   if (!confirm('Bu cihazda oturumu kapatmak istiyor musun?')) return;
   try { await supabaseClient.auth.signOut(); } catch (e) {}
   authUser = null; meInfo = null; profEdit = false;
-  authGoster(); refreshBoard(); refreshChat(true);
+  authGoster(); refreshChat(true);
 }
 
 // Oturumu ve profili yükler; kayıtlı eski gönüllü kodu varsa hesaba bir kez bağlar
@@ -1744,7 +1123,6 @@ async function oturumYukle() {
     }
   }
   authGoster();
-  refreshBoard();
   refreshChat(true);
 }
 
@@ -1882,119 +1260,16 @@ async function profKaydet() {
     meInfo = await callRpc('gv_me', {});
     $('pf-av').removeAttribute('data-for');
     _avAl = {};
-    authGoster(); refreshChat(true); refreshBoard(); refreshOnline();
+    authGoster(); refreshChat(true); refreshOnline();
   } catch (e) {
     var em = e.message || '';
     msg.textContent = em.indexOf('invalid_avatar') !== -1 ? 'Avatar kaydedilemedi, başka bir fotoğraf ya da hazır avatar seç.' : errText(e);
   } finally { profBusy = false; b.disabled = false; b.textContent = eskiEtiket; }
 }
 
-var CAMPAIGN_START = '2026-09-25';
-function fmtN(n) { return Number(n || 0).toLocaleString('tr-TR'); }
-// Güncelleme kartı: bütün sayılar her açılışta canlı veriden doldurulur
-async function guncellemeDoldur() {
-  function yaz(k, v) { Array.prototype.forEach.call(document.querySelectorAll('.g-' + k), function (e) { e.textContent = v; }); }
-  async function al(fn) { try { var r = await (fn === 'public_petition_ranking' || fn === 'list_almanac_cases' ? callRpcTum(fn, {}) : callRpc(fn, {})); return Array.isArray(r) ? r : (r ? [r] : []); } catch (e) { return null; } }
-  try {
-    var bugun = new Date(), t = bugun.toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' }).split('-'), b = CAMPAIGN_START.split('-');
-    yaz('gun', String(Math.floor((Date.UTC(+t[0], +t[1] - 1, +t[2]) - Date.UTC(+b[0], +b[1] - 1, +b[2])) / 86400000) + 1));
-    yaz('tarih', bugun.toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', year: 'numeric' }));
-  } catch (e) {}
-  var cc = await al('campaign_counts');
-  if (cc && cc[0]) { var c = cc[0]; yaz('top', fmtN(c.citizen_total)); yaz('cb', fmtN(c.cb_total)); yaz('mb', fmtN(c.mb_total)); yaz('mp', fmtN(c.mp_total)); yaz('vol', fmtN(c.volunteers)); }
-  var pm = await al('petition_public_map');
-  if (pm) { var pil = {}; pm.forEach(function (x) { if (!x.country && x.city && Number(x.n) > 0) pil[x.city] = 1; }); var n1 = Object.keys(pil).length; yaz('petil', String(n1)); yaz('petyok', String(81 - n1)); }
-  var gv = await al('gv_public_map');
-  if (gv) { var vil = {}, vul = {}; gv.forEach(function (x) { if (Number(x.n) > 0) { if (x.country) vul[x.country] = 1; else if (x.city) vil[x.city] = 1; } }); var n2 = Object.keys(vil).length; yaz('volil', String(n2)); yaz('volyok', String(81 - n2)); yaz('volulke', String(Object.keys(vul).length)); }
-  var vk = await al('list_almanac_cases');
-  if (vk) { var kil = {}; vk.forEach(function (x) { if (x.city) kil[x.city] = 1; }); yaz('vaka', fmtN(vk.length)); yaz('vakail', String(Object.keys(kil).length)); }
-  var rk = await al('public_petition_ranking');
-  if (rk) { yaz('kisi', fmtN(rk.length)); yaz('onur', String(rk.filter(function (x) { return Number(x.toplam) >= 593; }).length)); }
-}
-async function loadCounters() {
-  // Kampanya gunu (Istanbul saatine gore, 25 Eylul = 1. gun)
-  try {
-    var today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' });
-    var a = today.split('-'), b = CAMPAIGN_START.split('-');
-    var days = Math.floor((Date.UTC(+a[0], +a[1] - 1, +a[2]) - Date.UTC(+b[0], +b[1] - 1, +b[2])) / 86400000) + 1;
-    if (days >= 1) $('c-day').textContent = days + '. gün';
-  } catch (e) {}
-  try {
-    var rows = await callRpc('campaign_counts', {});
-    var r = Array.isArray(rows) ? rows[0] : rows;
-    if (!r) return;
-    $('c-sign').textContent = fmtN(r.citizen_total);
-    $('c-vol').textContent  = fmtN(r.volunteers);
-    $('c-cb').textContent   = fmtN(r.cb_total);
-    $('c-mb').textContent   = fmtN(r.mb_total);
-  } catch (e) { /* sayaclar zorunlu degil */ }
-}
 
-// Kampanya Verileri karti: herkese acik toplu sayilardan cizilir (isim yok), dakikada en fazla bir kez yenilenir
-var _statsAt = 0, _stCok = true, _stIl = null;
-function stSira(cok) { _stCok = cok; siraBoya('st-s', cok); if (_stIl) _stIl(); }
-async function statsLoad() {
-  if (Date.now() - _statsAt < 60000) return;
-  _statsAt = Date.now();
-  async function al(fn) { try { var r = await (fn === 'public_petition_ranking' || fn === 'list_almanac_cases' ? callRpcTum(fn, {}) : callRpc(fn, {})); return Array.isArray(r) ? r : (r ? [r] : []); } catch (e) { return null; } }
-  var res = await Promise.all([al('campaign_counts'), al('petition_public_map'), al('mp_petition_counts'), al('public_petition_ranking')]);
-  var cc = res[0] && res[0][0], pm = res[1], mp = res[2], rk = res[3];
-  if (!cc) { _statsAt = 0; return; }
-  function bar(box, ad, n, max) {
-    var row = h('div', 'st-row'), tr = h('div', 'st-tr'), fl = h('div', 'st-fl');
-    fl.style.width = (max > 0 ? Math.max(n / max * 100, 1) : 0) + '%';
-    tr.appendChild(fl); row.appendChild(h('span', '', ad)); row.appendChild(tr); row.appendChild(h('span', '', fmtN(n)));
-    box.appendChild(row);
-  }
-  $('st-top').textContent = fmtN(cc.citizen_total);
-  var hedef = [['Milletvekilleri', Number(cc.mp_total)], ['Cumhurbaşkanlığı', Number(cc.cb_total)], ['TBMM Başkanlığı', Number(cc.mb_total)]];
-  var hb = $('st-hedef'); hb.textContent = '';
-  var hm = Math.max.apply(null, hedef.map(function (x) { return x[1] || 0; }));
-  hedef.forEach(function (x) { bar(hb, x[0], x[1] || 0, hm); });
-  if (mp) $('st-vekil').textContent = fmtN(mp.filter(function (x) { return Number(x.total) > 0; }).length) + ' / ' + fmtN(MAP_MPC.length);
-  if (rk) {
-    $('st-kisi').textContent = fmtN(rk.length);
-    var ob = $('st-onur'); ob.textContent = '';
-    var t594 = rk.filter(function (x) { return Number(x.toplam) >= 593; }).length;
-    var t100 = rk.filter(function (x) { return Number(x.toplam) >= 100; }).length;
-    bar(ob, '593 tamamlayan', t594, Math.max(t100, 1)); bar(ob, '100 barajını aşan', t100, Math.max(t100, 1));
-  }
-  if (pm) {
-    var low = function (s) { return String(s || '').trim().toLocaleLowerCase('tr'); };
-    var iller = {}; MAP_MPC.forEach(function (c) { iller[low(c)] = c; });
-    var say = {};
-    pm.forEach(function (x) { var k = low(x.city); if (!x.country && iller[k] && Number(x.n) > 0) say[k] = (say[k] || 0) + Number(x.n); });
-    var dolu = Object.keys(say).sort(function (a, b) { return say[b] - say[a]; });
-    var bos = Object.keys(iller).filter(function (k) { return !say[k]; }).map(function (k) { return iller[k]; }).sort(function (a, b) { return a.localeCompare(b, 'tr'); });
-    $('st-il').textContent = fmtN(dolu.length) + ' / ' + fmtN(Object.keys(iller).length);
-    _stIl = function () {
-      var ib = $('st-iller'); ib.textContent = '';
-      $('st-il-t').textContent = _stCok ? 'En çok dilekçe gelen iller' : 'En az dilekçe gelen iller';
-      (_stCok ? dolu : dolu.slice().reverse()).slice(0, 8).forEach(function (k) { bar(ib, iller[k], say[k], say[dolu[0]]); });
-    };
-    _stIl();
-    $('st-bos-t').textContent = bos.length ? 'Dilekçe bekleyen ' + bos.length + ' il' : 'Her ilden dilekçe geldi';
-    var bb = $('st-bos'); bb.textContent = '';
-    bos.forEach(function (c) { bb.appendChild(h('span', '', c)); });
-  }
-  $('stats-box').classList.remove('hidden');
-}
 
-// ---------- pano (herkese açık; görev almak için giriş gerekir) ----------
-var boardTimer = null;
 
-async function refreshBoard() {
-  try {
-    var b = await callRpc('gv_board_public', {});
-    $('board-msg').textContent = '';
-    renderBoard(b || {});
-  } catch (e) {
-    $('board-msg').textContent = errText(e);
-  }
-}
-
-var AREAS = ['Afiş ve broşür dağıtımı','Sosyal medya paylaşımı','Milletvekili iletişimi','Saha ve etkinlik organizasyonu',
-  'Basın ve medya iletişimi','Hukuki destek','Tasarım ve video','Yazılım ve teknik destek','Çeviri','Bağış ve kaynak yaratma','Diğer'];
 
 var presCh = null;
 function setOnline(n) {
@@ -2251,203 +1526,18 @@ async function sendChat() {
 }
 
 setInterval(function () {
-  if (document.visibilityState === 'visible' && $('view-board').getAttribute('data-p') === 'ofis') refreshChat();
+  if (document.visibilityState === 'visible') refreshChat();
 }, 6000);
 // Çevrimiçi listesi için giriş yapmış kişinin "buradayım" sinyali
 setInterval(function () {
   if (document.visibilityState === 'visible' && girisli()) callRpc('gv_seen', {}).catch(function () {});
 }, 60000);
 
-function fmtLeft(iso) {
-  if (!iso) return '';
-  var ms = new Date(iso).getTime() - Date.now();
-  if (ms <= 0) return 'süresi doldu';
-  var h = Math.floor(ms / 3600000), d = Math.floor(h / 24);
-  return d >= 1 ? d + ' gün ' + (h % 24) + ' saat' : h + ' saat';
-}
-function fmtHours(h) { h = Number(h) || 72; return (h % 24 === 0) ? (h / 24) + ' gün' : h + ' saat'; }
 
-function renderBoard(b) {
-  var me = b.me || {}; me._in = !!b.me;
-  var myAreas = (me.areas || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-  myAreasG = myAreas; var _ak = myAreas.join('|'); if (_ak !== myAreasKey) { myAreasKey = _ak; renderMaterials(); }
-  var st = b.stats || {};
-  var open = Number(st.open || 0), claimed = Number(st.claimed || 0), done = Number(st.done_total || 0);
-  var total = open + claimed + done;
-  $('st-open').textContent = open;
-  $('st-claimed').textContent = claimed;
-  $('st-vol').textContent = st.volunteers || 0;
-  $('prog-label').textContent = done + ' / ' + total + ' görev tamamlandı';
-  $('prog-today').textContent = 'Bugün ' + (st.done_today || 0) + ' görev tamamlandı';
-  $('prog-bar').style.width = (total ? Math.round(done * 100 / total) : 0) + '%';
 
-  var an = (b.announcement || '').trim();
-  $('announce-box').classList.toggle('hidden', !an);
-  $('announce-text').textContent = an;
-  statsLoad();
 
-  var mb = $('me-box');
-  if (me.observer) {
-    mb.className = 'rounded-2xl p-4 text-xs leading-relaxed bg-amber-950/60 border border-amber-700 text-amber-200';
-    mb.textContent = 'İzleyici modundasın: panoyu ve duyuruları görebilirsin, iletişim listesinde kalıyorsun ama yeni görev alamazsın. Tekrar aktif olmak için iletisim@7527iptal.org adresine yaz.';
-  } else if (me.strikes > 0) {
-    mb.className = 'rounded-2xl p-4 text-xs leading-relaxed bg-zinc-900 border border-zinc-700 text-zinc-300';
-    mb.textContent = 'Zaman aşımı: ' + me.strikes + ' / 3. Yapamayacağın görevi süre dolmadan Bırak dersen bu sayılmaz.';
-  } else { mb.className = 'hidden'; mb.textContent = ''; }
-
-  var list = $('task-list');
-  list.textContent = '';
-  var tasks = b.tasks || [];
-  $('pn-gorev').textContent = open + ' açık';
-  if (!tasks.length) { list.appendChild(h('p', 'text-sm text-zinc-500 text-center py-6', 'Şu an görev yok. Yeni görevler eklendiğinde burada görünecek.')); taskModalSync(tasks, me); return; }
-
-  var mine = [], fit = [], other = [], rest = [];
-  tasks.forEach(function (t) {
-    if (t.status === 'claimed' && t.mine) mine.push(t);
-    else if (t.status === 'open') ((!t.area || myAreas.indexOf(t.area) !== -1) ? fit : other).push(t);
-    else rest.push(t);
-  });
-  var fitTitle = 'Sana uygun';
-  if (!myAreas.length) { fit = fit.concat(other); other = []; fitTitle = 'Açık görevler'; }
-
-  function section(title, arr) {
-    if (!arr.length) return;
-    list.appendChild(h('h3', 'text-[11px] font-bold uppercase tracking-wider text-emerald-400 pt-2', title));
-    arr.forEach(function (t) { list.appendChild(taskChip(t, me)); });
-  }
-  section('Üstlendiklerin', mine);
-  section(fitTitle, fit);
-  section('Diğer alanlar', other);
-  section('Üstlenilen ve tamamlanan', rest);
-  taskModalSync(tasks, me);
-}
-
-function taskChip(t, me) {
-  var cls = t.status === 'done' ? ' done' : (t.status === 'claimed' && t.mine) ? ' mine' : '';
-  var alt = t.status === 'claimed' && t.mine ? 'Sende · ' + fmtLeft(t.due_at) :
-    t.status === 'open' ? ((t.saha ? '📍 ' : '') + (t.area || 'Süre: ' + fmtHours(t.due_hours))) :
-    t.status === 'claimed' ? '⏳ ' + (t.claimed_nick || 'Bir gönüllü') : '✓ ' + (t.claimed_nick || 'Tamamlandı');
-  var b = h('button', 'tk-b' + cls);
-  b.type = 'button'; b.appendChild(h('b', '', t.title)); b.appendChild(h('span', '', alt));
-  b.onclick = function () { taskModalOpen(t, me); };
-  return b;
-}
-var _tmId = null;
-function taskModalOpen(t, me) {
-  _tmId = t.id;
-  var b = $('task-modal-body'); b.textContent = ''; b.appendChild(taskCard(t, me));
-  $('task-modal').classList.add('on');
-}
-function taskModalClose() { _tmId = null; $('task-modal').classList.remove('on'); }
-// Pano yenilenince acik pencere de guncel gorevi gosterir
-function taskModalSync(tasks, me) {
-  if (_tmId == null) return;
-  var t = tasks.filter(function (x) { return x.id === _tmId; })[0];
-  if (t) taskModalOpen(t, me); else taskModalClose();
-}
-function panoAc(p, git) {
-  if (p === 'materyal') p = 'gorevler';
-  $('view-board').setAttribute('data-p', p);
-  try { localStorage.setItem('7527_pano_bolum', p); } catch (e) {}
-  if (p === 'harita') { try { mapLayer(_mapLayer); } catch (e) {} }
-  if (p === 'ofis') { var c = $('chat-list'); if (c) c.scrollTop = c.scrollHeight; try { refreshChat(); } catch (e) {} }
-  if (git) {
-    var el = { gorevler: 'task-list', hedef: 'mp-rank-card', veriler: 'stats-box', harita: 'map-box', materyal: 'mat-box', saha: 'fp-box' }[p];
-    var t = p === 'ofis' ? $('chat-list').parentElement : $(el);
-    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
-function duyuruAc() {
-  var a = $('announce-text'), b = $('announce-more'), kisa = a.classList.toggle('kisa');
-  b.textContent = kisa ? 'Devamını oku' : 'Kısalt';
-}
-window.addEventListener('load', function () {
-  if (window.SOHBET_MODU) return;
-  try { var p = localStorage.getItem('7527_pano_bolum'); if (p && !/[?&](saha|tv)=/.test(location.search)) panoAc(p); } catch (e) {}
-  if (/[?&]tv=1/.test(location.search)) {
-    panoAc('ofis', false);
-    if (!(liveDurum && liveDurum.on && liveDurum.url)) tvOynat();
-    setTimeout(function () { try { $('live-box').scrollIntoView({ block: 'start' }); } catch (e) {} }, 200);
-  }
-});
-
-function taskCard(t, me) {
-  var card = h('div', 'border rounded-2xl p-4 space-y-2 ' +
-    (t.status === 'done' ? 'bg-zinc-900/50 border-zinc-800 opacity-70' :
-     t.mine ? 'bg-emerald-950/40 border-emerald-700' : 'bg-zinc-900 border-zinc-800'));
-  card.appendChild(h('h3', 'font-bold text-sm text-white', t.title));
-  if (t.area) card.appendChild(h('span', 'inline-block text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300', t.area));
-  if (t.description) card.appendChild(h('p', 'text-xs text-zinc-400 leading-relaxed whitespace-pre-line', t.description));
-  var u = safeUrl(t.link_url);
-  if (u) {
-    var a = h('a', 'block text-xs text-emerald-400 hover:text-emerald-300 underline break-all', u);
-    a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    card.appendChild(a);
-  }
-  var row = h('div', 'flex flex-wrap items-center gap-2 pt-1');
-  if (t.status === 'open') {
-    if (!me._in) {
-      row.appendChild(actBtn('Görev almak için giriş yap', 'bg-emerald-700 hover:bg-emerald-600 text-white', function () { taskModalClose(); girisAc(); }));
-    } else if (me.observer) {
-      row.appendChild(h('span', 'text-[11px] text-zinc-500', 'İzleyici modunda görev alınamaz'));
-    } else if (t.saha && !me.saha) {
-      row.appendChild(h('span', 'text-[11px] text-amber-300 basis-full', '📍 Bu görevi ilindeki aktif gönüllüler (stand ve toplantı yapanlar) alabilir.'));
-      row.appendChild(actBtn('Aktif gönüllü ol', 'bg-zinc-800 hover:bg-zinc-700 text-amber-300', function () { taskModalClose(); profilAc(); }));
-    } else {
-      row.appendChild(actBtn('Ben alıyorum', 'bg-emerald-600 hover:bg-emerald-500 text-white', function () {
-        if (confirm('Bu görevi üstlenirsen ' + fmtHours(t.due_hours) + ' içinde yapman beklenir.\n\nYapamayacaksan "Bırak" demen yeterli, bunun cezası yok.\n\nÜstleniyor musun?')) act('gv_claim_me', t.id);
-      }));
-    }
-    row.appendChild(h('span', 'text-[11px] text-zinc-500', 'Süre: ' + fmtHours(t.due_hours)));
-    if (t.claim_count > 0 || t.done_count > 0) {
-      var info = [];
-      if (t.claim_count > 0) info.push('⏳ ' + t.claim_count + ' kişi üzerinde çalışıyor' + (t.claimers ? ': ' + t.claimers : ''));
-      if (t.done_count > 0) info.push('✓ ' + t.done_count + ' kişi tamamladı');
-      row.appendChild(h('span', 'text-[11px] text-amber-400 font-semibold', info.join(' · ')));
-    }
-  } else if (t.status === 'claimed' && t.mine) {
-    row.appendChild(actBtn('✓ Yaptım', 'bg-emerald-600 hover:bg-emerald-500 text-white', function () { act('gv_complete_me', t.id); }));
-    row.appendChild(actBtn('Bırak', 'bg-zinc-800 hover:bg-zinc-700 text-zinc-200', function () { act('gv_release_me', t.id); }));
-    row.appendChild(h('span', 'text-[11px] text-emerald-400 font-semibold', 'Sende · kalan: ' + fmtLeft(t.due_at)));
-  } else if (t.status === 'claimed') {
-    row.appendChild(h('span', 'text-[11px] text-amber-400 font-semibold', '⏳ ' + (t.claimed_nick || 'Bir gönüllü') + ' üstlendi'));
-    var cb = claimerBtn(t); if (cb) row.appendChild(cb);
-  } else {
-    row.appendChild(h('span', 'text-[11px] text-emerald-400 font-semibold', '✓ ' + (t.claimed_nick || 'Bir gönüllü') + ' tamamladı'));
-    var cb3 = claimerBtn(t); if (cb3) row.appendChild(cb3);
-  }
-  card.appendChild(row);
-  return card;
-}
 
 // Yonetici: gorevi ustlenen gonulluye ulasma (iletisim bilgisi yalnizca yonetici oturumunda, basvurular yuklenmisse gorunur)
-function claimerApp(nick) {
-  var m = null;
-  admMembers.forEach(function (x) { if (x.nickname === nick) m = x; });
-  if (!m) return null;
-  var a = null;
-  adminApps.forEach(function (x) { if (x.id === m.application_id || (m.ref && x.ref === m.ref)) a = x; });
-  return a;
-}
-function claimerBtn(t) {
-  if (!adminPin || !t.claimed_nick) return null;
-  var wrap = h('span', 'inline-flex flex-wrap items-center gap-2');
-  var out = h('span', 'inline-flex flex-wrap items-center gap-2 text-[11px] text-zinc-300');
-  wrap.appendChild(actBtn('📞 İletişim', 'bg-sky-800 hover:bg-sky-700 text-white', function () {
-    out.textContent = '';
-    if (!adminApps.length) { out.textContent = 'Önce Yönetici → Başvurular → "Başvuruları Yükle" yap.'; return; }
-    var a = claimerApp(t.claimed_nick);
-    if (!a) { out.textContent = 'Bu gönüllünün başvurusu bulunamadı.'; return; }
-    out.appendChild(h('span', 'font-semibold text-white', (a.name || t.claimed_nick) + ' · ' + (a.contact || '')));
-    var ck = contactKind(a.contact);
-    var waNum = ck.type === 'phone' ? ck.value : (ck.phone || '');
-    var msg = 'Merhaba' + (firstName(a.name) ? ' ' + firstName(a.name) : '') + ', 7527 iptal panosunda "' + t.title + '" görevini üstlenmiştin. Durumu nedir, yardım lazım mı?';
-    if (waNum) { var wa = h('a', 'btn bg-emerald-700 text-white', '💬 WhatsApp'); wa.href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(msg); wa.target = '_blank'; wa.rel = 'noopener noreferrer'; out.appendChild(wa); }
-    if (ck.type === 'email') { var ml = h('a', 'btn bg-sky-700 text-white', '✉ E-posta'); ml.href = 'mailto:' + ck.value + '?subject=' + encodeURIComponent('7527 İptal görev: ' + t.title) + '&body=' + encodeURIComponent(msg); out.appendChild(ml); }
-  }));
-  wrap.appendChild(out);
-  return wrap;
-}
 function actBtn(label, cls, fn) {
   var b = h('button', 'btn ' + cls, label);
   b.type = 'button';
@@ -2455,20 +1545,6 @@ function actBtn(label, cls, fn) {
   return b;
 }
 
-var actBusy = false;
-async function act(fn, id) {
-  if (actBusy) return;
-  actBusy = true;
-  try {
-    await callRpc(fn, { p_task_id: id });
-    $('board-msg').textContent = '';
-  } catch (e) {
-    $('board-msg').textContent = errText(e);
-  } finally {
-    actBusy = false;
-    refreshBoard();
-  }
-}
 
 // ---------- yonetici ----------
 var adminPin = '';
@@ -2479,11 +1555,6 @@ function showAdminTab(t) {
     b.classList.toggle('bg-emerald-600', on); b.classList.toggle('text-white', on);
     b.classList.toggle('bg-zinc-800', !on); b.classList.toggle('text-zinc-300', !on);
   });
-}
-function admMatKind() {
-  var t = $('adm-m-kind').value === 'text';
-  $('adm-m-body').classList.toggle('hidden', !t);
-  $('adm-m-url').classList.toggle('hidden', t);
 }
 function openAdmin() { $('admin-box').classList.remove('hidden'); $('admin-box').scrollIntoView({ behavior: 'smooth' }); setTimeout(function () { var p = $('admin-pin'); if (p && !adminPin) p.focus(); }, 300); }
 function closeAdmin() { if (adminPin) { $('admin-box').classList.add('hidden'); return; } adminLogout(); }
@@ -2522,34 +1593,13 @@ async function adminIdbSet(v) { try { var db = await adminIdb(); await new Promi
 async function adminIdbGet() { try { var db = await adminIdb(); return await new Promise(function (r, j) { var q = db.transaction('k').objectStore('k').get('key'); q.onsuccess = function () { r(q.result); }; q.onerror = j; }); } catch (e) { return null; } }
 function adminSessionSave(pin) { try { localStorage.setItem('gv_admin_pin', JSON.stringify({ p: pin, t: Date.now() })); } catch (e) {} }
 function adminSessionClear() { try { localStorage.removeItem('gv_admin_pin'); } catch (e) {} adminIdbSet(null); }
-var taskLogRows = [], admClaims = [];
 async function adminReload() {
   kpYukle(); faYukle(); liveAdminDoldur();
-  try { admClaims = (await callRpc('gv_admin_task_claims', { p_pin: adminPin })) || []; } catch (e) { admClaims = []; }
   try { renderAdmin(await callRpc('gv_admin_state', { p_pin: adminPin })); $('admin-msg').textContent = ''; }
   catch (e) { $('admin-msg').textContent = errText(e); }
-  try { taskLogRows = (await callRpc('gv_admin_task_log', { p_pin: adminPin })) || []; } catch (e) { taskLogRows = []; }
-  renderTaskLog();
-}
-function fmtLogTime(v) {
-  try { return new Date(v).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
-}
-function renderTaskLog() {
-  var box = $('adm-tasklog'); if (!box) return;
-  box.textContent = '';
-  if (!taskLogRows.length) { box.appendChild(h('p', 'text-xs text-zinc-500', 'Henüz geçmiş kaydı yok. Bundan sonraki işlemler burada görünecek.')); return; }
-  taskLogRows.forEach(function (l) {
-    var row = h('div', 'flex flex-wrap items-center gap-2 bg-zinc-950/60 border border-zinc-800 rounded-lg p-2');
-    row.appendChild(h('span', 'text-[11px] text-zinc-500', fmtLogTime(l.at)));
-    row.appendChild(h('span', 'text-xs text-white font-semibold', l.nickname || '(bilinmiyor)'));
-    row.appendChild(h('span', 'text-[11px] text-zinc-300', l.action));
-    row.appendChild(h('span', 'text-[11px] text-zinc-400 flex-1 min-w-[8rem]', '· ' + (l.task_title || ('görev ' + l.task_id))));
-    if (l.nickname) { var cb = claimerBtn({ claimed_nick: l.nickname, title: l.task_title || '' }); if (cb) row.appendChild(cb); }
-    box.appendChild(row);
-  });
 }
 
-var admTasks = [], admMembers = [], adminKey = null, adminApps = [];
+var admMembers = [], adminKey = null, adminApps = [];
 
 // Ad Soyad -> "Ayşe K."
 function suggestNick(name) {
@@ -2895,56 +1945,6 @@ function downloadCodesCsv() {
 }
 
 function renderAdmin(s) {
-  $('adm-announce').value = s.announcement || '';
-  loadAdminMaterials();
-  admTasks = s.tasks || [];
-  var tl = $('adm-tasks'); tl.textContent = '';
-  if (!admTasks.length) tl.appendChild(h('p', 'text-xs text-zinc-500', 'Henüz görev yok.'));
-  var label = { open: 'Açık', claimed: 'Üstlenildi', done: 'Tamamlandı', closed: 'Kapalı' };
-  admTasks.forEach(function (t) {
-    var row = h('div', 'flex flex-wrap items-center gap-2 bg-zinc-950/60 border border-zinc-800 rounded-lg p-2');
-    row.appendChild(h('span', 'text-xs text-white font-semibold flex-1 min-w-[10rem]', t.title));
-    var info = (label[t.status] || t.status) +
-      (t.area ? ' · ' + t.area : '') + (t.status === 'open' ? ' · süre: ' + fmtHours(t.due_hours) : '');
-    row.appendChild(h('span', 'text-[11px] text-zinc-400', info));
-    row.appendChild(h('div', 'basis-full h-0'));
-    var cl = admClaims.filter(function (c) { return c.task_id === t.id; });
-    cl.forEach(function (c) {
-      var line = h('div', 'basis-full flex flex-wrap items-center gap-2 pl-2 border-l-2 border-sky-700');
-      line.appendChild(h('span', 'text-xs text-white font-semibold', c.nickname));
-      line.appendChild(h('span', 'text-[11px] text-zinc-400', c.status === 'done' ? 'tamamladı' : 'üstünde · kalan: ' + fmtLeft(c.due_at)));
-      var cb2 = claimerBtn({ claimed_nick: c.nickname, title: t.title }); if (cb2) line.appendChild(cb2);
-      if (c.status === 'claimed') line.appendChild(actBtn('✔ Tamamlandı', 'bg-emerald-800 hover:bg-emerald-700 text-white', function () {
-        adminAct('gv_admin_complete_task', { p_pin: adminPin, p_task_id: t.id, p_member_id: c.member_id });
-      }));
-      line.appendChild(actBtn('Bırak', 'bg-zinc-800 hover:bg-zinc-700 text-zinc-100', function () {
-        if (!confirm(c.nickname + ' bu görevden alınsın mı?')) return;
-        adminAct('gv_admin_unassign_task', { p_pin: adminPin, p_task_id: t.id, p_member_id: c.member_id });
-      }));
-      row.appendChild(line);
-    });
-    if (t.status !== 'closed') {
-      var line2 = h('div', 'basis-full flex flex-wrap items-center gap-2');
-      var sel = h('select', 'inp'); sel.style.width = 'auto';
-      sel.appendChild(h('option', '', 'Gönüllü seç…')).value = '';
-      (s.members || []).filter(function (m) { return m.active && !m.observer; }).forEach(function (m) {
-        var o = h('option', '', m.nickname + ' (' + m.claimed + ' görevi var)'); o.value = m.id; sel.appendChild(o);
-      });
-      line2.appendChild(sel);
-      line2.appendChild(actBtn('➕ Ata', 'bg-sky-700 hover:bg-sky-600 text-white', function () {
-        if (!sel.value) { $('admin-msg').textContent = 'Önce gönüllü seç.'; return; }
-        adminAct('gv_admin_assign_task', { p_pin: adminPin, p_task_id: t.id, p_member_id: parseInt(sel.value, 10) });
-      }));
-      row.appendChild(line2);
-    }
-    var line3 = h('div', 'basis-full flex flex-wrap items-center gap-2');
-    if (t.status === 'closed') line3.appendChild(actBtn('Yeniden aç', 'bg-zinc-800 hover:bg-zinc-700 text-zinc-100', function () { adminSetStatus(t, 'open'); }));
-    else line3.appendChild(actBtn('Kapat', 'bg-zinc-800 hover:bg-zinc-700 text-zinc-100', function () { adminSetStatus(t, 'closed'); }));
-    line3.appendChild(actBtn('Sil', 'bg-red-900 hover:bg-red-800 text-white', function () { adminDeleteTask(t); }));
-    row.appendChild(line3);
-    tl.appendChild(row);
-  });
-
   admMembers = s.members || [];
   if (adminApps.length) renderApps();
   renderOrphans();
@@ -2956,32 +1956,7 @@ async function adminAct(fn, args) {
   finally { adminReload(); }
 }
 
-function adminSaveAnnounce() { adminAct('gv_admin_set_announcement', { p_pin: adminPin, p_body: $('adm-announce').value || '' }); }
-async function loadAdminMaterials() {
-  var box = $('adm-materials');
-  if (!box || !adminPin) return;
-  try {
-    var rows = await callRpc('gv_admin_list_materials', { p_pin: adminPin });
-    box.textContent = '';
-    if (!rows || !rows.length) { box.appendChild(h('p', 'text-xs text-zinc-500', 'Henüz materyal yok.')); return; }
-    rows.forEach(function (m) {
-      var row = h('div', 'flex flex-wrap items-center gap-2 bg-zinc-950/60 border border-zinc-800 rounded-lg p-2');
-      row.appendChild(h('span', 'text-xs text-white font-semibold flex-1 min-w-[10rem]', m.title));
-      row.appendChild(h('span', 'text-[11px] text-zinc-400', ({ print: 'Afiş / broşür', image: 'Görsel', video: 'Video', audio: 'Müzik', text: 'Metin', link: 'Link' })[m.kind] || m.kind));
-      row.appendChild(h('span', 'text-[11px] text-emerald-400', m.area || 'Genel'));
-      row.appendChild(actBtn('Sil', 'bg-red-900 hover:bg-red-800 text-white', function () { adminDeleteMaterial(m); }));
-      box.appendChild(row);
-    });
-  } catch (e) { box.textContent = 'Liste yüklenemedi.'; }
-}
 
-async function adminDeleteMaterial(m) {
-  if (!confirm('"' + m.title + '" materyali silinsin mi?')) return;
-  try {
-    await callRpc('gv_admin_delete_material', { p_pin: adminPin, p_id: m.id });
-    loadAdminMaterials();
-  } catch (e) { alert('HATA: ' + (e && e.message ? e.message : e)); }
-}
   async function adminEditApp(a, out) {
   out.textContent = '';
   var f = h('div', 'bg-zinc-900 border border-zinc-700 rounded-lg p-3 space-y-2');
@@ -3007,43 +1982,7 @@ async function adminDeleteMaterial(m) {
   bl.appendChild(actBtn('Vazgeç', 'bg-zinc-800 hover:bg-zinc-700 text-zinc-200', function () { out.textContent = ''; }));
   out.appendChild(f);
 }
-async function adminAddMaterial() {
-  var kind = $('adm-m-kind').value;
-  var title = ($('adm-m-title').value || '').trim();
-  var body = ($('adm-m-body').value || '').trim();
-  var url = ($('adm-m-url').value || '').trim();
-  if (title.length < 3) { $('admin-msg').textContent = 'Başlık en az 3 karakter olmalı.'; return; }
-  if (kind === 'text' && !body) { $('admin-msg').textContent = 'Metin türünde paylaşılacak metni yazın.'; return; }
-  if (kind !== 'text' && !url) { $('admin-msg').textContent = 'Dosya veya link adresini yazın.'; return; }
-  if (url && !/^https:\/\//i.test(url)) { $('admin-msg').textContent = 'Adres https:// ile başlamalı.'; return; }
-  try {
-    await callRpc('gv_admin_save_material', { p_pin: adminPin, p_id: null, p_kind: kind, p_title: title,
-      p_description: $('adm-m-desc').value || '', p_body: body, p_url: url, p_active: true, p_area: $('adm-m-area').value || '' });
-    $('adm-m-title').value = ''; $('adm-m-desc').value = ''; $('adm-m-body').value = ''; $('adm-m-url').value = '';
-    $('admin-msg').textContent = '';
-    alert('Materyal eklendi.');
-    } catch (e) { alert('HATA: ' + (e && e.message ? e.message : e)); }
-}
-async function adminAddTask() {
-  var title = ($('adm-t-title').value || '').trim();
-  var link = ($('adm-t-link').value || '').trim();
-  var hrs = parseInt($('adm-t-hours').value, 10);
-  if (title.length < 3) { $('admin-msg').textContent = 'Görev başlığı en az 3 karakter olmalı.'; return; }
-  if (link && !/^https:\/\//i.test(link)) { $('admin-msg').textContent = 'Bağlantı https:// ile başlamalı.'; return; }
-  if (!(hrs >= 1 && hrs <= 720)) { $('admin-msg').textContent = 'Süre 1 ile 720 saat arasında olmalı.'; return; }
-  var ok = await adminAct('gv_admin_save_task', { p_pin: adminPin, p_id: null, p_title: title, p_description: $('adm-t-desc').value || '',
-    p_link_url: link, p_status: null, p_area: $('adm-t-area').value || '', p_due_hours: hrs });
-  if (ok) { $('adm-t-title').value = ''; $('adm-t-desc').value = ''; $('adm-t-link').value = ''; $('adm-t-hours').value = '72'; $('adm-t-area').value = ''; }
-}
 
-function adminSetStatus(t, status) {
-  adminAct('gv_admin_save_task', { p_pin: adminPin, p_id: t.id, p_title: t.title, p_description: t.description || '',
-    p_link_url: t.link_url || '', p_status: status, p_area: t.area || '', p_due_hours: t.due_hours || 72 });
-}
-function adminDeleteTask(t) {
-  if (!confirm('"' + t.title + '" görevi silinsin mi?')) return;
-  adminAct('gv_admin_delete_task', { p_pin: adminPin, p_id: t.id });
-}
 function modeSelect(m) {
   var mode = !m.active ? 'blocked' : (m.observer ? 'observer' : 'active');
   var sel = h('select', 'inp'); sel.style.width = 'auto'; sel.setAttribute('aria-label', 'Durum');
@@ -3086,286 +2025,11 @@ function copyNewCode() {
   try { navigator.clipboard.writeText(c); } catch (e) {}
 }
   var TR_XY = {'Adana':[37.00,35.32],'Adıyaman':[37.76,38.28],'Afyonkarahisar':[38.76,30.54],'Ağrı':[39.72,43.05],'Aksaray':[38.37,34.03],'Amasya':[40.65,35.83],'Ankara':[39.93,32.86],'Antalya':[36.90,30.70],'Ardahan':[41.11,42.70],'Artvin':[41.18,41.82],'Aydın':[37.85,27.84],'Balıkesir':[39.65,27.89],'Bartın':[41.64,32.34],'Batman':[37.88,41.13],'Bayburt':[40.26,40.23],'Bilecik':[40.14,29.98],'Bingöl':[38.88,40.50],'Bitlis':[38.40,42.11],'Bolu':[40.74,31.61],'Burdur':[37.72,30.29],'Bursa':[40.18,29.06],'Çanakkale':[40.15,26.41],'Çankırı':[40.60,33.62],'Çorum':[40.55,34.95],'Denizli':[37.78,29.09],'Diyarbakır':[37.91,40.24],'Düzce':[40.84,31.16],'Edirne':[41.68,26.56],'Elazığ':[38.67,39.22],'Erzincan':[39.75,39.49],'Erzurum':[39.90,41.27],'Eskişehir':[39.78,30.52],'Gaziantep':[37.07,37.38],'Giresun':[40.91,38.39],'Gümüşhane':[40.46,39.48],'Hakkari':[37.58,43.74],'Hatay':[36.40,36.35],'Iğdır':[39.92,44.04],'Isparta':[37.76,30.55],'İstanbul':[41.01,28.98],'İzmir':[38.42,27.14],'Kahramanmaraş':[37.58,36.94],'Karabük':[41.20,32.62],'Karaman':[37.18,33.22],'Kars':[40.60,43.10],'Kastamonu':[41.38,33.78],'Kayseri':[38.73,35.49],'Kırıkkale':[39.85,33.52],'Kırklareli':[41.74,27.22],'Kırşehir':[39.15,34.17],'Kilis':[36.72,37.12],'Kocaeli':[40.77,29.92],'Konya':[37.87,32.48],'Kütahya':[39.42,29.98],'Malatya':[38.35,38.31],'Manisa':[38.61,27.43],'Mardin':[37.31,40.74],'Mersin':[36.80,34.64],'Muğla':[37.22,28.36],'Muş':[38.74,41.49],'Nevşehir':[38.62,34.71],'Niğde':[37.97,34.68],'Ordu':[40.98,37.88],'Osmaniye':[37.07,36.25],'Rize':[41.02,40.52],'Sakarya':[40.69,30.40],'Samsun':[41.29,36.33],'Siirt':[37.93,41.94],'Sinop':[42.03,35.15],'Sivas':[39.75,37.02],'Şanlıurfa':[37.16,38.79],'Şırnak':[37.52,42.46],'Tekirdağ':[40.98,27.51],'Tokat':[40.31,36.55],'Trabzon':[41.00,39.72],'Tunceli':[39.11,39.55],'Uşak':[38.68,29.41],'Van':[38.49,43.38],'Yalova':[40.65,29.27],'Yozgat':[39.82,34.81],'Zonguldak':[41.46,31.80]};
-var WORLD_XY = {"DE":[51,10.4],"FR":[46.6,2.4],"NL":[52.2,5.5],"BE":[50.6,4.6],"AT":[47.6,14.1],"CH":[46.8,8.2],"GB":[53.5,-1.8],"US":[39.5,-98.5],"CA":[56.1,-96.5],"AU":[-25,134],"KK":[35.3,33.6],"VI":[17.7,-64.8],"AF":[33.8,65.9],"AX":[60.2,19.9],"AS":[-14.3,-170.7],"AD":[42.5,1.6],"AO":[-12.3,17.6],"AI":[18.2,-63.1],"AQ":[-84.7,83],"AG":[17.1,-61.8],"AR":[-34.5,-64.7],"AL":[41.1,20.1],"AW":[12.5,-70],"AZ":[40.3,47.7],"WS":[-13.6,-172.4],"BS":[26.4,-77.3],"BH":[26,50.5],"BD":[23.9,90.2],"BB":[13.2,-59.6],"BY":[53.5,28],"BZ":[17.2,-88.7],"BJ":[9.6,2.3],"BM":[32.3,-64.8],"AE":[23.9,54.3],"BO":[-16.7,-64.7],"BA":[44.2,17.8],"BW":[-22.2,23.8],"BR":[-10.7,-53.2],"IO":[-7.3,72.4],"BN":[4.5,114.6],"BG":[42.8,25.2],"BF":[12.3,-1.8],"BI":[-3.4,29.9],"BT":[27.4,90.4],"KY":[19.3,-81.3],"DZ":[28.1,2.6],"DJ":[11.7,42.6],"CK":[-21.2,-159.8],"CW":[12.2,-69],"TD":[15.3,18.6],"CZ":[49.7,15.3],"CN":[35,103],"DK":[56,9.5],"TL":[-8.8,125.9],"DO":[18.9,-70.5],"DM":[15.4,-61.4],"EC":[-1.4,-78.4],"GQ":[1.6,10.5],"SV":[13.7,-88.9],"ID":[-2,115],"ER":[15.4,38.8],"AM":[40.3,44.9],"EE":[58.7,25.8],"SZ":[-26.6,31.5],"ET":[8.6,39.6],"FK":[-51.7,-58.8],"FO":[62.2,-6.9],"MA":[29.8,-8.7],"FJ":[-16.5,-180],"CI":[7.6,-5.6],"PH":[15.9,121.4],"PS":[31.9,35.2],"FI":[64.3,26.2],"TF":[-49.3,69.5],"PF":[-17.7,-149.4],"GA":[-0.6,11.8],"GM":[13.5,-15.4],"GH":[7.9,-1.2],"GN":[10.4,-10.9],"GW":[12.1,-14.9],"GD":[12.1,-61.7],"GL":[73.1,-41.8],"GU":[13.4,144.8],"GT":[15.7,-90.4],"GG":[49.5,-2.6],"GY":[4.8,-59],"ZA":[-29,25.2],"GS":[-54.4,-36.7],"CY":[34.9,33],"KR":[36.5,127.9],"SS":[7.3,30.3],"GE":[42.2,43.5],"HT":[18.9,-72.7],"HM":[-53.1,73.5],"HR":[45.2,16.4],"IN":[22,79],"HN":[14.8,-86.6],"HK":[22.4,114.1],"IQ":[33,43.8],"IR":[32.5,54.4],"IE":[53.2,-8.1],"ES":[40,-3.7],"IL":[31.5,35],"SE":[62.4,16.2],"IT":[42.8,12.5],"IS":[65,-18.6],"JM":[18.2,-77.3],"JP":[36,138],"JE":[49.2,-2.1],"KH":[12.7,104.9],"CM":[5.7,12.7],"ME":[42.8,19.2],"QA":[25.3,51.2],"KZ":[48.4,67.2],"KE":[0.6,37.8],"KG":[41.5,74.5],"KI":[1.9,-157.4],"CO":[3.9,-73.1],"KM":[-11.7,43.3],"CG":[-0.8,15.2],"CD":[-2.9,23.6],"XK":[42.6,20.9],"CR":[10,-84.2],"KW":[29.3,47.6],"KP":[40.1,127.2],"MK":[41.6,21.7],"MP":[15.2,145.7],"CU":[21.6,-78.9],"LA":[18.5,103.8],"LS":[-29.6,28.2],"LV":[56.9,24.9],"LR":[6.5,-9.3],"LY":[27,18.1],"LI":[47.1,9.5],"LT":[55.3,23.9],"LB":[33.9,35.9],"LU":[49.8,6.1],"HU":[47.2,19.4],"MG":[-19.3,46.7],"MO":[22.2,113.5],"MW":[-13.2,34.3],"MV":[4.2,73.5],"MY":[4.2,102],"ML":[17.3,-3.6],"MT":[35.9,14.4],"IM":[54.2,-4.5],"MH":[7.1,171.2],"MU":[-20.3,57.6],"MX":[23.9,-102.2],"EG":[26.5,29.9],"FM":[6.9,158.2],"MN":[47,103.1],"MD":[47.2,28.5],"MC":[43.8,7.4],"MS":[16.7,-62.2],"MR":[20.2,-10.4],"MZ":[-17.2,35.6],"MM":[21.1,96.5],"NA":[-22.1,17.2],"NR":[-0.5,166.9],"NP":[28.3,83.9],"NE":[17.4,9.3],"NG":[9.6,8.1],"NI":[12.8,-85],"NU":[-19,-169.9],"NF":[-29.1,167.9],"NO":[61,9],"CF":[6.6,20.5],"UZ":[41.8,63.3],"PK":[29.9,69.2],"PW":[7.5,134.6],"PA":[8.5,-80.1],"PG":[-6.6,144.2],"PY":[-23.2,-58.4],"PE":[-9.1,-74.4],"PN":[-24.4,-128.3],"PL":[52.1,19.4],"PT":[39.6,-8],"PR":[18.2,-66.5],"RO":[45.8,25],"RW":[-2,29.9],"RU":[58,60],"EH":[24.2,-12.3],"BL":[17.9,-62.8],"SH":[-16,-5.7],"KN":[17.3,-62.7],"LC":[13.9,-61],"MF":[18.1,-63.1],"PM":[46.9,-56.3],"VC":[13.3,-61.2],"SM":[43.9,12.5],"ST":[0.2,6.6],"SN":[14.4,-14.5],"SC":[-4.7,55.5],"RS":[44.2,20.8],"SL":[8.6,-11.8],"SG":[1.4,103.8],"SX":[18.1,-63.1],"SK":[48.7,19.5],"SI":[46.1,14.8],"SB":[-8,159.2],"SO":[4.7,45.7],"LK":[7.6,80.7],"SD":[16,29.9],"SR":[4.1,-55.9],"SY":[35,38.5],"SA":[24.1,44.7],"CL":[-33.5,-70.7],"TJ":[38.5,71],"TZ":[-6.3,34.8],"TH":[15.1,101],"TW":[23.7,121],"TG":[8.5,1],"TO":[-21.2,-175.2],"TT":[10.4,-61.3],"TN":[34.1,9.6],"TC":[21.8,-71.7],"TM":[39.1,59.4],"UG":[1.3,32.4],"UA":[49.2,31.3],"OM":[20.6,56.1],"UY":[-32.8,-56],"JO":[31.2,36.8],"VU":[-15.2,166.8],"VA":[41.9,12.4],"VE":[7.1,-66.2],"VN":[16.5,106.3],"VG":[18.5,-64.4],"WF":[-14.3,-178.1],"YE":[15.9,47.5],"NC":[-21.3,165.5],"NZ":[-41,174],"CV":[15.1,-23.6],"GR":[39,22],"ZM":[-13.5,27.8],"ZW":[-19,29.9],"GI":[36.1,-5.35],"GF":[4,-53],"GP":[16.2,-61.6],"MQ":[14.6,-61],"YT":[-12.8,45.2],"RE":[-21.1,55.5],"BQ":[12.2,-68.3],"SJ":[78,16],"CX":[-10.5,105.7],"CC":[-12.2,96.8],"TK":[-9.2,-171.8],"TV":[-8.5,179.2],"BV":[-54.4,3.4],"UM":[19.3,166.6]};
-var _mapRows = null, _mapView = 'tr', _geoP = null;
 // Katmanlar: Gönüllü panosunda Gönüllüler önde ve seçili; diğer katmanlar herkese açık sayılardan gelir (isim yok)
-var _mapLayer = 'vol', _mapPub = null, _mapPubP = null;
-var MAP_MPC = ["Adana","Adana","Adana","Adana","Adana","Adana","Adana","Adana","Adana","Adana","Adana","Adana","Adana","Adana","Adana","Adıyaman","Adıyaman","Adıyaman","Adıyaman","Afyonkarahisar","Afyonkarahisar","Afyonkarahisar","Afyonkarahisar","Afyonkarahisar","Ağrı","Ağrı","Ağrı","Ağrı","Aksaray","Aksaray","Aksaray","Aksaray","Amasya","Amasya","Amasya","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Ankara","Antalya","Antalya","Antalya","Antalya","Antalya","Antalya","Antalya","Antalya","Antalya","Antalya","Antalya","Antalya","Antalya","Antalya","Antalya","Antalya","Antalya","Ardahan","Ardahan","Artvin","Artvin","Aydın","Aydın","Aydın","Aydın","Aydın","Aydın","Aydın","Aydın","Balıkesir","Balıkesir","Balıkesir","Balıkesir","Balıkesir","Balıkesir","Balıkesir","Balıkesir","Balıkesir","Bartın","Bartın","Batman","Batman","Batman","Batman","Batman","Bayburt","Bilecik","Bilecik","Bingöl","Bingöl","Bingöl","Bitlis","Bitlis","Bitlis","Bolu","Bolu","Bolu","Burdur","Burdur","Burdur","Bursa","Bursa","Bursa","Bursa","Bursa","Bursa","Bursa","Bursa","Bursa","Bursa","Bursa","Bursa","Bursa","Bursa","Bursa","Bursa","Bursa","Bursa","Bursa","Bursa","Çanakkale","Çanakkale","Çanakkale","Çanakkale","Çankırı","Çankırı","Çorum","Çorum","Çorum","Çorum","Denizli","Denizli","Denizli","Denizli","Denizli","Denizli","Denizli","Diyarbakır","Diyarbakır","Diyarbakır","Diyarbakır","Diyarbakır","Diyarbakır","Diyarbakır","Diyarbakır","Diyarbakır","Diyarbakır","Diyarbakır","Diyarbakır","Düzce","Düzce","Düzce","Edirne","Edirne","Edirne","Edirne","Elazığ","Elazığ","Elazığ","Elazığ","Elazığ","Erzincan","Erzincan","Erzurum","Erzurum","Erzurum","Erzurum","Erzurum","Erzurum","Eskişehir","Eskişehir","Eskişehir","Eskişehir","Eskişehir","Eskişehir","Gaziantep","Gaziantep","Gaziantep","Gaziantep","Gaziantep","Gaziantep","Gaziantep","Gaziantep","Gaziantep","Gaziantep","Gaziantep","Gaziantep","Gaziantep","Gaziantep","Giresun","Giresun","Giresun","Giresun","Gümüşhane","Gümüşhane","Hakkari","Hakkari","Hakkari","Hatay","Hatay","Hatay","Hatay","Hatay","Hatay","Hatay","Hatay","Hatay","Hatay","Iğdır","Iğdır","Isparta","Isparta","Isparta","Isparta","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İstanbul","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","İzmir","Kahramanmaraş","Kahramanmaraş","Kahramanmaraş","Kahramanmaraş","Kahramanmaraş","Kahramanmaraş","Kahramanmaraş","Kahramanmaraş","Karabük","Karabük","Karabük","Karaman","Karaman","Karaman","Kars","Kars","Kars","Kastamonu","Kastamonu","Kayseri","Kayseri","Kayseri","Kayseri","Kayseri","Kayseri","Kayseri","Kayseri","Kayseri","Kayseri","Kırıkkale","Kırıkkale","Kırklareli","Kırklareli","Kırklareli","Kırşehir","Kırşehir","Kilis","Kilis","Kocaeli","Kocaeli","Kocaeli","Kocaeli","Kocaeli","Kocaeli","Kocaeli","Kocaeli","Kocaeli","Kocaeli","Kocaeli","Kocaeli","Kocaeli","Konya","Konya","Konya","Konya","Konya","Konya","Konya","Konya","Konya","Konya","Konya","Konya","Konya","Konya","Konya","Kütahya","Kütahya","Kütahya","Kütahya","Kütahya","Malatya","Malatya","Malatya","Malatya","Malatya","Malatya","Manisa","Manisa","Manisa","Manisa","Manisa","Manisa","Manisa","Manisa","Manisa","Manisa","Mardin","Mardin","Mardin","Mardin","Mardin","Mardin","Mersin","Mersin","Mersin","Mersin","Mersin","Mersin","Mersin","Mersin","Mersin","Mersin","Mersin","Mersin","Mersin","Muğla","Muğla","Muğla","Muğla","Muğla","Muğla","Muğla","Muş","Muş","Muş","Nevşehir","Nevşehir","Nevşehir","Niğde","Niğde","Niğde","Ordu","Ordu","Ordu","Ordu","Ordu","Ordu","Osmaniye","Osmaniye","Osmaniye","Osmaniye","Rize","Rize","Rize","Sakarya","Sakarya","Sakarya","Sakarya","Sakarya","Sakarya","Sakarya","Sakarya","Samsun","Samsun","Samsun","Samsun","Samsun","Samsun","Samsun","Samsun","Samsun","Siirt","Siirt","Siirt","Sinop","Sinop","Sivas","Sivas","Sivas","Sivas","Sivas","Şanlıurfa","Şanlıurfa","Şanlıurfa","Şanlıurfa","Şanlıurfa","Şanlıurfa","Şanlıurfa","Şanlıurfa","Şanlıurfa","Şanlıurfa","Şanlıurfa","Şanlıurfa","Şanlıurfa","Şanlıurfa","Şırnak","Şırnak","Şırnak","Şırnak","Tekirdağ","Tekirdağ","Tekirdağ","Tekirdağ","Tekirdağ","Tekirdağ","Tekirdağ","Tekirdağ","Tokat","Tokat","Tokat","Tokat","Tokat","Trabzon","Trabzon","Trabzon","Trabzon","Trabzon","Trabzon","Tunceli","Uşak","Uşak","Uşak","Van","Van","Van","Van","Van","Van","Van","Van","Yalova","Yalova","Yalova","Yozgat","Yozgat","Yozgat","Yozgat","Zonguldak","Zonguldak","Zonguldak","Zonguldak","Zonguldak"];
-function mapPubLoad() {
-  if (_mapPubP) return _mapPubP;
-  _mapPubP = (async function () {
-    var o = { pet: [], mp: [], case: [] };
-    try { o.pet = (await callRpc('petition_public_map', {})) || []; } catch (e) {}
-    try {
-      var st = {};
-      ((await callRpc('mp_petition_counts', {})) || []).forEach(function (x) { var c = MAP_MPC[Number(x.mp_id) - 1]; if (c) st[c] = (st[c] || 0) + Number(x.total); });
-      o.mp = Object.keys(st).map(function (c) { return { country: '', city: c, n: st[c] }; });
-    } catch (e) {}
-    try {
-      var cm = {};
-      var vkR = (await callRpcTum('list_almanac_cases', {})) || []; _mapVakalar = vkR;
-      vkR.forEach(function (x) { if (x.city) cm[x.city] = (cm[x.city] || 0) + 1; });
-      o.case = Object.keys(cm).map(function (c) { return { country: '', city: c, n: cm[c] }; });
-    } catch (e) {}
-    _mapPub = o; return o;
-  })();
-  return _mapPubP;
-}
-var _mapVakalar = [];
-async function mapLayer(v) {
-  _mapLayer = v;
-  if (v !== 'vol' && !_mapPub) { var b = $('map-svg'); if (b) b.textContent = 'Harita yükleniyor...'; await mapPubLoad(); }
-  renderMap();
-}
-function getGeo() {
-  if (!_geoP) _geoP = fetch('https://cdn.jsdelivr.net/gh/johan/world.geo.json@master/countries.geo.json').then(function (r) { return r.json(); }).catch(function () { return null; });
-  return _geoP;
-}
-async function drawBorders(svg, mode) {
-  var gj = await getGeo();
-  if (!gj) return;
-  var NS = 'http://www.w3.org/2000/svg';
-  var g = document.createElementNS(NS, 'g');
-  function pxT(p) { return ((p[0] - 25.5) * 0.777 * 40).toFixed(1) + ',' + ((42.7 - p[1]) * 40).toFixed(1); }
-  function pxW(p) { return ((p[0] + 180) * 2).toFixed(1) + ',' + ((84 - p[1]) * 2).toFixed(1); }
-  function near(ring) { return ring.some(function (p) { return p[0] > 18 && p[0] < 53 && p[1] > 30 && p[1] < 47; }); }
-  gj.features.forEach(function (f) {
-    if (mode === 'world' && f.id === 'ATA') return;
-    var polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
-    var d = '';
-    polys.forEach(function (poly) {
-      poly.forEach(function (ring) {
-        if (mode === 'tr') { if (!near(ring)) return; d += 'M' + ring.map(pxT).join('L') + 'Z'; }
-        else {
-          var prev = null;
-          ring.forEach(function (p, i) { d += ((i === 0 || Math.abs(p[0] - prev[0]) > 180) ? 'M' : 'L') + pxW(p); prev = p; });
-        }
-      });
-    });
-    if (!d) return;
-    var p = document.createElementNS(NS, 'path');
-    p.setAttribute('d', d);
-    p.setAttribute('fill', f.id === 'TUR' ? (mode === 'world' ? '#10b981' : '#3f3f46') : '#27272a');
-    if (mode === 'world' && f.id === 'TUR') p.setAttribute('fill-opacity', '0.35');
-    p.setAttribute('stroke', '#71717a');
-    p.setAttribute('stroke-width', mode === 'world' ? '0.4' : '0.7');
-    g.appendChild(p);
-  });
-  svg.insertBefore(g, svg.firstChild);
-  if (mode === 'tr') ilSinirlari(svg, g);
-}
 // İl haritası yerleşimi: daireler il merkezinde başlar, üst üste binenler birbirinden itilir (sayılar okunur kalır)
-function trYerlesim(cities, nOf) {
-  var P = {}, L = [];
-  cities.forEach(function (c) {
-    var ll = TR_XY[c], x = (ll[1] - 25.5) * 0.777 * 40, y = (42.7 - ll[0]) * 40, n = nOf(c);
-    var o = { x: x, y: y, ax: x, ay: y, r: n > 0 ? Math.min(14, 6 + Math.sqrt(n) * 0.6) : 3.6 };
-    P[c] = o; L.push(o);
-  });
-  for (var k = 0; k < 120; k++) {
-    for (var i = 0; i < L.length; i++) for (var j = i + 1; j < L.length; j++) {
-      var a = L[i], b = L[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 0.01, m = a.r + b.r + 1;
-      if (d < m) { var s = (m - d) / 2 / d; a.x -= dx * s; a.y -= dy * s; b.x += dx * s; b.y += dy * s; }
-    }
-    L.forEach(function (o) { o.x += (o.ax - o.x) * 0.04; o.y += (o.ay - o.y) * 0.04; });
-  }
-  return P;
-}
 // İl sınırları (ince çizgi): boş görünen alanların hangi ile ait olduğu belli olur
-var _ilGeoP = null;
-async function ilSinirlari(svg, sonra) {
-  if (!_ilGeoP) _ilGeoP = fetch('https://cdn.jsdelivr.net/gh/alpers/Turkey-Maps-GeoJSON@master/tr-cities.json').then(function (r) { return r.json(); }).catch(function () { return null; });
-  var gj = await _ilGeoP; if (!gj) return;
-  var NS = 'http://www.w3.org/2000/svg', d = '';
-  function px(p) { return ((p[0] - 25.5) * 0.777 * 40).toFixed(1) + ',' + ((42.7 - p[1]) * 40).toFixed(1); }
-  gj.features.forEach(function (f) {
-    var polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
-    polys.forEach(function (poly) { poly.forEach(function (ring) { d += 'M' + ring.map(px).join('L') + 'Z'; }); });
-  });
-  var p = document.createElementNS(NS, 'path');
-  p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'rgba(255,255,255,0.22)'); p.setAttribute('stroke-width', '0.5'); p.setAttribute('pointer-events', 'none');
-  if (sonra && sonra.parentNode === svg) svg.insertBefore(p, sonra.nextSibling); else svg.insertBefore(p, svg.firstChild);
-}
 
-async function loadMap() {
-  var box = $('map-svg');
-  if (!box) return;
-  try {
-    _mapRows = (await callRpc('gv_public_map', {})) || [];
-    renderMap();
-  } catch (e) { box.textContent = 'Harita yüklenemedi.'; }
-}
 // Harita paylasimi: onizleme gorseli haritanin kendisi (og.js), bos iller #etiket, muhatap @TBMMresmi
-function mapPaylas(b) {
-  var rows = _mapLayer === 'vol' ? _mapRows : (_mapPub && _mapPub[_mapLayer]);
-  if (!window.OG || !OG.haritaPaylas || !rows) return;
-  var m = {}; rows.forEach(function (r) { if ((!r.country || r.country === 'Türkiye') && r.city) m[r.city] = (m[r.city] || 0) + Number(r.n); });
-  OG.haritaPaylas({ katman: _mapLayer, sayim: m, xy: TR_XY }, b);
-}
-function mapTab(v) { _mapView = v; renderMap(); }
-var _abCok = true;
-function abSiraDugme(yeniden) {
-  var w = document.createElement('div'); w.className = 'grid grid-cols-2 gap-1 bg-zinc-950 border border-zinc-800 rounded-lg p-1'; w.setAttribute('role', 'group'); w.setAttribute('aria-label', 'Sıralama');
-  [['En çoktan aza', true], ['En azdan çoğa', false]].forEach(function (x) {
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = x[0]; b.setAttribute('aria-pressed', String(_abCok === x[1]));
-    b.className = 'py-1.5 rounded-md text-[11px] font-bold ' + (_abCok === x[1] ? 'bg-emerald-700 text-white' : 'text-zinc-300');
-    b.onclick = function () { _abCok = x[1]; yeniden(); }; w.appendChild(b);
-  });
-  return w;
-}
-function renderMap() {
-  var box = $('map-svg'), list = $('map-list'), info = $('map-info'), sum = $('map-summary');
-  if (!box || _mapRows === null) return;
-  var NS = 'http://www.w3.org/2000/svg';
-  ['tr', 'world'].forEach(function (v) {
-    var b = $('map-tab-' + v); if (!b) return;
-    var on = v === _mapView;
-    b.classList.toggle('bg-emerald-600', on); b.classList.toggle('text-white', on);
-    b.classList.toggle('bg-zinc-800', !on); b.classList.toggle('text-zinc-300', !on);
-  });
-  ['vol', 'pet', 'mp', 'case'].forEach(function (v) {
-    var b = $('map-l-' + v); if (!b) return;
-    var on = v === _mapLayer;
-    b.classList.toggle('bg-emerald-600', on); b.classList.toggle('text-white', on);
-    b.classList.toggle('bg-zinc-800', !on); b.classList.toggle('text-zinc-300', !on);
-  });
-  var VOL = _mapLayer === 'vol', CASE = _mapLayer === 'case', MPL = _mapLayer === 'mp';
-  var W = VOL ? 'gönüllü' : CASE ? 'vaka' : 'dilekçe';
-  var RENK = CASE ? '#dc2626' : '#10b981';
-  // Her katmanda yalnızca kendi çağrısı: vaka → Vakayı bildir, dilekçe/vekil → Dilekçeni gönder, gönüllü → davet paylaşımı
-  [['map-cta-case', CASE], ['map-cta-pet', !VOL && !CASE], ['map-davet', VOL]].forEach(function (x) { var e = $(x[0]); if (e) e.style.display = x[1] ? '' : 'none'; });
-  var ms = $('map-sub');
-  if (ms) ms.textContent = VOL ? 'Yeşil daireler: gönüllümüz olan iller. Kırmızı yanıp sönen noktalar: henüz gönüllümüz olmayan iller.'
-    : CASE ? 'Kırmızı daireler: belgelenmiş vaka olan iller. Gri noktalar: vakası henüz kayda geçmemiş iller.'
-    : MPL ? 'Yeşil daireler: o ilin vekillerine giden dilekçe sayısı. Kırmızı yanıp sönen noktalar: vekillerine henüz dilekçe gitmeyen iller.'
-    : 'Yeşil daireler: dilekçe gelen iller. Kırmızı yanıp sönen noktalar: henüz dilekçe gelmeyen iller.';
-  info.textContent = ''; list.textContent = '';
-  var rows = VOL ? _mapRows : ((_mapPub && _mapPub[_mapLayer]) || []);
-  var trRows = [], abroad = {};
-  rows.forEach(function (r) {
-    if (r.country && r.country !== 'Türkiye') {
-      var a = abroad[r.country] || (abroad[r.country] = { country: r.country, n: 0, nicks: [], cities: [] });
-      a.n += Number(r.n); a.cities.push(r);
-      (r.nicks || []).forEach(function (k) { if (a.nicks.indexOf(k) === -1) a.nicks.push(k); });
-    } else trRows.push(r);
-  });
-  var abArr = Object.keys(abroad).map(function (k) { return abroad[k]; }).sort(function (a, b) { return b.n - a.n; });
-  var trTotal = trRows.reduce(function (s, r) { return s + Number(r.n); }, 0);
-  var abTotal = abArr.reduce(function (s, a) { return s + a.n; }, 0);
-  var byCity = {}; trRows.forEach(function (r) { var o = byCity[r.city]; if (o) { o.n = Number(o.n) + Number(r.n); (r.nicks || []).forEach(function (k) { if (o.nicks.indexOf(k) === -1) o.nicks.push(k); }); } else byCity[r.city] = { city: r.city, country: '', n: Number(r.n), nicks: (r.nicks || []).slice() }; });
-  var allCities = Object.keys(TR_XY);
-  var withVol = allCities.filter(function (c) { return byCity[c] && Number(byCity[c].n) > 0; });
-  var without = allCities.filter(function (c) { return !(byCity[c] && Number(byCity[c].n) > 0); });
-  sum.textContent = MPL ? 'Türkiye: ' + withVol.length + ' / ' + allCities.length + ' ilin vekillerine ' + trTotal + ' dilekçe'
-    : 'Türkiye: ' + withVol.length + ' / ' + allCities.length + ' ilde ' + trTotal + ' ' + W + (CASE ? '' : '  ·  Yurtdışı: ' + abArr.length + ' ülkede ' + abTotal + ' ' + W);
-  var mc = $('map-call');
-  if (mc) mc.textContent = VOL ? without.length + ' ilde gönüllü arıyoruz. Görevin yalnızca bu pano değil: şehrinde yaşanan vakaları bildir, vekillerine dilekçeni gönder, çevrene de gönderttir.'
-    : CASE ? (without.length ? without.length + ' ilde henüz kayıtlı vaka yok. Bu, orada yaşanmadığı anlamına gelmiyor. Şehrindeki eski-yeni vakayı bildir.' : '')
-    : MPL ? without.length + ' ilin vekillerine henüz dilekçe gitmedi. Kendi ilinin vekillerine dilekçeni gönder.'
-    : without.length + ' ilden henüz dilekçe gelmedi. O illerdeki tanıdıklarına ulaş, dilekçelerini göndersinler.';
-  if (mc) mc.style.display = mc.textContent ? '' : 'none';
-  function show(title, n, nicks, extra) {
-    info.textContent = '';
-    info.appendChild(h('div', 'font-bold text-white', title + ' — ' + n + ' ' + W));
-    if (nicks && nicks.length) info.appendChild(h('div', 'text-zinc-400', nicks.join(', ')));
-    if (extra) info.appendChild(h('div', 'text-zinc-500', extra));
-  }
-  // Vaka katmaninda ile dokununca o ilin son vakalari listelenir (ana sayfadaki gibi)
-  function vakaGoster(city, n) {
-    show(city, n, [], '');
-    var cs = _mapVakalar.filter(function (x) { return x.city === city; })
-      .sort(function (a, b) { return String(b.case_date || '').localeCompare(String(a.case_date || '')); });
-    var kutu = h('div', 'mt-2 space-y-2 text-left');
-    cs.slice(0, 6).forEach(function (x) {
-      var s = h('a', 'block bg-zinc-900 border border-zinc-800 hover:border-red-700 rounded-lg p-2');
-      s.href = '/?vaka=' + encodeURIComponent(x.id);
-      s.appendChild(h('div', 'text-[10px] text-red-300 font-bold', (x.category || '') + ' · ' + (x.case_date || '')));
-      s.appendChild(h('div', 'text-[11px] text-white font-semibold', x.title || ''));
-      kutu.appendChild(s);
-    });
-    if (cs.length > 6) { var tum = h('a', 'block text-center text-[11px] text-emerald-400 underline font-bold py-1', city + ' için ' + cs.length + ' vakanın tümünü gör →'); tum.href = '/hakikat.html?il=' + encodeURIComponent(city) + '#vakalar'; kutu.appendChild(tum); }
-    info.appendChild(kutu);
-  }
-  var svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('class', 'w-full');
-  function circle(cx, cy, r, fill) {
-    var c = document.createElementNS(NS, 'circle');
-    c.setAttribute('cx', cx.toFixed(1)); c.setAttribute('cy', cy.toFixed(1)); c.setAttribute('r', r.toFixed(1));
-    c.setAttribute('fill', fill); return c;
-  }
-  function label(cx, cy, t, size) {
-    var x = document.createElementNS(NS, 'text');
-    x.setAttribute('x', cx.toFixed(1)); x.setAttribute('y', (cy + size * 0.35).toFixed(1));
-    x.setAttribute('text-anchor', 'middle'); x.setAttribute('font-size', size); x.setAttribute('font-weight', '700');
-    x.setAttribute('fill', '#fff'); x.setAttribute('pointer-events', 'none'); x.textContent = t; return x;
-  }
-  if (_mapView === 'tr') {
-    svg.setAttribute('viewBox', '0 0 620 300');
-    drawBorders(svg, 'tr');
-    var YER = trYerlesim(allCities, function (c) { return (byCity[c] && Number(byCity[c].n)) || 0; });
-    allCities.slice().sort(function (a, b) { return ((byCity[b] && Number(byCity[b].n)) || 0) - ((byCity[a] && Number(byCity[a].n)) || 0); }).forEach(function (city) {
-      var cx = YER[city].x, cy = YER[city].y;
-      var r = byCity[city];
-      if (r && Number(r.n) > 0) {
-        var n = Number(r.n);
-        var c = circle(cx, cy, YER[city].r, RENK);
-        c.setAttribute('fill-opacity', '0.85'); c.setAttribute('stroke', '#ecfdf5'); c.setAttribute('stroke-width', '1');
-        c.style.cursor = 'pointer';
-        c.addEventListener('click', function () { if (CASE) { vakaGoster(city, n); return; } show(city, n, r.nicks || [], ''); });
-        svg.appendChild(c); svg.appendChild(label(cx, cy, String(n), 9));
-      } else {
-        if (!CASE) { var pz = circle(cx, cy, 4.2, '#ef4444'); pz.setAttribute('class', 'utan'); pz.setAttribute('pointer-events', 'none'); svg.appendChild(pz); } var d = circle(cx, cy, CASE ? 3.2 : 4.2, CASE ? '#52525b' : '#ef4444'); d.setAttribute('stroke', CASE ? '#a1a1aa' : '#fff'); d.setAttribute('stroke-width', CASE ? '0.6' : '0.9');
-        d.style.cursor = 'pointer';
-        d.addEventListener('click', function () { info.textContent = ''; info.appendChild(h('div', 'font-bold text-amber-300', city + (VOL ? ': henüz gönüllümüz yok. Bu ilden gönüllü arıyoruz.' : CASE ? ': henüz kayıtlı vaka yok.' : MPL ? ': vekillerine henüz dilekçe gitmedi.' : ': henüz dilekçe gelmedi.'))); });
-        svg.appendChild(d);
-      }
-    });
-    if (without.length) {
-      var det = h('details', 'text-xs');
-      det.appendChild(h('summary', 'cursor-pointer select-none text-amber-300 font-semibold', (VOL ? 'Gönüllümüz olmayan iller (' : CASE ? 'Vakası kayda geçmemiş iller (' : MPL ? 'Vekillerine dilekçe gitmeyen iller (' : 'Dilekçe gelmeyen iller (') + without.length + ')'));
-      var wrap = h('div', 'flex flex-wrap gap-1 pt-2');
-      without.forEach(function (c) { wrap.appendChild(h('span', 'text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300', c)); });
-      det.appendChild(wrap); list.appendChild(det);
-    }
-    var unk = trRows.filter(function (r) { return !TR_XY[r.city]; });
-    if (unk.length) {
-      list.appendChild(h('div', 'text-[10px] text-zinc-500 pt-2', 'Haritada yeri olmayanlar: ' + unk.map(function (r) { return r.city + ' ' + r.n; }).join(', ')));
-    }
-  } else {
-    svg.setAttribute('viewBox', '0 0 720 290');
-    drawBorders(svg, 'world');
-    var tr = circle(((35 + 180) * 2) , (84 - 39) * 2, 5 + Math.min(Math.sqrt(trTotal), 12) * 0.55, '#10b981');
-    tr.setAttribute('fill-opacity', '0.85'); tr.setAttribute('stroke', '#ecfdf5'); tr.setAttribute('stroke-width', '1'); tr.style.cursor = 'pointer';
-    tr.addEventListener('click', function () { show('Türkiye', trTotal, [], withVol.length + (VOL ? ' ilde gönüllümüz var' : ' il')); });
-    svg.appendChild(tr); svg.appendChild(label((35 + 180) * 2, (84 - 39) * 2, String(trTotal), 7));
-    var code = {};
-    (typeof WORLD_COUNTRIES !== 'undefined' ? WORLD_COUNTRIES : []).forEach(function (c) { code[c[1]] = c[0]; });
-    var unmapped = [];
-    abArr.forEach(function (a) {
-      var xy = WORLD_XY[code[a.country]];
-      if (!xy) { unmapped.push(a); return; }
-      var r = 3.5 + Math.min(Math.sqrt(a.n), 10) * 0.6;
-      var cx = (xy[1] + 180) * 2, cy = (84 - xy[0]) * 2;
-      var c = circle(cx, cy, r, '#f59e0b'); c.setAttribute('fill-opacity', '0.9'); c.setAttribute('stroke', '#fffbeb'); c.setAttribute('stroke-width', '1'); c.style.cursor = 'pointer';
-      c.addEventListener('click', function () { show(a.country, a.n, a.nicks, a.cities.map(function (x) { return x.city + ' ' + x.n; }).join(', ')); });
-      svg.appendChild(c); svg.appendChild(label(cx, cy, String(a.n), 6));
-    });
-    if (abArr.length) {
-      var ul = h('div', 'space-y-1 pt-1');
-      ul.appendChild(h('div', 'text-xs font-semibold text-amber-300', (VOL ? 'Yurtdışı gönüllülerimiz' : 'Yurtdışından gelen ' + W + 'ler')));
-      if (abArr.length > 1) ul.appendChild(abSiraDugme(renderMap));
-      (_abCok ? abArr : abArr.slice().reverse()).forEach(function (a) {
-        var b = h('button', 'block w-full text-left text-[11px] px-2 py-1 rounded-lg bg-zinc-800 text-zinc-200 cursor-pointer', a.country + ' · ' + a.n + ' ' + W + ' (' + a.cities.map(function (x) { return x.city; }).join(', ') + ')');
-        b.type = 'button'; b.onclick = function () { show(a.country, a.n, a.nicks, a.cities.map(function (x) { return x.city + ' ' + x.n; }).join(', ')); };
-        ul.appendChild(b);
-      });
-      list.appendChild(ul);
-    } else list.appendChild(h('div', 'text-[11px] text-zinc-500', (VOL ? 'Henüz yurtdışından gönüllümüz yok.' : 'Yurtdışından henüz ' + W + ' yok.')));
-  }
-  var wrapEl = h('div', 'w-full');
-  wrapEl.appendChild(svg);
-  box.textContent = ''; box.appendChild(wrapEl);
-}
 async function refreshOnline() {
   var box = $('online-list');
   if (!box) return;
@@ -3377,75 +2041,6 @@ async function refreshOnline() {
     var ad = rows.slice(0, 40).map(function (r) { var yer = r.country ? r.country : r.city; return r.nick + (yer ? ' (' + yer + ')' : ''); }).join(', ');
     box.textContent = '🟢 Şu an sohbette (' + rows.length + '): ' + ad + (rows.length > 40 ? ' ve ' + (rows.length - 40) + ' kişi daha' : '');
   } catch (e) {}
-}
-var matRows = null, myAreasG = [], myAreasKey = null;
-async function loadMaterials() {
-  var box = $('mat-list');
-  if (!box) return;
-  try {
-    matRows = (await callRpc('gv_materials_public', {})) || [];
-    renderMaterials();
-  } catch (e) { box.textContent = 'Materyaller yüklenemedi.'; }
-}
-function matCard(m) {
-  var labels = { print: '🖨️ Afiş / broşür', image: '🖼️ Görsel', video: '🎬 Video', audio: '🎵 Müzik', text: '📝 Metin', link: '🔗 Link' };
-  var card = h('div', 'bg-zinc-950/60 border border-zinc-800 rounded-xl p-3 space-y-2');
-  card.appendChild(h('div', 'text-[10px] text-emerald-400 font-bold uppercase', labels[m.kind] || m.kind));
-  card.appendChild(h('div', 'text-sm font-bold text-white', m.title));
-  if (m.description) card.appendChild(h('p', 'text-[11px] text-zinc-400 whitespace-pre-line', m.description));
-  if (m.kind === 'text' && m.body) {
-    var det = h('details', 'bg-zinc-900 rounded-lg');
-    det.appendChild(h('summary', 'cursor-pointer select-none text-[11px] text-emerald-400 px-2 py-1.5', 'Metni göster'));
-    det.appendChild(h('p', 'text-xs text-zinc-300 whitespace-pre-line px-2 pb-2', m.body));
-    card.appendChild(det);
-  }
-  var u = safeUrl(m.url);
-  if (m.kind === 'image' && u) { var img = h('img', 'w-full rounded-lg'); img.src = u; img.alt = m.title; img.loading = 'lazy'; card.appendChild(img); }
-  if (m.kind === 'audio' && u) { var au = h('audio', 'w-full'); au.controls = true; au.src = u; card.appendChild(au); }
-  var row = h('div', 'flex flex-wrap gap-2');
-  if (u) {
-    var isFile = m.kind === 'print' && u.indexOf('/storage/v1/object/public/') !== -1;
-    var a = h('a', 'btn bg-emerald-600 hover:bg-emerald-500 text-white', isFile ? '⬇ İndir' : 'Aç');
-    a.href = isFile ? u + (u.indexOf('?') === -1 ? '?' : '&') + 'download=' : u;
-    a.target = '_blank'; a.rel = 'noopener noreferrer';
-    row.appendChild(a);
-  }
-  if (m.kind === 'text' && m.body) {
-    row.appendChild(actBtn('Kopyala', 'bg-zinc-800 hover:bg-zinc-700 text-white', function () { try { navigator.clipboard.writeText(m.body); } catch (e) {} }));
-  }
-  var shareText = m.kind === 'text' ? m.body : (u || '');
-  if (shareText) {
-    var wa = h('a', 'btn bg-emerald-800 hover:bg-emerald-700 text-white', '💬 Paylaş');
-    wa.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(shareText);
-    wa.target = '_blank'; wa.rel = 'noopener noreferrer';
-    row.appendChild(wa);
-  }
-  card.appendChild(row);
-  return card;
-}
-function renderMaterials() {
-  var box = $('mat-list');
-  if (!box || matRows === null) return;
-  box.textContent = '';
-  if (!matRows.length) { box.appendChild(h('p', 'text-zinc-500', 'Henüz materyal eklenmedi.')); return; }
-  var groups = {}, order = [];
-  matRows.forEach(function (m) {
-    var k = m.area || 'Genel';
-    if (!groups[k]) { groups[k] = []; order.push(k); }
-    groups[k].push(m);
-  });
-  function rank(k) { return myAreasG.indexOf(k) !== -1 ? 0 : (k === 'Genel' ? 1 : 2); }
-  order.sort(function (a, b) { return (rank(a) - rank(b)) || (AREAS.indexOf(a) - AREAS.indexOf(b)); });
-  order.forEach(function (k) {
-    var mine = myAreasG.indexOf(k) !== -1;
-    var g = h('details', 'bg-zinc-950/40 border ' + (mine ? 'border-emerald-700' : 'border-zinc-800') + ' rounded-xl');
-    if (rank(k) <= 1) g.open = true;
-    g.appendChild(h('summary', 'cursor-pointer select-none px-3 py-2 text-sm font-bold text-white', (mine ? '⭐ ' : '') + k + ' (' + groups[k].length + ')'));
-    var inner = h('div', 'p-2 space-y-2');
-    groups[k].forEach(function (m) { inner.appendChild(matCard(m)); });
-    g.appendChild(inner);
-    box.appendChild(g);
-  });
 }
 
 // ---------- yönetici: e-postayla giren kişiler ----------
@@ -3524,7 +2119,7 @@ function kpCiz() {
   });
 }
 async function kpSaha(p, on) {
-  try { await callRpc('gv_admin_set_saha', { p_pin: adminPin, p_member_id: p.id, p_on: on }); p.saha = on; if (!on) p.saha_istek_at = null; kpCiz(); refreshBoard(); }
+  try { await callRpc('gv_admin_set_saha', { p_pin: adminPin, p_member_id: p.id, p_on: on }); p.saha = on; if (!on) p.saha_istek_at = null; kpCiz(); }
   catch (e) { $('admin-msg').textContent = errText(e); }
 }
 async function kpTelefon(p, out) {
@@ -3618,12 +2213,11 @@ async function metniKopyala(t) {
     document.body.appendChild(a); a.select(); var ok = document.execCommand('copy'); a.remove(); return ok;
   } catch (e) { return false; }
 }
-var PANO_URL = 'https://7527iptal.org/gorev.html';
 function sohbetPaylas() {
   var metin = (liveDurum && liveDurum.on)
     ? '🔴 Şu an canlı yayındayız! 7527 İptal kampanya sohbetinde yayını izle, sorunu yaz, şehrinden gönüllülerle tanış. #7527İptal'
     : '💬 7527 İptal kampanya sohbeti herkese açık. Okumak serbest; yazmak için e-postanla bir kez gir, şehrinden gönüllülerle tanış, görev al. #7527İptal';
-  paylasAc('Sohbete davet et', metin, PANO_URL);
+  paylasAc('Sohbete davet et', metin, 'https://7527iptal.org/?gonullu=1');
 }
 
 // ---------- canlı yayın (sohbetin üstünde) ----------
@@ -3633,7 +2227,6 @@ function ytId(u) {
   return m ? m[1] : '';
 }
 async function liveYukle() {
-  if (liveSon === null) liveCiz();
   var r = await Promise.all([
     callRpc('gv_live_get', {}).catch(function () { return liveHam; }),
     // YouTube kanalı canlıysa kendiliğinden: Worker kanalın canlı sayfasına bakar (1 dk önbellek)
@@ -3641,93 +2234,12 @@ async function liveYukle() {
   ]);
   liveHam = r[0]; liveOto = r[1] && r[1].on && /^[\w-]{11}$/.test(r[1].id || '') ? r[1] : null;
   liveDurum = liveBirles();
-  liveCiz();
 }
 function liveBirles() {
   var d = liveHam || {}, el = d.on && d.url ? String(d.url).split(/\s+/).filter(Boolean) : [];
   if (!liveOto) return d.on && d.url ? d : { on: false };
   if (!el.some(ytId)) el.unshift('https://www.youtube.com/live/' + liveOto.id);
   return { on: true, url: el.join('\n'), title: (d.on && d.title) || liveOto.title || '' };
-}
-function tvOynat(oto) {
-  var fr = $('live-frame'), f = document.createElement('iframe');
-  var TV_VIDEO = ['KOygN88p5aY', 'pdl2lqZh7dE', 'DcvVTvRz46o', 'zQMSV1BFUGA'];   // Ekranda sırayla dönen videolar: listeye kimlik ekle/çıkar
-  f.src = 'https://www.youtube-nocookie.com/embed/' + TV_VIDEO[0] + '?playlist=' + TV_VIDEO.join(',') + '&loop=1&autoplay=1&rel=0&playsinline=1' + (oto ? '&mute=1' : '');
-  f.title = 'ARA ACTIVISTS'; f.allowFullscreen = true;
-  f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-  f.setAttribute('style', 'width:100%;height:100%;border:0;display:block');
-  fr.textContent = ''; fr.appendChild(f);
-  var a = $('live-open'); a.textContent = '';
-  var l = h('a', 'whitespace-nowrap', '🔔 Kanala abone ol'); l.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#dc2626;color:#fff;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 3px 10px rgba(220,38,38,.35)'; l.href = 'https://www.youtube.com/@ARA-AnimalRightsActivists?sub_confirmation=1'; l.target = '_blank'; l.rel = 'noopener';
-  a.appendChild(l);
-  return false;
-}
-function tvGorsel() {
-  var f = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 64px Oswald'), document.fonts.load('800 30px Inter')]).catch(function () {}) : Promise.resolve();
-  return f.then(function () { return new Promise(function (ok) {
-    var on = !!(liveDurum && liveDurum.on && liveDurum.url), c = document.createElement('canvas'); c.width = 1200; c.height = 630;
-    var x = c.getContext('2d'), g = x.createRadialGradient(600, 300, 40, 600, 315, 700);
-    g.addColorStop(0, '#1f2937'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, 1200, 630);
-    x.fillStyle = on ? '#7f1d1d' : '#18181b'; x.fillRect(0, 0, 1200, 70);
-    x.textBaseline = 'middle'; x.fillStyle = on ? '#fecaca' : '#e4e4e7'; x.font = '800 30px Inter, Arial, sans-serif';
-    x.fillText(on ? '🔴 CANLI YAYIN' : 'ARA ACTIVISTS · LIVE', 36, 36);
-    x.fillStyle = '#dc2626'; x.beginPath(); if (x.roundRect) x.roundRect(530, 190, 140, 100, 28); else x.rect(530, 190, 140, 100); x.fill();
-    x.fillStyle = '#fff'; x.beginPath(); x.moveTo(585, 215); x.lineTo(585, 265); x.lineTo(628, 240); x.closePath(); x.fill();
-    x.textAlign = 'center'; x.font = '700 64px Oswald, Arial, sans-serif';
-    var w1 = x.measureText('ARA ').width, w2 = x.measureText('ACTIVISTS').width, sx = 600 - (w1 + w2) / 2;
-    x.textAlign = 'left'; x.fillStyle = '#dc2626'; x.fillText('ARA ', sx, 370); x.fillStyle = '#fff'; x.fillText('ACTIVISTS', sx + w1, 370);
-    x.textAlign = 'center'; x.fillStyle = '#fcd34d'; x.font = '700 34px Inter, Arial, sans-serif';
-    var alt = on && liveDurum.title ? String(liveDurum.title) : 'Sayfadan izle · 7527iptal.org';
-    while (x.measureText(alt).width > 1080 && alt.length > 10) alt = alt.slice(0, -2);
-    x.fillText(alt, 600, 450);
-    x.fillStyle = '#a1a1aa'; x.font = '600 26px Inter, Arial, sans-serif'; x.fillText('#7527İptal · #YerindeYaşat', 600, 520);
-    c.toBlob(function (b) { ok(b); }, 'image/jpeg', 0.85);
-  }); });
-}
-function tvPaylas() {
-  var on = !!(liveDurum && liveDurum.on && liveDurum.url), t = on ? (liveDurum.title || 'Canlı yayın') : '';
-  var baslik = on ? '🔴 Canlı: ' + t + ' · ARA ACTIVISTS' : 'ARA ACTIVISTS · 7527iptal kanalını izle';
-  var metin = on ? '🔴 Şu an canlı yayındayız: ' + t + '\nSayfadan izle, sohbete katıl:' : 'ARA ACTIVISTS videolarını sayfadan izle, sohbete katıl:';
-  var link = 'https://7527iptal.org/gorev?tv=1';
-  if (window.OG && OG.sayfa) link = OG.sayfa({ tur: 'tv', id: on ? 'canli' : 'kanal', parcalar: [on ? 1 : 0, t], baslik: baslik, aciklama: 'Sayfadan izle, kampanya sohbetine katıl. 7527 sayılı Kanun iptal edilsin.', hedef: '/gorev?tv=1', gorsel: tvGorsel, w: 1200, h: 630 });
-  if (window.OG && OG.paylas) OG.paylas({ baslik: baslik, metin: metin, url: link });
-  else paylasAc(baslik, metin, link);
-}
-function liveCiz() {
-  var d = liveDurum || {}, on = !!(d.on && d.url), box = $('live-box'), sm = $('pn-sohbet-sm');
-  $('live-dot').style.display = on ? '' : 'none';
-  $('live-lbl').textContent = on ? 'Canlı yayın' : 'ARA ACTIVISTS · LIVE';
-  $('live-bar').className = 'flex items-center gap-2 px-3 py-2 ' + (on ? 'bg-red-950/80' : 'bg-zinc-900');
-  if (sm) { sm.textContent = on ? '🔴 Canlı yayın' : 'Herkese açık'; sm.style.color = on ? '#fca5a5' : ''; }
-  var imza = on ? d.url + '|' + (d.title || '') : '';
-  if (imza === liveSon) return;
-  liveSon = imza;
-  var fr = $('live-frame'); fr.textContent = '';
-  if (!on) {
-    $('live-title').textContent = ''; $('live-open').textContent = '';
-    fr.classList.remove('hidden');
-    tvOynat(true);
-    return;
-  }
-  $('live-title').textContent = d.title || '';
-  var linkler = String(d.url).split(/\s+/).filter(function (x) { return /^https:\/\//i.test(x); });
-  var a = $('live-open'); a.textContent = '';
-  linkler.forEach(function (u) {
-    if (ytId(u)) return;   // YouTube zaten ekranda oynuyor: izleyeni sayfadan çıkaran düğme yok
-    var ad = /youtu/i.test(u) ? 'YouTube' : /(x|twitter)\.com/i.test(u) ? 'X' : /instagram/i.test(u) ? 'Instagram' : /tiktok/i.test(u) ? 'TikTok' : /facebook|fb\./i.test(u) ? 'Facebook' : 'Yayın';
-    var l = h('a', 'text-[11px] text-red-200 underline whitespace-nowrap', '▶ ' + ({ YouTube: 'YouTube\'da', X: 'X\'te', Instagram: 'Instagram\'da', TikTok: 'TikTok\'ta', Facebook: 'Facebook\'ta', 'Yayın': 'Yayını' }[ad]) + ' izle');
-    l.href = u; l.target = '_blank'; l.rel = 'noopener noreferrer'; a.appendChild(l);
-  });
-  var id = ''; linkler.some(function (u) { return (id = ytId(u)); });
-  fr.classList.toggle('hidden', !id);
-  if (id) {
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1';
-    f.title = 'Canlı yayın'; f.allowFullscreen = true;
-    f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-    f.setAttribute('style', 'width:100%;height:100%;border:0;display:block');
-    fr.appendChild(f);
-  }
 }
 async function adminLive(on) {
   var st = $('adm-live-st'), url = ($('adm-live-url').value || '').trim(), t = ($('adm-live-title').value || '').trim();
@@ -3737,7 +2249,7 @@ async function adminLive(on) {
   url = satir.join('\n');
   try {
     liveHam = await callRpc('gv_admin_live_set', { p_pin: adminPin, p_on: on, p_url: url, p_title: t });
-    liveDurum = liveBirles(); liveCiz();
+    liveDurum = liveBirles();
     st.textContent = on ? (satir.some(ytId) ? '✓ Yayın açık: YouTube sohbetin üstünde oynuyor, diğer linkler düğme olarak altında.' : '✓ Yayın açık: linkler sohbetin üstünde düğme olarak duruyor. YouTube kanalında yayın açılınca o da kendiliğinden ekranda oynar.') : '✓ Yayın kapatıldı.';
   } catch (e) { st.textContent = errText(e); st.className += ' text-red-400'; }
 }
@@ -3767,176 +2279,12 @@ function fpTarihMetni(v, saatli) {
   } catch (e) { return ''; }
 }
 function fpVakaNo(ref) { var m = /(\d+)\D*$/.exec(ref || ''); return m ? m[1] : ''; }
-async function fpYukle() {
-  try { fpRows = (await callRpc('gv_fp_public', {})) || []; } catch (e) { $('fp-list').textContent = 'Paylaşımlar yüklenemedi.'; return; }
-  var sm = $('pn-saha-sm'); if (sm) sm.textContent = fpRows.length ? fpRows.length + ' kayıt · vaka · imza · dava' : 'Vaka · imza · dava';
-  var sel = $('fp-f-city'), secili = sel.value, iller = {};
-  fpRows.forEach(function (r) { var y = r.country || r.city; if (y) iller[y] = 1; });
-  sel.textContent = '';
-  var o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Tüm iller'; sel.appendChild(o0);
-  Object.keys(iller).sort(function (a, b) { return a.localeCompare(b, 'tr'); }).forEach(function (c) {
-    var o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o);
-  });
-  sel.value = iller[secili] ? secili : '';
-  fpCiz();
-  if (fpAcilacak) {
-    var hedef = fpAcilacak; fpAcilacak = 0; fpHedef = String(hedef); fpTur = ''; $('fp-f-city').value = ''; fpCiz();
-    panoAc('saha', false);
-    setTimeout(function () {
-      var c = $('fp-c-' + hedef);
-      if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.add('ring-2', 'ring-emerald-400'); }
-    }, 300);
-  }
-}
-function fpTurSec(t) { fpTur = t; fpCiz(); var bv = $('bv-box'); if (bv) bv.classList.toggle('hidden', t !== 'cimer'); }
-function fpSirala() { fpYon = -fpYon; fpCiz(); }
-var fpCizAnah = '', fpHedef = '';
-function fpUyar(r, t) {
-  if (t.indexOf('imza:') !== 0) return r.kind === t;
-  if (r.kind !== 'imza') return false;
-  var u = String(r.link || '').toLowerCase(), ch = u.indexOf('change.org') > -1, jv = u.indexOf('jointvoice') > -1;
-  return t === 'imza:ch' ? ch : t === 'imza:jv' ? jv : !ch && !jv;
-}
-function fpCiz() {
-  var kb = $('fp-kinds'); kb.textContent = '';
-  var turlar = [['', 'Tümü']];
-  Object.keys(FP_TUR).forEach(function (k) {
-    if (k !== 'imza') { turlar.push([k, FP_TUR[k].ik + ' ' + FP_TUR[k].ad]); return; }
-    turlar.push(['imza:ch', 'Change.org'], ['imza:jv', 'JointVoice']);
-    if (fpRows.some(function (r) { return fpUyar(r, 'imza:dg'); })) turlar.push(['imza:dg', '✍️ Diğer imza']);
-  });
-  turlar.forEach(function (t) {
-    var n = t[0] ? fpRows.filter(function (r) { return fpUyar(r, t[0]); }).length : fpRows.length;
-    var b = actBtn(t[1] + '\n' + n, 'px-1 py-1.5 text-[11px] leading-tight whitespace-pre-line ' + (fpTur === t[0] ? 'bg-emerald-600 text-white' : 'bg-zinc-800 text-zinc-300'), function () { fpTurSec(t[0]); });
-    b.setAttribute('aria-pressed', String(fpTur === t[0])); kb.appendChild(b);
-  });
-  $('fp-sort').textContent = fpYon < 0 ? '↓ Yeniden eskiye' : '↑ Eskiden yeniye';
-  var il = $('fp-f-city').value, box = $('fp-list');
-  if (fpCizAnah !== fpTur + '|' + il) { fpCizAnah = fpTur + '|' + il; fpGoster = 6; }
-  var list = fpRows.filter(function (r) { return (!fpTur || fpUyar(r, fpTur)) && (!il || (r.country || r.city) === il); });
-  list.sort(function (a, b) {
-    if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
-    return fpYon * (new Date(a.event_at || a.at) - new Date(b.event_at || b.at));
-  });
-  if (fpHedef) { var hi = list.findIndex(function (r) { return String(r.id) === fpHedef; }); if (hi > 0) list.unshift(list.splice(hi, 1)[0]); }
-  box.textContent = '';
-  if (!list.length) { box.appendChild(h('p', 'text-[12px] text-zinc-500', fpRows.length ? 'Bu seçimde paylaşım yok.' : 'Henüz paylaşım yok. İlk paylaşımı sen ekle.')); return; }
-  list.slice(0, fpGoster).forEach(function (r) { box.appendChild(fpKart(r)); });
-  if (list.length > fpGoster) box.appendChild(actBtn('Daha fazla göster (' + (list.length - fpGoster) + ')', 'w-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs', function () { fpGoster += 6; fpCiz(); }));
-}
-var fpGoster = 6;
-var FP_KARO = { imza: 'k-imza', eylem: 'k-eylem', dava: 'k-dava', cimer: 'k-cimer' };
-function fpKart(r) {
-  var T = FP_TUR[r.kind] || FP_TUR.eylem;
-  var c = h('div', 'fp-c bg-zinc-950/60 border ' + (r.pinned ? 'border-amber-600' : 'border-zinc-800') + ' rounded-xl p-3 space-y-2'); c.id = 'fp-c-' + r.id;
-  // Haber akışı: kartın başında kaydın kendi afişi, yoksa linkteki haberin/kampanyanın kapak görseli, o da yoksa türün görseli
-  var kp = h('div', 'fp-kp'), kpAlt = [r.city, r.district].filter(Boolean).join(' / ') || r.country || '';
-  function kpKaro() { kp.textContent = ''; var d = h('div', 'fp-tl ' + (FP_KARO[r.kind] || FP_KARO.eylem)); d.appendChild(h('i', '', T.ik)); d.appendChild(h('b', '', T.ad)); if (kpAlt) d.appendChild(h('small', '', kpAlt)); kp.appendChild(d); }
-  var kpLink = /^https?:\/\//i.test(r.link || '') && !/facebook\.com|fb\.watch|tiktok\.com/i.test(r.link) ? '/kapak?v=2&u=' + encodeURIComponent(r.link) : '';
-  if (r.has_image) {
-    kpKaro();
-    var im = h('img', 'cursor-pointer'); im.alt = r.title; im.loading = 'lazy';
-    if (!_fpImg[r.id]) _fpImg[r.id] = callRpc('gv_fp_image', { p_id: r.id });
-    _fpImg[r.id].then(function (s) { if (s) { im.src = s; kp.textContent = ''; kp.appendChild(im); } }).catch(function () { delete _fpImg[r.id]; });
-    im.onclick = function () { if (im.src) fpBuyut(im.src, r); };
-  } else if (kpLink) {
-    var ik = h('img'); ik.alt = ''; ik.loading = 'lazy'; ik.referrerPolicy = 'no-referrer'; ik.onerror = kpKaro; ik.src = kpLink; kp.appendChild(ik);
-  } else kpKaro();
-  c.appendChild(kp);
-  var ust = h('div', 'flex flex-wrap items-center gap-2');
-  ust.appendChild(h('span', 'text-[10px] font-bold uppercase tracking-wide text-white px-2 py-0.5 rounded ' + T.renk, T.ik + ' ' + T.ad));
-  if (r.pinned) ust.appendChild(h('span', 'text-[10px] font-bold text-amber-300', '📌 Öne çıkan'));
-  var gecti = r.kind === 'eylem' && r.event_at && new Date(r.event_at) < new Date(Date.now() - 6 * 3600e3);
-  if (gecti) ust.appendChild(h('span', 'text-[10px] text-zinc-500 border border-zinc-700 px-1.5 rounded', 'Gerçekleşti'));
-  c.appendChild(ust);
-  c.appendChild(h('div', 'text-sm text-white font-bold leading-snug break-words', r.title));
-  var yer = [r.country, r.city, r.district].filter(Boolean).join(' / ');
-  if (yer || r.place) c.appendChild(h('div', 'text-[12px] text-zinc-300', '📍 ' + [yer, r.place].filter(Boolean).join(' · ')));
-  if (r.event_at) c.appendChild(h('div', 'text-[12px] text-zinc-300', '🗓 ' + fpTarihMetni(r.event_at, true)));
-  if (r.body) {
-    var b = h('div', 'text-[13px] text-zinc-200 whitespace-pre-line break-words leading-relaxed', r.body);
-    if (r.body.length > 220) {
-      b.style.display = '-webkit-box'; b.style.webkitLineClamp = '4'; b.style.webkitBoxOrient = 'vertical'; b.style.overflow = 'hidden';
-      var dv = h('button', 'text-[11px] text-emerald-300 underline cursor-pointer', 'Devamını oku'); dv.type = 'button';
-      dv.onclick = function () { var acik = b.style.display === 'block'; b.style.display = acik ? '-webkit-box' : 'block'; dv.textContent = acik ? 'Devamını oku' : 'Kısalt'; };
-      c.appendChild(b); c.appendChild(dv);
-    } else c.appendChild(b);
-  }
-  if (r.sender_nick) c.appendChild(h('div', 'text-[11px] text-zinc-500', 'Paylaşan: ' + r.sender_nick));
-  var ey = h('div', 'flex flex-wrap gap-2 pt-1'), st = h('p', 'text-[11px] text-emerald-300 min-h-[14px]');
-  var link = safeUrl(r.link) || (/^http:\/\//i.test(r.link || '') ? r.link : '');
-  if (r.kind === 'imza' && link) { var a1 = h('a', 'btn bg-emerald-600 hover:bg-emerald-500 text-white', '✍️ İmzala'); a1.href = link; a1.target = '_blank'; a1.rel = 'noopener noreferrer'; ey.appendChild(a1); }
-  else if (link) { var a2 = h('a', 'btn bg-zinc-800 hover:bg-zinc-700 text-white', '🔗 Bağlantıyı aç'); a2.href = link; a2.target = '_blank'; a2.rel = 'noopener noreferrer'; ey.appendChild(a2); }
-  var vno = r.kind === 'dava' ? fpVakaNo(r.case_ref) : '';
-  if (vno) { var a3 = h('a', 'btn bg-amber-800 hover:bg-amber-700 text-white', '📚 Vaka Almanağı'); a3.href = 'https://7527iptal.org/hakikat.html?vaka=' + vno + '#vakalar'; a3.target = '_blank'; a3.rel = 'noopener'; ey.appendChild(a3); }
-  if (r.kind === 'cimer' && r.body) {
-    ey.appendChild(actBtn('📋 Metni kopyala', 'bg-sky-800 hover:bg-sky-700 text-white', function () {
-      metniKopyala(r.body).then(function (ok) { st.textContent = ok ? '✓ Kopyalandı. cimer.gov.tr\'de "Başvuru Yap"a girip yapıştır.' : 'Kopyalanamadı, metni seçip kopyala.'; });
-    }));
-    var a4 = h('a', 'btn bg-zinc-800 hover:bg-zinc-700 text-white', '🏛 CİMER\'e git'); a4.href = 'https://www.cimer.gov.tr/'; a4.target = '_blank'; a4.rel = 'noopener noreferrer'; ey.appendChild(a4);
-  }
-  ey.appendChild(actBtn('📤 Paylaş', 'bg-emerald-800 hover:bg-emerald-700 text-white', function () { fpPaylas(r); }));
-  c.appendChild(ey); c.appendChild(st);
-  return c;
-}
 function fpBuyut(src, r) {
   var b = $('task-modal-body'), z = h('img', 'w-full rounded-xl'); z.src = src; z.alt = r.title;
   b.textContent = ''; b.appendChild(z);
   var dl = h('a', 'btn block text-center bg-emerald-600 hover:bg-emerald-500 text-white mt-2', '⬇ Görseli indir'); dl.href = src; dl.download = '7527iptal-sahadan-' + r.id + '.jpg';
   b.appendChild(dl);
   $('task-modal').classList.add('on');
-}
-function fpPaylas(r) {
-  var yer = [r.city, r.district].filter(Boolean).join(' / ') || r.country || '';
-  var s = [];
-  // Yaklaşan duruşma/eylem: davet en başta (tarih, saat, yer), vaka altında
-  var gelecek = r.event_at && new Date(r.event_at).getTime() > Date.now() - 864e5;
-  var durusma = gelecek && (r.kind === 'dava' || (r.kind === 'eylem' && /duruşma/i.test(r.title + ' ' + (r.place || ''))));
-  if (durusma) {
-    s.push('⚖️ DURUŞMAYA GEL: ' + fpTarihMetni(r.event_at, true));
-    s.push('📍 ' + [r.place, yer].filter(Boolean).join(' · '));
-    s.push('Salon ne kadar doluysa cezasızlığa göz yummak o kadar zorlaşır. Orada ol, hâkim bu davanın takip edildiğini görsün.');
-    s.push('');
-    s.push('🐾 ' + r.title.replace(/^Duruşma takibi:\s*/i, ''));
-    s.push('');
-    s.push('Gelemiyorsan paylaş ve ' + (r.city || 'ilinin') + (r.city ? ' vekillerine' : ' vekillerine') + ' dilekçeni gönder.');
-  } else if (r.kind === 'eylem') {
-    s.push('📣 ' + r.title);
-    if (yer || r.place) s.push('📍 ' + [yer, r.place].filter(Boolean).join(' · '));
-    if (r.event_at) s.push('🗓 ' + fpTarihMetni(r.event_at, true));
-    s.push('Sen de gel, sesimizi birlikte yükseltelim.');
-  } else if (r.kind === 'dava') {
-    s.push('⚖️ ' + r.title); if (yer || r.place) s.push('📍 ' + [r.place, yer].filter(Boolean).join(' · '));
-    if (r.event_at) s.push('🗓 ' + fpTarihMetni(r.event_at, true));
-    s.push('Davayı takip ediyoruz, cezasızlığa izin yok.');
-  } else if (r.kind === 'cimer') {
-    s.push('📝 CİMER\'e sen de yaz: ' + r.title);
-    s.push('Başvuru metni hazır: kopyala, yapıştır, gönder.');
-  } else {
-    s.push('✍️ ' + r.title);
-    s.push('İmzala ve yay. Her imza bir can için.');
-  }
-  // Linkin önizlemesinde bu kaydın kendi afişi (yoksa kendi bilgilerinden kart) çıksın
-  // Paylaşım penceresi, kaydın kendi görseli sunucuya kaydedildikten sonra açılır (en çok 12 sn);
-  // yoksa sosyal medya linki ilk okuduğunda genel sayfa görselini gösteriyordu
-  var hz = null; try { if (window.OG) hz = OG.saha(r, function () { return _fpImg[r.id] || callRpc('gv_fp_image', { p_id: r.id }); }); } catch (e) {}
-  var url = (window.OG && OG.sahaUrl) ? OG.sahaUrl(r) : 'https://7527iptal.org/p/saha-' + r.id + '?v=2';
-  var ac = function () {
-    if (window.OG && OG.paylas) { var et = ''; try { et = OG.vakaEtiket(r.city, r.district); } catch (e) {} OG.paylas({ baslik: r.title, metin: s.join('\n') + (et ? '\n\n' + et : ''), url: url, en: OG.enSaha ? OG.enSaha(r, durusma) : null,
-      gorsel: OG.sahaGorsel ? function () { return OG.sahaGorsel(r, durusma ? ['DURUŞMAYA GEL', fpTarihMetni(r.event_at, true), r.place || ''] : [(FP_TUR[r.kind] || FP_TUR.eylem).ad.toLocaleUpperCase('tr')]); } : null,
-      gorselAd: '7527-saha-' + r.id + '.jpg' }); }
-    else paylasAc('Paylaş', s.join('\n'), url);
-  };
-  if (!hz) { ac(); return; }
-  var bk = document.createElement('div'); bk.textContent = 'Paylaşım görseli hazırlanıyor…';
-  bk.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483646;background:#18181b;border:1px solid #3f3f46;color:#f4f4f5;padding:10px 16px;border-radius:12px;font:600 13px Inter,system-ui,sans-serif';
-  document.body.appendChild(bk);
-  // Görsel sunucuda doğrulanmadan paylaşım açılmaz: X ilk baktığı görseli kalıcı tutar
-  Promise.race([Promise.resolve(hz).catch(function () { return false; }), new Promise(function (ok) { setTimeout(function () { ok(false); }, 25000); })]).then(function (v) {
-    bk.remove();
-    if (v === false) { alert('Paylaşım görseli hazırlanamadı. Bağlantı görselsiz gider; birkaç saniye sonra Paylaş\'a yeniden bas.'); return; }
-    ac();
-  });
 }
 
 // form
@@ -4146,7 +2494,7 @@ function faCiz() {
     if (r.phone_enc) line.appendChild(actBtn('📞 Telefon', 'bg-sky-800 hover:bg-sky-700 text-white', function () { faTelefon(r, out); }));
     line.appendChild(actBtn('🗑 Sil', 'bg-red-900 hover:bg-red-800 text-white', async function () {
       if (!confirm('"' + r.title + '" kalıcı olarak silinsin mi?')) return;
-      try { await callRpc('gv_admin_fp_delete', { p_pin: adminPin, p_id: r.id }); faYukle(); fpYukle(); } catch (e) { $('admin-msg').textContent = errText(e); }
+      try { await callRpc('gv_admin_fp_delete', { p_pin: adminPin, p_id: r.id }); faYukle(); } catch (e) { $('admin-msg').textContent = errText(e); }
     }));
     row.appendChild(line); row.appendChild(out);
     box.appendChild(row);
@@ -4180,7 +2528,7 @@ function faAlanlar(r, deg) {
   };
 }
 async function faKaydet(r, deg) {
-  try { await callRpc('gv_admin_fp_save', faAlanlar(r, deg)); $('admin-msg').textContent = ''; await faYukle(); fpYukle(); return true; }
+  try { await callRpc('gv_admin_fp_save', faAlanlar(r, deg)); $('admin-msg').textContent = ''; await faYukle(); return true; }
   catch (e) { $('admin-msg').textContent = errText(e); return false; }
 }
 function faDurum(r, s) { faKaydet(r, { status: s }); }
@@ -4253,9 +2601,6 @@ if (window.SOHBET_MODU) (function () {
   gizle(); document.addEventListener('DOMContentLoaded', gizle);
 })();
 (async function init() {
-  AREAS.forEach(function (a) { var o = document.createElement('option'); o.value = a; o.textContent = a; $('adm-t-area').appendChild(o); var o2 = document.createElement('option'); o2.value = a; o2.textContent = 'Alan: ' + a; $('adm-m-area').appendChild(o2); });
-  admMatKind();
-  if (!window.SOHBET_MODU) { loadCounters(); guncellemeDoldur(); }
   // Eski gönüllü bağlantısı (?kod=...): kod saklanır, e-postayla girişte hesaba bir kez bağlanır
   try {
     var k = (new URLSearchParams(location.search).get('kod') || '').trim();
@@ -4263,26 +2608,22 @@ if (window.SOHBET_MODU) (function () {
     if (k) history.replaceState(null, '', location.pathname + location.hash);
   } catch (e) {}
   otpEmail = otpOku();
+  // Sahadan'daki pencere: ?saha=ekle&tur=... ekleme formu, ?basvuru=1 başvuru rehberi; ?yonetim=1 yönetici girişi
   try {
-    var sh = parseInt(new URLSearchParams(location.search).get('saha') || '', 10);
-    if (sh > 0) { fpAcilacak = sh; panoAc('saha', false); }
-    // Hakikat sayfasındaki "+ Sen de ekle": Sahadan Paylaş formu açık gelir
-    else if (new URLSearchParams(location.search).get('saha') === 'ekle') { var _ft = new URLSearchParams(location.search).get('tur'); if (_ft && FP_TUR[_ft]) fpFormTur = _ft; panoAc('saha', false); tekForm(); fpFormAc(); }
-    else if (new URLSearchParams(location.search).get('basvuru') === '1') { tekBasvuru(); }
+    var _q = new URLSearchParams(location.search);
+    if (_q.get('saha') === 'ekle') { var _ft = _q.get('tur'); if (_ft && FP_TUR[_ft]) fpFormTur = _ft; tekForm(); fpFormAc(); }
+    else if (_q.get('basvuru') === '1') { tekBasvuru(); }
+    else if (_q.has('yonetim')) { openAdmin(); }
   } catch (e) {}
   if (window.SOHBET_MODU) { smListeCiz(); refreshChat(true); refreshOnline(); }
-  else {
-  refreshBoard(); refreshChat(true); loadMaterials(); loadMap(); refreshOnline(); liveYukle(); fpYukle();
-  setInterval(function () { if (document.visibilityState === 'visible') liveYukle(); }, 60000);
-  }
+  else { refreshChat(true); refreshOnline(); liveYukle(); }
   await oturumYukle();
   var eskiKod = load('gv_code');
   if (eskiKod && !authUser && !$('auth-email').value) $('auth-email').value = eskiKod;
   $('auth-oldnote').classList.toggle('hidden', !eskiKod || !!authUser);
-  if (!window.SOHBET_MODU) boardTimer = setInterval(function () { if (document.visibilityState === 'visible') refreshBoard(); }, 60000);
   setInterval(function () { if (document.visibilityState === 'visible') refreshOnline(); }, window.SOHBET_MODU ? 15000 : 60000);
   if (supabaseClient) supabaseClient.auth.onAuthStateChange(function (ev) {
-    if (ev === 'SIGNED_OUT' && authUser) setTimeout(function () { authUser = null; meInfo = null; profEdit = false; authGoster(); refreshBoard(); refreshChat(true); }, 0);
+    if (ev === 'SIGNED_OUT' && authUser) setTimeout(function () { authUser = null; meInfo = null; profEdit = false; authGoster(); refreshChat(true); }, 0);
   });
 })();
 
@@ -4309,78 +2650,6 @@ window.addEventListener('storage', function (e) {
     var k = await adminIdbGet();
     if (k && k.key && Date.now() - k.t <= ADMIN_TTL) { adminKey = k.key; adminLoadApps(); }
   } catch (e) { adminSessionClear(); }
-})();
-</script>
-<script>window.__tekPaylasHedefler = function () { function u(x){return x&&x.parentNode;} return [[u([].slice.call(document.querySelectorAll('span')).filter(function(s){return /Bu sayfayı paylaş/.test(s.textContent);})[0]),'Bu sayfayı paylaş','btn flex items-center justify-center gap-2 bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white'],[u(document.querySelector("button[onclick=\"ilDavet('wa')\"]")),'Davet metnini paylaş','btn flex items-center justify-center gap-2 bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white']].filter(function(h){return h[0];}); };</script>
-<script>
-// Paylaşım düğme grupları tek "📤 Paylaş" düğmesinin arkasında durur; basınca açılır.
-(function () {
-  function tek(el, etiket, cls) {
-    if (!el || el.__tek) return; el.__tek = 1;
-    var b0 = el.querySelector('b, span');
-    if (!etiket && b0 && /payla/i.test(b0.textContent)) etiket = b0.textContent.replace(/[:\s]+$/, '');
-    var btn = document.createElement('button');
-    btn.type = 'button'; btn.className = cls; btn.textContent = '📤 ' + (etiket || 'Paylaş');
-    btn.setAttribute('aria-expanded', 'false');
-    el.style.display = 'none';
-    el.parentNode.insertBefore(btn, el);
-    btn.onclick = function () { var ac = el.style.display === 'none'; el.style.display = ac ? '' : 'none'; btn.setAttribute('aria-expanded', String(ac)); };
-  }
-  function kur() { try { (window.__tekPaylasHedefler || function () { return []; })().forEach(function (h) { tek(h[0], h[1], h[2]); }); } catch (e) {} }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
-})();
-</script>
-
-<div id="rh-modal" role="dialog" aria-modal="true" aria-labelledby="rh-t">
-  <div id="rh-box">
-    <div class="flex items-center justify-between gap-2 mb-2"><h3 id="rh-t" class="font-impact text-xl text-white uppercase tracking-wide"></h3><button type="button" onclick="rehberKapat()" class="text-2xl text-zinc-400 hover:text-white leading-none" aria-label="Kapat">×</button></div>
-    <div id="rh-vid" hidden></div>
-    <ol id="rh-steps"></ol>
-    <button type="button" id="rh-git" class="btn w-full bg-emerald-600 hover:bg-emerald-500 text-white text-sm py-3"></button>
-  </div>
-</div>
-<script>
-// Gönüllü rehberi: her modül için 3 adım + ilgili yere götüren düğme.
-// Video hazır olduğunda veri/rehber.json içine {"dilekce":"YouTubeKimliği", ...} eklenir; kartta "▶ İzle" çıkar ve rehberde oynar.
-var REHBER = [
-  { k:'dilekce', ik:'✉️', ad:'Dilekçe gönder', renk:'linear-gradient(160deg,#991b1b,#18181b 75%)', adim:['Kime göndereceğini seç: önce Cumhurbaşkanlığı, sonra TBMM Başkanlığı, sonra ilinin vekilleri.','Adını soyadını, ilini ve telefon ya da e-postanı yaz.','Dilekçe gönder düğmesine bas; e-posta uygulaman alıcı, konu ve dilekçe metniyle hazır açılır. Sadece Gönder’e bas (PDF yok), siteye dönüp “Gönderdim” de.'], git:'Dilekçe gönder', f:function(){ location.href='/?dilekce=1'; } },
-  { k:'paylas', ik:'📤', ad:'Paylaş, çoğalt', renk:'linear-gradient(160deg,#065f46,#18181b 75%)', adim:['Sitedeki her içeriğin altında tek bir “Paylaş” düğmesi var.','Platformu seç: WhatsApp, X, Facebook, Telegram ya da Instagram.','Paylaşım o içeriğin kendi linki ve görseliyle gider; çevrene dilekçe gönderttir.'], git:'Bu sayfayı paylaş', f:function(){ rehberKapat(); var b=document.querySelector('[data-up-share]'); if(b) b.click(); } },
-  { k:'vaka', ik:'🐾', ad:'Vaka bildir', renk:'linear-gradient(160deg,#7c2d12,#18181b 75%)', adim:['Şehrindeki eski ya da yeni vakayı seç: şiddet, zehirleme, toplama, barınak ihmali…','Yerini, tarihini, fotoğraf, video ya da haber linkini ekle.','İletişim bilgini bırak; incelendikten sonra Vaka Almanağı’na ve haritaya girer.'], git:'Vakayı bildir', f:function(){ location.href='/?vaka=bildir'; } },
-  { k:'saha', ik:'📣', ad:'Sahadan paylaş', renk:'linear-gradient(160deg,#9a3412,#18181b 75%)', adim:['“+ Ekle”ye bas ve türü seç: eylem, dava, CİMER başvurusu ya da imza kampanyası.','Yerini, tarihini ve varsa linkini, afişini ekle.','Onaylandığında herkes görür ve tek dokunuşla paylaşır.'], git:'Sahadan Paylaş’ı aç', f:function(){ rehberKapat(); panoAc('saha', true); try { fpFormAc(); } catch (e) {} } },
-  { k:'basvuru', ik:'📝', ad:'Resmî başvuru yap', renk:'linear-gradient(160deg,#075985,#18181b 75%)', adim:['Yaşadığın durumu seç: şiddet, toplama, barınak, ticaret…','Olayın yerini, tarihini ve delillerini gir; hiçbir bilgi kaydedilmez.','Hangi kuruma, hangi yoldan başvuracağın ve hazır dilekçen çıkar; kopyalayıp gönder.'], git:'Başvuru Rehberi’ni aç', f:function(){ rehberKapat(); panoAc('saha', true); fpTurSec('cimer'); var b=$('bv-box'); if(b) b.scrollIntoView({behavior:'smooth',block:'start'}); } },
-  { k:'sohbet', ik:'💬', ad:'Sohbete katıl', renk:'linear-gradient(160deg,#047857,#18181b 75%)', adim:['Sohbeti girmeden de okuyabilirsin.','Yazmak için e-postanla gir: e-postana kod gelir, şifre yok; bu cihazda açık kalır.','Adını seç ve yaz. Mesajlar 24 saat sonra silinir.'], git:'Sohbeti aç', f:function(){ rehberKapat(); panoAc('ofis', true); } },
-  { k:'gorev', ik:'📋', ad:'Görev al', renk:'linear-gradient(160deg,#0c4a6e,#18181b 75%)', adim:['Görevler’i aç; ilindeki ve herkese açık görevleri gör.','Birini seç ve üstlen; süresi içinde yap.','Yapamayacaksan “Bırak” demen yeterli, bunun cezası yok.'], git:'Görevleri aç', f:function(){ rehberKapat(); panoAc('gorevler', true); } },
-  { k:'hedef', ik:'🎯', ad:'Bugünün Hedefi', renk:'linear-gradient(160deg,#7f1d1d,#18181b 75%)', adim:['Hangi vekile kaç dilekçe gittiğini gör; en çoktan aza ya da tersine sırala.','Vekile dilekçe gönder ya da 7527 oyuna göre hazırlanmış mektubu gönder.','Mektubu vekilin hesaplarını etiketleyerek paylaş.'], git:'Bugünün Hedefi’ni aç', f:function(){ rehberKapat(); panoAc('hedef', true); } },
-  { k:'harita', ik:'🗺️', ad:'Haritayı kullan', renk:'linear-gradient(160deg,#3730a3,#18181b 75%)', adim:['İlini haritada bul: dilekçe, gönüllü ve vaka sayıları.','Eksik olan illeri gör.','İlinin paylaşımını yap, oradaki tanıdıklarını çağır.'], git:'Haritayı aç', f:function(){ rehberKapat(); panoAc('harita', true); } }
-];
-var _rhVid = {};
-function rehberKapat() { var m = document.getElementById('rh-modal'); m.classList.remove('on'); var v = document.getElementById('rh-vid'); v.textContent = ''; v.hidden = true; }
-function rehberAc(r) {
-  document.getElementById('rh-t').textContent = r.ik + ' ' + r.ad;
-  var ol = document.getElementById('rh-steps'); ol.textContent = '';
-  r.adim.forEach(function (a) { var li = document.createElement('li'); li.textContent = a; ol.appendChild(li); });
-  var v = document.getElementById('rh-vid'); v.textContent = '';
-  if (_rhVid[r.k]) { var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + _rhVid[r.k] + '?rel=0&playsinline=1&autoplay=1'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.title = r.ad; v.appendChild(f); v.hidden = false; } else v.hidden = true;
-  var g = document.getElementById('rh-git'); g.textContent = r.git + ' →'; g.onclick = r.f;
-  document.getElementById('rh-modal').classList.add('on');
-}
-(function () {
-  var k = document.getElementById('rh-k'); if (!k) return;
-  function ciz() {
-    k.textContent = '';
-    REHBER.forEach(function (r, i) {
-      var c = document.createElement('button'); c.type = 'button'; c.className = 'rh-c'; c.style.background = r.renk;
-      c.innerHTML = '<em class="rh-n"></em><i></i><div><b></b><br><span></span></div>';
-      c.querySelector('.rh-n').textContent = String(i + 1); c.querySelector('i').textContent = r.ik; c.querySelector('b').textContent = r.ad;
-      c.querySelector('span').textContent = _rhVid[r.k] ? '▶ İzle' : 'Nasıl? →';
-      c.addEventListener('click', function () { rehberAc(r); });
-      k.appendChild(c);
-    });
-  }
-  ciz();
-  fetch('/veri/rehber.json', { cache: 'no-store' }).then(function (x) { return x.ok ? x.json() : {}; }).then(function (j) { if (j && typeof j === 'object') { _rhVid = j; ciz(); } }).catch(function () {});
-  document.getElementById('rh-modal').addEventListener('click', function (e) { if (e.target.id === 'rh-modal') rehberKapat(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') rehberKapat(); });
 })();
 </script>
 
