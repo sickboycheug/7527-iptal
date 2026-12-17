@@ -4310,7 +4310,6 @@ async function confirmPetitionSent(didSend) {
     document.getElementById('confirm-modal').style.display = 'none';
     window.__aliciSecildi = false;
     try { adim1eGit(); } catch (e) {}
-    openThanksModal();
     return;
   }
   var okBtn = document.querySelector('#confirm-modal button[onclick="confirmPetitionSent(true)"]');
@@ -4347,8 +4346,7 @@ async function confirmPetitionSent(didSend) {
   window.__aliciSecildi = false; // süreklilik: sıradaki dilekçe için kişi alıcıyı yeniden seçer, 1. adım yeniden yanar
   try { siradakineGec(siradakiHedef()); } catch (e) {}
   try { adimDurum(); } catch (e) {}
-  try { adim1eGit(); } catch (e) {} // onaydan hemen sonra sayfa 1. adıma döner; teşekkür penceresi kapanınca kişi oradadır (13.12.2026)
-  openThanksModal();
+  try { adim1eGit(); } catch (e) {} // onaydan hemen sonra sayfa doğrudan sıradaki dilekçenin 1. adımına döner; araya pencere girmez (18.12.2026)
 }
 
 // Sayfa yenilenir / pencere kaybolursa: gonderilmemis (onaysiz) dilekce icin soru sorulur
@@ -4461,7 +4459,8 @@ async function linkKontrol() {
     try { await refreshCounters(); } catch (e) {}
     box.style.display = 'none';
     lastPetitionNumber = no;
-    openThanksModal();
+    // 18.12.2026: araya pencere girmez, doğrudan sıradaki dilekçe
+    try { switchTab('vatandas'); siradakineGec(siradakiHedef()); adim1eGit(); } catch (e) {}
   };
   eylem.appendChild(ok);
 }
@@ -4517,8 +4516,8 @@ async function bekleyenEvet() {
   }
   b.disabled = false;
   bekleyenKontrol();
-  // 17.12.2026: onaylanan dilekçeden sonra teşekkür penceresi (Sıradaki dilekçeye geç + Paylaş)
-  if (tamam && !bekleyenBul()) { lastPetitionNumber = p.no; try { openThanksModal(); } catch (e) {} }
+  // 18.12.2026: onaydan sonra araya pencere girmez, doğrudan sıradaki dilekçe
+  if (tamam && !bekleyenBul()) { lastPetitionNumber = p.no; try { siradakineGec(siradakiHedef()); adim1eGit(); } catch (e) {} }
 }
 function bekleyenHayir() {
   bekleyenAtla[bekleyenAnahtar] = 1;
@@ -8395,7 +8394,9 @@ async function ktIndir(rows, gun) {
     var ws = XLSX.utils.aoa_to_sheet([bas].concat(veri));
     ws['!cols'] = [{ wch: 34 }, { wch: 40 }, { wch: 10 }, { wch: 10 }, { wch: 40 }];
     var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Paylaşım takibi');
-    XLSX.writeFile(wb, ad + '.xlsx');
+    // 18.12.2026: XLSX.writeFile bir kez dosyayı .JPG adıyla indirdi; Dilekçeler (Excel) ile aynı indirici kullanılır
+    var buf = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+    triggerDownload(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), ad + '.xlsx');
   } catch (e) {
     var csv = [bas].concat(veri).map(function (x) { return x.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'); }).join('\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' }));
