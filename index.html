@@ -2045,7 +2045,37 @@ async function unwrapPrivateKey(keyFile, passphrase) {
     'pkcs8', pkcs8, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['decrypt']);
 }
 
-async function decryptPayload(privateKey, envelopeText) {
+// Panel hızı (17.12.2026): çözülen kayıt hafızada tutulur (sayfa yenilenince silinir); aynı oturumda ikinci kez çözülmez.
+var _cozOnbellek = new Map();
+function decryptPayload(privateKey, envelopeText) {
+  var k = envelopeText;
+  if (_cozOnbellek.has(k)) return _cozOnbellek.get(k);
+  var p = _decryptPayloadAsil(privateKey, envelopeText);
+  _cozOnbellek.set(k, p);
+  p.catch(function () { _cozOnbellek.delete(k); });
+  return p;
+}
+// Bütün kayıtları 32'şer paralel çözer, arada sayfaya nefes aldırır; sonraki decryptPayload çağrıları hafızadan gelir.
+async function panelCozHazirla(privateKey, rows, btn) {
+  for (var i = 0; i < rows.length; i += 32) {
+    await Promise.all(rows.slice(i, i + 32).map(function (r) { return decryptPayload(privateKey, r.payload_enc).catch(function () {}); }));
+    if (btn && i % 320 === 0) btn.textContent = 'Çözülüyor (' + i + '/' + rows.length + ')...';
+  }
+}
+// Dilekçeleri 1000'erli sayfalarla çeker (eskiden 100'erli: 13 bin kayıtta 130+ ardışık istek).
+async function panelDilekceAl(btn, dFrom, dTo) {
+  var rows = [], boy = 1000;
+  for (var off = 0; off < 1000000; ) {
+    var part;
+    try { part = await callRpc('export_petitions_range', { p_pin: adminPinCache, p_from: dFrom || null, p_to: dTo || null, p_offset: off, p_limit: boy }) || []; }
+    catch (e) { if (boy === 100) throw e; boy = 100; continue; } // sunucu 1000'i kabul etmezse eski 100'lük sayfaya döner
+    if (!part.length) break;
+    rows = rows.concat(part); off += part.length;
+    if (btn) btn.textContent = 'Kayıtlar alınıyor (' + rows.length + ')...';
+  }
+  return rows;
+}
+async function _decryptPayloadAsil(privateKey, envelopeText) {
   var env = JSON.parse(envelopeText);
   var rawAes = await crypto.subtle.decrypt(
     { name: 'RSA-OAEP' }, privateKey, b64ToBuf(env.k));
@@ -7154,14 +7184,8 @@ async function exportEncrypted(kind) {
     if (kind === 'petitions') {
       var dFrom = (document.getElementById('exp-from') || {}).value || null;
       var dTo = (document.getElementById('exp-to') || {}).value || null;
-      rows = [];
-      for (var off = 0; ; off += 100) {
-        var part = await callRpc('export_petitions_range', { p_pin: adminPinCache, p_from: dFrom, p_to: dTo, p_offset: off, p_limit: 100 }) || [];
-        rows = rows.concat(part);
-        if (btn) btn.textContent = 'Kayıtlar alınıyor (' + rows.length + ')...';
-        if (part.length < 100) break;
-      }
-      rows = tekilDilekce(rows);
+      rows = tekilDilekce(await panelDilekceAl(btn, dFrom, dTo));
+      await panelCozHazirla(privateKey, rows, btn);
     } else {
       rows = await callRpc(conf.rpc, { p_pin: adminPinCache }) || [];
     }
@@ -7307,14 +7331,8 @@ async function tekrarAnaliz() {
   try {
     var privateKey = await loadAdminPrivateKey();
     if (!privateKey) return;
-    var rows = [];
-    for (var off = 0; ; off += 100) {
-      var part = await callRpc('export_petitions_range', { p_pin: adminPinCache, p_from: null, p_to: null, p_offset: off, p_limit: 100 }) || [];
-      rows = rows.concat(part);
-      if (btn) btn.textContent = 'Kayıtlar alınıyor (' + rows.length + ')...';
-      if (part.length < 100) break;
-    }
-    rows = tekilDilekce(rows);
+    var rows = tekilDilekce(await panelDilekceAl(btn, null, null));
+    await panelCozHazirla(privateKey, rows, btn);
     if (!rows.length) { alert('Henüz kayıt yok.'); return; }
     var marked = {}, isaretEksik = [];
     if (btn) btn.textContent = 'Tekrar işaretleri alınıyor...';
@@ -7891,14 +7909,8 @@ async function backfillPetitionPlaces() {
   try {
     var privateKey = await loadAdminPrivateKey();
     if (!privateKey) return;
-    var rows = [];
-    for (var off = 0; ; off += 100) {
-      var part = await callRpc('export_petitions_range', { p_pin: adminPinCache, p_from: null, p_to: null, p_offset: off, p_limit: 100 }) || [];
-      rows = rows.concat(part);
-      if (btn) btn.textContent = 'Kayıtlar alınıyor (' + rows.length + ')...';
-      if (part.length < 100) break;
-    }
-    rows = tekilDilekce(rows);
+    var rows = tekilDilekce(await panelDilekceAl(btn, null, null));
+    await panelCozHazirla(privateKey, rows, btn);
     if (!rows.length) { alert('Henüz kayıt yok.'); return; }
     var items = [], hatali = 0;
     for (var i = 0; i < rows.length; i++) {
@@ -8313,14 +8325,8 @@ async function rkBackfill() {
   try {
     var privateKey = await loadAdminPrivateKey();
     if (!privateKey) return;
-    var rows = [];
-    for (var off = 0; ; off += 100) {
-      var part = await callRpc('export_petitions_range', { p_pin: adminPinCache, p_from: null, p_to: null, p_offset: off, p_limit: 100 }) || [];
-      rows = rows.concat(part);
-      if (btn) btn.textContent = 'Kayıtlar alınıyor (' + rows.length + ')...';
-      if (part.length < 100) break;
-    }
-    rows = tekilDilekce(rows);
+    var rows = tekilDilekce(await panelDilekceAl(btn, null, null));
+    await panelCozHazirla(privateKey, rows, btn);
     if (!rows.length) { alert('Henüz kayıt yok.'); return; }
     // Aynı kişi: adı aynı yazılmış YA DA aynı telefon/e-postayı kullanmış dilekçeler tek kişide birleşir.
     // Böylece adı bir dilekçede farklı yazan ya da soyadını unutan kişinin dilekçesi ayrı kişiye düşmez.
