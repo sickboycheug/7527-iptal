@@ -996,6 +996,9 @@ async function ilSinirlari(svg, sonra) {
       // 15.12.2026: tarihi geçmiş sabitlenmiş kayıt öne çıkmaz; yaklaşan eylem, son 24 saatte bitenden önce gelir
       function sab(x){return !!x.pinned&&(!x.event_at||yakin(x))}
       function gel(x){return !!x.event_at&&new Date(x.event_at).getTime()>Date.now()}
+      // 17.12.2026: bugünün eylem ve duruşmaları her şeyin önünde, saat sırasıyla (sabitlenmiş uzak tarihli kayıt bile arkada kalır)
+      function bug(x){return !!x.event_at&&new Date(x.event_at).toDateString()===new Date().toDateString()}
+      if(a.kind!=='imza'&&a.y===1){if(bug(p)!==bug(s))return bug(p)?-1:1;if(bug(p)&&bug(s))return String(p.event_at).localeCompare(String(s.event_at))}
       if(sab(p)!==sab(s))return sab(p)?-1:1;
       if(a.kind!=='imza'&&a.y===1){var yp=yakin(p),ys=yakin(s);if(yp!==ys)return yp?-1:1;if(yp&&ys){if(gel(p)!==gel(s))return gel(p)?-1:1;return String(p.event_at).localeCompare(String(s.event_at))}}
       return a.y*an(s).localeCompare(an(p));
