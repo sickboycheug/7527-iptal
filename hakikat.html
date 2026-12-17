@@ -1011,7 +1011,7 @@ async function ilSinirlari(svg, sonra) {
     var a=akKur(kind);
     if(!a.hazir){
       // Bir vakaya bağlı imza kampanyası o vakanın kartında düğme olarak durur; burada yalnızca genel imzalar listelenir
-      var t=await fpAl();a.rows=t.filter(function(x){return x.kind===kind&&!(kind==='imza'&&/\d/.test(x.case_ref||''))});a.hazir=true;
+      var t=await fpAl();a.rows=t.filter(function(x){return (x.kind===kind||(kind==='eylem'&&x.kind==='dava'&&yakin(x)))&&!(kind==='imza'&&/\d/.test(x.case_ref||''))});// yaklaşan duruşma çağrıları Eylem listesinde de görünüra.hazir=true;
       var se=$('fd-'+kind+'-il'),o={};a.rows.forEach(function(x){var k=x.country||x.city;if(k)o[k]=1});
       Object.keys(o).sort(function(p,s){return p.localeCompare(s,'tr')}).forEach(function(v){var op=el('option',null,v);op.value=v;se.appendChild(op)});
     }
