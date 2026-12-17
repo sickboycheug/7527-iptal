@@ -1105,19 +1105,15 @@ window.addEventListener('load', function () {
 
 <div id="bekleyen-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" style="display:none;">
   <div class="bg-zinc-900 border-2 border-amber-500 rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
-    <h3 class="font-impact text-2xl text-white uppercase">GÖNDERİLMEMİŞ DİLEKÇEN VAR</h3>
+    <h3 class="font-impact text-2xl text-white uppercase">DİLEKÇEN HAZIR</h3>
     <p class="text-xs text-zinc-300">Dilekçe no: <span id="bekleyen-no" class="font-mono text-emerald-400 break-all">-</span></p>
-    <p class="text-xs text-zinc-300">E-postayı gönderdin mi? Onaylamazsan dilekçen <strong class="text-white">sayılmaz</strong>.</p>
-    <button id="bekleyen-evet" type="button" onclick="bekleyenEvet()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs uppercase transition shadow">✓ Evet, gönderdim</button>
-    <button type="button" onclick="bekleyenHayir()" class="w-full py-2.5 bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-zinc-100 rounded-xl font-bold text-xs transition">Hayır, henüz göndermedim</button>
-    <p class="text-[10px] text-zinc-500">"Hayır" dersen sayfadaki "Dilekçe oluştur" düğmesine tekrar bas; aynı dilekçe yeniden hazırlanır.</p>
+    <button id="bekleyen-evet" type="button" onclick="bekleyenEvet()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs uppercase transition shadow">✓ Gönderdim, sıradakine geç</button>
   </div>
 </div>
 
 <div id="confirm-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
   <div class="bg-zinc-900 border-2 border-emerald-600 rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-6 text-center space-y-4 shadow-2xl animate-in zoom-in-95 duration-200">
     <h3 class="font-impact text-2xl text-white uppercase">DİLEKÇENİ GÖNDER</h3>
-    <p class="text-xs text-amber-300 font-bold">Son adımı yapmazsan dilekçen sayılmaz.</p>
     <div class="text-left space-y-4">
       <div class="space-y-2">
         <p class="text-sm text-white font-bold"><span class="inline-block w-6 h-6 rounded-full bg-sky-600 text-center leading-6 mr-2">1</span>E-postan açıldı</p>
@@ -1389,13 +1385,8 @@ window.addEventListener('load', function () {
       <p class="text-[11px] text-zinc-300 leading-relaxed">Lütfen dilekçeleri tamamlamaya gayret edelim. Sesimizi ülkenin ve dünyanın her köşesine duyuruyoruz.</p>
     </div>
 
-    <div id="petition-number-box" class="hidden p-3 bg-emerald-950/60 border border-emerald-700 rounded-xl">
-      <p class="text-[10px] text-emerald-400 uppercase tracking-widest font-bold">Dilekçe Numaranız</p>
-      <p id="petition-number-value" class="font-mono text-sm text-white font-bold mt-0.5 break-all">-</p>
-      <p class="text-[10px] text-zinc-400 mt-1">Bu numarayı saklayın; başvurunuzun kaydıdır.</p>
-    </div>
+    <!-- Paylaşım: 17.12.2026'dan beri her onayda "Sıradaki dilekçeye geç"in hemen altında açık görünür -->
 
-    <!-- Paylaşım: seri dilekçeler bitince ya da "bugünlük bu kadar" denince açılır; araya girip kişiyi dilekçeden koparmaz -->
     <button type="button" id="thanks-paylas-ac" onclick="thanksPaylasGoster()" class="hidden w-full text-[11px] text-zinc-400 hover:text-zinc-200 underline">Bugünlük bu kadar, gönderdiklerimi paylaşayım</button>
     <div id="thanks-paylas" class="hidden space-y-3">
     <div class="p-3 bg-zinc-950 rounded-xl border border-zinc-800 text-xs text-zinc-300 text-left space-y-1">
@@ -1422,6 +1413,12 @@ window.addEventListener('load', function () {
     <button onclick="generateAndDownloadShareCard()" class="w-full py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl font-bold text-xs uppercase transition shadow flex items-center justify-center gap-2">
       <span>🎨</span> 1080x1080 Sosyal Medya Kartımı İndir
     </button>
+    </div>
+
+    <div id="petition-number-box" class="hidden p-3 bg-emerald-950/60 border border-emerald-700 rounded-xl">
+      <p class="text-[10px] text-emerald-400 uppercase tracking-widest font-bold">Dilekçe Numaranız</p>
+      <p id="petition-number-value" class="font-mono text-sm text-white font-bold mt-0.5 break-all">-</p>
+      <p class="text-[10px] text-zinc-400 mt-1">Bu numarayı saklayın; başvurunuzun kaydıdır.</p>
     </div>
 
     <button onclick="closeThanksModal(); adim1eGit()" class="w-full py-2 text-zinc-500 hover:text-zinc-300 text-xs">
@@ -4508,16 +4505,20 @@ function bekleyenKontrol() {
 async function bekleyenEvet() {
   var p = bekleyenBul(); if (!p) { bekleyenKontrol(); return; }
   var b = document.getElementById('bekleyen-evet'); b.disabled = true;
+  var tamam = false;
   try {
     await callRpc('confirm_petition', { p_petition_number: p.no });
     try { if (window.KT) KT.dilekce(p.no); } catch (eK) {}
     bekleyenSil(p.no);
+    tamam = true;
     try { await refreshCounters(); } catch (e) {}
   } catch (e) {
     alert('Bağlantı hatası, onay kaydedilemedi. Tekrar dene.');
   }
   b.disabled = false;
   bekleyenKontrol();
+  // 17.12.2026: onaylanan dilekçeden sonra teşekkür penceresi (Sıradaki dilekçeye geç + Paylaş)
+  if (tamam && !bekleyenBul()) { lastPetitionNumber = p.no; try { openThanksModal(); } catch (e) {} }
 }
 function bekleyenHayir() {
   bekleyenAtla[bekleyenAnahtar] = 1;
@@ -6163,9 +6164,9 @@ function openThanksModal() {
   document.getElementById('share-tg').href = "https://t.me/share/url?url=" + url + "&text=" + textTg;
   var pb = document.getElementById('thanks-paylas-baslik'); if (pb) pb.textContent = 'Bugün ' + bugun + ' dilekçe gönderdin. Şimdi sıra yaymakta';
   var il = document.getElementById('thanks-ilerleme'); if (il) il.textContent = cekirdekMetni();
-  // Cumhurbaşkanlığı, TBMM Başkanlığı ve kendi ilinin vekilleri bitmeden paylaşım araya girmez
-  document.getElementById('thanks-paylas').classList.toggle('hidden', !bitti);
-  document.getElementById('thanks-paylas-ac').classList.toggle('hidden', bitti);
+  // 17.12.2026: paylaşım her onayda açık; kişi ya sıradaki dilekçeye geçer ya 3 arkadaşına gönderir
+  document.getElementById('thanks-paylas').classList.remove('hidden');
+  document.getElementById('thanks-paylas-ac').classList.add('hidden');
   try { thanksSiradakiDoldur(); } catch (e) {}
   var nb = document.getElementById('share-native-thanks');
   if (nb) nb.classList.toggle('hidden', !navigator.share);
